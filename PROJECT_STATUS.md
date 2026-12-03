@@ -130,3 +130,8 @@
 - The hostile holds its committed strike pose during recovery; no second damage event is emitted during the follow-through.
 - Breaking contact range cancels windup and recovery. Recovery state is sanitized and saved/restored.
 - Automated verification and Render deployment for this follow-up are pending.
+
+## Graded sound perception — 2026-12-03
+- Added movement-noise input to hostile perception: ordinary walking produces a quieter investigation cue, sprinting remains much louder, and crouching suppresses footstep noise.
+- Hearing range scales with sound intensity. Noise updates the hostile's last-known player position and builds suspicion into a search investigation; hidden/crouched movement remains suppressed.
+- Automated tests cover walking detection, crouch suppression and quiet movement outside hearing range. Deployment verification pending.
