@@ -36,7 +36,7 @@ test('hostile bends elbows during a vent crawl',()=>{
  assert.equal(pose.shoulderRoll,.12);
 });
 test('hostile uses a stronger shoulder and torso telegraph for attacks',()=>{
- const pose=enemyPose(false,1,true,true);
+ const pose=enemyPose(false,1,true,true,false,'lunge',.3);
  assert.ok(pose.shoulderRoll>.12);
  assert.ok(pose.bodyLean>.08);
  assert.ok(pose.elbowBend>.82);
