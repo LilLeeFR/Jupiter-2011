@@ -39,9 +39,9 @@ export function strongestAudibleNoise(state:NoiseState,x:number,z:number,doors:A
  for(const event of state.events){
   const distance=Math.hypot(x-event.x,z-event.z);
   const baseRange=event.kind==='machinery'?7:event.kind==='door'?5.5:event.kind==='repair'?4.8:event.kind==='terminal'?4.2:3.8;
-  const range=baseRange+event.intensity*(event.kind==='machinery'?17:13);
+  const range=baseRange+event.intensity*(event.kind==='machinery'?17:13),transmission=acousticTransmission(x,z,event.x,event.z,doors);
   if(event.age>=3.2||distance>range)continue;
-  const strength=event.intensity*(1-event.age/3.2)*(1-distance/range);
+  const strength=event.intensity*transmission*(1-event.age/3.2)*(1-distance/range);
   if(strength>score){score=strength;strongest={x:event.x,z:event.z,intensity:Math.max(0,Math.min(1,event.intensity*transmission*(1-event.age/3.2))),range};}
  }
  return strongest&&score>=.12?strongest:null;
