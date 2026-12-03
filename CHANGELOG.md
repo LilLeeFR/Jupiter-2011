@@ -40,3 +40,7 @@
 - Added source-specific acoustic propagation: machinery alarms carry farther than door, repair, terminal and evidence sounds.
 - Updated hostile investigation to respect the selected event's effective hearing radius.
 - Added regression tests for event-specific range selection and hostile hearing boundaries.
+
+
+## 2026-12-03
+- Slowed hostile search perimeter changes to 6.5 seconds per waypoint so the creature can reach and inspect each location; radius expands every four legs.
