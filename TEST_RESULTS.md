@@ -407,3 +407,7 @@ Added coverage ensuring hostile perimeter searches are deterministically oriente
 
 ## Acoustic propagation verification — 2026-12-03
 Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0ff39bc04d255a67117b5a558b`. Build logs confirm **136 tests passed, 0 failed**, TypeScript compilation completed and Vite production assets were generated. New tests cover long-range machinery versus short-range evidence sounds and hostile acceptance/rejection of event-specific hearing radii. Browser audio mix and real gameplay validation remain NOT RUN.
+
+
+## Hostile search pacing tests — 2026-12-03
+Added regression coverage for waypoint dwell stability, the next-leg transition, eight-point perimeter uniqueness and delayed radius expansion. Source commits: `d5255077edb108871ea81f0245050f440549fd82`, `f1df464f817675d0c8d783fe989f208da9784628`, `8ec9f614a94b15c63731c961669de3064df26332`. Render execution and production deployment are pending; no pass count is claimed yet.
