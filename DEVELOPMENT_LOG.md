@@ -395,3 +395,7 @@ Extended `NoiseSystem` with an alarm-active latch and 4.5-second repeat cadence,
 
 ## 2026-12-03 — Coolant machinery alarm verification
 Render confirmed **134 tests passed, 0 failed**, with Vite production assets generated. Deployment `dep-dc8takune75s73a0enf0` is LIVE for commit `02f66bd2f9a095804d18b9b484ba0c0ec7285dbe`. Manual beacon visibility, audio balance, gameplay and device validation remain outstanding.
+
+
+## 2026-12-03 — Coolant leak visual feedback
+Added a lightweight 24-point vapor plume around the coolant bypass. Particle positions are updated deterministically from elapsed time; the plume is visible only while the fault is active and disappears when coolant flow is restored. This avoids introducing a continuous loud hiss or extra interaction burden.
