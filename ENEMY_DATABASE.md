@@ -28,5 +28,5 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - Current limitation: the prototype moves on the open transit spine only and does not navigate side-room doors, use vents, hide, animate a full attack sequence or persist its AI state across reloads.
 
 - Line of sight: a Three.js ray is cast from the hostile actor toward the player's camera through opaque spacecraft meshes. Occluded players are not detected; an active pursuer transitions to a five-second search of its last known position. The enemy's own model and invisible interaction proxies are excluded from occlusion checks.
-- Regression coverage: blocked sight prevents detection/contact damage, and clearing the obstruction allows reacquisition. These two new tests await the next production build.
+- Regression coverage: blocked sight prevents detection/contact damage, and clearing the obstruction allows reacquisition. Both regression tests passed in the 43-test Render production build on commit 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf; deployment dep-dc8rpgjisias73eh46kg is LIVE.
 - Remaining constraints: raycast occlusion is not full pathfinding. The actor still moves along a simple open-spine vector and cannot route through room doors or around arbitrary obstacles.
