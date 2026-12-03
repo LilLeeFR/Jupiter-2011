@@ -387,3 +387,12 @@ Added coverage ensuring hostile perimeter searches are deterministically oriente
 - Added safe no-browser fallback coverage for the alarm audio pulse.
 - Render full-suite/build/deployment verification pending.
 - Manual visual/audio and gameplay validation remains outstanding.
+
+
+## Coolant machinery alarm — verified 2026-12-03
+- Automated tests cover immediate alarm activation, controlled 4.5-second repeat cadence, repair shutdown and hostile hearing at the fixed source.
+- AudioManager no-browser fallback test added for the synthesized warning pulse.
+- Full suite: **134 passed, 0 failed**.
+- Vite production assets generated successfully.
+- Render deployment `dep-dc8takune75s73a0enf0` is **LIVE** for commit `02f66bd2f9a095804d18b9b484ba0c0ec7285dbe`.
+- Manual visual/audio/gameplay/device validation remains outstanding.
