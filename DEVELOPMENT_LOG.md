@@ -383,3 +383,7 @@ Added four deterministic orientations for the hostile's eight-point perimeter sw
 
 ## 2026-12-03 — Environmental sound investigation
 Added `src/game/NoiseSystem.ts` with finite-coordinate sanitation, normalized intensity, a ten-event cap, 3.2-second decay/expiry and strongest-audible event selection. Integrated sound emissions with successful door cycles, terminal access, engineering repairs/circuit activation and evidence/transmission recovery. The hostile now investigates an audible event's source position while dormant/searching, but does not replace an active visual pursuit. Added focused acoustic lifecycle and AI response tests. Verification pending.
+
+
+## 2026-12-03 — Environmental sound verification
+Render build verified **129/129 tests passing**, TypeScript and Vite production build successful. Deployment `dep-dc8t8nobhdps73do4gkg` is LIVE for commit `5cb8900a640ca7d8facb2a1835e37af712148feb`. Manual browser/audio/device testing remains outstanding.
