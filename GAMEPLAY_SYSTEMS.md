@@ -169,3 +169,7 @@ Added subtle chest expansion/relaxation to the articulated torso during idle and
 
 ## Neck follow-through and secondary head motion — verified 2026-12-03
 The hostile's neck now follows the head's scan and pitch with a smaller secondary movement, avoiding a single rigid head pivot. The neck response is bounded for extreme or non-finite pose inputs. Added tests for scaled head-to-neck follow-through and safe bounds. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE for commit `776a79f314cec96fdab4ceccb8fcd962de1f5792`; **200 tests passed, 0 failed**; TypeScript and Vite production build passed. Manual in-game visual review remains outstanding.
+
+
+## Smooth hostile animation transitions — verified 2026-12-03
+`EnemyAnimation.ts` now blends all creature pose channels toward the current locomotion, search, attack or vent pose with frame-time-aware exponential smoothing. This softens posture changes instead of snapping abruptly when the creature changes state. The main loop resets the blend on a fresh session and applies the smoothed pose to the articulated rig. Three regression tests cover intermediate transitions, convergence and invalid timing/response. Render deployment `dep-dc8uu88m7kps73f3gfrg` is LIVE for commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`; 203/203 tests passed, TypeScript compilation and Vite production build passed. Automated tests do not replace visual review; in-browser animation acceptance remains outstanding.
