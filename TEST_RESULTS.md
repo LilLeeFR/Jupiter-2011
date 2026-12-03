@@ -259,3 +259,12 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Five additional Node tests cover sweep radius, perimeter cycling, non-finite elapsed input, elapsed-time progression and save restoration clamps.
 - Expected suite count: 80. TypeScript, production build and Render deployment: pending.
 - Manual browser test of searching, reacquisition and room/door/obstacle navigation: NOT RUN.
+
+
+## 2026-12-03 — Expanding hostile search sweep production verification
+- Final commit: bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3.
+- Render deployment: dep-dc8sf3fg7sqs73f97ib0 — **LIVE**.
+- Node test suite: **80/80 PASS, 0 FAIL**.
+- TypeScript compilation: PASS. Vite production build: PASS (22 modules transformed).
+- Search sweep tests cover radius expansion, deterministic eight-point cycle, invalid elapsed input, search timer progression and save-state sanitization.
+- Manual browser playtest and actual hostile encounter validation: NOT RUN.
