@@ -275,3 +275,13 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added three tests for two sequential obstacles, unobstructed direct movement and empty obstacle input.
 - Expected Node suite: 83 tests. TypeScript, production build and Render deployment: pending.
 - Manual hostile movement and performance test: NOT RUN.
+
+
+## 2026-12-03 — Multi-obstacle hostile pathfinding production verification
+- Final source commit: dc948d06e661e9050914ce49b89370371c81673e.
+- Render deployment: dep-dc8slgo9kt9s73fba290 — **LIVE**.
+- Node tests: **83/83 PASS, zero failures**.
+- TypeScript compilation: PASS. Vite production build: PASS (22 modules transformed).
+- New navigation tests: multi-obstacle sequence, clear direct route and empty obstacle list.
+- An intermediate build failed because the old navigation helper import became unused after integration; removed the import and verified the subsequent full build.
+- Manual browser movement and performance acceptance: NOT RUN.
