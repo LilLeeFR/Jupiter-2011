@@ -73,7 +73,7 @@ export function enemyObstacleWaypoint(enemyX:number,enemyZ: number,target:EnemyW
 
 /**
  * Creates a deterministic sweep around the last known player position.
- * The search timer selects four expanding offsets before the hostile gives up.
+ * Each perimeter leg lasts long enough for the hostile to travel to its waypoint; the sweep expands after four legs.
  */
 export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:number):EnemyWaypoint{
  const elapsed=Math.max(0,Math.min(65,Number.isFinite(elapsedSeconds)?elapsedSeconds:0));
