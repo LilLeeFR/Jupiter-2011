@@ -87,8 +87,10 @@ export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:num
   {x:-radius,z:radius*.65},{x:-radius,z:0},{x:-radius,z:-radius*.65},
   {x:0,z:-radius},{x:radius,z:-radius*.65}
  ];
- const offset=offsets[phase];
- return {x:lastX+offset.x,z:lastZ+offset.z};
+ const seed=Math.abs(Math.round(lastX*3)+Math.round(lastZ*5))%4;
+ const offset=offsets[(phase+seed*2)%8];
+ const rotate=seed===1?{x:-offset.z,z:offset.x}:seed===2?{x:-offset.x,z:-offset.z}:seed===3?{x:offset.z,z:-offset.x}:offset;
+ return {x:lastX+rotate.x,z:lastZ+rotate.z};
 }
 
 
