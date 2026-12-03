@@ -8,7 +8,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 4. **Spacecraft construction:** source-informed deck plan, rooms, doors, props, environmental systems.
 5. **Character systems:** lore-verified records, models, animation, dialogue and crew simulation.
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
-7. **Survival gameplay:** justified equipment, ammunition, medical resources and inventory.
+7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
 9. **Narrative and lore:** source audit, chronology, chapters, recordings, evidence and canonical ending.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
@@ -37,6 +37,13 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [ ] Lighting/VHS polish and target-device performance profile.
 
  
+## Stage 7 — Survival gameplay (in progress)
+- [x] Bounded, versioned health/stamina/flashlight-battery/medical-kit state.
+- [x] Sprint stamina drain and recovery; flashlight battery depletion.
+- [x] Medical-kit pickup in the medical bay and one-use healing action in inventory.
+- [ ] Integrate damage from hazards and enemy encounters; test health loss/recovery in a complete run.
+- [ ] Add further supplies, capacity rules and ammunition where supported by source continuity.
+
 ## Stage 8 — Engineering gameplay (in progress)
 - [x] Communications terminal read gate.
 - [x] Three ordered circuit steps: auxiliary bus, life support and communications relay.
