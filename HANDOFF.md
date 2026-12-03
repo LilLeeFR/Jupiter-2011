@@ -204,3 +204,6 @@ Added mirrored left-side doorway tests and a path-planner fixture matching the a
 
 ## Latest continuation update — hostile movement-facing
 The hostile now turns toward its actual collision-resolved movement direction rather than looking at the player while moving laterally around obstacles. A smooth shortest-arc yaw function handles angle wraparound and invalid inputs. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE for commit `5bf22f98ba087a3ccbdea88c40c47d5f3bce790c`; 189 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual validation remains outstanding.
+
+## Latest continuation update — movement-aware creature gait
+Creature locomotion now derives from collision-resolved displacement rather than AI mode. It stops walking in place when blocked and scales gait cadence/amplitude with measured speed, including vent crawling. Added three regression tests. An initial integration build caught an unused variable; fixed the call site and verified the corrected commit. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE for commit `4cf9a77f1a32006eefe9ae79dad4b072a3503d05`; 192 tests passed, 0 failed; TypeScript and Vite build passed. Manual animation review remains outstanding.
