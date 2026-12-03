@@ -62,7 +62,7 @@ test('attack pose progresses from a coiled windup to a committed strike',()=>{
 test('idle hostile has subtle breathing and a moving jaw',()=>{
  const a=enemyPose(false,.2,false,false),b=enemyPose(false,1.1,false,false);
  assert.notEqual(a.torsoTwist,b.torsoTwist);
- assert.equal(a.jawOpen,0);
+ assert.notEqual(a.jawOpen,b.jawOpen);
 });
 test('vent idle keeps a faint breathing motion without standing upright',()=>{
  const pose=enemyPose(true,.7,false,false);
