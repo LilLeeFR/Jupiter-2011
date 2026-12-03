@@ -136,3 +136,7 @@ An active coolant bypass fault emits a recurring warning from the engineering va
 
 ## Acoustic investigation ranges — 2026-12-03
 The hostile now uses the hearing radius carried by the strongest audible environmental event instead of a single universal environmental-sound radius. This makes high-energy machinery alarms travel farther than quieter evidence handling and other localized interactions. Hearing remains bounded by the event's intensity, age and distance; active visual pursuit is not diverted by environmental sounds. Automated tests are live (136/136); in-game balance remains unverified.
+
+
+## Search waypoint dwell — 2026-12-03
+During a lost-target search, the hostile first inspects the last-known position for 1.2 seconds. It then holds each perimeter waypoint for 6.5 seconds, giving it time to walk toward and inspect the clue location before moving to the next leg. The radius expands after four legs (26 seconds), up to the existing 6 m cap. Automated verification pending; actual in-game timing and pathing still require manual playtesting.
