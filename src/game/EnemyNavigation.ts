@@ -75,7 +75,7 @@ export function enemyObstacleWaypoint(enemyX:number,enemyZ: number,target:EnemyW
  * Creates a deterministic sweep around the last known player position.
  * Each perimeter leg lasts long enough for the hostile to travel to its waypoint; the sweep expands after four legs.
  */
-export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:number):EnemyWaypoint{
+export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:number,doors:EnemyDoor[]=[]):EnemyWaypoint{
  const elapsed=Math.max(0,Math.min(65,Number.isFinite(elapsedSeconds)?elapsedSeconds:0));
  // First inspect the exact last-known position before widening the sweep.
  if(elapsed<1.2)return {x:lastX,z:lastZ};
@@ -90,7 +90,11 @@ export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:num
  const seed=Math.abs(Math.round(lastX*3)+Math.round(lastZ*5))%4;
  const offset=offsets[(phase+seed*2)%8];
  const rotate=seed===1?{x:-offset.z,z:offset.x}:seed===2?{x:-offset.x,z:-offset.z}:seed===3?{x:offset.z,z:-offset.x}:offset;
- return {x:Math.max(-13.7,Math.min(13.7,lastX+rotate.x)),z:Math.max(-80.8,Math.min(8.9,lastZ+rotate.z))};
+ let x=Math.max(-13.7,Math.min(13.7,lastX+rotate.x)),z=Math.max(-80.8,Math.min(8.9,lastZ+rotate.z));
+ const room=roomDoor(lastX,lastZ,doors);
+ if(room){x=room.side===1?Math.max(5.8,Math.min(13.7,x)):Math.max(-13.7,Math.min(-5.8,x));z=Math.max(room.z-6.4,Math.min(room.z+6.4,z));}
+ else if(Math.abs(lastX)<=5.2)x=Math.max(-4.6,Math.min(4.6,x));
+ return {x,z};
 }
 
 
