@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyRouteTarget,enemyObstacleWaypoint,enemyPathWaypoint,enemySearchWaypoint,enemyVentWaypoint} from '../src/game/EnemyNavigation.ts';
+import {enemyRouteTarget,enemyObstacleWaypoint,enemyPathWaypoint,enemySearchWaypoint,enemyVentWaypoint,enemyFacingWaypoint} from '../src/game/EnemyNavigation.ts';
 const openRight={side:1,z:-12,open:true};
 const closedLeft={side:-1,z:-34,open:false};
 
@@ -263,4 +263,15 @@ test('open pressure doorway remains a clear path through the authored bulkhead g
   {minX:5,maxX:7.72,minZ:-13.49,maxZ:-13.23}
  ];
  assert.deepEqual(enemyPathWaypoint(8,-12,{x:4.1,z:-12},bulkhead),{x:4.1,z:-12});
+});
+
+
+test('hostile faces its actual resolved movement around an obstacle instead of staring at the player',()=>{
+ const facing=enemyFacingWaypoint({x:2,z:0},{x:2,z:1},{x:10,z:0});
+ assert.deepEqual(facing,{x:2,z:2});
+});
+
+test('stationary hostile keeps facing its intended target',()=>{
+ const fallback={x:8,z:-4};
+ assert.deepEqual(enemyFacingWaypoint({x:2,z:3},{x:2.005,z:3},fallback),fallback);
 });
