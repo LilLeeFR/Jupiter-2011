@@ -310,3 +310,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 ## 2026-12-03 — Articulated hostile animation regression coverage
 - Added tests for crawl elbow flex, attack shoulder/torso telegraph, and searching head scan. Existing tests continue to cover vent posture, limb alternation, idle posture, upright attack pose and invalid time values.
 - Latest source commit `a12f2aa3ee0c3ead4d266e2abb101f950164b03c`; Render build verification pending. No browser-based visual or collision tests have been run.
+
+## 2026-12-03 — Hostile animation phase verification
+- Automated suite: **108 passed, 0 failed**.
+- TypeScript project build gate: passed (Render proceeded to Vite production build).
+- Vite production bundle: passed; 24 modules transformed.
+- Render deployment: live for commit `07439250cb180e66e9fdd12537a54a6f24e7dc98`.
+- Limitation: automated tests validate pose math, not rendered animation quality, hit timing feel, or device performance. Those still require browser playtesting.
