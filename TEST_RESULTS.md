@@ -213,3 +213,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Three tests cover unique dialogue IDs/attributions, lookup and malformed/duplicate seen-state restoration.
 - Commit 2f4aac2d1423c92481e881fca583db27602247e0: PASS 66/66 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s6eu8bjmc73e9jnf0 reached LIVE.
 - Manual dialogue timing and browser UI verification: NOT RUN.
+
+## 2026-12-03 — Mission chronology production verification
+- Added a source-qualified mission chronology panel and three timeline-system tests.
+- Commit 980c5b8ae6d367cde76b02f61344010dccdab925: PASS 69/69 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s7i3026pc73a2m1r0 reached LIVE.
+- Browser/mobile visual acceptance of the chronology panel: NOT RUN.
