@@ -135,3 +135,10 @@ Added a small animated 24-particle plume around the faulty coolant bypass. It is
 
 ## Coolant vapor visual verification — 2026-12-03
 The plume implementation is included in the LIVE deployment `dep-dc8tb7bn47kc73c21l2g` for commit `1b87ad532a6561620ad599b9e20615b93797e467`; the Render build passed **134/134 tests** and generated Vite production assets. Documentation commit `0771711f1dcf070d58995933018b9b15fc869c71` also reached LIVE. Manual in-game visual inspection remains outstanding.
+
+
+## Latest verified change — acoustic propagation
+- `NoiseSystem.ts` assigns different effective propagation radii to machinery, doors, repairs, terminals and evidence handling; the strongest audible event includes its range.
+- `EnemySystem.ts` respects that event-specific range when investigating environmental disturbances. Visual pursuit priority is unchanged.
+- Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0ff39bc04d255a67117b5a558b`; **136/136 automated tests PASS**, TypeScript and Vite production build PASS.
+- Manual browser/audio/gameplay/device testing has not been performed. Next: continue expanding environmental events and hostile investigation behavior, then pursue the outstanding full-story, level, asset and device-validation work.
