@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8qq8tbedkc73c2n2fg (commit fae28f76fa8308961ea929582b37b5bbf8a79c80).
+- Latest confirmed LIVE deployment: dep-dc8qtj4ipgvc739l5v20 (commit 09ef6282488492083a1f1494d3c99bf3cab71411).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -21,16 +21,16 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Flashlight, pressure doors, terminal, auxiliary power, evidence pickup and local save flags.
 
 ## Current QA hardening
-- Fresh-session start resets stale power/status/objective readouts.
+- Fresh-session start resets player position, velocity, view direction, flashlight state, door state, saved flags and stale power/status/objective readouts.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
 - Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.
-- Persisted key bindings are validated and duplicate/unsupported reserved keys are discarded.
+- Persisted key bindings are validated for unsupported/reserved keys and duplicate assignments; fallback assignments remain unique even when a custom key collides with another action's default.
 - Focus loss and gamepad disconnect clear one-shot input edge state.
 
 ## Verification
 - Earlier TypeScript/Vite production build passed and prior source/docs revisions deployed.
-- Current batch is confirmed LIVE on Render as dep-dc8qq8tbedkc73c2n2fg.
+- Latest previously committed batch is confirmed LIVE on Render as dep-dc8qtj4ipgvc739l5v20. The new reset/sanitizer patch below is a follow-up and is not yet deployed.
 - Browser interactive playthrough not performed.
 - Physical iPad and controller testing not performed.
 - Performance profiling not performed.

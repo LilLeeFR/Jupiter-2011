@@ -1,7 +1,8 @@
 import * as T from 'three';import type {Collider} from './WorldBuilder';import type {Frame} from './InputManager';
 export class PlayerController{
  readonly camera:T.PerspectiveCamera;readonly position=new T.Vector3(0,.45,8);private velocity=new T.Vector3();private yaw=0;private pitch=0;private eyeHeight=.45;private readonly radius=.32;sensitivity=1;invertY=false;
- constructor(camera:T.PerspectiveCamera){this.camera=camera;}
+ constructor(camera:T.PerspectiveCamera){this.camera=camera;this.reset();}
+ reset(){this.position.set(0,.45,8);this.velocity.set(0,0,0);this.yaw=0;this.pitch=0;this.eyeHeight=.45;this.camera.position.copy(this.position);this.camera.rotation.order='YXZ';this.camera.rotation.set(0,0,0);}
  rotate(dx:number,dy:number){this.yaw-=dx*.0022*this.sensitivity;this.pitch+=(this.invertY?1:-1)*dy*.0022*this.sensitivity;this.pitch=T.MathUtils.clamp(this.pitch,-1.48,1.48);}
  private blocked(x:number,z:number,crouch:boolean,colliders:Collider[]){if(Math.abs(x)>14.35||z>9.6||z< -81.5)return true;const body=new T.Box3(new T.Vector3(x-this.radius,-1.4,z-this.radius),new T.Vector3(x+this.radius,crouch?.35:.85,z+this.radius));return colliders.some(c=>c.active&&body.intersectsBox(c.box));}
  private sweep(axis:'x'|'z',distance:number,crouch:boolean,colliders:Collider[]){if(!distance)return;const steps=Math.max(1,Math.ceil(Math.abs(distance)/.16)),step=distance/steps;for(let i=0;i<steps;i++){const x=this.position.x+(axis==='x'?step:0),z=this.position.z+(axis==='z'?step:0);if(this.blocked(x,z,crouch,colliders)){if(axis==='x')this.velocity.x=0;else this.velocity.z=0;break;}if(axis==='x')this.position.x=x;else this.position.z=z;}}

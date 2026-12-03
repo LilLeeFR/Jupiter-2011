@@ -19,3 +19,10 @@
 - Initial production build and deployment: PASS.
 
 Build/deploy success does not establish interactive gameplay correctness. Source-level fixes remain unaccepted until runtime tests pass.
+
+
+## 2026-12-03 — Fresh-session and binding sanitizer follow-up
+- Source-level check: fresh start now resets player position, velocity, yaw, pitch, eye height, flashlight state and HUD readout.
+- Source-level check: saved key-binding sanitizer rejects duplicate candidates and ensures fallback assignments do not duplicate accepted custom bindings.
+- Runtime/browser acceptance: NOT RUN.
+- Build/deployment for this follow-up: pending.

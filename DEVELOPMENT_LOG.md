@@ -37,3 +37,10 @@
 - Fresh-session start now resets the auxiliary-bus readout, life-support status and initial objective, preventing stale UI from a previous save.
 - Split the Three.js dependency into a dedicated cached vendor chunk to address the oversized single-entry bundle advisory. This changes chunk organization, not the total Three.js payload; measure loading on target devices before calling it an optimization win.
 - Render build/deployment verification pending for this revision.
+
+
+## 2026-12-03 — Fresh-session player reset and binding collision fix
+- Added a complete player reset path that clears position, velocity, yaw, pitch and crouch camera state.
+- Fresh starts now also restore the flashlight and its HUD state, preventing a restart from inheriting the previous session's orientation or light toggle.
+- Reworked persisted binding sanitization into validation and assignment passes so a custom key cannot silently collide with another action's default fallback.
+- These are source changes only until a production build/deployment is verified; interactive acceptance tests remain pending.
