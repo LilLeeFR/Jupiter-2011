@@ -198,3 +198,6 @@ The hostile collision system now merges static scenery with currently active doo
 
 ## Latest continuation update — hostile doorway clearance
 Tightened the hostile's doorway alignment tolerance from 1 m to 0.35 m before it crosses an open pressure-door threshold. This applies on both room-side and corridor-side approaches; closed doors still block passage. Added three regression tests. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE for commit `4cb01b64256c7de2702b33424b30f8fee87c8d9e`; 182 tests passed, 0 failed; TypeScript and Vite build passed. Manual in-game traversal remains unverified.
+
+## Latest verification addendum — doorway geometry
+Added mirrored left-side doorway tests and a path-planner fixture matching the actual bulkhead gap and open pressure-door leaf bounds. Latest Render gameplay deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; 184 tests passed, 0 failed; TypeScript and Vite build passed. The latest code is on `main`; manual traversal still needs real gameplay validation.
