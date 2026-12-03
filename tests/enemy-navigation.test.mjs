@@ -19,3 +19,12 @@ test('open doorway provides a threshold waypoint after alignment',()=>{
 test('hostile inside a room can close directly on its player',()=>{
  assert.deepEqual(enemyRouteTarget(7,-12,10,-13,[openRight]),{x:10,z:-13});
 });
+
+test('hostile exits its current room before crossing the spine to another room',()=>{
+ const doors=[{side:1,z:-12,open:true},{side:-1,z:-34,open:true}];
+ assert.deepEqual(enemyRouteTarget(8,-12,-10,-34,doors),{x:4.1,z:-12});
+});
+test('closed room door prevents hostile from clipping through its bulkhead',()=>{
+ const doors=[{side:1,z:-12,open:false},{side:-1,z:-34,open:true}];
+ assert.deepEqual(enemyRouteTarget(8,-12,-10,-34,doors),{x:6.3,z:-12});
+});
