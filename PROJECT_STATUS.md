@@ -118,3 +118,9 @@
 - Replaced the previous capsule-and-sphere silhouette with a procedural skeletal humanoid: distinct skull and jaw, neck, rib/spine plates, pelvis, paired shoulder joints, upper/lower arms, palms and claws, thighs, knees, shins, feet and talons.
 - Converted the hostile's arms and legs to pivot groups. Animation now drives shoulder, elbow, limb and head motion; searching adds head scanning and attacks add a forward torso/shoulder telegraph. Vent crawling retains a low horizontal posture and flexed elbows.
 - New animation regression tests cover elbow flex, attack posture and search head scanning. Wait for the latest Render test/typecheck/build result; browser appearance and duct-clearance acceptance are still outstanding.
+
+## Hostile attack animation phase pass — 2026-12-03
+- Implemented distinct slash and lunge animation curves driven by attack type and remaining windup.
+- Added progressive arm extension, elbow flex, shoulder roll, torso lean/twist, wrist snap, jaw opening, and body anticipation/recoil channels.
+- Added low-amplitude idle breathing and vent jaw/torsion motion; connected animation channels to the procedural rig.
+- 108 automated tests pass; TypeScript gate and Vite production build pass. Render deploy is live. Browser visual and gameplay review remains outstanding.
