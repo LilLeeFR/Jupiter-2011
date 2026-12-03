@@ -415,3 +415,7 @@ Added regression coverage for waypoint dwell stability, the next-leg transition,
 
 ## Acoustic bulkhead attenuation — verification pending
 Added an acoustic transmission model for side-room bulkhead crossings: open doorways transmit 0.88 of the signal, closed doorways 0.22, and solid wall crossings without a doorway 0.10. Same-side sound paths are unaffected. Hostile sound selection now scores and returns attenuated intensity. Four regression tests cover open/closed doors, wall attenuation, same-side paths and suppression of a cue behind a closed door. Render test/build verification pending; no pass count claimed.
+
+
+## Acoustic bulkhead attenuation — verified 2026-12-03
+Render deployment `dep-dc8tjndb2utc739cnug0` is LIVE for source commit `e3a307b9cdf775947f41d213e5b2ad6ca2f3192b`. Build logs confirm **142/142 tests passed**, TypeScript compilation passed and Vite production assets were generated. The four new acoustic tests passed. Manual browser sound/gameplay testing remains NOT RUN; attenuation values are an initial gameplay tuning pass and still need in-game validation.
