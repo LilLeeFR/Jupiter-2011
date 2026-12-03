@@ -195,3 +195,6 @@ Added left-side mirror tests and a path-planning test using the actual bulkhead 
 
 ## Movement-facing and turn smoothing — verified 2026-12-03
 During movement the creature now faces its collision-resolved direction, which prevents sideways pursuit animation while routing around obstacles. It eases toward the desired yaw and takes the shortest turn across the angle wrap. Stationary fallback facing remains target-based. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE; 189 tests passed, 0 failed; TypeScript and Vite build passed. Manual animation review remains outstanding.
+
+## Movement-aware locomotion — verified 2026-12-03
+The creature's locomotion animation is now driven by its collision-resolved displacement rather than its AI mode. If blocked by a wall or closed door, gait stops instead of foot-sliding in place. Gait amplitude and cadence scale with measured movement speed, including vent crawling. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE; 192 tests passed, 0 failed; TypeScript and Vite build passed. Visual validation in a running browser remains outstanding.
