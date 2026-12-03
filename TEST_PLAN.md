@@ -35,3 +35,10 @@
 - [ ] Physical Xbox-compatible controller test.
 
 Do not mark an item passed until its test has actually been performed. Source-reviewed checks are not runtime acceptance tests.
+
+
+## Hostile repeated-attack regression
+- [x] Verify attack cooldown decreases by one simulation step per active tick.
+- [x] Verify a second attack becomes available after cooldown expiry.
+- [x] Verify attack sequence alternates from slash to lunge and applies the lunge's distinct damage value.
+- [ ] Verify the full encounter in a real browser, including player movement, collision, hit feedback and difficulty balance.
