@@ -172,3 +172,7 @@ Added a recurring machinery warning at the unrepaired coolant bypass: an immedia
 
 ## Coolant machinery alarm verification — 2026-12-03
 The coolant alarm implementation is deployed. Render deployment `dep-dc8takune75s73a0enf0` is **LIVE** for commit `02f66bd2f9a095804d18b9b484ba0c0ec7285dbe`. Build logs confirm **134 tests passed, 0 failed**, and the Vite production build completed. This includes alarm cadence, repair shutdown, hostile hearing and safe audio fallback coverage. Manual browser, audio-mix, beacon-visibility and device testing remains outstanding.
+
+
+## Coolant leak visual feedback — 2026-12-03
+Added a subtle, animated vapor plume at the coolant bypass. The particles rise and drift locally while coolant flow remains unrepaired, then disappear immediately after repair. This is an additional visual cue alongside the warning beacon and alarm. Build/deployment verification pending; manual visual inspection remains outstanding.
