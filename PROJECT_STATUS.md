@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay source revision:** 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf (enemy line-of-sight and close-range occlusion fix)  
-**Latest verified production deployment:** dep-dc8rpgjisias73eh46kg — LIVE (commit 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf)
+**Latest verified gameplay source revision:** 81fa28a814fa551ed773399c5ee0e08dfb81ea62 (door-aware multi-room hostile navigation)  
+**Latest verified gameplay deployment:** dep-dc8rs9l11dhc73et88eg — LIVE (commit 81fa28a814fa551ed773399c5ee0e08dfb81ea62); docs refresh deployment pending
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Hostile pursuit prototype, contact damage, search state and geometry-based line-of-sight occlusion; room navigation and canonical Keys behavior remain incomplete |
+| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through open pressure doors between rooms; full collision/navigation and canon-verified Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
@@ -30,7 +30,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Forty-three Node regression tests PASS on Render; TypeScript compilation PASS; Vite production build PASS on commit 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
+- Fifty-three Node regression tests PASS on Render; TypeScript compilation PASS; Vite production build PASS on commit 81fa28a814fa551ed773399c5ee0e08dfb81ea62 (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -45,7 +45,7 @@
 
 ## Verification boundaries
 - Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.
-- Enemy occlusion revision 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf: Render tests PASS (43/43), TypeScript PASS, Vite production build PASS; deployment dep-dc8rpgjisias73eh46kg LIVE. Added geometry-raycast line-of-sight checks and ensured an occluded pursuer cannot inflict contact damage through a wall; two new regression tests cover blocked sight and reacquisition.
+- Enemy perception/navigation revision 81fa28a814fa551ed773399c5ee0e08dfb81ea62: Render tests PASS (53/53), TypeScript PASS, Vite production build PASS; deployment dep-dc8rs9l11dhc73et88eg LIVE. Added geometry-raycast line-of-sight, closed-door occlusion, room perception, door-aware waypoints, multi-room exit routing and distance-scaled search duration.
 - Survival foundation commit 4726663bbae02b08c0e0bc97e1d95873279530ab: Render tests PASS (32/32), TypeScript PASS, Vite production build PASS; deployment dep-dc8rdim0tbcc73ed90fg LIVE. Save schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory; progression and survival values autosave every five seconds. An unrepaired coolant leak in engineering now damages the player, rate-limits exposure ticks and can trigger a recoverable operator-loss screen.
 - Engineering fault-isolation commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render tests PASS (27/27), TypeScript PASS, Vite production build PASS; deployment dep-dc8rc7ueddts73dpd63g LIVE.
 - Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.
