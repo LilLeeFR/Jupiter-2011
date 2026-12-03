@@ -226,3 +226,10 @@
 - Added regression tests for telegraph timing, cooldown and windup cancellation.
 - Commit 29493388e8f9265e9f009aa642b3b9960b959f94 passed 56/56 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8rv6k5qc1s739eg9n0 reached LIVE.
 - Attack visual inspection and multi-attack variety remain outstanding.
+
+## 2026-12-03 — Hostile AI persistence and save migration
+- Bumped the save schema to v8 and persisted the hostile's position, mode, alert, last-known location, search timer, attack cooldown and attack windup.
+- Added defensive restoration that clamps coordinates/timers, rejects invalid modes and safely initializes dormant AI when loading pre-v8 saves.
+- Added three regression tests for valid state restoration, malformed state sanitization and legacy-save fallback.
+- Commit ce8f40f940108f818b188767cbdb77862f390467 passed 59/59 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8s0121o9ms7393qeog reached LIVE.
+- Browser reload/persistence acceptance remains NOT RUN.
