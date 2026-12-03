@@ -84,3 +84,6 @@
 
 ## Latest verified change — 2026-12-03
 The hostile animation pass now has separate slash/lunge phase curves and articulated jaw, wrist, shoulder, elbow, and torso channels. Current verified main commit: `07439250cb180e66e9fdd12537a54a6f24e7dc98`. Render build: 108 tests passed, TypeScript gate passed, Vite production build passed; deployment live. Do not treat automated pose tests as visual acceptance: browser playtesting and device checks remain outstanding.
+
+## Latest in-progress change — 2026-12-03
+Hostile attacks now retain a short post-impact recovery pose (0.32s slash / 0.55s lunge), with no repeated damage during recovery and cancellation on range escape. New tests cover these cases. Awaiting Render build verification for this latest commit.
