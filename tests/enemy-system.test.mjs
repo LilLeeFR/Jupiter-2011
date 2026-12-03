@@ -91,3 +91,11 @@ test('enemy save restoration clamps corrupted coordinates and rejects invalid mo
 test('legacy saves without enemy data restore a safe dormant state',()=>{
  assert.deepEqual(restoreEnemyState(undefined),createEnemyState());
 });
+
+test('hiding prevents visual detection and sprint-noise tracking',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
+ const result=advanceEnemy(state,0,-20,.1,true,true,false,null,false,true,true);
+ assert.equal(result.visible,false);
+ assert.equal(result.damage,0);
+ assert.equal(result.state.mode,'search');
+});
