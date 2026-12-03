@@ -151,3 +151,10 @@ test('search perimeter expansion waits for four deliberate inspection legs',()=>
  const expanded=enemySearchWaypoint(0,0,27.2);
  assert.ok(Math.hypot(expanded.x,expanded.z)>Math.hypot(first.x,first.z));
 });
+
+test('hostile search perimeter stays inside the spacecraft navigation bounds',()=>{
+ const points=[0,1.2,8,27.2,53,65].map(time=>enemySearchWaypoint(14.35,9.6,time));
+ for(const p of points){assert.ok(p.x>=-13.7&&p.x<=13.7);assert.ok(p.z>=-80.8&&p.z<=8.9);}
+ const aft=enemySearchWaypoint(-14.35,-81.5,65);
+ assert.ok(aft.x>=-13.7&&aft.z>=-80.8);
+});
