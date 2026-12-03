@@ -156,3 +156,12 @@
 - Save schema advanced to v6. Existing saves with auxiliary distribution or life support already restored migrate the corresponding repair flags so prior progress is not stranded.
 - Source commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143 contains the complete fault-isolation patch; Render build/deployment verification pending at log entry time.
 - Manual browser puzzle traversal and save/reload acceptance remain NOT RUN.
+
+
+## 2026-12-03 — Survival resource and field-medical foundation
+- Added a typed, bounded survival state for health, stamina, flashlight battery and a two-kit medical inventory; save schema advanced to v7 with safe defaults for earlier saves.
+- Sprinting drains stamina and resting restores it. The flashlight consumes battery while illuminated and shuts off at depletion.
+- Added a recoverable emergency medical kit in the medical bay and an inventory action that restores up to 45 health, consumes one kit and rejects use at full health.
+- Added five pure-system regression tests for resource bounds, stamina drain/recovery, battery drain, damage clamping, medical-kit capacity and use.
+- Commit 4726663bbae02b08c0e0bc97e1d95873279530ab passed 32/32 Node tests, TypeScript and Vite; Render deployment dep-dc8rdim0tbcc73ed90fg reached LIVE.
+- Health damage is currently exposed as a tested system function but is not yet driven by in-world hazards or enemies. Manual gameplay/device testing remains NOT RUN.
