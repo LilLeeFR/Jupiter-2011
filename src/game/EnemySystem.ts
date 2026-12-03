@@ -1,12 +1,13 @@
 export type EnemyMode='dormant'|'pursuit'|'search';
 export type EnemyState={x:number;z:number;mode:EnemyMode;alert:number;lastKnownX:number;lastKnownZ:number;searchTime:number;attackCooldown:number};
 export type EnemyTick={state:EnemyState;damage:number;visible:boolean};
+export type EnemyMovementTarget={x:number;z:number};
 export const createEnemyState=():EnemyState=>({x:0,z:-69,mode:'dormant',alert:0,lastKnownX:0,lastKnownZ:-69,searchTime:0,attackCooldown:0});
-export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:number,enabled:boolean,flashlightOn:boolean,sightBlocked=false):EnemyTick{
+export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:number,enabled:boolean,flashlightOn:boolean,sightBlocked=false,movementTarget:EnemyMovementTarget|null=null):EnemyTick{
  const step=Math.max(0,Math.min(dt,.1));
  if(!enabled)return {state:{...state,mode:'dormant',alert:0},damage:0,visible:false};
  const dx=playerX-state.x,dz=playerZ-state.z,distance=Math.hypot(dx,dz);
- const visible=!sightBlocked&&distance<=(flashlightOn?31:22)&&Math.abs(playerX)<4.8;
+ const visible=!sightBlocked&&distance<=(flashlightOn?31:22);
  let alert=visible?Math.min(2.2,state.alert+step):Math.max(0,state.alert-step*.25);
  let mode=state.mode,lastKnownX=state.lastKnownX,lastKnownZ=state.lastKnownZ,searchTime=Math.max(0,state.searchTime-step),attackCooldown=Math.max(0,state.attackCooldown),x=state.x,z=state.z,damage=0;
  if(visible){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6)mode='pursuit';}
@@ -15,7 +16,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
   if(distance>1.35){const travel=Math.min(distance-1.25,1.65*step);if(distance>0){x+=dx/distance*travel;z+=dz/distance*travel;}}
   else if(attackCooldown<=0){damage=18;attackCooldown=1.4;}
  }else if(mode==='search'){
-  const sx=lastKnownX-x,sz=lastKnownZ-z,sd=Math.hypot(sx,sz);
+  const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);
   if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}
   if(visible&&alert>=1.6)mode='pursuit';
   else if(searchTime<=0){mode='dormant';alert=0;}
