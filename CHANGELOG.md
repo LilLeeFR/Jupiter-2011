@@ -24,3 +24,10 @@
 - Hostile AI can investigate sound sources without receiving the player's live position; active visual pursuit remains higher priority.
 - Added automated coverage for event lifecycle and AI investigation behavior.
 - Render deployment is LIVE; 129 automated tests pass.
+
+
+## 2026-12-03 — Coolant machinery warning
+- Added immediate and recurring acoustic pulses from the unrepaired coolant bypass, repeating every 4.5 seconds.
+- Added a two-tone warning sound and pulsing red beacon at the faulty valve.
+- Repairing coolant flow stops the alarm and extinguishes the beacon.
+- Added automated alarm cadence, shutdown and audio fallback tests.
