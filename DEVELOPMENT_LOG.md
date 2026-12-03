@@ -196,3 +196,5 @@
 - Added two focused regression tests. Updated suite total is expected to be 43; Render test, TypeScript, Vite build and deployment verification are pending.
 - Source revision: 9815f5d07803a08022dd46ae2c9017ed63ba2d03.
 - Manual browser validation of bulkhead occlusion, room-door traversal, pursuit and contact remains NOT RUN.
+
+- Follow-up source review caught a close-range edge case: an occluded player could still receive contact damage if already within attack distance. The pursuit-to-search transition now also triggers whenever sight is explicitly blocked, preventing attacks through intervening geometry. Corrective source commit: 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf; production validation pending.
