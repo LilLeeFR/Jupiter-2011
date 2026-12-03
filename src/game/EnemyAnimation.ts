@@ -46,3 +46,17 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   breath:attacking?.03+windup*.025:.008+(Math.sin(phase*1.35)*.5+.5)*.018
  };
 }
+
+
+/** Smooths pose changes across locomotion, attacks, searching and vent transitions. */
+export function blendEnemyPose(previous:EnemyPose|null,next:EnemyPose,dt:number,response=18):EnemyPose{
+ if(!Number.isFinite(dt)||dt<=0||!Number.isFinite(response)||response<=0)return previous??next;
+ if(!previous)return {...next};
+ const blend=1-Math.exp(-Math.min(dt,.1)*response);
+ const result={} as EnemyPose;
+ for(const key of Object.keys(next) as (keyof EnemyPose)[]){
+  const from=previous[key],to=next[key];
+  result[key]=Number.isFinite(from)&&Number.isFinite(to)?from+(to-from)*blend:to;
+ }
+ return result;
+}
