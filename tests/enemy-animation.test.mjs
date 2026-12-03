@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyPose,enemyMotionFromDelta} from '../src/game/EnemyAnimation.ts';
+import {enemyPose,enemyMotionFromDelta,enemyNeckPose} from '../src/game/EnemyAnimation.ts';
 
 test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
  const pose=enemyPose(true,1,true,false);
@@ -132,4 +132,16 @@ test('hostile breathing tightens into an attack windup',()=>{
  const idle=enemyPose(false,1,false,false);
  const attack=enemyPose(false,1,false,true,false,'lunge',.3);
  assert.ok(attack.breath>idle.breath);
+});
+
+
+test('hostile neck follows head scans with smaller secondary motion',()=>{
+ const neck=enemyNeckPose(.3,-.2);
+ assert.ok(neck.yaw>0&&neck.yaw<.3);
+ assert.ok(neck.pitch<0&&Math.abs(neck.pitch)<.2);
+});
+
+test('hostile neck follow-through safely clamps extreme and invalid head poses',()=>{
+ assert.deepEqual(enemyNeckPose(100,-100),{yaw:.17,pitch:-.21});
+ assert.deepEqual(enemyNeckPose(Number.NaN,Number.POSITIVE_INFINITY),{yaw:0,pitch:0});
 });
