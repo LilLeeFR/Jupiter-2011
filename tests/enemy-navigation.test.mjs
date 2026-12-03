@@ -59,7 +59,7 @@ test('hostile search sweep expands around the last known position',()=>{
  assert.ok(Math.hypot(later.x-2,later.z+8)>Math.hypot(early.x-2,early.z+8));
 });
 test('hostile search sweep cycles through a deterministic eight-point perimeter',()=>{
- const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,1.2+i*2.4));
+ const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,1.2+i*6.5));
  assert.equal(new Set(points.map(p=>p.x.toFixed(2)+','+p.z.toFixed(2))).size,8);
 });
 test('hostile search sweep clamps invalid timer values to a finite waypoint',()=>{
@@ -127,7 +127,7 @@ test('hostile pauses at the last-known position before widening its search sweep
 });
 test('hostile search radius expands more slowly to allow close inspection of clues',()=>{
  const near=enemySearchWaypoint(0,0,1.2);
- const far=enemySearchWaypoint(0,0,11);
+ const far=enemySearchWaypoint(0,0,30);
  assert.ok(Math.hypot(far.x,far.z)>Math.hypot(near.x,near.z));
 });
 
@@ -136,4 +136,18 @@ test('hostile search patterns vary by last-known location but remain determinist
  const originB=enemySearchWaypoint(1,0,3.6);
  assert.notDeepEqual({x:originA.x,z:originA.z},{x:originB.x-1,z:originB.z});
  assert.deepEqual(enemySearchWaypoint(1,0,3.6),originB);
+});
+
+test('hostile holds each search waypoint long enough to approach and inspect it',()=>{
+ const first=enemySearchWaypoint(0,0,1.2);
+ const midway=enemySearchWaypoint(0,0,5.5);
+ const next=enemySearchWaypoint(0,0,7.8);
+ assert.deepEqual(midway,first);
+ assert.notDeepEqual(next,first);
+ assert.ok(Math.hypot(first.x,first.z)/1.25<6.5);
+});
+test('search perimeter expansion waits for four deliberate inspection legs',()=>{
+ const first=enemySearchWaypoint(0,0,1.2);
+ const expanded=enemySearchWaypoint(0,0,27.2);
+ assert.ok(Math.hypot(expanded.x,expanded.z)>Math.hypot(first.x,first.z));
 });
