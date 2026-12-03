@@ -166,3 +166,6 @@ The hostile's previously single-piece leg movement is now articulated at the kne
 
 ## Visible chest breathing and attack tension — verified 2026-12-03
 Added subtle chest expansion/relaxation to the articulated torso during idle and vent concealment. The breathing envelope is deliberately restrained at rest and rises above the idle range during an attack windup to communicate physical tension. Three tests cover inhale/exhale, vent breathing, and attack tension. Latest Render deployment `dep-dc8us949v7es73b97kq0` is LIVE for commit `ed3c2ea949cb1612785eb506d150d77399ea1d2c`; **198 tests passed, 0 failed**; TypeScript and Vite production build passed. Manual in-game visual validation remains outstanding.
+
+## Neck follow-through and secondary head motion — verified 2026-12-03
+The hostile's neck now follows the head's scan and pitch with a smaller secondary movement, avoiding a single rigid head pivot. The neck response is bounded for extreme or non-finite pose inputs. Added tests for scaled head-to-neck follow-through and safe bounds. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE for commit `776a79f314cec96fdab4ceccb8fcd962de1f5792`; **200 tests passed, 0 failed**; TypeScript and Vite production build passed. Manual in-game visual review remains outstanding.
