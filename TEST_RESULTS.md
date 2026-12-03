@@ -286,3 +286,7 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - An intermediate build failed because the old navigation helper import became unused after integration; removed the import and verified the subsequent full build.
 - Manual browser movement and performance acceptance: NOT RUN.
 \n\n## 2026-12-03 — Hostile navigation graph filtering production verification\n- Added validation/filtering for malformed and distant obstacle rectangles before visibility-graph construction, plus finite-coordinate fallback behavior.\n- Added three regression tests; expected production suite: 86 tests.\n- Source commit 192b8c32b21cadaf77293fcca62a09d2b4fd05eb and docs commit 6a132498e8d493e93dc9e3f54a7fab3bc2dd5771. Render source deployment dep-dc8sn3g9kt9s73fbbcbg reached LIVE. Logs confirm 86/86 tests PASS, zero failures, and Vite production build PASS (22 modules transformed). TypeScript is part of the production build gate; no compile error was reported. Runtime performance and browser path quality remain NOT RUN.\n
+
+## 2026-12-03 — Maintenance vent tests (verification pending)
+- Added six `VentSystem` tests: entry at both hatches, bounded crawl progression, mid-route exit rejection, endpoint exit placement and invalid-input handling.
+- Expected full suite: 92 tests. TypeScript, production build, Render deployment and browser playtest pending.
