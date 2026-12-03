@@ -266,3 +266,11 @@
 - Timeline refinement: split First Contact, Ambush and Survival into separate named entries while preserving unknown timestamps and version-dependent certainty. Commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 passed 70/70 tests and production build; deployment dep-dc8s89j026pc73a2mjv0 is LIVE.
 
 - Added a per-character radio log to the crew dossier, marking each original dialogue line RECOVERED or LOCKED and refreshing after triggers/save restoration. Commit 16cbb25e391695188a58ef34bc5b11f26ff8073c passed 70/70 tests and Vite build; deployment dep-dc8s95o9kt9s73fb0eog is LIVE.
+
+
+## 2026-12-03 — Alternating hostile attack patterns (verification pending)
+- Added alternating quick slash and heavy lunge attacks. Slash: 0.35-second windup, 18 damage, 1.4-second cooldown. Heavy lunge: 0.6-second windup, 24 damage, 2.2-second cooldown.
+- Persisted and sanitized the attack sequence index; extended hostile attack animation to distinguish the heavy lunge.
+- Added two automated regression tests. Expected total: 72 tests.
+- Source commits: EnemySystem 69f77a3b77ebea0af0152e6c8f337f0bfe11a877; tests c6000d3c4f46e36420fd7fc514f771dd7e2e863c; main integration a2d14c0dcf1e0d1e2f37967e9c7fedf5e3952ea7.
+- Render production build/deployment and browser visual acceptance: pending; do not treat this feature as verified until deployment status is checked.
