@@ -1,32 +1,33 @@
 # Test Plan
 
 ## Build checks
-- [ ] npm install completes.
-- [ ] npm run typecheck passes.
-- [ ] npm run build passes.
-- [ ] Production assets resolve from deployed root path.
+- [x] Render dependency install completed.
+- [x] Render TypeScript/Vite production build passed for the preceding environment commit.
+- [ ] Latest settings commit build/deploy confirmed.
+- [ ] Resolve or measure the Vite large-chunk advisory.
 
-## Browser smoke tests
-- [ ] Main menu loads without console errors.
-- [ ] Begin Recovery enters the 3D scene.
-- [ ] WASD and mouse movement work.
-- [ ] Player remains within corridor and prop collision boundaries.
-- [ ] Flashlight toggles.
-- [ ] Communications terminal can be targeted and opened.
-- [ ] Auxiliary power interaction updates state.
-- [ ] Evidence pickup updates inventory count.
-- [ ] Reload preserves local save flags.
-- [ ] Settings sensitivity and VHS toggle work.
+## Stage 3 controls
+- [ ] Diagonal keyboard movement does not exceed cardinal speed.
+- [ ] Releasing keys or losing browser focus does not leave movement stuck.
+- [ ] Sprint and crouch transition smoothly without camera jitter.
+- [ ] Player cannot tunnel through doors/walls at sprint speed.
+- [ ] Duplicate key binding is rejected; defaults restore correctly.
+- [ ] Look sensitivity and invert-Y persist after reload.
+- [ ] Gamepad reconnect/disconnect and deadzone work.
+- [ ] Touch joystick and camera can be used simultaneously.
 
-## Touch tests
-- [ ] Joystick captures/releases pointer cleanly.
-- [ ] Right-side look does not conflict with joystick.
-- [ ] Action buttons work.
-- [ ] Portrait and landscape iPad layouts fit.
+## Stage 4 environment
+- [ ] Each room is accessible through its pressure door.
+- [ ] Room geometry has no blocking prop in required doorways.
+- [ ] Player remains inside floors/walls and can return to the spine.
+- [ ] Door opening/closing collision updates correctly.
+- [ ] Room-specific props and labels render without missing assets.
 
-## Production
-- [ ] Render build succeeds.
-- [ ] Live URL responds and loads game.
-- [ ] Live game begins and core interactions work.
+## Browser and device
+- [ ] Menu loads without console errors.
+- [ ] Begin/continue, terminal, power panel, evidence pickup and inventory work.
+- [ ] Reload preserves save flags and opened doors.
+- [ ] Physical iPad landscape/portrait touch test.
+- [ ] Physical Xbox-compatible controller test.
 
-Only check an item after executing its test. Physical device tests must be distinguished from simulated tests.
+Do not mark an item passed until its test has actually been performed.

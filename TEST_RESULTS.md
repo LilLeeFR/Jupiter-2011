@@ -1,16 +1,18 @@
 # Test Results
 
-## First implementation batch
-- Repository metadata, branch and root contents inspection: PASS.
-- Render workspace/service inventory: PASS.
-- Render static site creation: PASS.
-- Render deploy dep-dc8qeojm8hqs73c6hhh0: LIVE.
-- Deployed revision: b66c075e22d98c78d3746fd6598ac21a8d919709.
-- Dependency installation (npm ci): PASS; 23 packages installed, audit reported 0 vulnerabilities.
-- Production build (tsc -b && vite build): PASS; Vite built successfully in 1.11 seconds.
-- Build warning: generated JavaScript chunk is approximately 503.77 kB before gzip, above Vite's 500 kB advisory threshold.
-- Browser smoke test: NOT YET PERFORMED.
+## Stages 3 and 4 implementation batch
+- Source review before edits: PASS.
+- Input and movement source changes committed: PASS.
+- Environment detail source changes committed: PASS.
+- Render build for the environment commit: PASS (Vite completed; output emitted a non-blocking 513 kB JS chunk warning).
+- Render deployment of the environment commit: LIVE before the subsequent settings/UI commit.
+- Latest settings/UI commit build and deployment: PENDING at last check.
+- Browser gameplay smoke test: NOT RUN.
 - Physical iPad test: NOT RUN.
-- Xbox/gamepad test: NOT RUN.
+- Physical gamepad test: NOT RUN.
 
-A successful Render deploy confirms the build and publication process, not complete gameplay correctness. Do not mark unperformed checks as passed.
+## Previous baseline
+- Initial Render deployment and production build: PASS.
+- Initial repo/Render configuration inspection: PASS.
+
+A successful build/deploy does not establish that all gameplay interactions are correct.

@@ -2,44 +2,40 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest source commit:** b66c075e22d98c78d3746fd6598ac21a8d919709
+**Current batch:** Stages 3 and 4
 
-## Verified repository baseline
+## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
-- Default branch: main
-- Initial repository contained only README.md.
-- Project source and documentation are now committed to main.
-
-## Render deployment
-- Static site: jupiter-2011-last-transmission
-- URL: https://jupiter-2011-last-transmission.onrender.com
-- Service ID: srv-dc8qeo3m8hqs73c6hde0
-- Auto deploy: enabled on commits to main.
-- First deploy: dep-dc8qeojm8hqs73c6hhh0
-- Deployed commit: b66c075e22d98c78d3746fd6598ac21a8d919709
-- Render status: live.
-- Build: npm ci && npm run build — passed; Vite emitted a non-blocking large-chunk warning.
+- Render URL: https://jupiter-2011-last-transmission.onrender.com
+- Render service: srv-dc8qeo3m8hqs73c6hde0
+- Auto deploy from main: enabled.
+- Previous production build for the corridor/environment commit succeeded. The latest control-settings commit is still deploying.
 
 ## Stage status
 | Stage | Status | Notes |
 |---|---|---|
-| 1. Repository foundation | Implemented; build and first deployment passed | Vite, TypeScript, Three.js, docs, Render static site |
-| 2. Core 3D engine | First playable slice implemented; browser playtest pending | Scene, corridor, tile floor, lighting, player, interactions |
-| 3. Player controls | Partial foundation | Keyboard/mouse and touch foundations; gamepad and rebinding remain |
-| 4–14 | Not started | See MASTER_ROADMAP.md |
+| 1. Repository foundation | Implemented; build/deploy verified | Render static site live, automatic deploy enabled |
+| 2. Core 3D engine | Initial playable scene implemented | Three.js renderer, camera, lighting and collision foundation |
+| 3. Player controls | Implementation updated; final regression tests pending | Keyboard, mouse, touch, gamepad polling, remapping, persisted look settings, swept collision |
+| 4. Spacecraft construction | Expanded procedural slice; full acceptance pending | Six side compartments, command deck, pressure doors, structural/service details and room dressing |
+| 5–14 | Not started | See MASTER_ROADMAP.md |
+
+## Implemented in current batch
+- Input reset on browser blur, controller polling fallback and analog deadzone.
+- Duplicate key bindings rejected.
+- Acceleration/deceleration, crouch eye-height easing and subdivided movement collision sweeps.
+- Persisted look sensitivity and vertical-look inversion.
+- Corridor ribs, service trays, hazard markings, alarm fixtures, room lockers, cable trunking and room-specific procedural props.
 
 ## Known limitations
-- One corridor only; not a complete spacecraft.
-- Objective and terminal content are provisional, not verified canon.
-- No original characters, Key enemies, full campaign, weapons, complete engineering puzzles, audio library, or investigation mode.
-- Touch input requires physical iPad verification.
-- Gamepad support is not implemented.
-- No complete browser playthrough has been performed.
-- Live deploy is confirmed, but direct interactive browser smoke testing remains pending.
-- Vite reports the initial JS chunk is larger than 500 kB; consider code splitting.
+- This remains an early environment slice, not the full spacecraft/campaign.
+- Story text, room names and layout are provisional technical content, not verified Jupiter 2011 canon.
+- No original characters, canonical chronology, Key enemies, full survival systems, engineering puzzles, audio library or investigation mode.
+- Browser playtest, physical iPad test and physical gamepad test remain outstanding.
+- Scene complexity and performance have not been profiled on target hardware.
 
 ## Next work
-1. Open the live URL in a real browser and test the first-person controls/interactions.
-2. Fix any issues discovered and address the chunk-size warning.
-3. Expand automated test coverage and improve controls/collision.
-4. Research primary Jupiter 2011 source continuity before writing story content.
+1. Verify the latest Render build and deployed revision.
+2. Perform browser smoke tests of movement, doors, panels, room traversal and save behavior.
+3. Fix discovered issues and profile draw calls/frame time.
+4. Continue into Stage 5 only after the current control/environment gates have meaningful verification.

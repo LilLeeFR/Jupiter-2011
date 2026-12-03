@@ -1,11 +1,13 @@
 # Changelog
 
-## 0.1.0 — Foundation and first 3D slice
-- Added Vite, TypeScript and Three.js.
-- Added procedural first-person spacecraft corridor with individual floor plates.
-- Added keyboard/mouse and touch movement foundations, flashlight and interaction.
-- Added terminal and evidence interactions, inventory display and local save state.
-- Added analog-horror menu/HUD and responsive styling.
-- Added project tracking documentation.
+## 0.2.1 — Controls and spacecraft detail pass
+- Improved input reset on focus loss, gamepad polling/deadzone and duplicate key binding protection.
+- Improved movement acceleration, crouch transition and swept collision.
+- Added persisted look sensitivity and vertical-look inversion.
+- Added controller status in settings.
+- Added corridor ribs, service trays, safety markings, alarms, lockers, cable runs and room-specific environmental props.
 
-This is an early playable slice, not a complete campaign.
+## 0.1.0 — Foundation
+- Added Vite, TypeScript and Three.js.
+- Added procedural first-person corridor, lighting, flashlight, interaction, terminal and evidence pickup.
+- Added desktop and touch input foundations, local save flags and analog-horror UI.
