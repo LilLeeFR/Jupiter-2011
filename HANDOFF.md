@@ -105,3 +105,6 @@ Hiding-place investigation has been implemented: the creature can pause to inspe
 
 ## Latest verified gameplay deployment — 2026-12-03
 Fair hiding-place inspection is deployed. Render deployment `dep-dc8t4fjdrqsc73dc1c50` is LIVE; source/docs commit `9361b2dab064241905d2dd05dd9ddeb7d965d089`; build reports 119/119 tests passing and Vite production build passed. Latest code commit `61d6b87bd8196169be91ddb3d30dabe9738c89df`. Manual browser/device validation remains outstanding.
+
+## Latest in-progress update — 2026-12-03
+Hostile search patterns now vary deterministically by last-known location, retaining the same expanding perimeter and timing. Tests and Render build verification pending.
