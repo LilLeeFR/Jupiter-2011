@@ -1,17 +1,21 @@
 export type NoiseKind='door'|'terminal'|'repair'|'machinery'|'evidence';
 export type NoiseEvent={x:number;z:number;intensity:number;age:number;kind:NoiseKind};
-export type NoiseState={events:NoiseEvent[]};
+export type NoiseState={events:NoiseEvent[];alarmElapsed:number;alarmActive:boolean};
 export type AudibleNoise={x:number;z:number;intensity:number};
 const finite=(n:number)=>Number.isFinite(n)?n:0;
-export const initialNoiseState=():NoiseState=>({events:[]});
+export const initialNoiseState=():NoiseState=>({events:[],alarmElapsed:0,alarmActive:false});
 export function emitNoise(state:NoiseState,x:number,z:number,intensity:number,kind:NoiseKind):NoiseState{
  const event:NoiseEvent={x:finite(x),z:finite(z),intensity:Math.max(0,Math.min(1,finite(intensity))),age:0,kind};
  if(event.intensity<.2)return state;
- return {events:[...state.events,event].slice(-10)};
+ return {...state,events:[...state.events,event].slice(-10)};
 }
-export function advanceNoise(state:NoiseState,dt:number):NoiseState{
+export function advanceNoise(state:NoiseState,dt:number,alarmActive=false,alarmX=12.1,alarmZ=-37.5):NoiseState{
  const step=Math.max(0,Math.min(.25,finite(dt)));
- return {events:state.events.map(event=>({...event,age:event.age+step})).filter(event=>event.age<3.2)};
+ const events=state.events.map(event=>({...event,age:event.age+step})).filter(event=>event.age<3.2);
+ let elapsed=alarmActive?(state.alarmActive?state.alarmElapsed+step:4.5):0;
+ let next:NoiseState={events,alarmElapsed:elapsed,alarmActive};
+ if(alarmActive&&elapsed>=4.5){next=emitNoise(next,alarmX,alarmZ,.76,'machinery');next.alarmElapsed=elapsed-4.5;}
+ return next;
 }
 export function strongestAudibleNoise(state:NoiseState,x:number,z:number):AudibleNoise|null{
  let strongest:AudibleNoise|null=null,score=0;
