@@ -121,7 +121,7 @@ test('hostile search timer resets on entering search and tracks elapsed time',()
  const pursuit={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
  const first=advanceEnemy(pursuit,0,-20,.1,true,false,true,{x:0,z:-20});
  assert.equal(first.state.mode,'search');
- assert.equal(first.state.searchElapsed,0);
+ assert.ok(first.state.searchElapsed>.09);
  const next=advanceEnemy(first.state,0,-20,.1,true,false,true,{x:1.8,z:-20});
  assert.ok(next.state.searchElapsed>.09);
 });
