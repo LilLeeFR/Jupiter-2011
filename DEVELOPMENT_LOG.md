@@ -248,3 +248,10 @@
 - Added radio-static bursts and state-specific warning toasts when the hostile transitions into search or pursuit. The hide-exit prompt remains visible for the entire hidden state. Commit 501337ead6f354772a2f9f9d34df7715c1a48929 passed 63/63 tests and production build; deployment dep-dc8s45mtlv9c73cqut60 is LIVE.
 
 - Added a full-screen dark locker-concealment overlay that appears on hide entry and clears on exit; the exit prompt remains visible above it. Commit c8246829248ba1b5d82f11a101eafd7676b8c3db passed the 63-test suite and Vite production build; deployment dep-dc8s53d0qpps73ff06c0 is LIVE.
+
+## 2026-12-03 — Six-character original adaptation dialogue
+- Added six short, text-only dialogue beats for Nicholas Stewart, Case D. Baker, Darren Watkins Jr., Joseph J. Bartolozzi, Forrest Waldron and Mateo O. Algo.
+- Triggers are tied to terminal diagnostics, coolant repair, auxiliary restoration, life-support stabilization, relay activation and the signal-lab transmission.
+- All dialogue is explicitly original game adaptation text, not source quotations or voice imitation. Dialogue-seen IDs are validated and saved in schema v9; older saves safely default to no dialogue seen.
+- Added three dialogue-system tests. Commit 2f4aac2d1423c92481e881fca583db27602247e0 passed 66/66 tests, TypeScript and Vite build; Render deployment dep-dc8s6eu8bjmc73e9jnf0 is LIVE.
+- Physical crew NPCs, behavior, relationships and animation remain outstanding.
