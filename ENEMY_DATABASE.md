@@ -16,3 +16,13 @@ The Keys/Keis/Kies are a recurring motif in the Jupiter 2011 meme, but the creat
 
 ## Implementation rule
 Enemy AI must remain a clearly labelled prototype until a source continuity is selected. Build modular perception/state systems, but do not label invented mechanics as canonical. Source every accepted visual or biological claim in the final enemy record.
+
+
+## Hostile contact prototype — 2026-12-03
+- Status: first playable AI prototype, not canon-verified final Keys behavior.
+- Activation: remains dormant until the communications relay is restored.
+- Perception: sees players in the open transit spine within 22 m; range extends to 31 m while the flashlight is on. Alert builds for 1.6 seconds before pursuit.
+- Pursuit: moves toward the player at 1.65 m/s while visible and stores the last known position when sight is lost.
+- Search: moves toward the last known position and searches for up to five seconds.
+- Attack: contact range 1.35 m; 18 health damage with a 1.4-second attack cooldown.
+- Current limitation: the prototype moves on the open transit spine only and does not navigate side-room doors, use vents, hide, animate a full attack sequence or persist its AI state across reloads.
