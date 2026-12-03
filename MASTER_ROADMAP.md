@@ -91,3 +91,9 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [ ] Validate hostile/player vent encounters in-browser and improve dynamic search behavior.
 - [ ] Validate hatch visibility, collision clearance and full traversal in a browser.
 - [x] Add a connected player maintenance-duct route with two endpoint hatches, bounded traversal and endpoint-only exits (92/92 tests; Render production build verified).
+
+
+## Hostile animation milestone
+- [x] Add a separate low-profile crawl pose with alternating limb movement while the hostile is inside the service duct.
+- [x] Restore upright posture and attack telegraphs outside the duct; keep concealed-player search target anchored to the last known vent position.
+- [ ] Expand the creature into a more anatomically detailed, fully articulated model and validate the animation in a browser.
