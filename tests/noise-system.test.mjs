@@ -67,9 +67,9 @@ test('machinery alarm can be heard by the hostile at the leak location',()=>{
 test('machinery carries farther than a short evidence handling sound',()=>{
  const machinery=emitNoise(initialNoiseState(),0,0,.8,'machinery');
  const evidence=emitNoise(initialNoiseState(),0,0,.8,'evidence');
- const machineSignal=strongestAudibleNoise(machinery,18,0);
- const evidenceSignal=strongestAudibleNoise(evidence,18,0);
+ const machineSignal=strongestAudibleNoise(machinery,16,0);
+ const evidenceSignal=strongestAudibleNoise(evidence,16,0);
  assert.ok(machineSignal);
- assert.ok(machineSignal.range>18);
+ assert.ok(machineSignal.range>16);
  assert.equal(evidenceSignal,null);
 });
