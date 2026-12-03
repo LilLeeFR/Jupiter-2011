@@ -407,3 +407,7 @@ Implemented distinct propagation ranges for machinery, doors, repairs, terminals
 
 ## 2026-12-03 — Deliberate hostile search pacing
 Adjusted `enemySearchWaypoint` so each perimeter point remains active for 6.5 seconds, enough time to traverse even the largest current offset at the hostile's 1.25 m/s search speed. The sweep expands every four legs (26 seconds) instead of widening too quickly. Added tests for dwell timing, transitions and radius expansion. Render test/build verification pending.
+
+
+## Acoustic bulkhead attenuation — 2026-12-03 (verification pending)
+`NoiseSystem.ts` now estimates sound transmission across the side-room bulkhead boundaries. Open doorways transmit 0.88, closed doorways 0.22, and crossings outside a doorway 0.10; paths that do not cross a bulkhead remain unchanged. The hostile's strongest-audible-noise query receives current door states, so closed room doors can muffle an event without changing visual pursuit. Four regression tests added. Render build verification and deployment pending; manual in-game sound testing remains outstanding.
