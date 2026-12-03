@@ -219,3 +219,10 @@ test('embedded obstacle target near the aft hull chooses an interior detour',()=
  assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
  assert.ok(waypoint.z> -79.2);
 });
+
+
+test('hostile selects the nearest doorway when multiple room doors are within range',()=>{
+ const doors=[{side:1,z:-5,open:true},{side:1,z:-12,open:true}];
+ const waypoint=enemyRouteTarget(8,-10.5,0,-12,doors);
+ assert.deepEqual(waypoint,{x:6.3,z:-12});
+});
