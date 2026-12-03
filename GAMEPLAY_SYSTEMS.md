@@ -13,6 +13,9 @@
 - Raycast-based interactions, doors, terminal, auxiliary power and evidence pickup.
 - Engineering fault isolation: replace a failed auxiliary fuse, restore the auxiliary bus, open the coolant bypass, stabilize life support and energize the communications relay.
 - Save schema v6 preserves engineering circuit and fault-repair progress with migration from older engineering saves.
+- Survival schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory.
+- Sprint stamina drains while moving and regenerates while resting; flashlight battery drains while illuminated and the light shuts off at depletion.
+- Emergency medical kit pickup in the medical bay; inventory use restores up to 45 health and consumes one kit.
 - LocalStorage save flags for progress and open doors.
 
 ## Not yet implemented
@@ -21,6 +24,7 @@
 - Character simulation and dialogue system.
 - Key AI and navigation.
 - Weapons, ammunition and full item management.
+- In-world damage sources and enemy/hazard health integration; the damage helper is tested but no live damage source currently calls it.
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
 - Audio system.
