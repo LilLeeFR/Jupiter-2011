@@ -233,3 +233,10 @@
 - Added three regression tests for valid state restoration, malformed state sanitization and legacy-save fallback.
 - Commit ce8f40f940108f818b188767cbdb77862f390467 passed 59/59 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8s0121o9ms7393qeog reached LIVE.
 - Browser reload/persistence acceptance remains NOT RUN.
+
+## 2026-12-03 — Locker hiding and hostile stealth interaction
+- Added an interactable crew-quarters locker and a reusable hide enter/exit state transition.
+- While hidden, player movement and sprinting are disabled, the flashlight is forced off, and the hostile cannot visually detect or hear the player. Pressing interact exits to the saved entry position.
+- Added hostile-state coverage for hidden detection and three hide-system tests for entry, exit and invalid transitions.
+- Commit ee0bf8ad6c8ddff8fa03605c90762cc6a036e8d0 passed 63/63 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8s1pk9v7es73cgbc10 reached LIVE.
+- Actual browser interaction and enemy search-around-locker playtesting remain NOT RUN.
