@@ -24,7 +24,9 @@
 - Character simulation and dialogue system.
 - Key AI and navigation.
 - Weapons, ammunition and full item management.
-- In-world damage sources and enemy/hazard health integration; the damage helper is tested but no live damage source currently calls it.
+- The unrepaired engineering coolant bypass produces a localized exposure hazard: 12 damage every 1.5 seconds within a 2.15 m radius; restoring coolant disables it.
+- Fatal exposure opens an operator-loss screen and allows restart at the entry safe point with at least 55 health.
+- Keys/enemy damage and other environmental hazards remain unimplemented.
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
 - Audio system.
