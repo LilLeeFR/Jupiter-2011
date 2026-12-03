@@ -102,3 +102,9 @@
 ## Hostile vent routing update — production verified
 - `enemyVentWaypoint` routes the hostile to the nearest connected service hatch, retains pressure-door approach logic from side rooms, then permits movement along the duct to the last heard point. It does not track the player's live concealed position.
 - Latest source/test commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b`; Render deployment `dep-dc8sqcc84ncc73altuq0` — LIVE. Full suite 96/96 PASS; TypeScript and Vite production build PASS. Manual gameplay and encounter validation NOT RUN.
+
+
+## Hostile vent crawling animation — implementation deployed, verification pending
+- Added `src/game/EnemyAnimation.ts`, a deterministic pose module for horizontal low-profile crawling, alternating arm/leg movement, idle vent posture, normal upright locomotion and attack telegraphs.
+- Integrated the pose into the Three.js hostile model. The model pitches horizontally while its position is within the connected service duct, and returns upright outside it. Corrected hostile route target selection so both X and Z remain at the last known vent location while the player is concealed.
+- Five animation regression tests added; expected full suite 101. Render verification and browser visual acceptance pending.
