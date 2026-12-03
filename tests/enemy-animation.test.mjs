@@ -44,3 +44,27 @@ test('search mode adds deliberate head scanning',()=>{
  const a=enemyPose(false,.4,false,false,true),b=enemyPose(false,1.2,false,false,true);
  assert.notEqual(a.headYaw,b.headYaw);
 });
+
+test('slash and lunge attacks use visibly distinct telegraph poses',()=>{
+ const slash=enemyPose(false,1,true,true,false,'slash',.175);
+ const lunge=enemyPose(false,1,true,true,false,'lunge',.3);
+ assert.notEqual(slash.torsoTwist,lunge.torsoTwist);
+ assert.notEqual(slash.bodyLean,lunge.bodyLean);
+ assert.ok(lunge.bodyBob>slash.bodyBob);
+});
+test('attack pose progresses from a coiled windup to a committed strike',()=>{
+ const early=enemyPose(false,1,false,true,false,'slash',.34);
+ const late=enemyPose(false,1,false,true,false,'slash',.02);
+ assert.ok(late.wristSnap<early.wristSnap);
+ assert.ok(late.armSwing<early.armSwing);
+});
+test('idle hostile has subtle breathing and a moving jaw',()=>{
+ const a=enemyPose(false,.2,false,false),b=enemyPose(false,1.1,false,false);
+ assert.notEqual(a.torsoTwist,b.torsoTwist);
+ assert.equal(a.jawOpen,0);
+});
+test('vent idle keeps a faint breathing motion without standing upright',()=>{
+ const pose=enemyPose(true,.7,false,false);
+ assert.equal(pose.bodyPitch,-Math.PI/2);
+ assert.ok(pose.jawOpen>0);
+});
