@@ -206,3 +206,12 @@ test('environmental sound cannot divert an active visual pursuit',()=>{
  assert.equal(tick.state.mode,'pursuit');
  assert.equal(tick.state.lastKnownZ,-15);
 });
+
+test('hostile uses the supplied sound-specific hearing radius',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const machinery=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-20,intensity:.8,range:20});
+ const muffled=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-20,intensity:.8,range:12});
+ assert.ok(machinery.state.alert>muffled.state.alert);
+ assert.equal(machinery.state.lastKnownZ,-20);
+ assert.equal(muffled.state.lastKnownZ,-69);
+});
