@@ -189,3 +189,6 @@ Hostile navigation now selects the nearest qualifying pressure doorway instead o
 
 ## Latest continuation update — 2026-12-03
 Vent-system hardening is complete: crawl distance is calculated from route length, exit coordinates derive from route endpoint direction, malformed routes and invalid entry sides are rejected, and corrupted progress cannot trigger an exit. Main now supplies the active vent route during crawl updates. Render deployment `dep-dc8ugj67696c739fng80` is LIVE; 171 tests pass, 0 fail, TypeScript and Vite build pass. Manual gameplay validation remains outstanding.
+
+## Latest continuation update — hostile collision
+Added and integrated `src/game/EnemyCollision.ts`. Hostile movement uses incremental substeps and axis-separated collision against static obstacle rectangles, allowing wall sliding while preventing tunnelling and enforcing hull bounds. The first implementation failed three tests; root cause was stepping over a blocked obstacle after a rejected absolute-position sample. The incremental movement correction now passes all tests. Render deployment `dep-dc8uifp5efls73ce5tk0` is LIVE for commit `f0b062e04ac154f1fde0dab2423ef1f8c4861a4a`; 176 tests passed, 0 failed, TypeScript and Vite build passed. Manual gameplay and dynamic door collision validation remain outstanding.
