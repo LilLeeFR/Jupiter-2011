@@ -91,3 +91,7 @@ The unrepaired coolant bypass emits a short acoustic warning from the valve loca
 
 
 The unrepaired coolant bypass also displays a subtle 24-particle vapor plume rising from the valve. It animates locally while the fault is active and is hidden as soon as the bypass is repaired.
+
+
+## Environmental sound propagation — 2026-12-03
+Noise events have source-kind propagation profiles: machinery receives the longest base radius and gain, followed by doors and repair activity, while terminals and evidence handling remain more localized. The resolver scores candidate events by intensity, age and distance, then returns the effective radius with the selected source. Enemy AI uses that radius for environmental investigation; player movement perception remains a separate crouch/walk/sprint path. Automated verification: 136/136 tests PASS; live build deployed.
