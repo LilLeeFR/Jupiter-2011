@@ -1,28 +1,33 @@
 export type EnemyMode='dormant'|'pursuit'|'search';
-export type EnemyState={x:number;z:number;mode:EnemyMode;alert:number;lastKnownX:number;lastKnownZ:number;searchTime:number;attackCooldown:number;attackWindup:number};
-export type EnemyTick={state:EnemyState;damage:number;visible:boolean;attacking:boolean};
+export type EnemyAttack='slash'|'lunge';
+export type EnemyState={x:number;z:number;mode:EnemyMode;alert:number;lastKnownX:number;lastKnownZ:number;searchTime:number;attackCooldown:number;attackWindup:number;attackCount:number};
+export type EnemyTick={state:EnemyState;damage:number;visible:boolean;attacking:boolean;attackType:EnemyAttack|null};
 export type EnemyMovementTarget={x:number;z:number};
-export const createEnemyState=():EnemyState=>({x:0,z:-69,mode:'dormant',alert:0,lastKnownX:0,lastKnownZ:-69,searchTime:0,attackCooldown:0,attackWindup:0});
+export const createEnemyState=():EnemyState=>({x:0,z:-69,mode:'dormant',alert:0,lastKnownX:0,lastKnownZ:-69,searchTime:0,attackCooldown:0,attackWindup:0,attackCount:0});
 export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:number,enabled:boolean,flashlightOn:boolean,sightBlocked=false,movementTarget:EnemyMovementTarget|null=null,crouched=false,sprinting=false,hidden=false):EnemyTick{
  const step=Math.max(0,Math.min(dt,.1));
- if(!enabled)return {state:{...state,mode:'dormant',alert:0,attackWindup:0},damage:0,visible:false,attacking:false};
+ if(!enabled)return {state:{...state,mode:'dormant',alert:0,attackWindup:0},damage:0,visible:false,attacking:false,attackType:null};
  const dx=playerX-state.x,dz=playerZ-state.z,distance=Math.hypot(dx,dz);
  const visualRange=crouched?(flashlightOn?20:12):(flashlightOn?31:22),visible=!hidden&&!sightBlocked&&distance<=visualRange,heard=!hidden&&sprinting&&!crouched&&distance<=12;
  let alert=visible||heard?Math.min(2.2,state.alert+step*(visible?1:.65)):Math.max(0,state.alert-step*.25);
- let mode=state.mode,lastKnownX=state.lastKnownX,lastKnownZ=state.lastKnownZ,searchTime=Math.max(0,state.searchTime-step),attackCooldown=Math.max(0,state.attackCooldown),attackWindup=Math.max(0,state.attackWindup),x=state.x,z=state.z,damage=0,attacking=false;
+ let mode=state.mode,lastKnownX=state.lastKnownX,lastKnownZ=state.lastKnownZ,searchTime=Math.max(0,state.searchTime-step),attackCooldown=Math.max(0,state.attackCooldown),attackWindup=Math.max(0,state.attackWindup),x=state.x,z=state.z,damage=0,attacking=false,attackCount=state.attackCount,attackType:EnemyAttack|null=null;
  if(visible){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6)mode='pursuit';}else if(heard){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6&&mode==='dormant'){mode='search';const goal=movementTarget??{x:lastKnownX,z:lastKnownZ};searchTime=Math.max(5,Math.min(65,Math.hypot(goal.x-x,goal.z-z)/1.25+2));}}
  if(mode==='pursuit'&&!visible&&(sightBlocked||hidden||distance>1.45)){mode='search';const goal=movementTarget??{x:lastKnownX,z:lastKnownZ};searchTime=Math.max(5,Math.min(65,Math.hypot(goal.x-x,goal.z-z)/1.25+2));}
  if(mode!=='pursuit')attackWindup=0;
  if(mode==='pursuit'){
   if(distance>1.35){const travel=Math.min(distance-1.25,1.65*step);if(distance>0){x+=dx/distance*travel;z+=dz/distance*travel;}attackWindup=0;}
-  else if(attackCooldown<=0){if(attackWindup<=0){attackWindup=.35;attacking=true;}else{attackWindup=Math.max(0,attackWindup-step);attacking=true;if(attackWindup<=0){damage=18;attackCooldown=1.4;attacking=true;}}}
+  else if(attackCooldown<=0){
+   attackType=attackCount%2===0?'slash':'lunge';
+   if(attackWindup<=0){attackWindup=attackType==='slash'?.35:.6;attackCount++;attacking=true;}
+   else{const active:EnemyAttack=(attackCount-1)%2===0?'slash':'lunge';attackType=active;attackWindup=Math.max(0,attackWindup-step);attacking=true;if(attackWindup<=0){damage=active==='slash'?18:24;attackCooldown=active==='slash'?1.4:2.2;}}
+  }
  }else if(mode==='search'){
   const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);
   if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}
   if(visible&&alert>=1.6)mode='pursuit';
   else if(searchTime<=0){mode='dormant';alert=0;}
  }
- return {state:{x,z,mode,alert,lastKnownX,lastKnownZ,searchTime,attackCooldown,attackWindup},damage,visible,attacking};
+ return {state:{x,z,mode,alert,lastKnownX,lastKnownZ,searchTime,attackCooldown,attackWindup,attackCount},damage,visible,attacking,attackType};
 }
 
 export function restoreEnemyState(value:unknown):EnemyState{
@@ -39,7 +44,8 @@ export function restoreEnemyState(value:unknown):EnemyState{
   lastKnownX:number(data.lastKnownX,fallback.lastKnownX,-14.35,14.35),
   lastKnownZ:number(data.lastKnownZ,fallback.lastKnownZ,-81.5,9.6),
   searchTime:number(data.searchTime,0,0,65),
-  attackCooldown:number(data.attackCooldown,0,0,1.4),
-  attackWindup:number(data.attackWindup,0,0,.35)
+  attackCooldown:number(data.attackCooldown,0,0,2.2),
+  attackWindup:number(data.attackWindup,0,0,.6),
+  attackCount:number(data.attackCount,0,0,1000000)
  };
 }
