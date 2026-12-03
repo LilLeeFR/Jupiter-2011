@@ -244,3 +244,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Commit 980c1b0be2766e90427d8d9d566b90d27ab40330: **75/75 Node tests PASS, 0 FAIL**; TypeScript PASS; Vite production build PASS (22 modules transformed); Render deployment dep-dc8sc1036c3s738f0sgg reached **LIVE**.
 - Follow-up optimization commit 43a6051f6ebbe87f8c6c3c898003332bce41ba51 caches static navigation obstacles once at scene initialization. Its Render verification is pending.
 - Manual browser testing of prop avoidance, enemy animation and encounter pacing: NOT RUN.
+
+
+## 2026-12-03 — Cached obstacle navigation deployment
+- Gameplay source: 43a6051f6ebbe87f8c6c3c898003332bce41ba51; documentation/release commit: 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46.
+- Render deployment dep-dc8scm836c3s738f1cvg reached **LIVE** with the static obstacle cache optimization included.
+- Latest verified production suite: **75/75 PASS, 0 FAIL**; TypeScript compilation and Vite build PASS.
+- Manual browser test of hostile prop avoidance remains NOT RUN.
