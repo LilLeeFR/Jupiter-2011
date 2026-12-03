@@ -21,6 +21,7 @@
 - Hostile pursuit prototype activates after relay restoration, uses flashlight-sensitive detection and geometry-raycast line of sight (including closed door panels), searches the last known position when sight is blocked, and applies 18 contact damage on a 1.4-second cooldown only while the player remains visible.
 - Hostile search uses distance-scaled time and waypoint routing: it aligns with pressure doors, waits at closed doors, crosses open doors, exits its current room before routing to another room, and pursues directly within the same room.
 - Crouching reduces enemy visual detection range; sprinting can be heard within 12 m unless the player is crouched. Geometry line-of-sight raycasts are throttled to 10 Hz.
+- Hostile limbs animate with a basic alternating gait during search/pursuit; eye glow changes with dormant, search and pursuit state. Full attack windup/lunge animation remains outstanding.
 - Enemy perception/navigation is covered by nine enemy-state tests and seven navigation tests within the 55-test production suite; manual browser encounter testing remains outstanding.
 
 ## Not yet implemented
