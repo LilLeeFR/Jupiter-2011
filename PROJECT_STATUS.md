@@ -259,3 +259,7 @@ The creature now has collision-driven locomotion, articulated knee/ankle pivots,
 
 ## Latest verified gameplay update — 2026-12-03
 Hostile animation transitions now blend smoothly between procedural poses rather than snapping between movement, search, attack and vent states. Render deployment `dep-dc8uu88m7kps73f3gfrg` is LIVE for commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`; 203/203 tests pass, TypeScript and Vite build pass. Manual visual/browser validation is still outstanding; this is not final creature art or animation acceptance.
+
+
+## Latest verified gameplay update — 2026-12-03
+Hostile locomotion now includes gait-driven torso counter-rotation and lateral weight transfer, with a restrained profile for vent crawling. Deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`; 205/205 tests pass, TypeScript and Vite production build pass. Visual/browser acceptance remains outstanding; the procedural creature is not final bespoke art.
