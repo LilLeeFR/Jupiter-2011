@@ -67,7 +67,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Crouching reduces visual detection range; sprinting creates a short-range sound cue, suppressed while crouched.
 - [x] Sightline raycasts are throttled to 10 Hz to reduce per-frame geometry-query cost.
 - [x] Added procedural hostile leg/arm gait and eye-glow changes for dormant, searching and pursuit states.
-- [ ] Add a complete attack windup/lunge animation and validate the encounter visually in a browser.
+- [x] Add a 0.35-second telegraphed contact-attack windup, cancel it when the player escapes range, and trigger an impact pose with damage.
+- [ ] Add multiple attack types and validate the encounter visually in a browser.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
 - [ ] Add traversable door/room navigation, hiding/vent behavior, richer animation and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
