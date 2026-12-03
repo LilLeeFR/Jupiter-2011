@@ -12,8 +12,8 @@ test('interaction hitbox is attached to the scene at the authored position',()=>
 test('interaction hitbox covers the reticle height without rendering a visible prop',()=>{
  const scene=new THREE.Scene();
  const hitbox=createInteractionHitbox(scene,0,.3,0,1,1.8,1);
- const geometry=hitbox.geometry as THREE.BoxGeometry;
- const material=hitbox.material as THREE.MeshBasicMaterial;
+ const geometry=hitbox.geometry;
+ const material=hitbox.material;
  assert.equal(geometry.parameters.height,1.8);
  assert.equal(material.opacity,0);
  assert.equal(material.transparent,true);
