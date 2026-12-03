@@ -454,3 +454,6 @@ Added tests for progress based on actual route length, route-relative exit posit
 
 ## Hostile collision regression suite — verified 2026-12-03
 Added five tests for long-step tunnelling prevention, wall sliding, hull-bound clamping, malformed obstacle filtering, and non-finite destination safety. The initial implementation failed because sampling absolute interpolated positions allowed the solver to step over an obstacle after a blocked sample. The corrected solver advances from the last accepted position by an incremental substep. Final Render deployment `dep-dc8uifp5efls73ce5tk0` is LIVE for commit `f0b062e04ac154f1fde0dab2423ef1f8c4861a4a`; **176 tests passed, 0 failed**, TypeScript compilation and Vite production build succeeded.
+
+## Dynamic pressure-door collision — verified 2026-12-03
+Added three regression tests verifying that a closed pressure door blocks the hostile while an open door permits passage, door collider active state is refreshed rather than cached stale, and malformed dynamic door bounds are ignored. The main loop now merges active door leaf colliders into the hostile's collision and route obstacle sets. Door closure is rejected if the player or hostile occupies the threshold. Render deployment `dep-dc8ujdsfe5mc73fabplg` is LIVE; **179 tests passed, 0 failed**; TypeScript and Vite production build succeeded.
