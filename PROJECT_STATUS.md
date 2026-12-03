@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** a9cb7d24de8e5206bfac44fd645fd87ba9a3190a  
-**Latest verified production deployment:** dep-dc8r9vargr0s73dk9kgg — LIVE (commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a)
+**Latest gameplay QA source revision:** dc869e45aa7e0ed36d21e11769e25d1ed7b1b143  
+**Latest verified production deployment:** dep-dc8rc7ueddts73dpd63g — LIVE (commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -20,7 +20,7 @@
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
 | 6–7 | Not started | See MASTER_ROADMAP.md |
-| 8. Engineering gameplay | In progress | Three ordered power-restoration circuits, interlock rules, versioned save migration and test coverage |
+| 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
@@ -29,7 +29,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Twenty-five Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all twenty-five (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager and five engineering-system tests).
+- Twenty-seven Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all twenty-seven (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager and seven engineering-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -43,8 +43,8 @@
 - Focus loss and gamepad disconnect clear edge-trigger state to avoid stale one-shot actions.
 
 ## Verification boundaries
-- Engineering restoration now requires three ordered steps: auxiliary bus, life-support regulator, then communications relay. Circuit state is saved in schema v5; legacy saves with power already restored migrate as completed.
-- Engineering commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a: Render tests PASS (25/25), TypeScript PASS, Vite production build PASS; deployment dep-dc8r9vargr0s73dk9kgg LIVE.
+- Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.
+- Engineering fault-isolation commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render tests PASS (27/27), TypeScript PASS, Vite production build PASS; deployment dep-dc8rc7ueddts73dpd63g LIVE.
 - Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.
 - Audio integration commit a643e2862f14886768d6c116b9516cce0e0b2357: Render tests PASS (20/20), TypeScript PASS, Vite production build PASS; deployment dep-dc8r8o2ths7c73e78gfg LIVE.
 - Raycast hitboxes now provide reticle-height interaction targets for terminal, evidence case, power panel and all four recorders without changing the visible prop meshes; helper is covered by two automated tests.
@@ -62,12 +62,12 @@
 ## Known limitations
 - This is an early environment slice, not the full campaign.
 - Story text, room names and floorplan are provisional and not verified Jupiter 2011 canon.
-- Full character AI/animation, Keys AI, complete survival systems, engineering puzzles, full audio library and investigation mode remain incomplete.
+- Full character AI/animation, Keys AI, complete survival systems, further machinery-specific engineering tasks, full audio library and investigation mode remain incomplete.
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
 1. Verify recorder discovery and transcript UI in a browser session.
-2. Manually test the three-stage engineering sequence, interlock behavior and save/reload.
+2. Manually test the fuse → auxiliary bus → coolant bypass → life-support → relay sequence, all interlocks and save/reload.
 3. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
 1. Manually test the crew dossier UI on desktop and touch layouts.
 2. Expand Stage 5 from the crew dossier into in-world crew records, transmissions and character behavior.
