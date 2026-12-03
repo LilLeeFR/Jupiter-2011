@@ -35,3 +35,12 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [ ] Original/licensed voice performances and full environmental audio layers.
 - [ ] Device playback, volume balance, spatialization, subtitles/transcripts and accessibility acceptance.
 - [ ] Lighting/VHS polish and target-device performance profile.
+
+ 
+## Stage 8 — Engineering gameplay (in progress)
+- [x] Communications terminal read gate.
+- [x] Three ordered circuit steps: auxiliary bus, life support and communications relay.
+- [x] Circuit dependency/interlock validation and objective updates.
+- [x] Versioned local save schema v5 with legacy completed-save migration.
+- [ ] Add interactive diagnostics, fault isolation and machinery-specific repair steps.
+- [ ] Verify complete puzzle playthrough and persistence in browser.
