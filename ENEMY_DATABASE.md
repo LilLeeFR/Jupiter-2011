@@ -207,3 +207,7 @@ The torso now expands and relaxes subtly during idle and vent concealment. Attac
 
 ## Neck follow-through — verified 2026-12-03
 Head scans and pitch now propagate into a smaller neck response, giving the creature's upper body a secondary motion instead of rotating the skull as an isolated rigid piece. The response is clamped and ignores invalid pose values. Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE; 200 tests passed, 0 failed; TypeScript and Vite build passed. Visual review remains outstanding.
+
+
+## Animation transition smoothing — 2026-12-03
+Pose channels now blend toward new animation states using frame-time-aware exponential smoothing. This reduces abrupt transitions between vent crawl, upright movement, search, idle and attack poses. This is a procedural animation improvement; final visual acceptance still requires browser testing.
