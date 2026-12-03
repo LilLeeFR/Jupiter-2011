@@ -268,3 +268,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - TypeScript compilation: PASS. Vite production build: PASS (22 modules transformed).
 - Search sweep tests cover radius expansion, deterministic eight-point cycle, invalid elapsed input, search timer progression and save-state sanitization.
 - Manual browser playtest and actual hostile encounter validation: NOT RUN.
+
+
+## 2026-12-03 — Multi-obstacle hostile pathfinding (verification pending)
+- Added visibility-graph path selection around multiple static rectangular obstacles; path refresh is throttled to 5 Hz.
+- Added three tests for two sequential obstacles, unobstructed direct movement and empty obstacle input.
+- Expected Node suite: 83 tests. TypeScript, production build and Render deployment: pending.
+- Manual hostile movement and performance test: NOT RUN.
