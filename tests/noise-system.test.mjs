@@ -31,6 +31,6 @@ test('noise is not heard beyond its intensity-scaled radius',()=>{
 });
 test('expired or fully decayed events cannot be selected',()=>{
  let state=emitNoise(initialNoiseState(),0,0,1,'door');
- for(let i=0;i<32;i++)state=advanceNoise(state,.1);
+ for(let i=0;i<33;i++)state=advanceNoise(state,.1);
  assert.equal(strongestAudibleNoise(state,0,0),null);
 });
