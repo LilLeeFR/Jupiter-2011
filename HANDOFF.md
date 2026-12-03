@@ -87,3 +87,6 @@ The hostile animation pass now has separate slash/lunge phase curves and articul
 
 ## Latest in-progress change — 2026-12-03
 Hostile attacks now retain a short post-impact recovery pose (0.32s slash / 0.55s lunge), with no repeated damage during recovery and cancellation on range escape. New tests cover these cases. Awaiting Render build verification for this latest commit.
+
+## Latest in-progress update — 2026-12-03
+Hostile perception now responds to graded movement noise (walk/sprint/crouch) rather than sprinting alone. New tests cover walking investigations, crouch suppression and quiet movement. Awaiting Render build verification for the latest changes.
