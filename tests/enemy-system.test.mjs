@@ -131,3 +131,24 @@ test('hostile search elapsed time is sanitized when restoring saves',()=>{
  const invalid=restoreEnemyState({...createEnemyState(),searchElapsed:NaN});
  assert.equal(invalid.searchElapsed,0);
 });
+
+test('contact hit enters a visible recovery animation without repeating damage',()=>{
+ let state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ let hit;for(let i=0;i<6;i++){hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;if(hit.damage>0)break;}
+ assert.ok(hit.damage>0);
+ assert.ok(state.attackRecovery>0);
+ const recovery=advanceEnemy(state,0,-20,.1,true,false);
+ assert.equal(recovery.damage,0);
+ assert.equal(recovery.attacking,true);
+ assert.ok(recovery.state.attackRecovery<state.attackRecovery);
+});
+test('leaving contact range cancels both windup and recovery',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,attackRecovery:.3};
+ const escaped=advanceEnemy(state,0,-10,.1,true,false);
+ assert.equal(escaped.state.attackRecovery,0);
+ assert.equal(escaped.attacking,false);
+});
+test('enemy recovery timer is clamped during save restoration',()=>{
+ const restored=restoreEnemyState({...createEnemyState(),attackRecovery:9});
+ assert.equal(restored.attackRecovery,.55);
+});
