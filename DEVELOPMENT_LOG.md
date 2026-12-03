@@ -179,3 +179,12 @@
 - Added four HazardSystem tests covering zone activation, repair shutdown, damage cadence, fatal state and cooldown decay.
 - Commit ab9ccf0a8e4933c23118b8bb46324ad197f001ca: 36/36 Node tests PASS, TypeScript PASS and Vite production build PASS; Render deployment dep-dc8rks6m1avs73b1s3fg reached LIVE.
 - Manual in-browser hazard traversal, fatal exposure, medkit and restart acceptance remain NOT RUN.
+
+
+## 2026-12-03 — First hostile pursuit encounter prototype
+- Added a shadow-like hostile actor in the forward transit spine, dormant until the communications relay is restored.
+- Implemented a pure AI state machine with corridor perception (22 m baseline, 31 m while the player's flashlight is on), 1.6 seconds of alert buildup, pursuit, five-second last-known-position search and close-contact attacks dealing 18 health every 1.4 seconds.
+- Connected enemy damage to survival health, audio/static feedback, autosave and the existing operator-loss/restart flow.
+- Added a minimal procedural humanoid silhouette with dim red eyes. This is a placeholder encounter actor, not a completed canonical Keys model or animation set.
+- Commit dae6f104591942f98816cf826a3bd946bd64ef60: 41/41 Node tests PASS, TypeScript PASS and Vite production build PASS; Render deployment dep-dc8rmhe7bikc73b6umi0 reached LIVE.
+- Enemy currently patrols/pursues along the open transit spine and does not path through side-room doors. Manual in-browser sight, chase, attack and escape testing remains NOT RUN.
