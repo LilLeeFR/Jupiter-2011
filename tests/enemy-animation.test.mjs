@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {enemyPose} from '../src/game/EnemyAnimation.ts';
+
+test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
+ const pose=enemyPose(true,1,true,false);
+ assert.equal(pose.bodyPitch,Math.PI/2);
+ assert.ok(Math.abs(pose.legSwing)<=.34);
+});
+test('hostile alternates arm and leg motion while crawling',()=>{
+ const a=enemyPose(true,.2,true,false),b=enemyPose(true,.2+Math.PI/5.2,true,false);
+ assert.notEqual(a.legSwing,b.legSwing);
+ assert.notEqual(a.armSwing,b.armSwing);
+});
+test('hostile holds a still low profile when waiting inside a vent',()=>{
+ const pose=enemyPose(true,2,false,false);
+ assert.equal(pose.bodyPitch,Math.PI/2);
+ assert.equal(pose.legSwing,0);
+ assert.equal(pose.armSwing,0);
+});
+test('hostile returns upright when leaving the duct and telegraphs attacks',()=>{
+ const pose=enemyPose(false,1,true,true);
+ assert.equal(pose.bodyPitch,0);
+ assert.equal(pose.armSwing,-1.25);
+ assert.equal(pose.headPitch,.24);
+});
+test('non-finite animation time cannot poison the pose',()=>{
+ const pose=enemyPose(true,Number.NaN,true,false);
+ assert.ok(Object.values(pose).every(Number.isFinite));
+});
