@@ -295,3 +295,19 @@ test('search travel grace resets after reaching an inspection waypoint',()=>{
  assert.equal(tick.state.searchTravelGrace,false);
  assert.ok(tick.state.searchElapsed>4);
 });
+
+
+test('pursuit follows a supplied safe navigation waypoint instead of cutting directly toward the player',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ const tick=advanceEnemy(state,10,-20,.1,true,false,false,{x:0,z:-18});
+ assert.equal(tick.state.x,0);
+ assert.ok(tick.state.z>-20&&tick.state.z<-18);
+ assert.equal(tick.state.mode,'pursuit');
+});
+
+test('pursuit still moves directly toward the player when no navigation waypoint is supplied',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ const tick=advanceEnemy(state,10,-20,.1,true,false);
+ assert.ok(tick.state.x>0);
+ assert.equal(tick.state.z,-20);
+});
