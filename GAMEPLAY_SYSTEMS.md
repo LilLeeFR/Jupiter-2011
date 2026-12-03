@@ -14,7 +14,7 @@
 - Engineering fault isolation: replace a failed auxiliary fuse, restore the auxiliary bus, open the coolant bypass, stabilize life support and energize the communications relay.
 - Save schema v6 preserves engineering circuit and fault-repair progress with migration from older engineering saves.
 - Survival schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory.
-- Save schema v8 also persists sanitized hostile AI state, including position, mode, alert/search timers, attack cooldown and attack windup; older saves without this field restore a dormant hostile safely.
+- Save schema v8 persists sanitized hostile AI state, including position, mode, alert/search timers, attack cooldown and attack windup; save schema v9 adds validated dialogue-seen IDs. Older saves without these fields restore safe defaults.
 - Sprint stamina drains while moving and regenerates while resting; flashlight battery drains while illuminated and the light shuts off at depletion.
 - Emergency medical kit pickup in the medical bay; inventory use restores up to 45 health and consumes one kit.
 - LocalStorage save flags for progress and open doors.
@@ -24,6 +24,7 @@
 - Crouching reduces enemy visual detection range; sprinting can be heard within 12 m unless the player is crouched. Geometry line-of-sight raycasts are throttled to 10 Hz.
 - Hostile limbs animate with a basic alternating gait during search/pursuit; eye glow changes with dormant, search and pursuit state. Contact attacks telegraph for 0.35 seconds, cancel if the player escapes range, then trigger an impact pose and 18 damage with a 1.4-second cooldown.
 - Crew-quarters and storage locker hiding: entering freezes movement, forces the flashlight off, displays a dark concealment overlay and makes the player invisible/inaudible to hostile perception; exiting returns to the entry position. A persistent exit prompt remains visible, and the hostile investigates the last position it saw rather than the hidden locker location.
+- Six original text-only crew dialogue beats are triggered by reading diagnostics, restoring engineering systems and recovering the signal-lab transmission. Seen IDs persist in save schema v9; the lines are explicitly adaptation dialogue.
 - Hostile state transitions trigger radio static and a state-specific warning toast.
 - Enemy perception/navigation is covered by nine enemy-state tests and seven navigation tests within the 55-test production suite; manual browser encounter testing remains outstanding.
 
