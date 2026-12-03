@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** ab9ccf0a8e4933c23118b8bb46324ad197f001ca  
-**Latest verified production deployment:** dep-dc8rks6m1avs73b1s3fg — LIVE (commit ab9ccf0a8e4933c23118b8bb46324ad197f001ca)
+**Latest gameplay QA source revision:** dae6f104591942f98816cf826a3bd946bd64ef60  
+**Latest verified production deployment:** dep-dc8rmhe7bikc73b6umi0 — LIVE (commit dae6f104591942f98816cf826a3bd946bd64ef60)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -30,7 +30,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Thirty-six Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all thirty-six (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system and four hazard-system tests).
+- Forty-one Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all forty-one (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -64,7 +64,7 @@
 ## Known limitations
 - This is an early environment slice, not the full campaign.
 - Story text, room names and floorplan are provisional and not verified Jupiter 2011 canon.
-- Full character AI/animation, Keys AI, enemy damage, additional environmental hazards, ammunition and additional survival supplies, further machinery-specific engineering tasks, full audio library and investigation mode remain incomplete.
+- Full crew AI/animation, complete Keys AI and room navigation, enemy animation/attack variety, additional environmental hazards, ammunition and additional survival supplies, further machinery-specific engineering tasks, full audio library and investigation mode remain incomplete.
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
