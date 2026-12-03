@@ -148,3 +148,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Bounded the neck response and guarded invalid pose inputs.
 - Added two regression tests for follow-through and pose bounds.
 - Verified LIVE on Render: 200 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
+
+
+## 2026-12-03
+- Added frame-time-aware smoothing between hostile animation poses to reduce abrupt transitions across locomotion, searching, attacks and vent crawling.
+- Added regression tests for transition interpolation, convergence and invalid inputs.
