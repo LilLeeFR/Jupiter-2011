@@ -356,3 +356,11 @@ Added tests that a hostile pauses when it physically reaches a hiding location w
 
 ## 2026-12-03 — Search variation tests
 Added coverage ensuring hostile perimeter searches are deterministically oriented from the last-known position and vary between locations. Build verification pending.
+
+## 2026-12-03 — Deterministic search variation verified
+- Hostile perimeter searches select one of four orientations from the last-known position.
+- Repeated searches at the same origin remain deterministic; different origins vary their approach angle.
+- Full automated suite: **119 passed, 0 failed**.
+- Vite production build passed.
+- Render deployment `dep-dc8t517avr4c73fnp9vg`: **LIVE**.
+- Manual browser/device validation remains outstanding.
