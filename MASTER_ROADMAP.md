@@ -41,6 +41,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Communications terminal read gate.
 - [x] Three ordered circuit steps: auxiliary bus, life support and communications relay.
 - [x] Circuit dependency/interlock validation and objective updates.
-- [x] Versioned local save schema v5 with legacy completed-save migration.
-- [ ] Add interactive diagnostics, fault isolation and machinery-specific repair steps.
+- [x] Interactive auxiliary-fuse replacement and coolant-bypass restoration tasks.
+- [x] Coolant bypass is interlocked behind restored auxiliary distribution.
+- [x] Versioned local save schema v6 with migration of older engineering progress.
+- [ ] Add further machinery-specific repair steps and richer diagnostic fault presentation.
 - [ ] Verify complete puzzle playthrough and persistence in browser.
