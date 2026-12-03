@@ -5,8 +5,9 @@ export type AudibleNoise={x:number;z:number;intensity:number;range:number};
 export type AcousticDoor={side:-1|1;z:number;open:boolean};
 
 /** Estimate transmission through the two side-room bulkhead boundaries. */
-export function acousticTransmission(fromX:number,fromZ:number,toX:number,toZ:number,doors:AcousticDoor[]=[]):number{
+export function acousticTransmission(fromX:number,fromZ:number,toX:number,toZ:number,doors?:AcousticDoor[]):number{
  if(![fromX,fromZ,toX,toZ].every(Number.isFinite))return 0;
+ if(!doors?.length)return 1;
  let transmission=1;
  for(const side of [-1,1] as const){
   const boundary=side*5.2,delta=toX-fromX;
