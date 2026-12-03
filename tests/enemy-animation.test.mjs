@@ -145,3 +145,27 @@ test('hostile neck follow-through safely clamps extreme and invalid head poses',
  assert.deepEqual(enemyNeckPose(100,-100),{yaw:.17,pitch:-.21});
  assert.deepEqual(enemyNeckPose(Number.NaN,Number.POSITIVE_INFINITY),{yaw:0,pitch:0});
 });
+
+
+test('creature pose transitions blend smoothly instead of snapping between animation states',()=>{
+ const idle=enemyPose(false,0,false,false),attack=enemyPose(false,1,false,true,false,'lunge',.3);
+ const first=blendEnemyPose(idle,attack,.016);
+ assert.ok(first.armSwing>idle.armSwing&&first.armSwing<attack.armSwing);
+ assert.ok(first.bodyLean>idle.bodyLean&&first.bodyLean<attack.bodyLean);
+});
+
+test('creature pose blend converges toward the requested animation over successive frames',()=>{
+ const idle=enemyPose(false,0,false,false),attack=enemyPose(false,1,false,true,false,'slash',.1);
+ let pose=idle;
+ for(let i=0;i<90;i++)pose=blendEnemyPose(pose,attack,1/60);
+ assert.ok(Math.abs(pose.armSwing-attack.armSwing)<.001);
+ assert.ok(Math.abs(pose.jawOpen-attack.jawOpen)<.001);
+});
+
+test('creature pose blend safely handles first frame, invalid timing and non-finite response',()=>{
+ const next=enemyPose(false,1,true,false);
+ assert.deepEqual(blendEnemyPose(null,next,.016),next);
+ const previous=enemyPose(false,0,false,false);
+ assert.deepEqual(blendEnemyPose(previous,next,0),previous);
+ assert.deepEqual(blendEnemyPose(previous,next,.016,Number.NaN),previous);
+});
