@@ -115,3 +115,7 @@ Search patterns now vary deterministically by last-known location. Render deploy
 
 ## Latest implementation in progress — environmental sound investigation
 Added `NoiseSystem.ts` and integrated event emissions for doors, terminal use, engineering repairs/circuit activation and evidence/transmission recovery. Hostile AI can investigate the event's source location using a short-lived, distance/intensity-limited acoustic cue; active visual pursuit has priority. Tests were added for event lifecycle and AI response. Check the latest Render build/deployment and update this handoff with verified test totals before claiming this feature is live. Manual browser/audio/device validation remains outstanding.
+
+
+## Environmental sound investigation — verified 2026-12-03
+The feature is live at `https://jupiter-2011-last-transmission.onrender.com`. Render deployment `dep-dc8t8nobhdps73do4gkg` is LIVE for commit `5cb8900a640ca7d8facb2a1835e37af712148feb`; build logs confirm **129/129 tests passed**, TypeScript completed and Vite assets were generated. New source: `src/game/NoiseSystem.ts`; tests: `tests/noise-system.test.mjs` and additions to `tests/enemy-system.test.mjs`. Manual browser/audio/device testing is not performed. Continue next with richer environmental disturbance sources and validate AI response in actual gameplay.
