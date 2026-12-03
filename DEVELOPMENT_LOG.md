@@ -59,3 +59,9 @@
 - The engineering panel now refuses activation until the diagnostics have been read; removed the terminal's direct power-restoration shortcut.
 - The terminal close action remains available, and the power-panel activation still persists through the existing save path.
 - Pressure-door hinge revision 8e480712aa0f0b334c30335ca3b0044931f32e89 is confirmed LIVE as dep-dc8r0du0tbcc73ecft50.
+
+
+## 2026-12-03 — Deployment verification for gameplay progression
+- Terminal-to-engineering progression commit 72f44dedcd14541b410aa4d41c25bcde4a6a441c reached LIVE on Render as dep-dc8r0rm8bjmc73ccs070; TypeScript and Vite production build completed.
+- Saved-door hinge restoration commit 44b66611afaba05560cb07325294149382191027 reached LIVE as dep-dc8r0ujdhnjs73btu7vg; TypeScript and Vite production build completed.
+- Browser gameplay, collision traversal and save/reload acceptance tests remain NOT RUN.

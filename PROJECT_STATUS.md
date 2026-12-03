@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 8e480712aa0f0b334c30335ca3b0044931f32e89  
-**Latest verified production deployment:** dep-dc8r0du0tbcc73ecft50 — LIVE (commit 8e480712aa0f0b334c30335ca3b0044931f32e89)
+**Latest gameplay QA source revision:** 44b66611afaba05560cb07325294149382191027  
+**Latest verified production deployment:** dep-dc8r0ujdhnjs73btu7vg — LIVE (commit 44b66611afaba05560cb07325294149382191027)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -34,6 +34,9 @@
 ## Verification boundaries
 - Commit 09ef6282488492083a1f1494d3c99bf3cab71411 was confirmed LIVE on Render as dep-dc8qtj4ipgvc739l5v20.
 - Follow-up commit c42dab56dad6fe1e675fb12b1c98313afee7eafb was confirmed LIVE on Render as dep-dc8qvt95efls73e35o7g.
+- Hinged-door commit 8e480712aa0f0b334c30335ca3b0044931f32e89 was confirmed LIVE as dep-dc8r0du0tbcc73ecft50.
+- Terminal progression commit 72f44dedcd14541b410aa4d41c25bcde4a6a441c built and reached LIVE as dep-dc8r0rm8bjmc73ccs070.
+- Saved-door hinge restoration commit 44b66611afaba05560cb07325294149382191027 built and reached LIVE as dep-dc8r0ujdhnjs73btu7vg.
 - No interactive browser smoke test has been performed in this environment.
 - Physical iPad and Xbox-compatible controller tests have not been performed.
 - Scene performance profiling has not been performed.
@@ -45,7 +48,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Verify hinged-door traversal and the terminal-to-engineering objective progression in a live browser session.
+1. Verify fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload in a live browser session.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.

@@ -41,3 +41,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Source check: terminal no longer exposes a direct power-restoration shortcut.
 - Runtime puzzle progression and save/reload tests: NOT RUN.
 - Production build/deployment for this progression patch: pending.
+
+
+## 2026-12-03 — Production build verification
+- Commit 72f44dedcd14541b410aa4d41c25bcde4a6a441c: Render TypeScript/Vite build completed; deployment dep-dc8r0rm8bjmc73ccs070 reached LIVE.
+- Commit 44b66611afaba05560cb07325294149382191027: Render TypeScript/Vite build completed; deployment dep-dc8r0ujdhnjs73btu7vg reached LIVE.
+- Doorway clearance, terminal puzzle flow, and save/reload behavior: NOT manually tested.
