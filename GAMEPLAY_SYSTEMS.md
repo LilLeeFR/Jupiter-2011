@@ -154,3 +154,6 @@ Extended the doorway suite with mirrored left-side traversal checks and a path-p
 
 ## Doorway geometry regression extension — verified 2026-12-03
 Extended the doorway suite with mirrored left-side traversal checks and a path-planner fixture using the actual authored bulkhead gap and open-leaf bounds. The route remains direct through the clear centerline. Latest Render gameplay deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; **184 tests passed, 0 failed**, TypeScript and Vite production build passed. Manual in-game traversal remains unverified.
+
+## Hostile movement-facing and smooth turning — verified 2026-12-03
+The creature now faces its actual resolved movement vector while navigating around obstacles instead of staring directly at the player while moving sideways. When stationary it faces its intended target. Yaw rotates gradually along the shortest angular path, including across the ±π wrap boundary. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE for commit `5bf22f98ba087a3ccbdea88c40c47d5f3bce790c`; **189 tests passed, 0 failed**; TypeScript and Vite production build passed. Actual visual turning still needs manual in-game review.
