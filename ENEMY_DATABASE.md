@@ -124,3 +124,7 @@ HideState now carries `spotX` and `spotZ` separately from `returnX` and `returnZ
 
 ## Search behavior variation
 The eight-point expanding perimeter remains consistent in size and cadence, but now uses one of four deterministic orientations derived from the last-known position. This changes the creature's sweep direction/approach angles between encounter locations without making its navigation random or omniscient.
+
+
+## Environmental sound investigation
+The hostile can investigate recent spacecraft disturbances independently of player footsteps. Door cycles, terminal use, engineering repair/circuit actions and recovered evidence/transmissions emit finite, short-lived noise events. The AI receives only the selected audible event position and intensity, not live player coordinates; distance and event loudness constrain hearing. Environmental events can draw a dormant creature into a search and can redirect an existing search when the source changes, but do not divert an active visual pursuit. No omniscient tracking is added.
