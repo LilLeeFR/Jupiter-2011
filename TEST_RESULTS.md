@@ -475,3 +475,6 @@ Added three tests for land knee/ankle gait, vent crawl flexion and stillness, an
 
 ## Creature breathing and tension tests — verified 2026-12-03
 Added three tests for inhale/exhale variation, restrained vent breathing, and elevated attack-windup tension. The first test run showed the attack breathing envelope did not exceed the upper idle range; reduced the idle envelope and raised attack tension, then rebuilt. Latest Render deployment `dep-dc8us949v7es73b97kq0` is LIVE for commit `ed3c2ea949cb1612785eb506d150d77399ea1d2c`; **198 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
+
+## Neck follow-through regression tests — verified 2026-12-03
+Added two tests covering reduced neck response during head scans and clamping/non-finite input handling. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE for commit `776a79f314cec96fdab4ceccb8fcd962de1f5792`; **200 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
