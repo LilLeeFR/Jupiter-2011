@@ -192,3 +192,6 @@ The hostile now aligns to within 0.35 m of a pressure-door center before crossin
 
 ## Mirrored doorway and physical-gap coverage — verified 2026-12-03
 Added left-side mirror tests and a path-planning test using the actual bulkhead segment and open pressure-door leaf bounds. Latest Render deployment `dep-dc8umnppa3es73fad320` is LIVE; **184 tests passed, 0 failed**; TypeScript and Vite build passed. Manual doorway traversal still requires a real gameplay check.
+
+## Movement-facing and turn smoothing — verified 2026-12-03
+During movement the creature now faces its collision-resolved direction, which prevents sideways pursuit animation while routing around obstacles. It eases toward the desired yaw and takes the shortest turn across the angle wrap. Stationary fallback facing remains target-based. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE; 189 tests passed, 0 failed; TypeScript and Vite build passed. Manual animation review remains outstanding.
