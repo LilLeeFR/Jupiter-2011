@@ -164,3 +164,7 @@ Added a bounded transient-noise system for door cycling, terminal access, engine
 
 ## Environmental sound feature verification — 2026-12-03
 The environmental sound investigation implementation is deployed. Render deployment `dep-dc8t8nobhdps73do4gkg` is **LIVE** for repository commit `5cb8900a640ca7d8facb2a1835e37af712148feb`. Render build logs confirm **129 tests passed, 0 failed**, TypeScript build completed and Vite production assets were generated. This verifies automated tests/build only; manual browser gameplay, audio mix, enemy behavior and device testing remain outstanding.
+
+
+## Coolant machinery alarm — 2026-12-03
+Added a recurring machinery warning at the unrepaired coolant bypass: an immediate short-lived acoustic alarm, then controlled repeats every 4.5 seconds while the fault remains active. The warning has a two-tone synthesized audio pulse and a pulsing red point-light beacon at the valve. Repairing coolant flow stops future pulses and extinguishes the beacon. Automated verification/deployment pending; physical gameplay/audio balance remains untested.
