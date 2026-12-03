@@ -264,3 +264,5 @@
 - Browser layout and timeline reading on mobile remain NOT RUN.
 
 - Timeline refinement: split First Contact, Ambush and Survival into separate named entries while preserving unknown timestamps and version-dependent certainty. Commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 passed 70/70 tests and production build; deployment dep-dc8s89j026pc73a2mjv0 is LIVE.
+
+- Added a per-character radio log to the crew dossier, marking each original dialogue line RECOVERED or LOCKED and refreshing after triggers/save restoration. Commit 16cbb25e391695188a58ef34bc5b11f26ff8073c passed 70/70 tests and Vite build; deployment dep-dc8s95o9kt9s73fb0eog is LIVE.
