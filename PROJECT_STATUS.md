@@ -91,8 +91,9 @@
 - Render source deployment dep-dc8sn3g9kt9s73fbbcbg is LIVE. Build logs confirm 86/86 Node tests PASS and Vite production build PASS (22 modules transformed); TypeScript production gate completed without a reported error. Manual browser navigation and measured performance acceptance remain NOT RUN.
 
 
-## Connected maintenance vent implementation — verification pending
+## Connected maintenance vent implementation — production verified
 - Added a rendered, low-clearance service duct along the starboard transit spine with two physical access hatches. Player traversal is constrained to the connected duct route; forward/back input advances along it, look controls remain active, and exiting is only permitted at either hatch.
 - The hostile treats a player inside the duct as concealed and searches the last known position; enemy vent entry/traversal is not implemented yet.
 - Added `src/game/VentSystem.ts` and six automated tests. Expected suite count: 92. Source commits: d17248dd6c4d04c56f9cf18fb17d26c769095eb, 6486c55d1033239022da923c3d752a8fabe57465, 5c0b1a2e7dc1a6dec5b65baa9e1e9a4c5ea0147b, 6e27c644e91dc194087ecf94ff7aa2735a30557a, 0be15dac23d13258891ce11f3cdf60073d1c2bf2.
 - Render verification, browser traversal, collision feel and visual acceptance pending.
+- Render deployment `dep-dc8spg4tif2c73cfvt70` is LIVE at source commit `997af61e1bba6f4dd78fc35a9038b6cfee7fcde2`. Render logs confirm 92/92 Node tests PASS, zero failures, TypeScript build gate PASS (no diagnostics), and Vite production build PASS (23 modules transformed). Browser traversal, collision feel and visual acceptance remain NOT RUN.
