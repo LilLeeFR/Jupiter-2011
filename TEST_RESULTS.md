@@ -411,3 +411,7 @@ Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0
 
 ## Hostile search pacing tests — 2026-12-03
 Added regression coverage for waypoint dwell stability, the next-leg transition, eight-point perimeter uniqueness and delayed radius expansion. Source commits: `d5255077edb108871ea81f0245050f440549fd82`, `f1df464f817675d0c8d783fe989f208da9784628`, `8ec9f614a94b15c63731c961669de3064df26332`. Render execution and production deployment are pending; no pass count is claimed yet.
+
+
+## Acoustic bulkhead attenuation — verification pending
+Added an acoustic transmission model for side-room bulkhead crossings: open doorways transmit 0.88 of the signal, closed doorways 0.22, and solid wall crossings without a doorway 0.10. Same-side sound paths are unaffected. Hostile sound selection now scores and returns attenuated intensity. Four regression tests cover open/closed doors, wall attenuation, same-side paths and suppression of a cue behind a closed door. Render test/build verification pending; no pass count claimed.
