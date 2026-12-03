@@ -459,3 +459,6 @@ Tightened the doorway alignment gate from 1 m to 0.35 m on both room-side and co
 
 ## 2026-12-03 — mirrored doorway and physical gap tests
 Added left-side mirror coverage and a path-planner fixture built from the spacecraft's authored bulkhead segment and open-leaf bounds. This verifies that the centerline remains a clear crossing path. Render deployment `dep-dc8umnppa3es73fad320` is LIVE; 184 tests passed, 0 failed; TypeScript and Vite build passed. Manual in-game traversal remains unverified.
+
+## 2026-12-03 — hostile movement-facing and smooth turns
+Changed hostile orientation to follow its actual collision-resolved movement vector, avoiding sideways-looking pursuit during obstacle detours. Added a smooth shortest-arc yaw turn with safe handling for invalid timing and coincident targets. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE; 189 tests passed, 0 failed; TypeScript and Vite build passed. Visual quality still requires manual gameplay review.
