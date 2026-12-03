@@ -274,3 +274,10 @@
 - Added two automated regression tests. Expected total: 72 tests.
 - Source commits: EnemySystem 69f77a3b77ebea0af0152e6c8f337f0bfe11a877; tests c6000d3c4f46e36420fd7fc514f771dd7e2e863c; main integration a2d14c0dcf1e0d1e2f37967e9c7fedf5e3952ea7.
 - Render production build/deployment and browser visual acceptance: pending; do not treat this feature as verified until deployment status is checked.
+
+
+## 2026-12-03 — Alternating hostile attack patterns verified LIVE
+- Final source revision 7d3af47d0b095208e4536aa7528729fcc662db0a passed 72/72 Node tests (zero failures), TypeScript compilation and Vite production build.
+- Render deployment dep-dc8saop7lnhs73a5fovg reached LIVE. Build output confirmed 22 modules transformed and production assets emitted.
+- Two intermediate builds failed while the new system was being integrated; the cause was an outdated regression expectation for the expanded 0.6-second windup clamp. The test was corrected and the final build passed.
+- The heavy lunge is source-integrated and automated-test-covered; visual timing, hit readability, encounter difficulty and device performance remain unverified in a live browser.
