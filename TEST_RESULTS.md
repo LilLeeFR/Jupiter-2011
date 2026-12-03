@@ -177,3 +177,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Raycast checks are now limited to 10 Hz; this is a source-level optimization, not a measured performance claim.
 - Commit 2248b1e47cf4263da30e3d2fdb8a644bb1eebb7f: PASS 55/55 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8rtas5qc1s739eev0g reached LIVE.
 - Manual stealth behavior and device performance profiling: NOT RUN.
+
+## 2026-12-03 — Procedural hostile animation build verification
+- Added procedural limb gait and alert-state eye glow.
+- Commit 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130: PASS 55/55 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8ru9vavr4c73flim2g reached LIVE.
+- Visual animation, attack timing and device rendering are not covered by the automated suite and remain NOT manually tested.
