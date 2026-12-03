@@ -261,3 +261,19 @@ test('search sweep timer advances after the hostile reaches its waypoint',()=>{
  const tick=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
  assert.ok(tick.state.searchElapsed>4);
 });
+
+
+test('search grace period is extended when a routed waypoint takes longer than the original search timer',()=>{
+ const state={...createEnemyState(),mode:'search',x:0,z:-69,lastKnownX:0,lastKnownZ:-20,searchTime:.1,searchElapsed:4};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.equal(tick.state.mode,'search');
+ assert.ok(tick.state.searchTime>8);
+ assert.ok(tick.state.z>-69&&tick.state.z<-20);
+});
+
+test('search grace period does not extend after the hostile reaches its inspection waypoint',()=>{
+ const state={...createEnemyState(),mode:'search',x:0,z:-20,lastKnownX:0,lastKnownZ:-20,searchTime:10,searchElapsed:4};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.equal(tick.state.searchTime,9.9);
+ assert.ok(tick.state.searchElapsed>4);
+});
