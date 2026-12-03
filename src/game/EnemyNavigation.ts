@@ -157,3 +157,12 @@ export function enemyVentWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoi
  if(Math.hypot(enemyX-hatch.x,enemyZ-hatch.z)<.9)return target;
  return enemyRouteTarget(enemyX,enemyZ,hatch.x,hatch.z,doors);
 }
+
+
+/** Faces the hostile along its resolved movement vector, falling back to its intended target when stationary. */
+export function enemyFacingWaypoint(previous:EnemyWaypoint,current:EnemyWaypoint,fallback:EnemyWaypoint):EnemyWaypoint{
+ if(![previous.x,previous.z,current.x,current.z,fallback.x,fallback.z].every(Number.isFinite))return {x:current.x,z:current.z};
+ const dx=current.x-previous.x,dz=current.z-previous.z;
+ if(Math.hypot(dx,dz)<.015)return fallback;
+ return {x:current.x+dx,z:current.z+dz};
+}
