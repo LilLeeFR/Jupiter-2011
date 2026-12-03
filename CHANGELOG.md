@@ -34,3 +34,9 @@
 
 
 - Added a subtle animated coolant vapor plume that disappears when the bypass is repaired.
+
+
+## 2026-12-03
+- Added source-specific acoustic propagation: machinery alarms carry farther than door, repair, terminal and evidence sounds.
+- Updated hostile investigation to respect the selected event's effective hearing radius.
+- Added regression tests for event-specific range selection and hostile hearing boundaries.
