@@ -128,3 +128,7 @@ The eight-point expanding perimeter remains consistent in size and cadence, but 
 
 ## Environmental sound investigation
 The hostile can investigate recent spacecraft disturbances independently of player footsteps. Door cycles, terminal use, engineering repair/circuit actions and recovered evidence/transmissions emit finite, short-lived noise events. The AI receives only the selected audible event position and intensity, not live player coordinates; distance and event loudness constrain hearing. Environmental events can draw a dormant creature into a search and can redirect an existing search when the source changes, but do not divert an active visual pursuit. No omniscient tracking is added.
+
+
+## Machinery alarm response
+An active coolant bypass fault emits a recurring warning from the engineering valve every 4.5 seconds. The hostile can hear and investigate the fixed source position; it does not infer the player's location from the alarm. Repairing the bypass stops new pulses. Alarm response shares the normal environmental sound hearing limits and cannot divert an active visual pursuit.
