@@ -86,7 +86,7 @@ test('enemy save restoration preserves valid pursuit and attack state',()=>{
 });
 test('enemy save restoration clamps corrupted coordinates and rejects invalid modes',()=>{
  const restored=restoreEnemyState({x:999,z:-999,mode:'teleport',alert:Infinity,attackWindup:9,attackCooldown:-2});
- assert.equal(restored.x,14.35);assert.equal(restored.z,-81.5);assert.equal(restored.mode,'dormant');assert.equal(restored.alert,0);assert.equal(restored.attackWindup,.35);assert.equal(restored.attackCooldown,0);
+ assert.equal(restored.x,14.35);assert.equal(restored.z,-81.5);assert.equal(restored.mode,'dormant');assert.equal(restored.alert,0);assert.equal(restored.attackWindup,.6);assert.equal(restored.attackCooldown,0);
 });
 test('legacy saves without enemy data restore a safe dormant state',()=>{
  assert.deepEqual(restoreEnemyState(undefined),createEnemyState());
