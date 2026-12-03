@@ -202,3 +202,20 @@ test('hostile obstacle detours stay inside the spacecraft hull near the aft wall
  assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
  assert.ok(waypoint.z> -78.5);
 });
+
+
+test('embedded obstacle target near the forward hull chooses an interior detour',()=>{
+ const obstacles=[{minX:4,maxX:6,minZ:7.8,maxZ:9.2}];
+ const waypoint=enemyPathWaypoint(0,7.2,{x:5,z:8.4},obstacles);
+ assert.ok(waypoint.x>=-13.7&&waypoint.x<=13.7);
+ assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
+ assert.ok(waypoint.z<7.8);
+});
+
+test('embedded obstacle target near the aft hull chooses an interior detour',()=>{
+ const obstacles=[{minX:4,maxX:6,minZ:-81.8,maxZ:-79.2}];
+ const waypoint=enemyPathWaypoint(0,-79,{x:5,z:-80},obstacles);
+ assert.ok(waypoint.x>=-13.7&&waypoint.x<=13.7);
+ assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
+ assert.ok(waypoint.z> -79.2);
+});
