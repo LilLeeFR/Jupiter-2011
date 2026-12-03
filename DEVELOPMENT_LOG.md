@@ -128,4 +128,12 @@
 - Extracted the helper into InteractionTargets.ts and added two Three.js tests for scene attachment, authored position, dimensions and transparent/non-rendering behavior.
 - Final commit 69ec9c959c82cfa8347d2f83ff030db13815ff12 passed 18/18 tests, TypeScript and Vite; Render deployment dep-dc8r7q0u01pc73e6grpg reached LIVE.
 - Actual browser aiming/interaction remains NOT RUN; this is a tested geometry correction, not a claimed playtest.
-\n\n## 2026-12-03 — Procedural spacecraft audio layer\n- Added a Web Audio manager for low-frequency ship hum, filtered ventilation noise, short radio-static bursts, pressure-door motor tones and interface confirmations.\n- Audio starts/resumes from the player's Begin Recovery gesture to respect browser autoplay policies; an Ambient Audio setting persists and can mute the master bus.\n- Connected sounds to session start, door cycling, terminal access, power restoration and evidence recovery.\n- Added two Node tests for safe non-browser fallback and enable/disable behavior.\n- Commit a643e2862f14886768d6c116b9516cce0e0b2357 passed 20/20 tests, TypeScript and Vite production build; Render deployment dep-dc8r8o2ths7c73e78gfg LIVE.\n- Actual device playback, volume balance, headphone/spatialization and accessibility checks remain NOT RUN.\n
+
+
+## 2026-12-03 — Procedural spacecraft audio layer
+- Added a Web Audio manager for low-frequency ship hum, filtered ventilation noise, short radio-static bursts, pressure-door motor tones and interface confirmations.
+- Audio starts/resumes from the player's Begin Recovery gesture to respect browser autoplay policies; an Ambient Audio setting persists and can mute the master bus.
+- Connected sounds to session start, door cycling, terminal access, power restoration and evidence recovery.
+- Added two Node tests for safe non-browser fallback and enable/disable behavior.
+- Commit a643e2862f14886768d6c116b9516cce0e0b2357 passed 20/20 tests, TypeScript and Vite production build; Render deployment dep-dc8r8o2ths7c73e78gfg LIVE.
+- Actual device playback, volume balance, headphone/spatialization and accessibility checks remain NOT RUN.
