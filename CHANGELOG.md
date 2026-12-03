@@ -31,3 +31,6 @@
 - Added a two-tone warning sound and pulsing red beacon at the faulty valve.
 - Repairing coolant flow stops the alarm and extinguishes the beacon.
 - Added automated alarm cadence, shutdown and audio fallback tests.
+
+
+- Added a subtle animated coolant vapor plume that disappears when the bypass is repaired.
