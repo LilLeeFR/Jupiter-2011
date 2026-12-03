@@ -180,3 +180,7 @@ Added a subtle, animated vapor plume at the coolant bypass. The particles rise a
 
 ## Coolant vapor build verification — 2026-12-03
 The vapor plume source build is verified: Render deployment `dep-dc8tb7bn47kc73c21l2g` reached LIVE for commit `1b87ad532a6561620ad599b9e20615b93797e467`; Render build logs report **134 tests passed, 0 failed** and successful Vite asset generation. The subsequent documentation commit `0771711f1dcf070d58995933018b9b15fc869c71` also reached LIVE. Visual appearance still needs manual in-game inspection.
+
+
+## Acoustic investigation refinement — 2026-12-03
+Environmental noise now carries a source-specific hearing radius. Heavy machinery alarms propagate farther than doors, repairs, terminal activity and small evidence-handling sounds; the hostile uses the emitted signal's radius when deciding whether to investigate. Sound selection still weights source intensity, age and distance, and active visual pursuit retains priority. Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0ff39bc04d255a67117b5a558b`; build reports **136/136 tests PASS**, TypeScript gate and Vite production build PASS. Manual in-game acoustic balancing and hostile behavior remain untested.
