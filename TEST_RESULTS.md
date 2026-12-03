@@ -110,3 +110,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added two tests verifying safe operation when browser audio APIs are absent and safe enable/disable state transitions.
 - Final commit a643e2862f14886768d6c116b9516cce0e0b2357: PASS 20/20 tests; TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r8o2ths7c73e78gfg LIVE.
 - Actual browser audio playback and physical device sound checks: NOT RUN.
+
+ 
+## 2026-12-03 — Engineering restoration system tests and deployment
+- Added five tests for terminal-read interlock, circuit prerequisites, ordered completion, objective progression and save migration sanitization.
+- First strict TypeScript attempt found the generic DOM helper typed button elements as HTMLElement; explicitly cast engineering controls to HTMLButtonElement.
+- Final commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a: PASS 25/25 tests; TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
+- Manual engineering puzzle interaction and reload tests: NOT RUN.
