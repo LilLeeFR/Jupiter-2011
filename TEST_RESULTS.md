@@ -193,3 +193,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Three tests cover valid restoration, corrupt value clamping and migration from legacy saves without hostile data.
 - Commit ce8f40f940108f818b188767cbdb77862f390467: PASS 59/59 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s0121o9ms7393qeog reached LIVE.
 - Actual browser save/reload during an active encounter: NOT RUN.
+
+## 2026-12-03 — Locker hiding production verification
+- Added a locker hide spot with return-position restoration and hostile visual/hearing suppression while hidden.
+- Three HideSystem tests and one enemy hidden-perception test were added.
+- Commit ee0bf8ad6c8ddff8fa03605c90762cc6a036e8d0: PASS 63/63 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s1pk9v7es73cgbc10 reached LIVE.
+- Manual browser entry/exit, flashlight behavior, door traversal and enemy search around the locker: NOT RUN.
