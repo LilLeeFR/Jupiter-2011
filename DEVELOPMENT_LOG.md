@@ -370,3 +370,6 @@ Implemented explicit post-hit recovery windows for slash and lunge attacks. The 
 
 ## 2026-12-03 — Graded hostile sound perception
 Added graded movement noise to the hostile AI. Walking can attract investigation at a shorter range and slower suspicion rate; sprinting is substantially louder; crouching suppresses footstep noise. Sound investigations update the last-known position and transition into search after suspicion builds. Hidden/vent movement remains silent to the hostile. Added tests for all three movement profiles.
+
+## 2026-12-03 — Deliberate hostile search inspection
+Changed the search waypoint schedule: the hostile first checks the exact last-known position for 1.2 seconds, then sweeps eight perimeter points with a 2.4-second cadence. Search radius expansion is slower to make nearby inspection legible and less mechanically frantic. Added tests for the initial inspection, eight-point sequence and expanding radius.
