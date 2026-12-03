@@ -72,7 +72,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Added procedural hostile leg/arm gait and eye-glow changes for dormant, searching and pursuit states.
 - [x] Implement a 0.35-second telegraphed contact-attack windup, cancel it when the player escapes range, and trigger an impact pose with damage.
 - [x] Persist sanitized hostile state in save schema v8 with defensive migration from older saves.
-- [ ] Add multiple attack types and validate the encounter visually in a browser.
+- [x] Add alternating slash and heavy-lunge attack patterns with distinct telegraph duration, damage and cooldown; persist the attack pattern index.
+- [ ] Validate the two attack patterns visually in a browser.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
 - [x] Add crew-quarters and storage locker hiding spots that break hostile sight/hearing and restore the player's prior position on exit.
 - [ ] Add vent behavior, full navmesh/prop avoidance, richer attack variety and encounter progression.
