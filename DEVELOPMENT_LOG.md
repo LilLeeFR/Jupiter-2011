@@ -171,3 +171,11 @@
 - Added a five-second autosave interval while a recovery session is active, so stamina, flashlight battery, health, medical-kit counts and progression flags are persisted during play rather than only at interaction/unload boundaries.
 - Commit 5935c2128621244de39138c190b17e7a33bead7c passed the 32-test suite, TypeScript compilation and Vite production build; Render deployment dep-dc8re5rdhnjs73bu8j90 reached LIVE.
 - Manual reload timing and resource persistence remain NOT RUN in a browser.
+
+
+## 2026-12-03 — First live environmental damage hazard
+- Connected the unrepaired engineering coolant bypass to an in-world exposure zone around the valve. The player takes 12 health damage every 1.5 seconds while inside the 2.15 m radius; restoring coolant disables the hazard.
+- Added health HUD readout, critical operator-loss screen and restart-from-safe-point flow (respawn at vessel entry with at least 55 health).
+- Added four HazardSystem tests covering zone activation, repair shutdown, damage cadence, fatal state and cooldown decay.
+- Commit ab9ccf0a8e4933c23118b8bb46324ad197f001ca: 36/36 Node tests PASS, TypeScript PASS and Vite production build PASS; Render deployment dep-dc8rks6m1avs73b1s3fg reached LIVE.
+- Manual in-browser hazard traversal, fatal exposure, medkit and restart acceptance remain NOT RUN.
