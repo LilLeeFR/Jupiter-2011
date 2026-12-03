@@ -80,7 +80,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Add simple corner-waypoint avoidance for small active prop colliders; add regression coverage for blocked/clear paths.
 - [x] Add an expanding eight-point search sweep around the last known position, with a gradually increasing radius and persisted/sanitized elapsed search time.
 - [x] Add a local visibility-graph path planner that routes around multiple rectangular obstacles in sequence; refresh route waypoints at 5 Hz to limit per-frame pathfinding cost (83/83 tests and production build verified on Render).
-- [x] Add basic hostile vent routing: approach the nearest real hatch, then follow the connected duct to the last heard position (96/96 tests and production build verified).\n- [ ] Validate hostile/player vent encounters in-browser and improve dynamic search behavior.
+- [x] Add basic hostile vent routing: approach the nearest real hatch, then follow the connected duct to the last heard position (96/96 tests and production build verified).\n- [x] Improve dynamic search behavior: arrival-based waypoint dwell, hull-bounded perimeter, obstacle-safe investigation targets, sound-source hysteresis and compartment-aware sweep (155/155 tests; manual validation pending).\n- [ ] Validate hostile/player vent encounters in-browser.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
 
 
@@ -106,3 +106,13 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Replace the simple blob-like enemy silhouette with a multi-part articulated procedural creature rig.
 - [x] Add separate shoulder, elbow, knee, claw and talon geometry; add search head-scanning and attack body telegraphs.
 - [ ] Validate creature scale, limb clipping, crawl clearance and animation readability in a real browser; refine materials, skin detail and personality after visual review.
+
+
+## Hostile search/navigation refinement — five implementation stages (2026-12-03)
+1. **Arrival-based search sweep:** the hostile's eight-point search phase now advances only after it reaches the current navigation waypoint, preventing the sweep clock from skipping locations while it is still travelling. The overall search-duration budget remains distance-scaled.
+2. **Hull-bounded search:** both the initial last-known-position inspection and perimeter points are clamped inside the playable spacecraft bounds.
+3. **Obstacle-safe investigation target:** if a generated search waypoint falls inside a rectangular obstacle, the path planner projects the goal to a reachable padded corner before constructing the visibility route.
+4. **Sound-source hysteresis:** during search, the current investigation source is preferred while it remains audible and retains at least 72% of the strongest competing sound's score; a substantially stronger new sound can still retarget the hostile.
+5. **Compartment-aware sweep:** pressure-door topology constrains search points to the hostile's current room or the transit spine, so a perimeter leg does not jump across a bulkhead into a neighboring compartment.
+
+Regression coverage added for waypoint dwell, hull limits, obstacle-contained targets, sound-source stability and compartment bounds. Render deployment for source commit `34e23dd36013fe6a9b562c69968ab1af69ad8456` is LIVE; build logs confirm 155 tests passed, 0 failed, TypeScript compilation passed, and Vite production build completed. Earlier intermediate builds exposed two regression-test expectation/bounds issues; both were corrected before this successful deployment. No manual browser, touch, controller or vent encounter validation has been performed. These are navigation/AI prototype improvements, not proof of final Keys behavior or canon accuracy.
