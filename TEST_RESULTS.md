@@ -364,3 +364,10 @@ Added coverage ensuring hostile perimeter searches are deterministically oriente
 - Vite production build passed.
 - Render deployment `dep-dc8t517avr4c73fnp9vg`: **LIVE**.
 - Manual browser/device validation remains outstanding.
+
+
+## Environmental noise investigation — verification pending
+- Added six tests for bounded noise queues, input sanitation, weak-event rejection, decay/expiry, strongest audible selection and hearing range.
+- Added hostile-AI tests for investigating environmental sound without line of sight, ignoring sounds outside hearing range, and preserving active visual pursuit.
+- Render build and full-suite result pending.
+- Manual browser/audio/AI validation remains outstanding.
