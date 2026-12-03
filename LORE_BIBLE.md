@@ -44,3 +44,17 @@ These are documented motifs across secondary reporting and fan-created materials
 - Fast Company (December 2, 2026): secondary reporting on the meme and a summary of one circulating storyline.
 - Know Your Meme: secondary documentation of the meme's origin and spread.
 - Fan archive and fan wikis: useful for tracking fan continuities and variants, not authoritative canon.
+
+
+## Working campaign continuity selected for implementation
+
+The campaign's working baseline is the Creepypasta Fanon Wiki's **Fanon dossier**, as summarized by the independent Jupiter 2011 Incident archive on November 27, 2026. This is a fan-created branch, not an official canon. It is selected because it provides the most detailed single mission file; incompatible J-11, Incident KEIS, Sterlingverse and other accounts remain separate rather than being merged.
+
+- Crew baseline: five aboard — Case D. Baker (commander), Forrest Waldron (pilot), Mateo O. Algo (mission specialist), Joseph J. Bartolozzi (science officer), Darren Watkins Jr. (flight engineer); Nicholas Stewart is CAPCOM/flight director on the ground.
+- Mission chronology in that dossier: planning begins February 4, 2009; crew announced November 29, 2010; launch March 23, 2011; Jupiter orbit March 26; incident on Callisto August 29, 2011; 39-second recording at 07:30; final satellite image at 23:47:12; rescue attempt the next day; recorder recovery in 2016.
+- The three incident beats in that account are First Contact (Darren outside the Camera Room), Ambush (Joseph and a group of seven Keis, with communications cut), and Survival (Case near the armory, then escape pod).
+- Statuses stay exactly as the dossier labels them: Case survived; Forrest and Darren presumed dead; Mateo missing; Joseph disputed; Nicholas on the ground.
+- The dossier contradicts itself about Mateo's recovery and Joseph's final voice; those contradictions become evidence/mystery, not permission to invent a definitive answer.
+- The LOKS are a later addition to that fan dossier (November 26, 2026) and must be treated as a later-branch entity, not silently inserted into early incident material.
+
+Source summaries: https://jupiter2011incident.com/jupiter-2011-incident-lore/ and https://jupiter2011incident.com/jupiter-2011-incident-crew/. These pages themselves identify their material as fan-dossier summaries and preserve differences between accounts.

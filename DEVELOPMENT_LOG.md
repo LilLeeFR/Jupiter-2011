@@ -72,3 +72,10 @@
 - Added Node's built-in test runner with coverage for default fallback, malformed data, duplicate assignments, valid key swaps, custom/default collisions and reserved keys.
 - Changed the production build script to run the regression suite before TypeScript and Vite builds.
 - Test execution is pending the next Render build; this environment has Node 22.16, while Render currently builds with Node 24.22.1.
+
+
+## 2026-12-03 — Regression suite verified and campaign continuity recorded
+- The first test-enabled Render attempt failed because the extracted binding helpers were not exported; the next attempt passed all five Node tests but exposed a missing Action type re-export during TypeScript compilation.
+- Re-exported the Action type and verified the corrected commit cc23afb8cb0caaee5e30ce4f94819e4b5d247197 reached LIVE as dep-dc8r1v0jo6nc73ffd8jg. Render logs show five tests passed, zero failed, followed by a successful TypeScript/Vite build.
+- Selected the November 27 Fanon dossier summary as the game's working adaptation branch; updated the character and lore records to preserve its disputed statuses and contradictions, without claiming official canon.
+- Browser/device acceptance tests remain outstanding.

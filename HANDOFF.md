@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE gameplay deployment: dep-dc8r0ujdhnjs73btu7vg (commit 44b66611afaba05560cb07325294149382191027); a docs/test-runner commit is being prepared.
+- Latest confirmed LIVE deployment: dep-dc8r1v0jo6nc73ffd8jg (commit cc23afb8cb0caaee5e30ce4f94819e4b5d247197).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -25,7 +25,8 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Side and command-deck doors use edge hinges with direction-aware opening angles rather than center pivots.
 - Communications diagnostics must be read before the engineering power panel can restore auxiliary power; this objective progression persists in versioned local save data.
 - Restored open doors use the same hinge-specific opening angle as doors opened during the current session.
-- A built-in Node test suite now exercises the pure key-binding sanitizer; production builds run it before TypeScript compilation and Vite bundling.
+- A built-in Node test suite now exercises the pure key-binding sanitizer; production builds run it before TypeScript compilation and Vite bundling. The latest Render run passed all five tests.
+- Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
 - Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.

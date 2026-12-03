@@ -1,17 +1,34 @@
 # Character Database
 
-## Research status
-Initial reporting identifies creator-inspired fictional characters, but there is no single official roster. The real creators are not the fictional crew and must not be represented as having participated in a real mission.
+## Selected adaptation reference
 
-## Reported names (unlocked / version-dependent)
-- **Case D. Baker / CaseOh-inspired character:** some retellings cast this character as the survivor who escapes in a pod.
-- **Darren Watkins Jr. / IShowSpeed-inspired character:** appears in several retellings.
-- **Forrest Waldron / KreekCraft-inspired character:** appears in several retellings.
-- **Joe Bartolozzi-inspired character:** present in some crew variants.
-- **Mateo O. Algo / O. Algo:** meme-derived character; presence and naming vary by version.
-- **Jynxzi:** appears in some expanded fan rosters but is not established as a universal crew member.
+For a coherent campaign, the game uses the **Creepypasta Fanon Wiki / Fanon dossier revision as summarized by the Jupiter 2011 Incident archive on November 27, 2026** as its working story baseline. This is a fan-created continuity, not an official or real mission record. Other versions remain documented as conflicting evidence; they are not silently merged into the campaign.
 
-These are research leads, not a locked roster or character biographies. See LORE_BIBLE.md for source policy.
+Reference pages:
+- Crew roster and status comparison: https://jupiter2011incident.com/jupiter-2011-incident-crew/
+- Fanon dossier summary and mission timeline: https://jupiter2011incident.com/jupiter-2011-incident-lore/
 
-## Required record for each selected continuity character
-Record source URL, original creator/post, first appearance, fictional name, visual description supported by source, role, personality evidence, dialogue source/rights, relationships, chronology, fate and whether the detail is disputed. Do not invent canon dialogue or relationships.
+## Working roster — Fanon dossier baseline
+
+| Character | Handle/source association | Dossier role | Dossier status | Implementation constraint |
+|---|---|---|---|---|
+| Case D. Baker | CaseOh-inspired fictional role | Commander (CDR) | Survived; sole escape-pod survivor | The adaptation's survivor; do not depict the real streamer as having taken part in an actual mission. |
+| Forrest Waldron | KreekCraft-inspired fictional role | Pilot (PLT) | Presumed dead | Preserve the dossier's uncertainty; do not invent a confirmed death scene. |
+| Mateo O. Algo | O. Algo / Meximutt meme character | Mission specialist (MS) | Missing | Keep missing/recovered-partly contradiction as an evidence thread, not a settled fact. |
+| Joseph J. Bartolozzi | Joe Bartolozzi-inspired fictional role | Science officer (SO) | Disputed | The dossier's own ending and voice attribution conflict; do not assert a definitive fate or motive. |
+| Darren Watkins Jr. | IShowSpeed-inspired fictional role | Flight engineer (FE) | Presumed dead | A later cave-photo interpretation suggests a duplicate; this remains a theory, not proof of survival. |
+| Nicholas Stewart | Jynxzi-inspired fictional role | CAPCOM / Flight Director (FD), ground | On the ground | Withdrew from the flight and served as flight director; a theory that he secretly boarded remains unverified. |
+
+The dossier infobox reports five occupants, four official fatalities and one survivor, while its individual statuses include two presumed dead, one missing and one disputed. Those labels are intentionally retained rather than converted into invented confirmed deaths. The archive documents role/status differences across the Fanon and J-11 dossiers. (See the crew and lore references above.)
+
+## Dialogue and performance policy
+
+- Do not fabricate quotations and present them as source dialogue.
+- Use newly written adaptation dialogue, clearly labelled as original game dialogue, for connective scenes and interactive crew chatter.
+- Do not clone or imitate the real creators' voices. Use original voice performances or text-only transmissions.
+- Character behavior, relationships and personal histories remain unassigned until supported by the selected dossier or a clearly marked game adaptation.
+- The real streamers are living people; fictional crew outcomes do not describe the real people.
+
+## Required character implementation records
+
+For each implemented character, add: source provenance, role, scene appearances, objective behavior, original game dialogue, relationship evidence, timeline events, dossier status, disputed evidence and test coverage.
