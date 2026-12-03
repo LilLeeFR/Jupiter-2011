@@ -54,3 +54,13 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Versioned local save schema v6 with migration of older engineering progress.
 - [ ] Add further machinery-specific repair steps and richer diagnostic fault presentation.
 - [ ] Verify complete puzzle playthrough and persistence in browser.
+
+## Stage 6 — Enemy systems (in progress)
+- [x] Dormant activation gated behind communications relay restoration.
+- [x] Flashlight-sensitive perception envelope and alert buildup.
+- [x] Pursuit, last-known-position tracking and timed search state.
+- [x] Contact damage integrated with player health and recovery/death handling.
+- [x] Geometry raycast occlusion: opaque spacecraft meshes can break enemy sight and trigger search; enemy's own meshes and interaction proxies are excluded.
+- [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
+- [ ] Add traversable door/room navigation, hiding/vent behavior, richer animation and encounter progression.
+- [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
