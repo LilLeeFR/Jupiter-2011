@@ -124,3 +124,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added six focused engineering-system tests plus one additional coolant-interlock regression, increasing the full production suite from 25 to 27 tests.
 - Source commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render production build verification pending at log entry time.
 - Manual browser interaction, puzzle progression and save/reload acceptance: NOT RUN.
+
+
+## 2026-12-03 — Engineering fault-isolation production verification
+- Commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Node tests PASS (27/27; seven engineering-system tests), TypeScript PASS and Vite production build PASS.
+- Render deployment dep-dc8rc7ueddts73dpd63g reached LIVE.
+- Added explicit regression coverage proving the coolant bypass cannot be opened until auxiliary distribution is online.
+- Manual browser traversal, interaction, puzzle progression and save/reload acceptance remain NOT RUN.
