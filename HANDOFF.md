@@ -9,8 +9,8 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay source commit: `6634ce647e9f014e270b8c8b3ab7080987b2f0a9`
-- Latest verified LIVE deployment: `dep-dc8s89j026pc73a2mjv0`
+- Latest verified gameplay source commit: `16cbb25e391695188a58ef34bc5b11f26ff8073c`
+- Latest verified LIVE deployment: `dep-dc8s95o9kt9s73fb0eog`
 - Latest Render build: **70/70 Node tests passed**, TypeScript compilation passed, Vite production build passed.
 
 ## Implemented systems
@@ -24,7 +24,7 @@
 - Hostile animation: procedural gait, state-dependent eye glow and a 0.35-second telegraphed contact-attack windup. Leaving contact range cancels the windup; impact applies 18 damage and starts a 1.4-second cooldown.
 - Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position, and a dark concealment overlay plus persistent exit prompt remain visible. Radio static and state-specific warnings signal hostile alert changes.
 - Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Save schema v9 adds validated dialogue-seen IDs. Older saves without these fields safely restore defaults. Hide state itself is transient.
-- Six original text-only crew dialogue beats are triggered by progression for all six dossier characters. These are original game adaptation lines, not source quotations or voice imitations.
+- Six original text-only crew dialogue beats are triggered by progression for all six dossier characters and can be reviewed in the per-character crew radio log. These are original game adaptation lines, not source quotations or voice imitations.
 - The mission chronology panel shows the selected fanon dossier timeline from planning to recorder recovery, separates First Contact/Ambush/Survival and labels unsupported incident timestamps unknown.
 
 ## Story continuity and character safeguards
