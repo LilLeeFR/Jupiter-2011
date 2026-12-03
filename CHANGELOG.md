@@ -116,3 +116,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added mirrored left-side alignment and crossing coverage.
 - Added a path-planner fixture for the authored bulkhead gap and open pressure-door leaf.
 - Verified LIVE on Render: 184 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay traversal remains outstanding.
+
+## 2026-12-03 — Hostile movement-facing
+- Creature faces its actual resolved movement direction during navigation and pursuit.
+- Added gradual shortest-arc yaw turning and stationary target-facing fallback.
+- Added regression tests for direction, turn smoothing, angle wraparound and invalid inputs.
+- Verified LIVE on Render: 189 tests passed, 0 failed; TypeScript and Vite production build passed. Manual animation review remains outstanding.
