@@ -71,3 +71,6 @@ Attack execution now has three distinct phases: windup, impact, and follow-throu
 
 ## Hostile perception update — 2026-12-03
 The player now emits a graded noise signal based on movement: normal walking is detectable nearby, sprinting carries farther, and crouching suppresses footstep noise. Sound-only detection feeds the existing last-known-position and search behavior without granting visual detection through walls. Hidden and vent states emit no player noise to this AI channel.
+
+## Hostile search update — 2026-12-03
+Search now begins with a 1.2-second inspection of the last-known position, then performs a measured eight-point perimeter sweep, expanding more gradually. The behavior continues to use only the last-known position and does not reveal hidden player coordinates to the hostile.
