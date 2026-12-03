@@ -380,3 +380,10 @@ Added coverage ensuring hostile perimeter searches are deterministically oriente
 - TypeScript build and Vite production build completed successfully in Render.
 - Render deployment `dep-dc8t8nobhdps73do4gkg`: **LIVE** for commit `5cb8900a640ca7d8facb2a1835e37af712148feb`.
 - Manual browser, audio, AI encounter and device validation remains outstanding.
+
+
+## Coolant machinery alarm — verification pending
+- Added tests for immediate alarm emission, 4.5-second repeat cadence, repair shutdown and hostile hearing at the source.
+- Added safe no-browser fallback coverage for the alarm audio pulse.
+- Render full-suite/build/deployment verification pending.
+- Manual visual/audio and gameplay validation remains outstanding.
