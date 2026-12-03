@@ -211,3 +211,7 @@ Head scans and pitch now propagate into a smaller neck response, giving the crea
 
 ## Animation transition smoothing — 2026-12-03
 Pose channels now blend toward new animation states using frame-time-aware exponential smoothing. This reduces abrupt transitions between vent crawl, upright movement, search, idle and attack poses. This is a procedural animation improvement; final visual acceptance still requires browser testing.
+
+
+## Locomotion secondary motion — 2026-12-03
+The procedural creature gait now includes subtle torso counter-rotation and lateral weight transfer. The vent crawl uses a reduced motion profile distinct from upright walking. Both are smoothed with the existing animation transition system. Automated checks pass; visual acceptance in a running browser is still required.
