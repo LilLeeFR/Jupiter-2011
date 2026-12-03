@@ -1,7 +1,7 @@
 import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit'};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number}};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -42,7 +42,7 @@ export function buildSpacecraft(){
   box(.35,5.7,14,side*15,1.15,z,wall,true);box(9.8,5.7,.35,cx,1.15,z+7,wall,true);box(9.8,5.7,.35,cx,1.15,z-7,wall,true);
   door(side,z,name);sign(name,side*10,3.45,z+(side<0?-6.75:6.75),side<0?Math.PI:0);
   const light=new T.PointLight(kind==='medical'?0x8eb8b1:0x9ab0b4,11,13,2);light.position.set(cx,3.35,z);scene.add(light);
-  if(kind==='quarters'){for(const dz of [-3.8,0,3.8]){box(2.5,.38,3.1,side*8,-.9,z+dz,trim,true);box(2.35,.16,2.8,side*8,-.63,z+dz,mat(0x53636a,.15,.95));box(.9,.65,.65,side*11.5,-1.15,z+dz,panel,true);}box(1.4,1.8,.55,side*13.4,-.65,z,wall,true);}
+  if(kind==='quarters'){for(const dz of [-3.8,0,3.8]){box(2.5,.38,3.1,side*8,-.9,z+dz,trim,true);box(2.35,.16,2.8,side*8,-.63,z+dz,mat(0x53636a,.15,.95));box(.9,.65,.65,side*11.5,-1.15,z+dz,panel,true);}box(1.4,1.8,.55,side*13.4,-.65,z,wall,true);interactables.push({mesh:createInteractionHitbox(scene,side*13.4,.3,z,1.6,1.9,1.2),action:'hide',name:'Crew locker',detail:'Hide inside the locker and break hostile sight.',hideSpot:{x:side*13.4,z}});}
   else if(kind==='medical'){for(const dz of [-3.5,2.5]){box(2.4,.35,4.1,side*8.2,-.92,z+dz,mat(0x8b9995,.15,.82),true);box(.12,.8,.12,side*7.1,-.45,z+dz,trim);box(.12,.8,.12,side*9.3,-.45,z+dz,trim);}box(1.2,1.4,.6,side*13.4,-.65,z,panel,true);}
   else if(kind==='engineering'){for(let i=0;i<4;i++){box(1.3,2.2,.55,side*13.6,-.45,z-4.5+i*3,trim,true);box(1.05,.85,.08,side*13.55,.05,z-4.8+i*3,panel);for(let j=0;j<3;j++)box(.12,.08,.035,side*(13.15+j*.32),-.65,z-4.82+i*3,warn);}box(2.6,.9,1.2,side*8.5,-1.05,z,warn,true);}
   else if(kind==='nav'||kind==='lab'){for(let i=0;i<3;i++){box(2.4,1.05,.55,side*13.2,-.65,z-3.5+i*3.5,trim,true);box(2.2,.72,.06,side*13.15,-.25,z-3.8+i*3.5,panel);}box(2.6,.25,1.5,side*8.5,-.95,z,trim,true);}
