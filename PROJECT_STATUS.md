@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay source revision:** 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 (separate incident chronology beats with unknown timestamps)  
-**Latest verified gameplay deployment:** dep-dc8s89j026pc73a2mjv0 — LIVE (commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9)
+**Latest verified gameplay source revision:** 16cbb25e391695188a58ef34bc5b11f26ff8073c (per-character dialogue log in crew dossier)  
+**Latest verified gameplay deployment:** dep-dc8s95o9kt9s73fb0eog — LIVE (commit 16cbb25e391695188a58ef34bc5b11f26ff8073c)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -30,7 +30,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Seventy Node regression tests PASS on Render; TypeScript compilation and Vite production build PASS on commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
+- Seventy Node regression tests PASS on Render; TypeScript compilation and Vite production build PASS on commit 16cbb25e391695188a58ef34bc5b11f26ff8073c (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -45,7 +45,7 @@
 
 ## Verification boundaries
 - Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.
-- Story chronology revision 6634ce647e9f014e270b8c8b3ab7080987b2f0a9: Render tests PASS (70/70), TypeScript PASS, Vite production build PASS; deployment dep-dc8s89j026pc73a2mjv0 LIVE. The timeline separates First Contact, Ambush and Survival as named incident beats while explicitly leaving their exact timestamps unresolved.
+- Crew dialogue/timeline revision 16cbb25e391695188a58ef34bc5b11f26ff8073c: Render tests PASS (70/70), TypeScript PASS, Vite production build PASS; deployment dep-dc8s95o9kt9s73fb0eog LIVE. The crew dossier now displays each character's dialogue lines as RECOVERED or LOCKED, and updates when dialogue is triggered or a save is loaded.
 - Survival foundation commit 4726663bbae02b08c0e0bc97e1d95873279530ab: Render tests PASS (32/32), TypeScript PASS, Vite production build PASS; deployment dep-dc8rdim0tbcc73ed90fg LIVE. Save schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory; progression and survival values autosave every five seconds. An unrepaired coolant leak in engineering now damages the player, rate-limits exposure ticks and can trigger a recoverable operator-loss screen.
 - Engineering fault-isolation commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render tests PASS (27/27), TypeScript PASS, Vite production build PASS; deployment dep-dc8rc7ueddts73dpd63g LIVE.
 - Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.
