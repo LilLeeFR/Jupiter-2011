@@ -132,3 +132,7 @@ The hostile can investigate recent spacecraft disturbances independently of play
 
 ## Machinery alarm response
 An active coolant bypass fault emits a recurring warning from the engineering valve every 4.5 seconds. The hostile can hear and investigate the fixed source position; it does not infer the player's location from the alarm. Repairing the bypass stops new pulses. Alarm response shares the normal environmental sound hearing limits and cannot divert an active visual pursuit.
+
+
+## Acoustic investigation ranges — 2026-12-03
+The hostile now uses the hearing radius carried by the strongest audible environmental event instead of a single universal environmental-sound radius. This makes high-energy machinery alarms travel farther than quieter evidence handling and other localized interactions. Hearing remains bounded by the event's intensity, age and distance; active visual pursuit is not diverted by environmental sounds. Automated tests are live (136/136); in-game balance remains unverified.
