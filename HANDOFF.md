@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest gameplay source commit: `43a6051f6ebbe87f8c6c3c898003332bce41ba51`. Latest documentation commit: `4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46`.
+- Latest gameplay source commit: `ad184afb86b51f507ae6e4907dfc5f11331ffc49` (expanding search sweep; deployment pending). Latest verified gameplay deployment commit includes obstacle avoidance.
 - Latest verified LIVE deployment: `dep-dc8scm836c3s738f1cvg` (includes the cached obstacle navigation update).
-- Latest verified Render build: **75/75 Node tests passed**, TypeScript compilation passed, Vite production build passed; obstacle caching is included.
+- Latest verified Render build: **75/75 Node tests passed**, TypeScript compilation passed, Vite production build passed; obstacle caching is included. Five new search-sweep tests and source changes await verification.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -46,7 +46,7 @@
 
 ## Main remaining work
 1. Perform a real browser playthrough: start/continue, engineering sequence, coolant hazard, locker entry/exit, enemy sightline/door/room navigation, telegraphed attack, death/restart and save/reload.
-2. Complete hostile navmesh/robust prop avoidance, vents, richer attack types, hiding variety and encounter progression.
+2. Complete hostile navmesh/robust prop avoidance, vents, richer attack types, hiding variety and encounter progression. Expanding eight-point search sweep is implemented in unverified source.
 3. Implement physical crew presence, character behavior, relationships and animation; six text-only original dialogue beats are already wired to progression. Expand the timeline only when source-backed details are verified.
 4. Build the complete chronological campaign, evidence chain, locations and aftermath from the selected source branch; keep conflicting claims explicitly unresolved.
 5. Complete full physics/zero-gravity gameplay, weapons/ammunition, expanded inventory, investigation mode, accessibility and performance acceptance.
