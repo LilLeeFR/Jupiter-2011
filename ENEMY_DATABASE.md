@@ -48,3 +48,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 
 - Persistence: save schema v8 stores hostile position, state mode, alert, last-known location, search time, attack cooldown and attack windup. Restoration validates enum values, bounds coordinates/timers and falls back to a dormant state for legacy saves without hostile data.
 - Latest production verification: commit ce8f40f940108f818b188767cbdb77862f390467 passed 59/59 tests, TypeScript and Vite build; deployment dep-dc8s0121o9ms7393qeog is LIVE.
+
+- Hiding: the crew-quarters locker is an interactable hide spot. While hidden, the player cannot move, the flashlight is forced off, and the hostile cannot visually detect or hear the player. Exiting returns the player to the position from which they entered. This is an original gameplay abstraction, not a source-verified canonical hiding mechanic.
+- Latest production verification: commit ee0bf8ad6c8ddff8fa03605c90762cc6a036e8d0 passed 63/63 tests, TypeScript and Vite build; deployment dep-dc8s1pk9v7es73cgbc10 is LIVE.
