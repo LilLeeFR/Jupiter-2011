@@ -51,3 +51,11 @@
 - The command-deck bulkhead now pivots from its left edge; the interaction system uses each door's explicit open angle.
 - This addresses the center-pivot geometry that left the open leaf obstructing the doorway. Collision and traversal still require a live browser playtest.
 - Previous player-reset/key-sanitizer revision c42dab56dad6fe1e675fb12b1c98313afee7eafb was confirmed LIVE on Render as dep-dc8qvt95efls73e35o7g.
+
+
+## 2026-12-03 — Communications-to-engineering progression gate
+- Added a persisted terminal-read flag (save schema v3, with older save fields still read defensively).
+- Reading local communications diagnostics advances the objective to the engineering power panel.
+- The engineering panel now refuses activation until the diagnostics have been read; removed the terminal's direct power-restoration shortcut.
+- The terminal close action remains available, and the power-panel activation still persists through the existing save path.
+- Pressure-door hinge revision 8e480712aa0f0b334c30335ca3b0044931f32e89 is confirmed LIVE as dep-dc8r0du0tbcc73ecft50.

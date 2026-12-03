@@ -33,3 +33,11 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Source check: each side door swings into its room; command-deck hatch swings from its left edge.
 - Runtime doorway clearance and collision checks: NOT RUN.
 - Production build/deployment for this door patch: pending.
+
+
+## 2026-12-03 — Terminal progression gate source review
+- Source check: terminal read state is persisted and restores the appropriate objective after reload.
+- Source check: engineering power panel rejects interaction before terminal diagnostics are read.
+- Source check: terminal no longer exposes a direct power-restoration shortcut.
+- Runtime puzzle progression and save/reload tests: NOT RUN.
+- Production build/deployment for this progression patch: pending.

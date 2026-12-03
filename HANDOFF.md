@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8qvt95efls73e35o7g (commit c42dab56dad6fe1e675fb12b1c98313afee7eafb).
+- Latest confirmed LIVE deployment: dep-dc8r0du0tbcc73ecft50 (commit 8e480712aa0f0b334c30335ca3b0044931f32e89).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -23,6 +23,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 ## Current QA hardening
 - Fresh-session start resets player position, velocity, view direction, flashlight state, door state, saved flags and stale power/status/objective readouts.
 - Side and command-deck doors use edge hinges with direction-aware opening angles rather than center pivots.
+- Communications diagnostics must be read before the engineering power panel can restore auxiliary power; this objective progression persists in versioned local save data.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
 - Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.
@@ -31,7 +32,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 
 ## Verification
 - Earlier TypeScript/Vite production build passed and prior source/docs revisions deployed.
-- Player reset and key-binding collision fixes were confirmed LIVE as dep-dc8qvt95efls73e35o7g. The new hinged-door patch below is a follow-up and is not yet deployed.
+- Player reset, key-binding collision and hinged-door geometry fixes are confirmed LIVE as dep-dc8r0du0tbcc73ecft50. The new terminal progression patch below is a follow-up and is not yet deployed.
 - Browser interactive playthrough not performed.
 - Physical iPad and controller testing not performed.
 - Performance profiling not performed.

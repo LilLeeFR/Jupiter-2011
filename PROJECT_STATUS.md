@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** c42dab56dad6fe1e675fb12b1c98313afee7eafb  
-**Latest verified production deployment:** dep-dc8qvt95efls73e35o7g — LIVE (commit c42dab56dad6fe1e675fb12b1c98313afee7eafb)
+**Latest gameplay QA source revision:** 8e480712aa0f0b334c30335ca3b0044931f32e89  
+**Latest verified production deployment:** dep-dc8r0du0tbcc73ecft50 — LIVE (commit 8e480712aa0f0b334c30335ca3b0044931f32e89)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -21,6 +21,8 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
+- Terminal diagnostics now gate engineering power restoration; reading the terminal is persisted and updates the objective, while the terminal UI no longer offers a shortcut power button.
 - Player restart now resets the spawn position, velocity, yaw, pitch, crouch camera height and flashlight state.
 - Door panels now pivot from their side hinges instead of rotating around their centers; side doors swing into their respective compartments and the command bulkhead swings from its left hinge. Runtime traversal validation remains pending.
 - Fresh-session start resets player position, velocity, view direction, flashlight state, door state, saved flags and visible auxiliary-bus/life-support/objective readouts.
@@ -43,7 +45,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Verify hinged-door traversal and collision on a live browser session.
+1. Verify hinged-door traversal and the terminal-to-engineering objective progression in a live browser session.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.
