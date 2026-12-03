@@ -26,3 +26,4 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [ ] Verify recorder discovery and transcript UI in browser.
 - [ ] Add full crew behavior, relationship-driven scenes, animation and dialogue performance.
 - [ ] Cross-check each event against the selected fan dossier and document unresolved contradictions.
+\n\n## Stage 10 — Audio and visual polish (in progress)\n- [x] Procedural low-frequency spacecraft ambience and filtered ventilation noise.\n- [x] Short radio-static bursts, pressure-door motor tones and interface confirmation sounds.\n- [x] Persistent ambient-audio accessibility toggle.\n- [ ] Original/licensed voice performances and full environmental audio layers.\n- [ ] Device playback, volume balance, spatialization, subtitles/transcripts and accessibility acceptance.\n- [ ] Lighting/VHS polish and target-device performance profile.\n
