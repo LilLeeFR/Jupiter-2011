@@ -466,3 +466,6 @@ Added two regression tests: left-side doorway alignment/crossing symmetry and a 
 
 ## Hostile movement-facing regression suite — verified 2026-12-03
 Added five tests covering actual movement-facing, stationary fallback, gradual yaw change, shortest-path wraparound, and invalid/coincident turn inputs. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE for commit `5bf22f98ba087a3ccbdea88c40c47d5f3bce790c`; **189 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
+
+## Movement-aware creature animation — verified 2026-12-03
+Added three regression tests: blocked hostile does not walk in place, gait amplitude scales with actual resolved speed, and motion estimation rejects invalid timing/clamps speed. The first integration build exposed an unused motion variable; wired the estimator into the animation call and rebuilt. Latest Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE for commit `4cf9a77f1a32006eefe9ae79dad4b072a3503d05`; **192 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
