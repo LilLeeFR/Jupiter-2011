@@ -11,3 +11,7 @@
 - Added Vite, TypeScript and Three.js.
 - Added procedural first-person corridor, lighting, flashlight, interaction, terminal and evidence pickup.
 - Added desktop and touch input foundations, local save flags and analog-horror UI.
+## 0.3.0 — Hostile systems, hiding and crew dialogue
+- Added geometry-aware hostile perception, multi-room door waypoints, crouch/sprint stealth, locker hiding, telegraphed attacks and AI persistence.
+- Added six original text-only crew dialogue beats with save schema v9 seen-state.
+- Production build passes 66 automated tests.
