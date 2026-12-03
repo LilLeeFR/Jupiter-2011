@@ -35,15 +35,18 @@ export function advanceNoise(state:NoiseState,dt:number,alarmActive=false,alarmX
  if(alarmActive&&elapsed>=4.5){next=emitNoise(next,alarmX,alarmZ,.76,'machinery');next.alarmElapsed=elapsed-4.5;}
  return next;
 }
-export function strongestAudibleNoise(state:NoiseState,x:number,z:number,doors?:AcousticDoor[]):AudibleNoise|null{
- let strongest:AudibleNoise|null=null,score=0;
+export function strongestAudibleNoise(state:NoiseState,x:number,z:number,doors?:AcousticDoor[],preferred?:{x:number;z:number}):AudibleNoise|null{
+ let strongest:AudibleNoise|null=null,score=0,preferredNoise:AudibleNoise|null=null,preferredScore=0;
  for(const event of state.events){
   const distance=Math.hypot(x-event.x,z-event.z);
   const baseRange=event.kind==='machinery'?7:event.kind==='door'?5.5:event.kind==='repair'?4.8:event.kind==='terminal'?4.2:3.8;
   const range=baseRange+event.intensity*(event.kind==='machinery'?17:13),transmission=acousticTransmission(x,z,event.x,event.z,doors);
   if(event.age>=3.2||distance>range)continue;
   const strength=event.intensity*transmission*(1-event.age/3.2)*(1-distance/range);
-  if(strength>score){score=strength;strongest={x:event.x,z:event.z,intensity:Math.max(0,Math.min(1,event.intensity*transmission*(1-event.age/3.2))),range};}
+  const candidate={x:event.x,z:event.z,intensity:Math.max(0,Math.min(1,event.intensity*transmission*(1-event.age/3.2))),range};
+  if(strength>score){score=strength;strongest=candidate;}
+  if(preferred&&Math.hypot(event.x-preferred.x,event.z-preferred.z)<=1.2&&strength>preferredScore){preferredScore=strength;preferredNoise=candidate;}
  }
+ if(preferredNoise&&preferredScore>=.12&&preferredScore>=score*.72)return preferredNoise;
  return strongest&&score>=.12?strongest:null;
 }
