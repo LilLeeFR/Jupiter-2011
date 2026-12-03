@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** pending current commit  
-**Latest verified production deployment before this batch:** dep-dc8qougjo6nc73feollg — LIVE
+**Latest gameplay QA source revision:** fae28f76fa8308961ea929582b37b5bbf8a79c80  
+**Latest verified production deployment:** dep-dc8qq8tbedkc73c2n2fg — LIVE (commit fae28f76fa8308961ea929582b37b5bbf8a79c80)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -28,7 +28,7 @@
 
 ## Verification boundaries
 - Render's latest production deployment before this batch was LIVE for commit e45cad29d4b4839eb2091d47cccb8a7adb900f59.
-- This batch's new source revision must still pass a fresh Render build/deploy.
+- The current source revision fae28f76fa8308961ea929582b37b5bbf8a79c80 was confirmed LIVE on Render as dep-dc8qq8tbedkc73c2n2fg.
 - No interactive browser smoke test has been performed in this environment.
 - Physical iPad and Xbox-compatible controller tests have not been performed.
 - Scene performance profiling has not been performed.

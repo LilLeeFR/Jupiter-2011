@@ -30,3 +30,5 @@
 - Rejected Escape, function keys and OS modifier keys during rebinding to avoid conflicts with browser/system shortcuts.
 - Cleared one-shot input edge state on window focus loss and active gamepad disconnect.
 - Source review only; runtime acceptance remains pending.
+
+- GitHub commit `fae28f76fa8308961ea929582b37b5bbf8a79c80` was pushed to `main`; Render deployment `dep-dc8qq8tbedkc73c2n2fg` reached LIVE. Render build completed successfully; the existing 517 kB minified bundle warning remains.
