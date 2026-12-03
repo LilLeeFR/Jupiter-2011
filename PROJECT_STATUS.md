@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay source revision:** f0e79255eeda95dbbc8049759c442120079a2f25 (hidden-player last-known-position search)  
-**Latest verified gameplay deployment:** dep-dc8s2elrh4dc73bqt1p0 — LIVE (commit f0e79255eeda95dbbc8049759c442120079a2f25)
+**Latest verified gameplay source revision:** ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 (crew-quarters and storage locker hiding spots)  
+**Latest verified gameplay deployment:** dep-dc8s386tlv9c73cqt8kg — LIVE (commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -45,7 +45,7 @@
 
 ## Verification boundaries
 - Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.
-- Enemy AI/hiding revision f0e79255eeda95dbbc8049759c442120079a2f25: Render tests PASS (63/63), TypeScript PASS, Vite production build PASS; deployment dep-dc8s2elrh4dc73bqt1p0 LIVE. Hidden players cannot be detected or heard, and the hostile searches its last seen location instead of pathing directly to the locker. Save schema v8 persists sanitized hostile AI state; hide state itself is transient.
+- Enemy AI/hiding revision ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05: Render tests PASS (63/63), TypeScript PASS, Vite production build PASS; deployment dep-dc8s386tlv9c73cqt8kg LIVE. Crew-quarters and storage lockers provide hiding spots; hidden players cannot be detected or heard, and the hostile searches its last seen location instead of pathing directly to the locker. Save schema v8 persists sanitized hostile AI state; hide state itself is transient.
 - Survival foundation commit 4726663bbae02b08c0e0bc97e1d95873279530ab: Render tests PASS (32/32), TypeScript PASS, Vite production build PASS; deployment dep-dc8rdim0tbcc73ed90fg LIVE. Save schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory; progression and survival values autosave every five seconds. An unrepaired coolant leak in engineering now damages the player, rate-limits exposure ticks and can trigger a recoverable operator-loss screen.
 - Engineering fault-isolation commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render tests PASS (27/27), TypeScript PASS, Vite production build PASS; deployment dep-dc8rc7ueddts73dpd63g LIVE.
 - Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.
