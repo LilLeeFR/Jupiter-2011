@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyRouteTarget} from '../src/game/EnemyNavigation.ts';
+import {enemyRouteTarget,enemyObstacleWaypoint} from '../src/game/EnemyNavigation.ts';
 const openRight={side:1,z:-12,open:true};
 const closedLeft={side:-1,z:-34,open:false};
 
@@ -32,4 +32,20 @@ test('closed room door prevents hostile from clipping through its bulkhead',()=>
 test('hostile in the same room pursues directly even when offset from the door center',()=>{
  const doors=[{side:1,z:-12,open:false}];
  assert.deepEqual(enemyRouteTarget(8,-8,12,-16,doors),{x:12,z:-16});
+});
+
+test('hostile takes a corner waypoint around an intervening equipment crate',()=>{
+ const target={x:10,z:0},obstacles=[{minX:4,maxX:6,minZ:-1,maxZ:1}];
+ const waypoint=enemyObstacleWaypoint(0,0,target,obstacles);
+ assert.notDeepEqual(waypoint,target);
+ assert.ok(Math.abs(waypoint.z)>1.5);
+ assert.ok(waypoint.x>=3.3&&waypoint.x<=6.7);
+});
+test('hostile keeps a direct waypoint when no obstacle intersects its route',()=>{
+ const target={x:10,z:0},obstacles=[{minX:4,maxX:6,minZ:3,maxZ:5}];
+ assert.deepEqual(enemyObstacleWaypoint(0,0,target,obstacles),target);
+});
+test('hostile ignores inactive obstacles supplied by the caller',()=>{
+ const target={x:10,z:0};
+ assert.deepEqual(enemyObstacleWaypoint(0,0,target,[]),target);
 });
