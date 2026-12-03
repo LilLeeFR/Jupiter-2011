@@ -456,3 +456,6 @@ Fixed the mismatch between doorway navigation and physical collision: the hostil
 
 ## 2026-12-03 — hostile doorway alignment
 Tightened the doorway alignment gate from 1 m to 0.35 m on both room-side and corridor-side approaches. The creature now completes a closer alignment step before attempting to pass the open pressure-door leaf; closed doors continue to block. Added three regression tests for the two traversal directions and closed-door waiting. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE; 182 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay validation is not claimed.
+
+## 2026-12-03 — mirrored doorway and physical gap tests
+Added left-side mirror coverage and a path-planner fixture built from the spacecraft's authored bulkhead segment and open-leaf bounds. This verifies that the centerline remains a clear crossing path. Render deployment `dep-dc8umnppa3es73fad320` is LIVE; 184 tests passed, 0 failed; TypeScript and Vite build passed. Manual in-game traversal remains unverified.
