@@ -66,3 +66,8 @@
 ## Latest hostile vent routing — verified build, manual test pending
 - `enemyVentWaypoint` chooses the nearest real hatch, respects door routing from side rooms, then follows the duct to the last heard position. The player remains concealed and is not live-tracked through the duct.
 - Commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b` is LIVE as `dep-dc8sqcc84ncc73altuq0`; 96/96 tests PASS, TypeScript and Vite production build PASS. Browser encounter validation NOT RUN.
+
+
+## Hostile vent crawl animation — verification pending
+- `src/game/EnemyAnimation.ts` returns a horizontal low-profile pose and alternating limb movement for duct traversal, plus idle and normal attack poses. `main.ts` applies the pose when the hostile is inside the single service duct.
+- The hostile's X/Z route goal now remains at the last known duct location while the player is concealed. Five new tests are included. Wait for Render verification; browser visual validation remains required.
