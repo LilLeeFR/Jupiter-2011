@@ -242,3 +242,5 @@
 - Actual browser interaction and enemy search-around-locker playtesting remain NOT RUN.
 
 - Follow-up stealth review: the hostile now routes to its last seen position when the player hides, rather than using the hidden player's live coordinates as its search destination. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and Vite production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
+
+- Added a second interactable hiding locker in the storage room. Commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 passed 63/63 tests and production build; deployment dep-dc8s386tlv9c73cqt8kg is LIVE.
