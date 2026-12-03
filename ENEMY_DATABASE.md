@@ -39,3 +39,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - Stealth perception: crouching reduces visual detection range (12 m without flashlight, 20 m with flashlight); sprinting can create a sound cue within 12 m, unless the player is crouched. Visual detection still requires an unobstructed ray.
 - Performance safeguard: geometry sightline checks are throttled to 10 Hz while the relay is active and the hostile is within the 31 m maximum detection envelope.
 - Latest regression/build status: 55/55 tests passed, TypeScript and Vite production build passed; deployment dep-dc8rtas5qc1s739eev0g is LIVE.
+
+- Visual behavior: the prototype now animates a basic alternating limb gait while searching/pursuing and changes eye glow by state (dim dormant, red search, bright red pursuit). This is an original placeholder animation, not a source-verified canonical creature design.
+- Animation source revision 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130 passed the full 55-test suite, TypeScript and Vite build; deployment dep-dc8ru9vavr4c73flim2g is LIVE. The automated tests validate gameplay state, not visual animation.
