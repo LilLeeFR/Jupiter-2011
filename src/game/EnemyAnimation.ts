@@ -32,6 +32,8 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   bodyLean:attacking?(slash?-.04-.22*windup:.08+.24*windup):0,
   jawOpen:attacking?.16+.22*windup:searching?.035:.012+Math.max(0,Math.sin(phase*2.3))*.018,
   torsoTwist:attacking?(slash?.5*windup:.12*windup):Math.sin(phase*1.1)*.018,
-  wristSnap:attacking?strike*(slash?-.75:.25):0
+  wristSnap:attacking?strike*(slash?-.75:.25):0,
+  kneeBend:attacking?(slash?.18:.38+.12*windup):moving?Math.max(0,Math.sin(gaitPhase))*.5*speed:0,
+  anklePitch:attacking?-.12:moving?-Math.max(0,Math.sin(gaitPhase+Math.PI*.5))*.22*speed:0
  };
 }
