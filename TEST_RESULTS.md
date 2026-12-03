@@ -341,3 +341,6 @@ Added coverage for the initial last-known-position inspection pause, eight-point
 - Final verification: **116 tests, 116 passed, 0 failed**.
 - Vite production build passed; Render deployment `dep-dc8t3ics728c73fhbg6g` is **LIVE** for `bacfce99934f01e6400f1c0f5abbdf3c5942dd8e`.
 - Manual browser/device tests remain outstanding.
+
+## 2026-12-03 — Hiding-place investigation tests
+Added tests that a hostile pauses when it physically reaches a hiding location without automatically revealing the player, and does not inspect an unreached/distant hiding spot. Hide state tests verify locker coordinates are separate from the player's exit-return position. Render verification pending.
