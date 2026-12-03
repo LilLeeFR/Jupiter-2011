@@ -58,6 +58,11 @@
 
 ## Maintenance vent implementation — production verified
 - `src/game/VentSystem.ts` defines a connected 49.6 m starboard service-duct route with start/end hatch entry, bounded forward/reverse crawl progress, route interpolation and endpoint-only exits.
-- `WorldBuilder.ts` builds the duct shell and two interactable hatch targets. `main.ts` handles traversal, keeps look input active, labels the location and treats the player as concealed while inside. The hostile does not yet enter vents.
+- `WorldBuilder.ts` builds the duct shell and two interactable hatch targets. `main.ts` handles traversal, keeps look input active, labels the location and treats the player as concealed while inside. The hostile approaches the nearest real hatch and follows the duct to the last heard crawl position; it does not receive live player coordinates while the player is concealed.
 - Six new tests were added. Expected suite count 92; wait for Render verification before claiming this slice passes. Browser traversal and collision clearance remain untested.
 - Source commit `997af61e1bba6f4dd78fc35a9038b6cfee7fcde2` is LIVE as `dep-dc8spg4tif2c73cfvt70`. Render logs confirm 92/92 tests PASS, TypeScript build gate PASS and Vite production build PASS. Six vent regression tests are included. Browser traversal, collision clearance and visual acceptance remain untested.
+
+
+## Latest hostile vent routing — verified build, manual test pending
+- `enemyVentWaypoint` chooses the nearest real hatch, respects door routing from side rooms, then follows the duct to the last heard position. The player remains concealed and is not live-tracked through the duct.
+- Commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b` is LIVE as `dep-dc8sqcc84ncc73altuq0`; 96/96 tests PASS, TypeScript and Vite production build PASS. Browser encounter validation NOT RUN.
