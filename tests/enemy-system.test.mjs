@@ -19,7 +19,7 @@ test('enemy pursues a visible player and records last known position',()=>{
 });
 test('enemy searches last known location when player leaves corridor sight',()=>{
  const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-35,lastKnownX:0,lastKnownZ:-35};
- const tick=advanceEnemy(state,9,-35,.1,true,false);
+ const tick=advanceEnemy(state,9,-35,.1,true,false,true);
  assert.equal(tick.state.mode,'search');assert.equal(tick.state.searchTime,5);
 });
 test('enemy inflicts rate-limited contact damage at close range',()=>{
