@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3 (expanding hostile search sweep and test corrections).  
-**Latest verified deployment:** dep-dc8sf3fg7sqs73f97ib0 — LIVE (commit bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3).
+**Latest gameplay/source revision:** c6da07afb646b232269d0a203a5c6562fa3aaea3 (multi-obstacle visibility-graph routing; deployment verification pending).  
+**Latest verified deployment:** dep-dc8sfhblmp6s7384qvq0 — LIVE (prior search-sweep release). Current navigation changes await verification.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, simple prop-obstacle corner waypoints, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
+| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, multi-obstacle visibility-graph routing (new source change awaiting verification), simple prop-obstacle corner waypoints, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
