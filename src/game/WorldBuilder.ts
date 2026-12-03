@@ -18,6 +18,9 @@ export function buildSpacecraft(){
   ctx.font='bold 36px monospace';ctx.fillStyle='#c0d0c9';ctx.textAlign='center';ctx.fillText(text,256,61,470);
   const s=new T.Mesh(new T.PlaneGeometry(2.8,.52),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));s.position.set(x,y,z);s.rotation.y=rot;scene.add(s);
  }
+ // Repeated structural ribs, service trays and safety markings establish the transit spine.
+ for(let z=9;z>=-69;z-=8){box(.22,5.35,.22,-4.72,1.12,z,trim);box(.22,5.35,.22,4.72,1.12,z,trim);box(9.45,.18,.22,0,3.82,z,trim);for(const side of [-1,1]){box(.34,.035,1.5,side*4.45,-1.425,z+1.1,warn);box(.34,.035,1.5,side*4.45,-1.425,z-1.1,warn);}}
+ for(const side of [-1,1]){box(.12,.16,78,side*4.52,3.58,-30,pipe);box(.09,.1,78,side*4.38,3.4,-30,trim);for(let z=6;z>=-66;z-=12){box(.035,.62,1.8,side*4.94,2.15,z,trim);for(let i=0;i<5;i++)box(.04,.035,1.55,side*4.91,1.92+i*.105,z,pipe);const alarm=new T.PointLight(0xb35b42,1.2,3,2);alarm.position.set(side*4.65,2.65,z+2.1);scene.add(alarm);box(.12,.16,.12,side*4.78,2.65,z+2.1,warn);}}
  // Eighty metres of transit spine with individual floor plates.
  box(10.3,.35,82,0,-1.65,-30,floor,true);box(10.3,.35,82,0,4.05,-30,trim);
  for(let z=10;z>=-70;z-=2)for(let x=-4;x<=4;x+=2){box(1.92,.035,1.92,x,-1.455,z,tile);box(.035,.04,1.9,x+.98,-1.43,z,trim);}
@@ -45,6 +48,18 @@ export function buildSpacecraft(){
   else if(kind==='nav'||kind==='lab'){for(let i=0;i<3;i++){box(2.4,1.05,.55,side*13.2,-.65,z-3.5+i*3.5,trim,true);box(2.2,.72,.06,side*13.15,-.25,z-3.8+i*3.5,panel);}box(2.6,.25,1.5,side*8.5,-.95,z,trim,true);}
   else for(let i=0;i<4;i++)box(1.7,2.5,1.2,side*8.4,-.35,z-4.5+i*3,warn,true);
   for(const x of [side*6.2,side*14])box(.12,.16,11.5,x,2.9,z,pipe);
+  // Detailed room dressing, deliberately procedural and non-canonical until source research is complete.
+  box(2.1,.12,1.25,cx,3.62,z,trim);box(1.9,.045,1.05,cx,3.7,z,panel);
+  for(const dz of [-5.5,5.5]){box(1.35,.08,.22,side*10.1,3.78,z+dz,trim);box(1.15,.035,.08,side*10.1,3.84,z+dz,warn);}
+  for(let n=0;n<3;n++){const px=side*(13.65-n*.72),pz=z-4.4+n*4.4;box(.48,2.05,1.25,px,-.38,pz,trim,true);box(.035,1.82,1.08,px-side*.25,-.38,pz,pipe);box(.045,.12,.18,px-side*.28,.05,pz,panel);box(.06,.06,.06,px-side*.29,-.88,pz,warn);}
+  box(.16,.22,11.2,side*14.62,2.45,z,pipe);for(let n=0;n<5;n++)box(.2,.42,.2,side*14.5,2.1,z-4.5+n*2.2,trim);
+  box(.12,.9,.68,side*5.42,.25,z+2.05,trim);box(.035,.52,.48,side*5.34,.28,z+2.05,panel);box(.045,.1,.1,side*5.32,.64,z+1.85,warn);
+  if(kind==='quarters'){for(const dz of [-4.5,4.5]){box(1.2,1.4,.12,side*6.1,.15,z+dz,trim);box(1.05,.85,.035,side*6.05,.25,z+dz-.08,panel);}box(1.1,.65,1.5,side*11.7,-1.1,z+5.4,trim,true);box(.85,.055,1.2,side*11.7,-.75,z+5.4,pipe);}
+  else if(kind==='medical'){for(const dz of [-4.8,0,4.8]){box(.9,.75,.85,side*11.7,-1.0,z+dz,trim,true);box(.72,.48,.05,side*11.7,-.82,z+dz-.45,panel);}const tank=new T.Mesh(new T.CylinderGeometry(.28,.28,1.45,16),new T.MeshStandardMaterial({color:0x8aaba7,metalness:.25,roughness:.2,transparent:true,opacity:.58}));tank.position.set(side*7,-.68,z+5.3);scene.add(tank);}
+  else if(kind==='engineering'){for(let n=0;n<4;n++){const run=new T.Mesh(new T.CylinderGeometry(.075,.075,7,10),pipe);run.rotation.x=Math.PI/2;run.position.set(side*(6.3+n*.48),2.6,z);scene.add(run);}for(let n=0;n<3;n++){const wheel=new T.Mesh(new T.TorusGeometry(.25,.055,8,18),warn);wheel.position.set(side*7.3,-.25,z-4+n*4);scene.add(wheel);}}
+  else if(kind==='nav'||kind==='lab'){for(let n=0;n<3;n++){box(.08,1.3,.08,side*(7+n*1.2),-.5,z+5.4,pipe);box(.85,.06,.9,side*(7+n*1.2),.2,z+5.4,panel);}if(kind==='lab')for(let n=0;n<3;n++){const vial=new T.Mesh(new T.CylinderGeometry(.16,.16,.72,12),new T.MeshStandardMaterial({color:0x91b8ad,metalness:.1,roughness:.18,transparent:true,opacity:.5,emissive:0x17352d}));vial.position.set(side*(7+n*.9),-.42,z-5.1);scene.add(vial);}}
+  else{for(let n=0;n<4;n++){box(.1,2.4,.12,side*(6.7+n*1.7),-.3,z+5.2,pipe);for(let row=0;row<2;row++)box(1.45,.08,1.1,side*(7.4+n*1.7),-.95+row*1.05,z+5.2,trim);}}
+
  }
  // Command/flight deck at the end of the spine.
  box(3.75,5.7,.35,-3.25,1.15,-71,wall,true);box(3.75,5.7,.35,3.25,1.15,-71,wall,true);
