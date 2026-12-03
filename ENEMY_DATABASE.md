@@ -189,3 +189,6 @@ Static room dressing remains in the hostile obstacle set, while pressure-door le
 
 ## Doorway alignment and threshold clearance — verified 2026-12-03
 The hostile now aligns to within 0.35 m of a pressure-door center before crossing. The same tolerance is applied from the room side and the corridor side; closed doors still hold the creature on its current side. Three new tests cover both approach directions and closed-door waiting. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE; 182 tests passed, 0 failed; TypeScript and Vite production build passed. Actual in-game doorframe traversal still requires manual validation.
+
+## Mirrored doorway and physical-gap coverage — verified 2026-12-03
+Added left-side mirror tests and a path-planning test using the actual bulkhead segment and open pressure-door leaf bounds. Latest Render deployment `dep-dc8umnppa3es73fad320` is LIVE; **184 tests passed, 0 failed**; TypeScript and Vite build passed. Manual doorway traversal still requires a real gameplay check.
