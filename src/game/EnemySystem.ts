@@ -26,6 +26,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
  }else if(mode==='search'){
   const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);
   if(sd<=.65)searchElapsed=Math.min(65,searchElapsed+step);
+  else searchTime=Math.max(searchTime,Math.min(65,sd/1.25+8)); // Preserve enough time to reach the current routed waypoint before ending the investigation.
   const checkingHide=!!hidden&&!!hiddenSpot&&!hideCheckDone&&Math.hypot(hiddenSpot.x-x,hiddenSpot.z-z)<=1.65;
   if(checkingHide){hideCheckElapsed=Math.min(1.5,hideCheckElapsed+step);if(hideCheckElapsed>=1.5)hideCheckDone=true;}
   else if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}
