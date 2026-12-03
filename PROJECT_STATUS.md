@@ -234,3 +234,6 @@ Hostile movement now passes through a swept, incremental, axis-separated collisi
 
 ## Latest pressure-door collision verification — 2026-12-03
 Hostile obstacle data now refreshes pressure-door leaf colliders dynamically: closed doors block movement, open doors permit passage, and occupied thresholds cannot be closed on the player or creature. Render deployment `dep-dc8ujdsfe5mc73fabplg` is LIVE; 179 automated tests passed, 0 failed; TypeScript and Vite production build succeeded. Manual doorway traversal and animation validation remain open. Overall game remains in development.
+
+## Latest hostile doorway verification — 2026-12-03
+Hostile navigation now requires alignment within 0.35 m of a pressure-door center before crossing, reducing the chance of scraping the open leaf or frame. Both traversal directions and closed-door waiting are covered by regression tests. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE; 182 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual in-game traversal remains outstanding. Overall game remains in development.
