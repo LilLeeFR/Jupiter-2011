@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay/source revision:** c6da07afb646b232269d0a203a5c6562fa3aaea3 (multi-obstacle visibility-graph routing; deployment verification pending).  
-**Latest verified deployment:** dep-dc8sfhblmp6s7384qvq0 — LIVE (prior search-sweep release). Current navigation changes await verification.
+**Latest verified gameplay/source revision:** dc948d06e661e9050914ce49b89370371c81673e (multi-obstacle visibility-graph routing).  
+**Latest verified deployment:** dep-dc8slgo9kt9s73fba290 — LIVE (commit dc948d06e661e9050914ce49b89370371c81673e).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, multi-obstacle visibility-graph routing (new source change awaiting verification), simple prop-obstacle corner waypoints, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
+| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, multi-obstacle visibility-graph routing around static rectangular colliders, with path refresh throttled to 5 Hz, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
@@ -27,7 +27,7 @@
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
-- Added an expanding eight-point search sweep around the last known player position. Search elapsed time is now tracked separately from the countdown duration and sanitized when restoring saves; the hostile cycles around the area and increases its search radius over time. Five regression tests cover sweep progression, perimeter cycling, invalid timers, elapsed-time tracking and save sanitization. Render deployment dep-dc8sf3fg7sqs73f97ib0 verified 80/80 tests, TypeScript and Vite build; deployment LIVE.
+- Added an expanding eight-point search sweep around the last known player position. Search elapsed time is now tracked separately from the countdown duration and sanitized when restoring saves; the hostile cycles around the area and increases its search radius over time. Five regression tests cover sweep progression, perimeter cycling, invalid timers, elapsed-time tracking and save sanitization. Three pathfinding tests cover sequential obstacles, clear routes and empty obstacle input. Render deployment dep-dc8slgo9kt9s73fba290 verified 83/83 tests, TypeScript and Vite build; deployment LIVE.
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
