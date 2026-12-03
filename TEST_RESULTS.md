@@ -187,3 +187,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added tests for the 0.35-second attack windup, contact-range cancellation, impact pulse and cooldown.
 - Commit 29493388e8f9265e9f009aa642b3b9960b959f94: PASS 56/56 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8rv6k5qc1s739eg9n0 reached LIVE.
 - Visual attack timing and browser gameplay acceptance remain NOT RUN.
+
+## 2026-12-03 — Hostile AI save persistence production verification
+- Save schema v8 now stores hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup.
+- Three tests cover valid restoration, corrupt value clamping and migration from legacy saves without hostile data.
+- Commit ce8f40f940108f818b188767cbdb77862f390467: PASS 59/59 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s0121o9ms7393qeog reached LIVE.
+- Actual browser save/reload during an active encounter: NOT RUN.
