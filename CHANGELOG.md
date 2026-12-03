@@ -81,3 +81,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Obstacle detour candidates and path-graph nodes are constrained to spacecraft hull bounds near both ends of the playable map.
 - Added regression tests for routed pursuit and forward/aft hull-edge detours.
 - Verified on Render: 164 tests passed, 0 failed; TypeScript and production build succeeded. Manual gameplay validation remains outstanding.
+
+## 2026-12-03 — Additional hostile navigation fixes
+- Hostile selects the nearest qualifying pressure doorway when multiple doors are nearby.
+- Obstacle-contained target projection rejects detour corners outside the spacecraft hull.
+- Added regression tests for competing doors and embedded goals near both hull ends.
+- Render verified: 167 tests passed, 0 failed; TypeScript and Vite production build succeeded. Manual gameplay validation remains outstanding.
