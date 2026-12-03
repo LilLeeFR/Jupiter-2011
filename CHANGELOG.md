@@ -153,3 +153,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-03
 - Added frame-time-aware smoothing between hostile animation poses to reduce abrupt transitions across locomotion, searching, attacks and vent crawling.
 - Added regression tests for transition interpolation, convergence and invalid inputs.
+
+
+## 2026-12-03
+- Added subtle gait-driven body-weight transfer and torso counter-rotation for upright creature movement, with a restrained separate profile for vent crawling.
+- Added two locomotion animation regression tests.
