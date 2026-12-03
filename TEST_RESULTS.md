@@ -296,3 +296,7 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 ## 2026-12-03 — Hostile vent routing verification
 - Four hostile vent navigation regression tests added; total suite **96/96 PASS, 0 FAIL**.
 - Source/test commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b`; deployment `dep-dc8sqcc84ncc73altuq0` LIVE. TypeScript and Vite production build gates PASS. Browser path traversal and enemy encounter validation NOT RUN.
+
+
+## 2026-12-03 — Hostile crawl animation tests (verification pending)
+- Added five `EnemyAnimation` tests covering horizontal vent posture, alternating limb movement, idle posture, upright attack pose and non-finite time handling. Expected suite total: 101. Render test/build verification pending.
