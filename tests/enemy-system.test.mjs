@@ -50,3 +50,10 @@ test('enemy can perceive a player inside a room when the doorway sightline is cl
  const tick=advanceEnemy(state,8,-12,.1,true,true,false);
  assert.equal(tick.visible,true);
 });
+
+test('search duration scales to a distant navigation waypoint',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-69,lastKnownX:10,lastKnownZ:-12};
+ const result=advanceEnemy(state,10,-12,.1,true,false,true,{x:0,z:-12});
+ assert.ok(result.state.searchTime>40);
+ assert.ok(result.state.searchTime<=65);
+});
