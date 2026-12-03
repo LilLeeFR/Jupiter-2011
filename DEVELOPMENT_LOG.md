@@ -99,3 +99,9 @@
 - UI explicitly distinguishes fictional character records from the living creators they are associated with.
 - Added selection state and responsive crew list/detail layout. Full character AI, dialogue performances and animation remain future work.
 - Deployment and regression test status pending.
+
+
+## 2026-12-03 — Crew dossier build and deployment verified
+- Crew dossier commit 949cfa5f4203d8f3c8a3730e01cba94887d6cb76 passed 13/13 automated tests, TypeScript compilation and Vite production build.
+- Render deployment dep-dc8r36gu01pc73e67720 reached LIVE.
+- Crew dossier panel is now reachable from the title screen and communications terminal. Desktop/touch runtime interaction has not been manually tested.

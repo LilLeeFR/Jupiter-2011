@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 7fab4f4fb256fdd1f1b425b52d5788ad369b1ea9  
-**Latest verified production deployment:** dep-dc8r2km417fc73a5v7t0 — LIVE (gameplay commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211; docs-only follow-up pending)
+**Latest gameplay QA source revision:** 949cfa5f4203d8f3c8a3730e01cba94887d6cb76  
+**Latest verified production deployment:** dep-dc8r36gu01pc73e67720 — LIVE (commit 949cfa5f4203d8f3c8a3730e01cba94887d6cb76)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -21,9 +21,9 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
-- A source-attributed crew dossier UI is being added for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses.
+- A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Ten Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all ten (five input-binding tests and five player-controller tests).
+- Thirteen Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all thirteen (five input-binding, five player-controller and three crew-database tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -54,6 +54,7 @@
 
 ## Next work
 1. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
+1. Manually test the crew dossier UI on desktop and touch layouts.
 2. Expand Stage 5 from the crew dossier into in-world crew records, transmissions and character behavior.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
