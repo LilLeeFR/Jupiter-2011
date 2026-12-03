@@ -34,7 +34,7 @@ export function advanceNoise(state:NoiseState,dt:number,alarmActive=false,alarmX
  if(alarmActive&&elapsed>=4.5){next=emitNoise(next,alarmX,alarmZ,.76,'machinery');next.alarmElapsed=elapsed-4.5;}
  return next;
 }
-export function strongestAudibleNoise(state:NoiseState,x:number,z:number,doors:AcousticDoor[]=[]):AudibleNoise|null{
+export function strongestAudibleNoise(state:NoiseState,x:number,z:number,doors?:AcousticDoor[]):AudibleNoise|null{
  let strongest:AudibleNoise|null=null,score=0;
  for(const event of state.events){
   const distance=Math.hypot(x-event.x,z-event.z);
