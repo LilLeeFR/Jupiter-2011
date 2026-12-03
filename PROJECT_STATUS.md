@@ -141,3 +141,6 @@ The graded footstep perception change initially exposed one legacy sprint-noise 
 
 ## Search behavior refinement — 2026-12-03
 Hostile search now deliberately inspects the exact last-known player position for 1.2 seconds before beginning its perimeter sweep. The sweep advances through eight waypoints at 2.4-second intervals and expands its radius more gradually, giving the creature time to investigate nearby clues instead of immediately wandering away. Added navigation tests for the inspection pause, sweep cycling and radius expansion. Deployment verification pending.
+
+## Final verification — 2026-12-03
+The search waypoint schedule now includes floating-point boundary tolerance, preventing nominal 2.4-second steps from collapsing onto duplicate phases. Final Render deployment `dep-dc8t3ics728c73fhbg6g` is **LIVE** for source commit `bacfce99934f01e6400f1c0f5abbdf3c5942dd8e`. Build: **116/116 tests pass, 0 fail**; Vite production build passed. No manual browser/device validation has been performed.
