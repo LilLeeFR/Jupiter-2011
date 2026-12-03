@@ -74,3 +74,6 @@ The player now emits a graded noise signal based on movement: normal walking is 
 
 ## Hostile search update — 2026-12-03
 Search now begins with a 1.2-second inspection of the last-known position, then performs a measured eight-point perimeter sweep, expanding more gradually. The behavior continues to use only the last-known position and does not reveal hidden player coordinates to the hostile.
+
+## Hiding and hostile behavior update — 2026-12-03
+Hiding spaces now expose their physical location to the AI only as a place to inspect when the hostile independently reaches nearby during a search. It pauses briefly, then continues. The occupant is not automatically detected, and the AI does not gain live coordinates for the hidden player.
