@@ -55,3 +55,11 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - Hide investigation: when a player enters the locker, the hostile does not learn the hidden position; it searches the last position where it saw the player. This avoids the AI pathing directly to the hiding spot. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
 
 - Audio feedback: entering a non-dormant hostile state triggers a radio-static burst and a short state-specific warning toast. This is an original game cue, not source audio.
+
+
+## Obstacle navigation and attack variation — 2026-12-03
+- Door-aware route waypoints are now supplemented by a small-prop avoidance pass. When an active collider with dimensions inside the configured small-prop bounds intersects the hostile's route segment, the planner selects a corner waypoint with a clearance margin.
+- The obstacle helper has regression coverage for blocked, unobstructed and empty-obstacle routes. This is a lightweight local detour, not a global navmesh; stacked obstacles, narrow passages and complex geometry can still defeat it.
+- The hostile attack loop alternates a quick slash (0.35-second windup, 18 damage, 1.4-second cooldown) and a heavy lunge (0.6-second windup, 24 damage, 2.2-second cooldown). These are original prototype mechanics, not canon-verified Keys abilities.
+- Production verification for the obstacle waypoint feature: 75/75 tests, TypeScript and Vite build passed; deployment dep-dc8sc1036c3s738f0sgg LIVE. A subsequent optimization caches the obstacle list once during scene setup; deployment verification pending.
+- Manual browser validation and full enemy collision/pathfinding remain outstanding.
