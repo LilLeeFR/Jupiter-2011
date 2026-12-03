@@ -207,3 +207,6 @@ The hostile now turns toward its actual collision-resolved movement direction ra
 
 ## Latest continuation update — movement-aware creature gait
 Creature locomotion now derives from collision-resolved displacement rather than AI mode. It stops walking in place when blocked and scales gait cadence/amplitude with measured speed, including vent crawling. Added three regression tests. An initial integration build caught an unused variable; fixed the call site and verified the corrected commit. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE for commit `4cf9a77f1a32006eefe9ae79dad4b072a3503d05`; 192 tests passed, 0 failed; TypeScript and Vite build passed. Manual animation review remains outstanding.
+
+## Latest continuation update — articulated hostile lower limbs
+The creature rig now has separate knee and ankle/foot pivots. Lower-limb animation flexes through the walking gait, adapts to vent crawling, settles when still, and braces for attacks. Added three regression tests; corrected missing upright-pose fields after the first integration build caught them. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE for commit `1f7ce9de6da452b613b7c74bf006c6fe1f77d4a2`; 195 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
