@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay source commit: `980c5b8ae6d367cde76b02f61344010dccdab925`
-- Latest verified LIVE deployment: `dep-dc8s7i3026pc73a2m1r0`
-- Latest Render build: **69/69 Node tests passed**, TypeScript compilation passed, Vite production build passed.
+- Latest verified gameplay source commit: `6634ce647e9f014e270b8c8b3ab7080987b2f0a9`
+- Latest verified LIVE deployment: `dep-dc8s89j026pc73a2mjv0`
+- Latest Render build: **70/70 Node tests passed**, TypeScript compilation passed, Vite production build passed.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -25,7 +25,7 @@
 - Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position, and a dark concealment overlay plus persistent exit prompt remain visible. Radio static and state-specific warnings signal hostile alert changes.
 - Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Save schema v9 adds validated dialogue-seen IDs. Older saves without these fields safely restore defaults. Hide state itself is transient.
 - Six original text-only crew dialogue beats are triggered by progression for all six dossier characters. These are original game adaptation lines, not source quotations or voice imitations.
-- The mission chronology panel shows the selected fanon dossier timeline from planning to recorder recovery and labels version-dependent details.
+- The mission chronology panel shows the selected fanon dossier timeline from planning to recorder recovery, separates First Contact/Ambush/Survival and labels unsupported incident timestamps unknown.
 
 ## Story continuity and character safeguards
 - The selected working baseline is the Creepypasta Fanon Wiki / Fanon dossier revision summarized by the Jupiter 2011 Incident archive. It is a fan-created continuity, **not official canon or a real event**.
