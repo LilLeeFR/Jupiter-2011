@@ -251,3 +251,11 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Render deployment dep-dc8scm836c3s738f1cvg reached **LIVE** with the static obstacle cache optimization included.
 - Latest verified production suite: **75/75 PASS, 0 FAIL**; TypeScript compilation and Vite build PASS.
 - Manual browser test of hostile prop avoidance remains NOT RUN.
+
+
+## 2026-12-03 — Expanding hostile search sweep (verification pending)
+- Added an eight-point sweep around last known player position; search radius expands as elapsed search time increases.
+- Added and sanitized the elapsed search timer in hostile state persistence, separate from the search countdown.
+- Five additional Node tests cover sweep radius, perimeter cycling, non-finite elapsed input, elapsed-time progression and save restoration clamps.
+- Expected suite count: 80. TypeScript, production build and Render deployment: pending.
+- Manual browser test of searching, reacquisition and room/door/obstacle navigation: NOT RUN.
