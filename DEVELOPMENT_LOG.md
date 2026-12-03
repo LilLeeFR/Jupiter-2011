@@ -165,3 +165,9 @@
 - Added five pure-system regression tests for resource bounds, stamina drain/recovery, battery drain, damage clamping, medical-kit capacity and use.
 - Commit 4726663bbae02b08c0e0bc97e1d95873279530ab passed 32/32 Node tests, TypeScript and Vite; Render deployment dep-dc8rdim0tbcc73ed90fg reached LIVE.
 - Health damage is currently exposed as a tested system function but is not yet driven by in-world hazards or enemies. Manual gameplay/device testing remains NOT RUN.
+
+
+## 2026-12-03 — Survival autosave follow-up
+- Added a five-second autosave interval while a recovery session is active, so stamina, flashlight battery, health, medical-kit counts and progression flags are persisted during play rather than only at interaction/unload boundaries.
+- Commit 5935c2128621244de39138c190b17e7a33bead7c passed the 32-test suite, TypeScript compilation and Vite production build; Render deployment dep-dc8re5rdhnjs73bu8j90 reached LIVE.
+- Manual reload timing and resource persistence remain NOT RUN in a browser.
