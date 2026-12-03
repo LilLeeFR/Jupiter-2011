@@ -15,3 +15,11 @@
 - Repository initially contained only README.md.
 - Vite, TypeScript and Three.js foundation and first-person corridor slice were added.
 - Render static site created with auto deploy from main.
+## 2026-12-03 — Input QA and lore-source audit
+- Fixed captured keyboard rebinding events leaking into gameplay input.
+- Split touch look deltas and gamepad right-stick input to prevent cross-device scaling.
+- Render deployment dep-dc8qo36c6qcc73cl9vfg for commit cdc54dd5bd680d2947cf41c67e5f687631e8d00a reached LIVE.
+- Researched the fictional story's provenance. Secondary reporting and fan archive disclosures establish that Jupiter 2011 is collaborative internet fiction with conflicting fan continuities, not a real event or a single official canon.
+- Added a sourced reality check and continuity policy to LORE_BIBLE.md; marked crew, Keys biology and spacecraft layout as version-dependent or unverified.
+- NASA/JPL references confirm the real 2011 Jupiter mission was the uncrewed Juno spacecraft.
+- Interactive browser/device acceptance tests remain outstanding; no runtime test is claimed.

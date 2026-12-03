@@ -1,17 +1,46 @@
 # Lore Bible
 
 ## Research status
-**Not yet researched or verified.**
+**Initial research completed; no single official canon exists.** Jupiter 2011 is collaborative internet horror fiction/meme, not a real spaceflight incident. Reporting and fan archives describe multiple competing retellings. The game must not present a fan interpretation as an official or historically true account.
 
-The prototype intentionally avoids asserting names, roles, events, chronology, deaths, spacecraft layout, or a canonical ending.
+## Reality check
+- NASA's real 2011 Jupiter mission was the uncrewed Juno orbiter, launched August 5, 2011, and arriving at Jupiter on July 4, 2016. NASA/JPL mission references: https://www.jpl.nasa.gov/missions/juno/ and https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-launches-to-jupiter/
+- There was no crewed Odyssey 9 mission to Jupiter and no real recovered crew black-box recording. The Jupiter 2011 story is fictional. Reporting: https://www.fastcompany.com/91650702/the-jupiter-incident-of-2011-is-sending-people-down-an-internet-rabbit-hole-what-is-it
+- Know Your Meme's guide traces the viral incident meme and its creator/video ecosystem: https://trending.knowyourmeme.com/editorials/guides/what-is-the-jupiter-incident-2011-meme-the-viral-memes-about-ishowspeed-caseoh-and-joe-bartolozzis-disastrous-trip-to-space-explained
+- A fan archive explicitly identifies itself as fan-made and says the fiction has no official version: https://jupiter2011incident.com/about/
 
-## Canon policy
-1. Gather primary/original source material and user-provided references.
-2. Record each claim with source and confidence.
-3. Distinguish primary canon, later additions, fan interpretations and disputed claims.
-4. Do not invent missing canonical facts.
-5. Preserve one canonical ending as established by the best-supported source continuity.
-6. Where source versions conflict, document the conflict and seek clarification before implementing irreversible story content.
+## Reported shared motifs (not locked canon)
+- A fictional spacecraft/mission commonly called **Odyssey 9**.
+- Crew characters based on online creators including CaseOh, IShowSpeed, KreekCraft and Joe Bartolozzi, with Mateo O. Algo appearing in some retellings.
+- Hostile entities variously written as **Keys**, **Keis** or **Kies**.
+- A mission framed as a Jupiter expedition; some summaries say the hidden destination or crash site is Europa.
+- Some retellings present CaseOh's character as the sole survivor who escapes in a pod; other recordings and versions differ.
+- The black-box/recovered-recording framing is central to the meme's horror presentation.
+
+These are documented motifs across secondary reporting and fan-created materials, not a binding canonical chronology. Details such as crew roster, mission route, ship interior, infection/replication rules, deaths, survival and ending vary by version.
+
+## Continuity policy for this game
+1. Preserve source provenance for each story beat. Record creator, publication date, source URL and whether it is original upload, reporting, fan wiki or game adaptation.
+2. Distinguish the first known viral recording, later edits, fan dossiers, fan games and streamer reaction content.
+3. Do not claim any streamer actually went to Jupiter, died, or took part in a real incident. Character portrayals are fictional versions.
+4. Do not lock a full crew roster, chronology, exact deaths, Keys biology, Europa/Callisto destination, spacecraft deck plan or ending until a specific source continuity is selected and documented.
+5. If sources conflict, preserve the conflict in the evidence ledger. Do not merge incompatible versions into a fabricated "canon".
+6. The user's requested single ending can be implemented as the selected adaptation's ending only after the source continuity is chosen; it must not be described as the universal official ending.
 
 ## Evidence ledger
-No canon claims have been accepted yet.
+| Claim | Status | Evidence |
+|---|---|---|
+| Jupiter 2011 is fictional collaborative internet horror/meme | Verified | Fast Company reporting; fan archive's explicit disclaimer |
+| Real 2011 Jupiter mission was uncrewed Juno | Verified | NASA/JPL mission pages |
+| Odyssey 9 is a common fictional ship name | Reported motif | Fast Company and fan archives |
+| Crew names and roster | Conflicting/version-dependent | Fast Company; Know Your Meme; fan archives |
+| Europa destination | Version-dependent | Fast Company summary of circulating video accounts |
+| Keys/Keis/Kies entities | Reported motif; spelling varies | Fast Company and fan sources |
+| CaseOh character sole survivor / escape pod | Version-dependent | Fast Company summary; other edits differ |
+| Definitive ship floorplan / complete chronological canon | Unverified | No official primary canon located |
+
+## Sources and source quality
+- NASA/JPL: authoritative for the real Juno mission, not for the fictional story.
+- Fast Company (December 2, 2026): secondary reporting on the meme and a summary of one circulating storyline.
+- Know Your Meme: secondary documentation of the meme's origin and spread.
+- Fan archive and fan wikis: useful for tracking fan continuities and variants, not authoritative canon.
