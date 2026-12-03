@@ -56,7 +56,8 @@
 `PROJECT_STATUS.md`, `MASTER_ROADMAP.md`, `DEVELOPMENT_LOG.md`, `CHANGELOG.md`, `TEST_PLAN.md`, `TEST_RESULTS.md`, `LORE_BIBLE.md`, `CHARACTER_DATABASE.md`, `ENEMY_DATABASE.md`, `ENVIRONMENT_DATABASE.md`, `GAMEPLAY_SYSTEMS.md`, `ASSET_REGISTER.md`, `PERFORMANCE_REPORT.md`, `DEPLOYMENT.md`, and this handoff.
 \n\n## Latest navigation work — production verified\n- Visibility-graph construction now filters malformed obstacle bounds and scenery outside a three-metre-expanded route envelope, and returns a finite fallback for invalid enemy coordinates. Three regression tests were added. Source commits: 00e7e5d771643ca9188a4098de00b62dbd9bd208 and 192b8c32b21cadaf77293fcca62a09d2b4fd05eb.\n- Source deployment dep-dc8sn3g9kt9s73fbbcbg is LIVE; Render logs confirm 86/86 tests PASS and Vite production build PASS. Browser path quality and performance remain untested.\n
 
-## Maintenance vent implementation — verification pending
+## Maintenance vent implementation — production verified
 - `src/game/VentSystem.ts` defines a connected 49.6 m starboard service-duct route with start/end hatch entry, bounded forward/reverse crawl progress, route interpolation and endpoint-only exits.
 - `WorldBuilder.ts` builds the duct shell and two interactable hatch targets. `main.ts` handles traversal, keeps look input active, labels the location and treats the player as concealed while inside. The hostile does not yet enter vents.
 - Six new tests were added. Expected suite count 92; wait for Render verification before claiming this slice passes. Browser traversal and collision clearance remain untested.
+- Source commit `997af61e1bba6f4dd78fc35a9038b6cfee7fcde2` is LIVE as `dep-dc8spg4tif2c73cfvt70`. Render logs confirm 92/92 tests PASS, TypeScript build gate PASS and Vite production build PASS. Six vent regression tests are included. Browser traversal, collision clearance and visual acceptance remain untested.
