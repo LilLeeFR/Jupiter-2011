@@ -26,7 +26,7 @@ test('enemy telegraphs contact attacks before applying rate-limited damage',()=>
  let state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
  let hit;let ticks=0;
  do{hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;ticks++;}while(hit.damage===0&&ticks<6);
- assert.equal(hit.damage,18);assert.ok(ticks>=4);assert.equal(hit.state.attackCooldown,1.4);
+ assert.equal(hit.damage,18);assert.equal(hit.attacking,true);assert.ok(ticks>=4);assert.equal(hit.state.attackCooldown,1.4);
  const blocked=advanceEnemy(hit.state,0,-20,.1,true,false);
  assert.equal(blocked.damage,0);
 });
