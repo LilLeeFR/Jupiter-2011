@@ -113,3 +113,10 @@
 - Added a transcript panel with recovered-record navigation, inventory review, recovered-log count and local-save persistence (save schema v4, while reading older saves defensively).
 - Added Node tests for recording ID uniqueness, required metadata, attribution and lookup validation.
 - Render production build and deployment verification pending.
+
+
+## 2026-12-03 — Crew transmission system production verification
+- Two intermediate builds exposed source-ordering and escaped-newline mistakes in WorldBuilder.ts and the stylesheet; both were corrected after reading Render's exact TypeScript/PostCSS diagnostics.
+- Final commit 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204 passed all 16 Node tests, TypeScript compilation and Vite production bundling.
+- Render deployment dep-dc8r6diths7c73e76l0g reached LIVE.
+- Four in-world recorder props and the persistent transcript panel are now deployed. Manual browser interaction remains NOT RUN.
