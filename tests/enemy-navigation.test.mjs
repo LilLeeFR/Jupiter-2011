@@ -176,3 +176,12 @@ test('corridor search sweep stays on the corridor side of room bulkheads',()=>{
  const points=[8,27.2,53].map(time=>enemySearchWaypoint(0,-20,time,doors));
  for(const p of points)assert.ok(p.x>=-4.6&&p.x<=4.6);
 });
+
+
+test('hostile projects a search target out of overlapping obstacles instead of leaving it embedded',()=>{
+ const obstacles=[{minX:4,maxX:6,minZ:-2,maxZ:2},{minX:5,maxX:7,minZ:-1,maxZ:3}];
+ const waypoint=enemyPathWaypoint(0,0,{x:5.5,z:0.5},obstacles);
+ const inside=obstacles.some(o=>waypoint.x>=o.minX-.29&&waypoint.x<=o.maxX+.29&&waypoint.z>=o.minZ-.29&&waypoint.z<=o.maxZ+.29);
+ assert.equal(inside,false);
+ assert.ok(Number.isFinite(waypoint.x)&&Number.isFinite(waypoint.z));
+});
