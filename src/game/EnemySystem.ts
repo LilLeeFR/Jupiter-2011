@@ -24,3 +24,22 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
  }
  return {state:{x,z,mode,alert,lastKnownX,lastKnownZ,searchTime,attackCooldown,attackWindup},damage,visible,attacking};
 }
+
+export function restoreEnemyState(value:unknown):EnemyState{
+ const fallback=createEnemyState();
+ if(!value||typeof value!=='object')return fallback;
+ const data=value as Partial<EnemyState>;
+ const number=(candidate:unknown,defaultValue:number,min:number,max:number)=>typeof candidate==='number'&&Number.isFinite(candidate)?Math.max(min,Math.min(max,candidate)):defaultValue;
+ const mode:EnemyMode=data.mode==='pursuit'||data.mode==='search'||data.mode==='dormant'?data.mode:'dormant';
+ return {
+  x:number(data.x,fallback.x,-14.35,14.35),
+  z:number(data.z,fallback.z,-81.5,9.6),
+  mode,
+  alert:number(data.alert,0,0,2.2),
+  lastKnownX:number(data.lastKnownX,fallback.lastKnownX,-14.35,14.35),
+  lastKnownZ:number(data.lastKnownZ,fallback.lastKnownZ,-81.5,9.6),
+  searchTime:number(data.searchTime,0,0,65),
+  attackCooldown:number(data.attackCooldown,0,0,1.4),
+  attackWindup:number(data.attackWindup,0,0,.35)
+ };
+}
