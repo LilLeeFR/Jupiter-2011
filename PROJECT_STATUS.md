@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay source revision:** 16cbb25e391695188a58ef34bc5b11f26ff8073c (per-character dialogue log in crew dossier)  
-**Latest verified gameplay deployment:** dep-dc8s95o9kt9s73fb0eog — LIVE (commit 16cbb25e391695188a58ef34bc5b11f26ff8073c)
+**Latest gameplay source revision:** a2d14c0dcf1e0d1e2f37967e9c7fedf5e3952ea7 (alternating hostile slash/lunge animation; Render verification pending)  
+**Latest previously verified deployment:** dep-dc8s95o9kt9s73fb0eog — LIVE (commit 16cbb25e391695188a58ef34bc5b11f26ff8073c). Newer attack-pattern commits are awaiting Render verification.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through open pressure doors between rooms; full collision/navigation and canon-verified Keys behavior remain incomplete |
+| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through open pressure doors between rooms; alternating slash/lunge attack patterns now deal distinct damage with separate windups/cooldowns; full collision/navigation and canon-verified Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
@@ -30,7 +30,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Seventy Node regression tests PASS on Render; TypeScript compilation and Vite production build PASS on commit 16cbb25e391695188a58ef34bc5b11f26ff8073c (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
+- Seventy Node regression tests passed on the prior verified Render build; the current attack-pattern revision adds two tests and awaits deployment verification; TypeScript compilation and Vite production build PASS on commit 16cbb25e391695188a58ef34bc5b11f26ff8073c (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -67,6 +67,10 @@
 - Story text, room names and floorplan are provisional and not verified Jupiter 2011 canon.
 - Full crew AI/animation, complete Keys AI and room navigation, enemy animation/attack variety, additional environmental hazards, ammunition and additional survival supplies, further machinery-specific engineering tasks, full audio library and investigation mode remain incomplete.
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
+
+## Latest unverified source changes
+- Added alternating hostile attacks: a quick slash (0.35 s windup, 18 damage, 1.4 s cooldown) and a slower heavy lunge (0.6 s windup, 24 damage, 2.2 s cooldown). Attack pattern index and active timing are sanitized in saves; the procedural pose now distinguishes the heavy lunge.
+- Added two regression tests. Expected suite count is 72; TypeScript/build and Render deployment must be verified before calling this production-ready.
 
 ## Next work
 1. Manually verify recorder discovery, transcript UI, medical-kit pickup and inventory use in a browser session.
