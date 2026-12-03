@@ -45,7 +45,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Sprint stamina drain and recovery; flashlight battery depletion.
 - [x] Medical-kit pickup in the medical bay and one-use healing action in inventory.
 - [x] Integrate a localized unrepaired coolant-leak hazard with rate-limited damage and fatal exposure handling.
-- [ ] Add Keys enemy damage and further environmental hazards; manually test the health/medkit/death/restart loop.
+- [x] Integrate Keys prototype damage into player health and death/restart handling.
+- [ ] Add further environmental hazards and manually test the health/medkit/death/restart loop.
 - [ ] Add further supplies, capacity rules and ammunition where supported by source continuity.
 
 ## Stage 8 — Engineering gameplay (in progress)
@@ -76,5 +77,6 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [ ] Validate the two attack patterns visually in a browser.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
 - [x] Add crew-quarters and storage locker hiding spots that break hostile sight/hearing and restore the player's prior position on exit.
-- [ ] Add vent behavior, full navmesh/prop avoidance, richer attack variety and encounter progression.
+- [x] Add simple corner-waypoint avoidance for small active prop colliders; add regression coverage for blocked/clear paths.
+- [ ] Add vent behavior, full navmesh/robust prop avoidance, richer attack variety and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
