@@ -379,3 +379,7 @@ Added hide-spot coordinates to HideState and connected them to the hostile searc
 
 ## 2026-12-03 — Varied hostile search patterns
 Added four deterministic orientations for the hostile's eight-point perimeter sweep. The orientation is selected from the last-known location, so searches differ between encounter locations but remain reproducible for saves/retries at the same location. Added tests for variation and determinism. Render verification pending.
+
+
+## 2026-12-03 — Environmental sound investigation
+Added `src/game/NoiseSystem.ts` with finite-coordinate sanitation, normalized intensity, a ten-event cap, 3.2-second decay/expiry and strongest-audible event selection. Integrated sound emissions with successful door cycles, terminal access, engineering repairs/circuit activation and evidence/transmission recovery. The hostile now investigates an audible event's source position while dormant/searching, but does not replace an active visual pursuit. Added focused acoustic lifecycle and AI response tests. Verification pending.
