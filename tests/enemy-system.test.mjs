@@ -31,7 +31,7 @@ test('enemy inflicts rate-limited contact damage at close range',()=>{
 });
 
 test('blocked line of sight prevents detection and contact damage',()=>{
- const pursuing={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ const pursuing={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
  const blocked=advanceEnemy(pursuing,0,-20,.1,true,false,true);
  assert.equal(blocked.visible,false);
  assert.equal(blocked.damage,0);
