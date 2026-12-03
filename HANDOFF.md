@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8r36gu01pc73e67720 (commit 949cfa5f4203d8f3c8a3730e01cba94887d6cb76).
+- Latest confirmed LIVE deployment: dep-dc8r6diths7c73e76l0g (commit 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -28,7 +28,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - A built-in Node test suite now exercises key-binding sanitization and PlayerController behavior; production builds run it before TypeScript compilation and Vite bundling. Latest Render build passed all 10 tests.
 - Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
 - A source-attributed six-person crew dossier panel is deployed and accessible from the title screen and terminal; it is not a substitute for later character simulation, dialogue and animation.
-- Four crew transmission recorders are placed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4.
+- Four crew transmission recorders are deployed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4. The transcript archive is reachable by interacting with a recorder or from inventory after at least one has been found. Latest production build passed 16 automated tests.
 - Thirteen automated regression tests pass in the production build.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
