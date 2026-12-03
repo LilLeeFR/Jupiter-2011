@@ -311,3 +311,12 @@
 - Final branch commit bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3 deployed LIVE as dep-dc8sf3fg7sqs73f97ib0.
 - Render build: **80/80 Node tests PASS, zero failures**; TypeScript compilation PASS; Vite production build PASS (22 modules transformed).
 - Browser testing of the sweep's visual movement, reacquisition and pressure-door/obstacle interactions remains NOT RUN.
+
+
+## 2026-12-03 — Multi-obstacle hostile pathfinding (verification pending)
+- Added a visibility-graph planner that creates padded corner nodes around static rectangular colliders, checks line-of-sight between nodes and selects the next waypoint using shortest-path search. This replaces the previous single-obstacle corner detour in the live enemy update path.
+- The path planner can route around multiple pieces of room dressing in sequence, with direct movement retained when no obstacle intersects the route.
+- Added regression cases for a two-obstacle route, a clear route and an empty-obstacle route.
+- Throttled path recalculation to 5 Hz (every 0.2 seconds) rather than running graph construction every rendered frame.
+- Source commits: 1efffc1aeec1acd8341451a7f8cb82811ee730da, 8ee6b0f49ddc98c56383d237c78f3a1471cfc508, f6c11e2b73be7f53f2163f7374fccfa2b1da9132, c6da07afb646b232269d0a203a5c6562fa3aaea3.
+- Render test, TypeScript, production build and deployment verification pending. Browser navigation and performance acceptance NOT RUN.
