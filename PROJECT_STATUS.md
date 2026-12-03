@@ -18,9 +18,11 @@
 | 2. Core 3D engine | Initial playable scene implemented | Renderer, camera, lighting, collision foundation |
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
-| 5–14 | Not started | See MASTER_ROADMAP.md |
+| 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
+| 6–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
 - Thirteen Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all thirteen (five input-binding, five player-controller and three crew-database tests).
@@ -49,11 +51,12 @@
 ## Known limitations
 - This is an early environment slice, not the full campaign.
 - Story text, room names and floorplan are provisional and not verified Jupiter 2011 canon.
-- No original character cast, canonical chronology, Keys AI, complete survival systems, engineering puzzles, full audio library or investigation mode.
+- Full character AI/animation, Keys AI, complete survival systems, engineering puzzles, full audio library and investigation mode remain incomplete.
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
+1. Verify recorder discovery and transcript UI in a browser session.
+2. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
 1. Manually test the crew dossier UI on desktop and touch layouts.
 2. Expand Stage 5 from the crew dossier into in-world crew records, transmissions and character behavior.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
