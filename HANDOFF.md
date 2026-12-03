@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8rmhe7bikc73b6umi0 (commit dae6f104591942f98816cf826a3bd946bd64ef60).
+- Latest previously confirmed gameplay LIVE deployment: dep-dc8rmhe7bikc73b6umi0 (commit dae6f104591942f98816cf826a3bd946bd64ef60). New enemy sightline source revision 9815f5d07803a08022dd46ae2c9017ed63ba2d03 is awaiting Render verification.
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -19,6 +19,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Gamepad API movement/look/action mapping.
 - Rebindable keyboard controls; persisted look sensitivity and invert-Y.
 - Flashlight, pressure doors, terminal, auxiliary power, evidence pickup and local save flags.
+- Survival resources and coolant hazard; first hostile pursuit prototype with contact damage, last-known search and newly added geometry-raycast line-of-sight occlusion (latest tests/build pending).
 
 ## Current QA hardening
 - Fresh-session start resets player position, velocity, view direction, flashlight state, door state, saved flags and stale power/status/objective readouts.
@@ -45,7 +46,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 
 ## Important limitations
 - Floorplan, room names and terminal narrative are provisional placeholders, not verified canon.
-- No canonical character cast/chronology, Keys enemy AI, enemy damage, additional environmental hazards, ammunition, complete engineering campaign, full audio library or investigation mode.
+- No canon-verified character chronology or Keys design; enemy room navigation, stealth, animation and encounter progression remain incomplete. Ammunition, full engineering campaign, complete audio library and investigation mode remain outstanding.
 - Do not describe the game as finished or Stage 3/4 as accepted.
 
 ## Next actions
