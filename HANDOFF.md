@@ -81,3 +81,6 @@
 ## Latest hostile creature rig work — verification pending
 - `main.ts` now builds a multi-part skeletal creature with separate head/jaw/neck, spine and rib plates, pelvis, shoulder pivots, upper/lower arms, hands/claws, legs, knees, feet and talons. Limb groups rotate at pivots instead of rotating centered capsules.
 - `EnemyAnimation.ts` includes elbow bend, shoulder roll, head yaw and body lean. Search head scanning and attack telegraph channels are integrated. New tests added; await Render verification. Browser appearance and vent clearance still need manual acceptance.
+
+## Latest verified change — 2026-12-03
+The hostile animation pass now has separate slash/lunge phase curves and articulated jaw, wrist, shoulder, elbow, and torso channels. Current verified main commit: `07439250cb180e66e9fdd12537a54a6f24e7dc98`. Render build: 108 tests passed, TypeScript gate passed, Vite production build passed; deployment live. Do not treat automated pose tests as visual acceptance: browser playtesting and device checks remain outstanding.
