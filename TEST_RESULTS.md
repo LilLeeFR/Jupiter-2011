@@ -131,3 +131,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Render deployment dep-dc8rc7ueddts73dpd63g reached LIVE.
 - Added explicit regression coverage proving the coolant bypass cannot be opened until auxiliary distribution is online.
 - Manual browser traversal, interaction, puzzle progression and save/reload acceptance remain NOT RUN.
+
+
+## 2026-12-03 — Survival resource system production verification
+- Added five tests for bounded state restoration, stamina drain/recovery, flashlight battery drain, damage clamping, medical-kit healing and capacity rules.
+- Commit 4726663bbae02b08c0e0bc97e1d95873279530ab: PASS 32/32 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rdim0tbcc73ed90fg LIVE.
+- The initial test run failed because the helper intentionally caps elapsed delta to 0.1 seconds; assertions were corrected to exercise the supported bounded interval. Final run passed.
+- Browser pickup/use, save/reload, stamina pacing and flashlight depletion acceptance: NOT RUN.
