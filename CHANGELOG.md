@@ -15,4 +15,5 @@
 - Added geometry-aware hostile perception, multi-room door waypoints, crouch/sprint stealth, locker hiding, telegraphed attacks and AI persistence.
 - Added six original text-only crew dialogue beats with save schema v9 seen-state.
 - Added a source-qualified mission chronology panel from planning through recorder recovery, with disputed details explicitly labeled.
+- Split First Contact, Ambush and Survival into separate entries while leaving unsupported timestamps unknown.
 - Production build passes 66 automated tests.
