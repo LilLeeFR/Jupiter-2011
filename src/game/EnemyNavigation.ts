@@ -80,8 +80,8 @@ export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:num
  // First inspect the exact last-known position before widening the sweep.
  if(elapsed<1.2)return {x:lastX,z:lastZ};
  const sweepElapsed=elapsed-1.2;
- const phase=Math.floor((sweepElapsed+1e-6)/2.4)%8;
- const radius=1.8+Math.min(4.2,Math.floor((sweepElapsed+1e-6)/9.6)*1.4);
+ const phase=Math.floor((sweepElapsed+1e-6)/6.5)%8;
+ const radius=1.8+Math.min(4.2,Math.floor((sweepElapsed+1e-6)/26)*1.4);
  const offsets:EnemyWaypoint[]=[
   {x:radius,z:0},{x:radius,z:radius*.65},{x:0,z:radius},
   {x:-radius,z:radius*.65},{x:-radius,z:0},{x:-radius,z:-radius*.65},
