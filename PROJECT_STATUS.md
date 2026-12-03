@@ -168,3 +168,7 @@ The environmental sound investigation implementation is deployed. Render deploym
 
 ## Coolant machinery alarm — 2026-12-03
 Added a recurring machinery warning at the unrepaired coolant bypass: an immediate short-lived acoustic alarm, then controlled repeats every 4.5 seconds while the fault remains active. The warning has a two-tone synthesized audio pulse and a pulsing red point-light beacon at the valve. Repairing coolant flow stops future pulses and extinguishes the beacon. Automated verification/deployment pending; physical gameplay/audio balance remains untested.
+
+
+## Coolant machinery alarm verification — 2026-12-03
+The coolant alarm implementation is deployed. Render deployment `dep-dc8takune75s73a0enf0` is **LIVE** for commit `02f66bd2f9a095804d18b9b484ba0c0ec7285dbe`. Build logs confirm **134 tests passed, 0 failed**, and the Vite production build completed. This includes alarm cadence, repair shutdown, hostile hearing and safe audio fallback coverage. Manual browser, audio-mix, beacon-visibility and device testing remains outstanding.
