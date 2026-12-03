@@ -156,3 +156,7 @@ Hostile perimeter searches now use one of four deterministic orientations select
 
 ## Final verification — 2026-12-03
 Deterministic search-pattern variation is live. Render deployment `dep-dc8t517avr4c73fnp9vg` is LIVE for gameplay source commit `3c070c27d2bc1a82f36ae942086da0d6d8282888`. Build reports **119/119 tests passing, 0 failing** and Vite production build completed. Manual browser/visual/device playtesting remains outstanding.
+
+
+## Environmental sound investigation — 2026-12-03
+Added a bounded transient-noise system for door cycling, terminal access, engineering repairs/circuit activation and recovered evidence/transmissions. Events decay over a short acoustic window, are distance/intensity weighted, and the hostile can investigate the sound's recorded position without receiving the player's live coordinates. Active visual pursuit retains priority. Automated verification and deployment are pending; manual browser/audio/AI playtesting remains outstanding.
