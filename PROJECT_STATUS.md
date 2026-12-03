@@ -246,3 +246,6 @@ The hostile now faces its resolved movement direction while navigating and smoot
 
 ## Latest creature animation verification — 2026-12-03
 Locomotion animation now reflects actual collision-resolved movement. The creature no longer cycles its walking gait while physically blocked, and movement animation scales with measured speed, including in vents. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE; 192 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual browser-based visual validation remains outstanding. Overall game remains in development.
+
+## Latest hostile rig verification — 2026-12-03
+The hostile now has articulated lower legs with separate knee and ankle/foot pivots. Walking, vent crawling, idle settling and attack bracing use distinct lower-limb poses. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE; 195 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual browser-based visual review remains outstanding. Overall game remains in development.
