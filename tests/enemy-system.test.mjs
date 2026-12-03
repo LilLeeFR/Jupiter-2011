@@ -100,3 +100,19 @@ test('hiding prevents visual detection and sprint-noise tracking',()=>{
  assert.equal(result.state.mode,'search');
  assert.equal(result.state.lastKnownZ,-15);
 });
+
+test('enemy alternates a slower heavy lunge with the quick slash and applies distinct damage',()=>{
+ let state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,attackCount:1};
+ let hit;let ticks=0;
+ do{hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;ticks++;}while(hit.damage===0&&ticks<8);
+ assert.equal(hit.attackType,'lunge');
+ assert.equal(hit.damage,24);
+ assert.equal(hit.state.attackCooldown,2.2);
+ assert.ok(ticks>=6);
+});
+test('enemy attack pattern index survives save restoration',()=>{
+ const restored=restoreEnemyState({...createEnemyState(),attackCount:7,attackWindup:.5,attackCooldown:2});
+ assert.equal(restored.attackCount,7);
+ assert.equal(restored.attackWindup,.5);
+ assert.equal(restored.attackCooldown,2);
+});
