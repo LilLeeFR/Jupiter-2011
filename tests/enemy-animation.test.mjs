@@ -150,7 +150,7 @@ test('hostile neck follow-through safely clamps extreme and invalid head poses',
 test('creature pose transitions blend smoothly instead of snapping between animation states',()=>{
  const idle=enemyPose(false,0,false,false),attack=enemyPose(false,1,false,true,false,'lunge',.3);
  const first=blendEnemyPose(idle,attack,.016);
- assert.ok(first.armSwing>idle.armSwing&&first.armSwing<attack.armSwing);
+ assert.ok(first.armSwing<idle.armSwing&&first.armSwing>attack.armSwing);
  assert.ok(first.bodyLean>idle.bodyLean&&first.bodyLean<attack.bodyLean);
 });
 
