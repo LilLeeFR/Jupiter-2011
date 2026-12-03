@@ -19,7 +19,9 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6–9 | Not started | See MASTER_ROADMAP.md |\n| 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |\n| 11–14 | Not started | See MASTER_ROADMAP.md |
+| 6–9 | Not started | See MASTER_ROADMAP.md |
+| 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
+| 11–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
@@ -38,7 +40,9 @@
 - Persisted key bindings are sanitized against invalid types, duplicate assignments, Escape, function keys and OS modifier keys; fallback assignments are checked for uniqueness even when a custom key collides with another action's default.
 - Focus loss and gamepad disconnect clear edge-trigger state to avoid stale one-shot actions.
 
-## Verification boundaries\n- Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.\n- Audio integration commit a643e2862f14886768d6c116b9516cce0e0b2357: Render tests PASS (20/20), TypeScript PASS, Vite production build PASS; deployment dep-dc8r8o2ths7c73e78gfg LIVE.
+## Verification boundaries
+- Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.
+- Audio integration commit a643e2862f14886768d6c116b9516cce0e0b2357: Render tests PASS (20/20), TypeScript PASS, Vite production build PASS; deployment dep-dc8r8o2ths7c73e78gfg LIVE.
 - Raycast hitboxes now provide reticle-height interaction targets for terminal, evidence case, power panel and all four recorders without changing the visible prop meshes; helper is covered by two automated tests.
 - Interaction hitbox commit 69ec9c959c82cfa8347d2f83ff030db13815ff12: Render tests PASS (18/18), TypeScript PASS, Vite production build PASS; deployment dep-dc8r7q0u01pc73e6grpg LIVE.
 - Crew recording system commit 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204: Render tests PASS (16/16), TypeScript PASS, Vite production build PASS; deployment dep-dc8r6diths7c73e76l0g LIVE.
