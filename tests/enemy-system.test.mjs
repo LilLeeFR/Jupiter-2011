@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceEnemy,createEnemyState} from '../src/game/EnemySystem.ts';
+import {advanceEnemy,createEnemyState,restoreEnemyState} from '../src/game/EnemySystem.ts';
 test('enemy remains dormant until the communications relay activates it',()=>{
  const result=advanceEnemy(createEnemyState(),0,0,.1,false,true);
  assert.equal(result.state.mode,'dormant');assert.equal(result.damage,0);assert.equal(result.state.z,-69);
@@ -78,4 +78,16 @@ test('sprinting creates a sound cue while crouch suppresses sprint noise',()=>{
  let quiet={...createEnemyState(),x:0,z:-20};
  for(let i=0;i<30;i++)quiet=advanceEnemy(quiet,0,-10,.1,true,false,true,null,true,true).state;
  assert.equal(quiet.mode,'dormant');
+});
+
+test('enemy save restoration preserves valid pursuit and attack state',()=>{
+ const restored=restoreEnemyState({...createEnemyState(),x:8,z:-20,mode:'pursuit',alert:1.8,attackWindup:.2,attackCooldown:.7});
+ assert.equal(restored.mode,'pursuit');assert.equal(restored.x,8);assert.equal(restored.attackWindup,.2);assert.equal(restored.attackCooldown,.7);
+});
+test('enemy save restoration clamps corrupted coordinates and rejects invalid modes',()=>{
+ const restored=restoreEnemyState({x:999,z:-999,mode:'teleport',alert:Infinity,attackWindup:9,attackCooldown:-2});
+ assert.equal(restored.x,14.35);assert.equal(restored.z,-81.5);assert.equal(restored.mode,'dormant');assert.equal(restored.alert,0);assert.equal(restored.attackWindup,.35);assert.equal(restored.attackCooldown,0);
+});
+test('legacy saves without enemy data restore a safe dormant state',()=>{
+ assert.deepEqual(restoreEnemyState(undefined),createEnemyState());
 });
