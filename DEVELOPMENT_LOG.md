@@ -364,3 +364,6 @@
 - Added jaw articulation, torso twist, wrist snap, attack-driven shoulder/elbow movement, subtle idle breathing, and vent idle motion.
 - Expanded animation tests to cover distinct attack styles and progression through windup.
 - Render build verified: 108/108 tests pass, TypeScript gate passes, Vite production build passes. Deployment is live. No manual browser/device playtest has been performed.
+
+## 2026-12-03 — Hostile attack follow-through
+Implemented explicit post-hit recovery windows for slash and lunge attacks. The hostile remains in its attack animation briefly after damage is applied, preventing an abrupt snap back to locomotion and avoiding repeated damage during one strike. Range escape and loss of pursuit cancel the recovery state. Added save restoration bounds and regression tests.
