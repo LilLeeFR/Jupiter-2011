@@ -4,15 +4,16 @@
 - Source review before edits: PASS.
 - Input and movement source changes committed: PASS.
 - Environment detail source changes committed: PASS.
-- Render build for the environment commit: PASS (Vite completed; output emitted a non-blocking 513 kB JS chunk warning).
-- Render deployment of the environment commit: LIVE before the subsequent settings/UI commit.
-- Latest settings/UI commit build and deployment: PENDING at last check.
+- Render TypeScript/Vite build on revision 30bba5913a374f1fe94dd8f5c2def9e0ba335aee: PASS.
+- Render deploy dep-dc8qmjuc6qcc73cl7d40: LIVE.
+- Earlier intermediate deploys failed on malformed newline insertion and settings element typing; errors were diagnosed from Render build logs, corrected, and final build passed.
+- Vite chunk advisory: latest build should be monitored; previous environment build emitted a 513 kB JS chunk warning.
 - Browser gameplay smoke test: NOT RUN.
 - Physical iPad test: NOT RUN.
 - Physical gamepad test: NOT RUN.
 
 ## Previous baseline
-- Initial Render deployment and production build: PASS.
-- Initial repo/Render configuration inspection: PASS.
+- Initial repository inspection and Render configuration: PASS.
+- Initial production build and deploy: PASS.
 
-A successful build/deploy does not establish that all gameplay interactions are correct.
+Build/deploy success does not establish interactive gameplay correctness.
