@@ -22,7 +22,7 @@
 - Procedural Web Audio ambience, radio static, door motors and confirmation tones with a persistent audio toggle.
 - Hostile prototype: relay-gated activation, flashlight-sensitive visual range, geometry-raycast sight occlusion (including closed doors), corridor/room perception, door-aware waypoints, multi-room exit routing, distance-scaled search, crouch stealth, sprint-noise hearing and 10 Hz sightline checks.
 - Hostile animation: procedural gait, state-dependent eye glow and a 0.35-second telegraphed contact-attack windup. Leaving contact range cancels the windup; impact applies 18 damage and starts a 1.4-second cooldown.
-- Crew-quarters locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position.
+- Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position.
 - Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Older saves without hostile data safely restore a dormant default. Hide state itself is transient.
 
 ## Story continuity and character safeguards
