@@ -24,10 +24,11 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
    else{const active:EnemyAttack=(attackCount-1)%2===0?'slash':'lunge';attackType=active;attackWindup=Math.max(0,attackWindup-step);attacking=true;if(attackWindup<=0){damage=active==='slash'?18:24;attackCooldown=active==='slash'?1.4:2.2;attackRecovery=active==='slash'?.32:.55;}}
   }
  }else if(mode==='search'){
-  searchElapsed=Math.min(65,searchElapsed+step);
+  const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);
+  if(sd<=.65)searchElapsed=Math.min(65,searchElapsed+step);
   const checkingHide=!!hidden&&!!hiddenSpot&&!hideCheckDone&&Math.hypot(hiddenSpot.x-x,hiddenSpot.z-z)<=1.65;
   if(checkingHide){hideCheckElapsed=Math.min(1.5,hideCheckElapsed+step);if(hideCheckElapsed>=1.5)hideCheckDone=true;}
-  else{const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}}
+  else if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}
   if(visible&&alert>=1.6)mode='pursuit';
   else if(searchTime<=0){mode='dormant';alert=0;}
  }
