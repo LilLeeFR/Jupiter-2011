@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyRouteTarget,enemyObstacleWaypoint} from '../src/game/EnemyNavigation.ts';
+import {enemyRouteTarget,enemyObstacleWaypoint,enemySearchWaypoint} from '../src/game/EnemyNavigation.ts';
 const openRight={side:1,z:-12,open:true};
 const closedLeft={side:-1,z:-34,open:false};
 
@@ -48,4 +48,20 @@ test('hostile keeps a direct waypoint when no obstacle intersects its route',()=
 test('hostile ignores inactive obstacles supplied by the caller',()=>{
  const target={x:10,z:0};
  assert.deepEqual(enemyObstacleWaypoint(0,0,target,[]),target);
+});
+
+test('hostile search sweep expands around the last known position',()=>{
+ const early=enemySearchWaypoint(2,-8,60);
+ const later=enemySearchWaypoint(2,-8,35);
+ assert.notDeepEqual(early,later);
+ assert.ok(Math.hypot(early.x-2,early.z+8)>=1.7);
+ assert.ok(Math.hypot(later.x-2,later.z+8)>Math.hypot(early.x-2,early.z+8));
+});
+test('hostile search sweep cycles through a deterministic eight-point perimeter',()=>{
+ const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,64-i*1.8));
+ assert.equal(new Set(points.map(p=>p.x.toFixed(2)+','+p.z.toFixed(2))).size,8);
+});
+test('hostile search sweep clamps invalid timer values to a finite waypoint',()=>{
+ const point=enemySearchWaypoint(1,2,Infinity);
+ assert.ok(Number.isFinite(point.x)&&Number.isFinite(point.z));
 });
