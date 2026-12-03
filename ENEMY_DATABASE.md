@@ -63,3 +63,10 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - The hostile attack loop alternates a quick slash (0.35-second windup, 18 damage, 1.4-second cooldown) and a heavy lunge (0.6-second windup, 24 damage, 2.2-second cooldown). These are original prototype mechanics, not canon-verified Keys abilities.
 - Production verification for the obstacle waypoint feature: 75/75 tests, TypeScript and Vite build passed; deployment dep-dc8sc1036c3s738f0sgg LIVE. A subsequent optimization caches the obstacle list once during scene setup; deployment verification pending.
 - Manual browser validation and full enemy collision/pathfinding remain outstanding.
+
+
+## Expanding search sweep — 2026-12-03 (verification pending)
+- Search behavior now generates a deterministic eight-point perimeter around the last known player position. It cycles every 1.8 seconds and expands its radius from 1.8 m in 1.4 m increments up to 6 m as search elapsed time increases.
+- A dedicated elapsed timer is reset on entering search and is independent of the remaining search countdown. It is included in hostile save restoration and clamped to a safe range.
+- Search targets still pass through pressure-door routing and the small-prop corner waypoint helper. This remains lightweight waypoint logic, not a navmesh, vent route or global obstacle solver.
+- Five new automated tests were added. Render verification is pending; visual encounter and reacquisition behavior have not been tested in a browser.
