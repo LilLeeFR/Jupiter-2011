@@ -24,7 +24,8 @@ test('vent crawl rejects exit from the middle of the passage',()=>{
  assert.equal(exitVent(state),null);
 });
 test('vent exit returns the player outside the corresponding physical hatch',()=>{
- let state=enterVent(initialVentState(),SPINE_VENT,'start');\n for(let i=0;i<5;i++)state=advanceVent(state,1,.1,100);
+ let state=enterVent(initialVentState(),SPINE_VENT,'start');
+ for(let i=0;i<5;i++)state=advanceVent(state,1,.1,100);
  const result=exitVent(state);
  assert.ok(result);
  assert.equal(result.state.active,false);
