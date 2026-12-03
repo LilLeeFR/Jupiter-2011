@@ -465,3 +465,6 @@ Changed hostile orientation to follow its actual collision-resolved movement vec
 
 ## 2026-12-03 — movement-aware creature gait
 Added a collision-resolved motion estimator and fed it into the hostile pose system. Gait now stops when the creature is blocked and scales in amplitude/cadence with actual movement speed, including vent crawling. Three regression tests cover blocked idle, speed scaling and invalid timing. An initial TypeScript build caught an unused integration variable; corrected the animation call and verified the corrected commit. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE; 192 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
+
+## 2026-12-03 — articulated lower-limb animation
+Rebuilt the creature's lower leg as an upper-leg pivot, independent knee/lower-leg group, and ankle/foot group. Added gait-phase knee flex and ankle pitch, with separate crawl and attack-brace values. The first integration build caught missing pose fields in the upright return object; corrected the pose and verified the follow-up commit. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE; 195 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual inspection remains outstanding.
