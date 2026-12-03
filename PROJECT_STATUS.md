@@ -160,3 +160,7 @@ Deterministic search-pattern variation is live. Render deployment `dep-dc8t517av
 
 ## Environmental sound investigation — 2026-12-03
 Added a bounded transient-noise system for door cycling, terminal access, engineering repairs/circuit activation and recovered evidence/transmissions. Events decay over a short acoustic window, are distance/intensity weighted, and the hostile can investigate the sound's recorded position without receiving the player's live coordinates. Active visual pursuit retains priority. Automated verification and deployment are pending; manual browser/audio/AI playtesting remains outstanding.
+
+
+## Environmental sound feature verification — 2026-12-03
+The environmental sound investigation implementation is deployed. Render deployment `dep-dc8t8nobhdps73do4gkg` is **LIVE** for repository commit `5cb8900a640ca7d8facb2a1835e37af712148feb`. Render build logs confirm **129 tests passed, 0 failed**, TypeScript build completed and Vite production assets were generated. This verifies automated tests/build only; manual browser gameplay, audio mix, enemy behavior and device testing remain outstanding.
