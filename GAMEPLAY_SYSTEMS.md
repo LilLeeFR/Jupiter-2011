@@ -32,7 +32,7 @@
 - Full gamepad remapping and comprehensive per-controller layouts.
 - Full rigid-body physics and zero gravity.
 - Character simulation and dialogue system.
-- Full navmesh/pathfinding, robust enemy collision against room props, vent behavior, additional attack variety and saved hide-state persistence.
+- Full navmesh/pathfinding, robust enemy collision against room props, expanded vent network and dynamic hostile vent search, additional attack variety and saved hide-state persistence.
 - Weapons, ammunition and full item management.
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
@@ -45,3 +45,8 @@
 - While inside, player position follows the duct centerline, look controls remain active and the hostile treats the player as concealed while searching the last known position.
 - Hostile pathfinding into/through vents, saved vent state, additional duct branches and browser/device validation remain outstanding.
 - Six automated tests pass in the 92/92 Render suite. Source deployment `dep-dc8spg4tif2c73cfvt70` is LIVE. Hostile vent entry, save persistence, additional branches and browser/device validation remain outstanding.
+
+
+## Hostile vent routing — production verified
+- The hostile uses the nearest real hatch, follows the existing pressure-door route from side rooms, and can travel along the connected duct to the last heard crawl position. This is a single-duct implementation, not a general vent network or live player tracking.
+- Deployment `dep-dc8sqcc84ncc73altuq0` LIVE; 96/96 tests PASS, TypeScript and Vite build PASS. Browser traversal/encounter testing NOT RUN.
