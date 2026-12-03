@@ -99,3 +99,6 @@ Hostile search behavior refined: the creature inspects the last-known location b
 
 ## Latest verified gameplay deployment — 2026-12-03
 Hostile last-known-position inspection and measured perimeter search are live. Source commit `bacfce99934f01e6400f1c0f5abbdf3c5942dd8e`; Render deployment `dep-dc8t3ics728c73fhbg6g` is LIVE. Build reports 116/116 tests passing and Vite production build passing. Manual browser/device validation has not been performed.
+
+## Latest in-progress update — 2026-12-03
+Hiding-place investigation has been implemented: the creature can pause to inspect a hiding space it physically reaches, but does not automatically reveal the player. Hide coordinates and AI inspection progress are tracked separately from the player's return position. Awaiting build verification.
