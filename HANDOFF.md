@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8re5rdhnjs73bu8j90 (commit 5935c2128621244de39138c190b17e7a33bead7c).
+- Latest confirmed LIVE deployment: dep-dc8rks6m1avs73b1s3fg (commit ab9ccf0a8e4933c23118b8bb46324ad197f001ca).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -28,7 +28,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - A built-in Node test suite now exercises key-binding sanitization and PlayerController behavior; production builds run it before TypeScript compilation and Vite bundling. Latest Render build passed all 10 tests.
 - Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
 - A source-attributed six-person crew dossier panel is deployed and accessible from the title screen and terminal; it is not a substitute for later character simulation, dialogue and animation.
-- Four crew transmission recorders are deployed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4. The transcript archive is reachable by interacting with a recorder or from inventory after at least one has been found. Invisible raycast hitboxes were added at reticle height for the terminal, maintenance case, power panel and recorders. Latest confirmed production build passed 32 automated tests; TypeScript compilation and Vite production build also passed. Engineering restoration now includes physical fault isolation (replace the auxiliary fuse → restore auxiliary distribution → open coolant bypass → stabilize life-support regulator → energize communications relay). Repair/circuit state saves in schema v6; prior saves migrate fuse/coolant flags from existing auxiliary/life-support progress. Survival resources are persisted in schema v7: health, stamina, flashlight battery and medical kits. Sprinting drains stamina, resting recovers it, the flashlight drains its battery, and one medical kit can restore up to 45 health. Procedural Web Audio adds low spacecraft hum, filtered ventilation noise, radio static bursts, door-motor effects and confirmation tones; audio can be switched off in settings and the preference persists.
+- Four crew transmission recorders are deployed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4. The transcript archive is reachable by interacting with a recorder or from inventory after at least one has been found. Invisible raycast hitboxes were added at reticle height for the terminal, maintenance case, power panel and recorders. Latest confirmed production build passed 36 automated tests; TypeScript compilation and Vite production build also passed. Engineering restoration now includes physical fault isolation (replace the auxiliary fuse → restore auxiliary distribution → open coolant bypass → stabilize life-support regulator → energize communications relay). Repair/circuit state saves in schema v6; prior saves migrate fuse/coolant flags from existing auxiliary/life-support progress. Survival resources are persisted in schema v7: health, stamina, flashlight battery and medical kits. Sprinting drains stamina, resting recovers it, the flashlight drains its battery, and one medical kit can restore up to 45 health. Procedural Web Audio adds low spacecraft hum, filtered ventilation noise, radio static bursts, door-motor effects and confirmation tones; audio can be switched off in settings and the preference persists.
 - Thirteen automated regression tests pass in the production build.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
@@ -45,7 +45,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 
 ## Important limitations
 - Floorplan, room names and terminal narrative are provisional placeholders, not verified canon.
-- No canonical character cast/chronology, Keys enemy AI, damage-source integration, ammunition, complete engineering campaign, full audio library or investigation mode.
+- No canonical character cast/chronology, Keys enemy AI, enemy damage, additional environmental hazards, ammunition, complete engineering campaign, full audio library or investigation mode.
 - Do not describe the game as finished or Stage 3/4 as accepted.
 
 ## Next actions
