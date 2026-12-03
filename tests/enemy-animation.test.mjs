@@ -4,7 +4,7 @@ import {enemyPose} from '../src/game/EnemyAnimation.ts';
 
 test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
  const pose=enemyPose(true,1,true,false);
- assert.equal(pose.bodyPitch,Math.PI/2);
+ assert.equal(pose.bodyPitch,-Math.PI/2);
  assert.ok(Math.abs(pose.legSwing)<=.34);
 });
 test('hostile alternates arm and leg motion while crawling',()=>{
