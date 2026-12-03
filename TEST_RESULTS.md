@@ -205,3 +205,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added the storage-room locker as a second hiding location. Commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 passed 63/63 tests and production build; deployment dep-dc8s386tlv9c73cqt8kg is LIVE.
 
 - Latest source commit 501337ead6f354772a2f9f9d34df7715c1a48929 adds radio-static hostile state cues and a persistent exit-hiding prompt. Render passed 63/63 tests and production build; deployment dep-dc8s45mtlv9c73cqut60 is LIVE.
+
+- Locker concealment now displays a dark overlay while preserving the exit prompt. Commit c8246829248ba1b5d82f11a101eafd7676b8c3db passed the 63-test suite and production build; deployment dep-dc8s53d0qpps73ff06c0 is LIVE.
