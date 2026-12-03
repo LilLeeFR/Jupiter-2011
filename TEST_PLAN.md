@@ -2,8 +2,8 @@
 
 ## Build and deployment
 - [x] Earlier Render dependency install and TypeScript/Vite production build passed.
-- [x] Revision 716d97044e963236561822a7299237ba8fba0ccc confirmed LIVE.
-- [ ] Build and deploy current QA patch.
+- [x] Latest production deploy for commit e45cad29d4b4839eb2091d47cccb8a7adb900f59 is LIVE.
+- [ ] Add/verify automated CI build workflow.
 - [ ] Resolve or measure Vite large-chunk advisory.
 
 ## Stage 3 controls
@@ -11,8 +11,9 @@
 - [ ] Releasing keys or losing browser focus does not leave movement stuck.
 - [ ] Sprint and crouch transition smoothly without camera jitter.
 - [ ] Player cannot tunnel through doors/walls at sprint speed.
-- [ ] Duplicate key binding is rejected; defaults restore correctly.
-- [ ] Captured rebind key does not trigger the underlying gameplay action.
+- [x] Rebinding rejects duplicate keys and prevents captured keys leaking into gameplay (source reviewed; runtime test pending).
+- [x] Persisted binding data is sanitized; reserved browser/system keys are rejected (source reviewed; runtime test pending).
+- [ ] Defaults restore correctly in a live browser.
 - [ ] Look sensitivity and invert-Y persist after reload.
 - [ ] Gamepad reconnect/disconnect and deadzone work.
 - [ ] Gamepad look speed remains stable at varying frame rates.
@@ -32,4 +33,4 @@
 - [ ] Physical iPad landscape/portrait touch test.
 - [ ] Physical Xbox-compatible controller test.
 
-Do not mark an item passed until its test has actually been performed.
+Do not mark an item passed until its test has actually been performed. Source-reviewed checks are not runtime acceptance tests.

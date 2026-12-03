@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8qolec6qcc73clam7g (documentation commit dccef7eeb75d8f2b02d89828ac376212ae2a0625). The current gameplay source changes are in cdc54dd5bd680d2947cf41c67e5f687631e8d00a.
+- Latest confirmed LIVE deployment before current batch: dep-dc8qougjo6nc73feollg (commit e45cad29d4b4839eb2091d47cccb8a7adb900f59).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -20,14 +20,15 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Rebindable keyboard controls; persisted look sensitivity and invert-Y.
 - Flashlight, pressure doors, terminal, auxiliary power, evidence pickup and local save flags.
 
-## Current QA patch
-- Key rebinding now stops the captured key from also triggering gameplay.
+## Current QA hardening
+- Key rebinding consumes the captured key before gameplay sees it.
 - Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.
+- Persisted key bindings are validated and duplicate/unsupported reserved keys are discarded.
+- Focus loss and gamepad disconnect clear one-shot input edge state.
 
 ## Verification
-- Previous TypeScript/Vite build passed on 30bba5913a374f1fe94dd8f5c2def9e0ba335aee.
-- Revision 716d97044e963236561822a7299237ba8fba0ccc was confirmed LIVE on Render.
-- Current QA patch deployment is pending confirmation.
+- Earlier TypeScript/Vite production build passed and prior source/docs revisions deployed.
+- Current batch must be confirmed through a fresh Render build/deployment.
 - Browser interactive playthrough not performed.
 - Physical iPad and controller testing not performed.
 - Performance profiling not performed.
@@ -38,7 +39,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Do not describe the game as finished or Stage 3/4 as accepted.
 
 ## Next actions
-1. Verify Render build/deploy for the latest QA patch.
+1. Verify current source revision build and deployment.
 2. Complete actual browser/device acceptance tests; do not mark tests passed without execution.
 3. Research primary Jupiter 2011 source continuity and reconcile canon before finalizing ship layout.
 4. Continue Stage 5 character systems only after Stage 3/4 acceptance gates close.

@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest source code revision:** cdc54dd5bd680d2947cf41c67e5f687631e8d00a  
-**Latest verified deployment:** dep-dc8qolec6qcc73clam7g — LIVE (documentation commit dccef7eeb75d8f2b02d89828ac376212ae2a0625)
+**Latest gameplay QA source revision:** pending current commit  
+**Latest verified production deployment before this batch:** dep-dc8qougjo6nc73feollg — LIVE
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -20,15 +20,15 @@
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
-## Latest QA findings and changes
-- Found that a key pressed while rebinding could also reach the gameplay input listener; remapping now consumes the captured key event before gameplay sees it.
-- Separated touch look deltas from gamepad right-stick look so simultaneous devices do not multiply or distort each other's camera input.
-- Gamepad look is now time-scaled independently of touch input.
+## Latest QA source review
+- Captured keyboard rebinding events are stopped before gameplay input.
+- Touch look deltas and gamepad right-stick input are independent; gamepad look is time-scaled.
+- Persisted key bindings are now sanitized against invalid types, duplicates, Escape, function keys and OS modifier keys.
+- Focus loss and gamepad disconnect clear edge-trigger state to avoid stale one-shot actions.
 
 ## Verification boundaries
-- Earlier TypeScript/Vite production build passed on revision 30bba5913a374f1fe94dd8f5c2def9e0ba335aee.
-- Render deployment of docs revision 716d97044e963236561822a7299237ba8fba0ccc was confirmed LIVE.
-- The QA changes in the current commit still require a fresh Render build/deploy confirmation.
+- Render's latest production deployment before this batch was LIVE for commit e45cad29d4b4839eb2091d47cccb8a7adb900f59.
+- This batch's new source revision must still pass a fresh Render build/deploy.
 - No interactive browser smoke test has been performed in this environment.
 - Physical iPad and Xbox-compatible controller tests have not been performed.
 - Scene performance profiling has not been performed.
@@ -40,7 +40,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Confirm the new QA patch builds and deploys.
+1. Verify this input hardening patch builds and deploys.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.

@@ -23,3 +23,10 @@
 - Added a sourced reality check and continuity policy to LORE_BIBLE.md; marked crew, Keys biology and spacecraft layout as version-dependent or unverified.
 - NASA/JPL references confirm the real 2011 Jupiter mission was the uncrewed Juno spacecraft.
 - Interactive browser/device acceptance tests remain outstanding; no runtime test is claimed.
+
+
+## 2026-12-03 — Persisted input binding hardening
+- Validated saved key bindings on load; invalid values and duplicate assignments fall back safely to defaults.
+- Rejected Escape, function keys and OS modifier keys during rebinding to avoid conflicts with browser/system shortcuts.
+- Cleared one-shot input edge state on window focus loss and active gamepad disconnect.
+- Source review only; runtime acceptance remains pending.

@@ -1,17 +1,31 @@
 export type Action='forward'|'back'|'left'|'right'|'sprint'|'crouch'|'interact'|'flashlight'|'inventory';
 export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;gamepadLookX:number;gamepadLookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean;gamepad:boolean};
 const defaults:Record<Action,string>={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',crouch:'ControlLeft',interact:'KeyE',flashlight:'KeyF',inventory:'Tab'};
+const actions=Object.keys(defaults) as Action[];
 const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
 const dead=(v:number,d=.17)=>Math.abs(v)<d?0:Math.sign(v)*((Math.abs(v)-d)/(1-d));
+const bindable=(code:string)=>!!code&&code!=='Escape'&&!/^F(?:[1-9]|1[0-2])$/.test(code)&&!/^Meta/.test(code)&&!/^Alt/.test(code);
+function sanitizeBindings(value:unknown):Record<Action,string>{
+ const result={...defaults};
+ if(!value||typeof value!=='object')return result;
+ const stored=value as Record<string,unknown>,used=new Set<string>();
+ for(const action of actions){
+  const candidate=stored[action];
+  if(typeof candidate==='string'&&bindable(candidate)&&!used.has(candidate)){
+   result[action]=candidate;used.add(candidate);
+  }else used.add(result[action]);
+ }
+ return result;
+}
 export class InputManager{
  readonly bindings:Record<Action,string>;private keys=new Set<string>();private prev=new Set<Action>();private tx=0;private ty=0;private ts=false;private tc=false;private lx=0;private ly=0;private padIndex:number|null=null;
  private kd=(e:KeyboardEvent)=>{if(Object.values(this.bindings).includes(e.code)||e.code==='Tab')e.preventDefault();this.keys.add(e.code);};
  private ku=(e:KeyboardEvent)=>this.keys.delete(e.code);
- private blur=()=>{this.keys.clear();this.tx=this.ty=this.lx=this.ly=0;this.ts=this.tc=false;};
- private con=(e:GamepadEvent)=>{this.padIndex=e.gamepad.index;};private dis=(e:GamepadEvent)=>{if(this.padIndex===e.gamepad.index)this.padIndex=null;};
- constructor(){let stored:Partial<Record<Action,string>>={};try{stored=JSON.parse(localStorage.getItem('jupiter2011-controls-v1')||'{}') as Partial<Record<Action,string>>;}catch{}this.bindings={...defaults,...stored};window.addEventListener('keydown',this.kd);window.addEventListener('keyup',this.ku);window.addEventListener('blur',this.blur);window.addEventListener('gamepadconnected',this.con);window.addEventListener('gamepaddisconnected',this.dis);}
+ private blur=()=>{this.keys.clear();this.tx=this.ty=this.lx=this.ly=0;this.ts=this.tc=false;this.prev.clear();};
+ private con=(e:GamepadEvent)=>{this.padIndex=e.gamepad.index;};private dis=(e:GamepadEvent)=>{if(this.padIndex===e.gamepad.index){this.padIndex=null;this.prev.clear();}};
+ constructor(){let stored:unknown={};try{stored=JSON.parse(localStorage.getItem('jupiter2011-controls-v1')||'{}');}catch{}this.bindings=sanitizeBindings(stored);window.addEventListener('keydown',this.kd);window.addEventListener('keyup',this.ku);window.addEventListener('blur',this.blur);window.addEventListener('gamepadconnected',this.con);window.addEventListener('gamepaddisconnected',this.dis);}
  setTouchMove(x:number,y:number){this.tx=clamp(x);this.ty=clamp(y);}setTouchAction(a:'sprint'|'crouch',v:boolean){if(a==='sprint')this.ts=v;else this.tc=v;}setLookDelta(x:number,y:number){this.lx+=x;this.ly+=y;}
- rebind(a:Action,code:string){if(!code||Object.entries(this.bindings).some(([other,value])=>other!==a&&value===code))return false;this.bindings[a]=code;try{localStorage.setItem('jupiter2011-controls-v1',JSON.stringify(this.bindings));}catch{}return true;}
+ rebind(a:Action,code:string){if(!bindable(code)||actions.some(other=>other!==a&&this.bindings[other]===code))return false;this.bindings[a]=code;try{localStorage.setItem('jupiter2011-controls-v1',JSON.stringify(this.bindings));}catch{}return true;}
  restoreDefaults(){Object.assign(this.bindings,defaults);try{localStorage.setItem('jupiter2011-controls-v1',JSON.stringify(this.bindings));}catch{}}
  private down(a:Action){return this.keys.has(this.bindings[a]);}
  frame():Frame{const pads=typeof navigator.getGamepads==='function'?navigator.getGamepads():null;let p:Gamepad|null=null;if(pads){if(this.padIndex!==null)p=pads[this.padIndex]??null;if(!p)for(let i=0;i<pads.length;i++)if(pads[i]){p=pads[i];this.padIndex=i;break;}}
