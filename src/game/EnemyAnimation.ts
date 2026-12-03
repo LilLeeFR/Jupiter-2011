@@ -1,4 +1,4 @@
-export type EnemyPose={bodyPitch:number;legSwing:number;armSwing:number;headPitch:number;bodyBob:number;elbowBend:number;shoulderRoll:number;headYaw:number;bodyLean:number;jawOpen:number;torsoTwist:number;wristSnap:number;kneeBend:number;anklePitch:number};
+export type EnemyPose={bodyPitch:number;legSwing:number;armSwing:number;headPitch:number;bodyBob:number;elbowBend:number;shoulderRoll:number;headYaw:number;bodyLean:number;jawOpen:number;torsoTwist:number;wristSnap:number;kneeBend:number;anklePitch:number;breath:number};
 export type EnemyAttackPose='slash'|'lunge'|null;
 export type EnemyMotion={moving:boolean;speed:number};
 
@@ -12,7 +12,7 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
  const phase=Number.isFinite(time)?time:0,speed=Number.isFinite(movementSpeed)?Math.max(0,Math.min(1,movementSpeed)):0;
  if(inVent){
   const cycle=phase*5.2*(.55+speed*.45),crawl=moving?Math.sin(cycle)*.34*speed:0;
-  return {bodyPitch:-Math.PI/2,legSwing:crawl,armSwing:moving?Math.sin(cycle+Math.PI)*.48*speed:0,headPitch:-.12,bodyBob:moving?Math.abs(Math.sin(cycle))*.025*speed:0,elbowBend:.42+(moving?Math.sin(cycle+Math.PI)*.2:0),shoulderRoll:.12,headYaw:Math.sin(phase*1.7)*.055,bodyLean:0,jawOpen:.025+Math.max(0,Math.sin(phase*2.3))*.025,torsoTwist:Math.sin(cycle)*.025,wristSnap:0,kneeBend:moving?.18+Math.max(0,Math.sin(cycle))*.32*speed:0,anklePitch:moving?-Math.max(0,Math.sin(cycle+Math.PI*.5))*.16*speed:0};
+  return {bodyPitch:-Math.PI/2,legSwing:crawl,armSwing:moving?Math.sin(cycle+Math.PI)*.48*speed:0,headPitch:-.12,bodyBob:moving?Math.abs(Math.sin(cycle))*.025*speed:0,elbowBend:.42+(moving?Math.sin(cycle+Math.PI)*.2:0),shoulderRoll:.12,headYaw:Math.sin(phase*1.7)*.055,bodyLean:0,jawOpen:.025+Math.max(0,Math.sin(phase*2.3))*.025,torsoTwist:Math.sin(cycle)*.025,wristSnap:0,kneeBend:moving?.18+Math.max(0,Math.sin(cycle))*.32*speed:0,anklePitch:moving?-Math.max(0,Math.sin(cycle+Math.PI*.5))*.16*speed:0,breath:.012+(Math.sin(phase*1.1)*.5+.5)*.018};
  }
  const gaitPhase=phase*4.8*(.55+speed*.45),gait=moving?Math.sin(gaitPhase)*.62*speed:0;
  const duration=attackType==='lunge'?.6:.35;
@@ -34,6 +34,7 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   torsoTwist:attacking?(slash?.5*windup:.12*windup):Math.sin(phase*1.1)*.018,
   wristSnap:attacking?strike*(slash?-.75:.25):0,
   kneeBend:attacking?(slash?.18:.38+.12*windup):moving?Math.max(0,Math.sin(gaitPhase))*.5*speed:0,
-  anklePitch:attacking?-.12:moving?-Math.max(0,Math.sin(gaitPhase+Math.PI*.5))*.22*speed:0
+  anklePitch:attacking?-.12:moving?-Math.max(0,Math.sin(gaitPhase+Math.PI*.5))*.22*speed:0,
+  breath:attacking?.008+windup*.025:.012+(Math.sin(phase*1.35)*.5+.5)*.028
  };
 }
