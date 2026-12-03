@@ -186,3 +186,23 @@ test('hostile does not inspect a hiding place it has not reached',()=>{
  assert.equal(tick.state.hideCheckElapsed,0);
  assert.equal(tick.state.hideCheckDone,false);
 });
+
+test('hostile investigates a nearby environmental disturbance without seeing the player',()=>{
+ let state={...createEnemyState(),x:0,z:-69};
+ const disturbance={x:0,z:-65,intensity:.9};
+ for(let i=0;i<30;i++)state=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,disturbance).state;
+ assert.equal(state.mode,'search');
+ assert.equal(state.lastKnownX,0);assert.equal(state.lastKnownZ,-65);
+});
+test('environmental sound outside hearing range does not reveal its source',()=>{
+ const state=createEnemyState();
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-20,intensity:.25});
+ assert.equal(tick.state.mode,'dormant');
+ assert.equal(tick.state.lastKnownZ,-69);
+});
+test('environmental sound cannot divert an active visual pursuit',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
+ const tick=advanceEnemy(state,0,-15,.1,true,true,false,null,false,false,false,0,null,{x:8,z:-30,intensity:1});
+ assert.equal(tick.state.mode,'pursuit');
+ assert.equal(tick.state.lastKnownZ,-15);
+});
