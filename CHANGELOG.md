@@ -111,3 +111,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Applied the alignment gate to both room-to-corridor and corridor-to-room movement.
 - Added tests for both approaches and closed-door threshold waiting.
 - Verified LIVE on Render: 182 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay traversal remains outstanding.
+
+## 2026-12-03 — Doorway geometry test extension
+- Added mirrored left-side alignment and crossing coverage.
+- Added a path-planner fixture for the authored bulkhead gap and open pressure-door leaf.
+- Verified LIVE on Render: 184 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay traversal remains outstanding.
