@@ -376,3 +376,6 @@ Changed the search waypoint schedule: the hostile first checks the exact last-kn
 
 ## 2026-12-03 — Fair hiding-place inspection
 Added hide-spot coordinates to HideState and connected them to the hostile search AI. When a searching hostile reaches within 1.65m of the actual hiding space, it pauses for 1.5 seconds to inspect before moving on. It does not automatically discover the occupant, attack through the locker, or receive live player coordinates. Added tests for inspection pause, non-discovery, distant spots, and hide-location state transitions.
+
+## 2026-12-03 — Varied hostile search patterns
+Added four deterministic orientations for the hostile's eight-point perimeter sweep. The orientation is selected from the last-known location, so searches differ between encounter locations but remain reproducible for saves/retries at the same location. Added tests for variation and determinism. Render verification pending.
