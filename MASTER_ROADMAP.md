@@ -24,6 +24,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Six-person source-attributed crew dossier.
 - [x] Typed, persistent crew transmission catalog foundation (four original adaptation transcripts).
 - [x] Six original text-only adaptation dialogue beats for all roster members, gated by campaign progression and saved as seen in schema v9.
+- [x] Add a per-character radio log in the crew dossier showing dialogue as RECOVERED or LOCKED.
 - [x] Add a source-qualified mission chronology panel spanning planning, crew announcement, launch, Jupiter orbit, First Contact, Ambush, Survival, final image, rescue attempt and recorder recovery; incident beat times remain explicitly unknown.
 - [ ] Verify recorder discovery, transcript UI and timeline panel in browser.
 - [ ] Add full crew behavior, relationship-driven scenes, animation and dialogue performance.
