@@ -28,3 +28,8 @@ test('closed room door prevents hostile from clipping through its bulkhead',()=>
  const doors=[{side:1,z:-12,open:false},{side:-1,z:-34,open:true}];
  assert.deepEqual(enemyRouteTarget(8,-12,-10,-34,doors),{x:6.3,z:-12});
 });
+
+test('hostile in the same room pursues directly even when offset from the door center',()=>{
+ const doors=[{side:1,z:-12,open:false}];
+ assert.deepEqual(enemyRouteTarget(8,-8,12,-16,doors),{x:12,z:-16});
+});
