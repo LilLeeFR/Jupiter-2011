@@ -367,3 +367,6 @@
 
 ## 2026-12-03 — Hostile attack follow-through
 Implemented explicit post-hit recovery windows for slash and lunge attacks. The hostile remains in its attack animation briefly after damage is applied, preventing an abrupt snap back to locomotion and avoiding repeated damage during one strike. Range escape and loss of pursuit cancel the recovery state. Added save restoration bounds and regression tests.
+
+## 2026-12-03 — Graded hostile sound perception
+Added graded movement noise to the hostile AI. Walking can attract investigation at a shorter range and slower suspicion rate; sprinting is substantially louder; crouching suppresses footstep noise. Sound investigations update the last-known position and transition into search after suspicion builds. Hidden/vent movement remains silent to the hostile. Added tests for all three movement profiles.
