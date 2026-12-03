@@ -352,3 +352,9 @@
 ## 2026-12-03 — Hostile crawl animation production verification
 - Fixed the crawl pitch direction and aligned the idle-pose regression expectation. Final source/test commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as `dep-dc8ss1jdrqsc73dbrcug`.
 - Render build logs confirm **101/101 Node tests PASS**, TypeScript gate PASS and Vite production build PASS (24 modules transformed). Manual browser animation, duct clearance and encounter acceptance remain NOT RUN.
+
+
+## 2026-12-03 — Articulated hostile creature rig
+- Rebuilt the hostile in `src/main.ts` from a single capsule/sphere silhouette into a multi-part skeletal creature with skull, jaw, neck, rib/spine plates, pelvis, shoulder joints, articulated upper/lower arms, claws, thighs, knees, shins, feet and talons.
+- Added pivot groups and expanded `EnemyAnimation.ts` with elbow bend, shoulder roll, head yaw and torso lean. Main scene drives those channels for vent crawling, idle/search scanning and attack telegraphs. Added three focused animation tests. Production verification pending.
+- Visual browser inspection and vent collision/clearance validation remain required; the creature's anatomy is still a procedural prototype rather than a finished bespoke art asset.
