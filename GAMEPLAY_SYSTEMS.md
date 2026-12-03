@@ -177,3 +177,7 @@ The hostile's neck now follows the head's scan and pitch with a smaller secondar
 
 ## Secondary hostile locomotion motion — verified 2026-12-03
 Upright gait now adds restrained lateral body-weight shifts and counter-rotation through the torso, driven by the same gait phase as the alternating limbs. Vent crawling uses a smaller, separately tuned torso counter-motion and does not inherit the upright gait lean. These secondary channels are included in the existing smoothed pose pipeline. Two regression tests cover phase-dependent upright movement and bounded vent-crawl motion. Render deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`; 205/205 tests passed, TypeScript compilation and Vite production build passed. Browser visual acceptance remains outstanding.
+
+
+## Hostile combat timing correction — 2026-12-03
+The hostile attack cooldown now decreases using the clamped simulation delta each active AI tick. Previously the cooldown was assigned after a hit but never decremented, which could permanently suppress subsequent attacks. Alternating slash/lunge attack cadence can now resume after the cooldown expires. Regression coverage verifies per-tick countdown and a second, distinct lunge hit after the initial slash. Render source/test deployment `dep-dc8v42d69vvs73c6lck0` is LIVE; 207/207 automated tests passed, TypeScript compilation and Vite production build passed. This verifies timing logic, not in-game combat balance or visual acceptance.
