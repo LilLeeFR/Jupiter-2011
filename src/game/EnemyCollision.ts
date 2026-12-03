@@ -25,3 +25,13 @@ export function resolveEnemyPosition(
  }
  return {x,z};
 }
+
+export type ActiveEnemyCollisionObstacle=EnemyCollisionObstacle&{active:boolean};
+/** Combines immutable scenery with the currently active moving-door colliders. */
+export function collectEnemyObstacles(
+ staticObstacles:EnemyCollisionObstacle[],
+ dynamicObstacles:ActiveEnemyCollisionObstacle[]=[]
+):EnemyCollisionObstacle[]{
+ const valid=(o:EnemyCollisionObstacle)=>[o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ;
+ return [...staticObstacles.filter(valid),...dynamicObstacles.filter(o=>o.active&&valid(o)).map(({minX,maxX,minZ,maxZ})=>({minX,maxX,minZ,maxZ}))];
+}
