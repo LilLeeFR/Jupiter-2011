@@ -58,3 +58,6 @@ The campaign's working baseline is the Creepypasta Fanon Wiki's **Fanon dossier*
 - The LOKS are a later addition to that fan dossier (November 26, 2026) and must be treated as a later-branch entity, not silently inserted into early incident material.
 
 Source summaries: https://jupiter2011incident.com/jupiter-2011-incident-lore/ and https://jupiter2011incident.com/jupiter-2011-incident-crew/. These pages themselves identify their material as fan-dossier summaries and preserve differences between accounts.
+
+## Playable chronology reference
+The in-game mission timeline is generated from the selected Fanon dossier summary and labels the source as fan-created, not official canon. It includes the dated planning, crew announcement, launch, Jupiter orbit, Callisto incident recording, final satellite image, rescue attempt and recorder recovery beats. The incident recording and final-image entries are explicitly marked version-dependent. The timeline does not settle Mateo's recovery or Joseph's disputed status.
