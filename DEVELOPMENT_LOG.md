@@ -281,3 +281,10 @@
 - Render deployment dep-dc8saop7lnhs73a5fovg reached LIVE. Build output confirmed 22 modules transformed and production assets emitted.
 - Two intermediate builds failed while the new system was being integrated; the cause was an outdated regression expectation for the expanded 0.6-second windup clamp. The test was corrected and the final build passed.
 - The heavy lunge is source-integrated and automated-test-covered; visual timing, hit readability, encounter difficulty and device performance remain unverified in a live browser.
+
+
+## 2026-12-03 — Hostile obstacle avoidance
+- Added obstacle-aware corner waypoints to the door-aware hostile route planner. Small active prop colliders that intersect the current route can now be routed around instead of being crossed directly.
+- Added three tests for blocked paths, clear paths and empty obstacle lists. Render deployment dep-dc8sc1036c3s738f0sgg (commit 980c1b0be2766e90427d8d9d566b90d27ab40330) verified 75/75 tests, TypeScript compilation and Vite build, and reached LIVE.
+- Follow-up source optimization commit 43a6051f6ebbe87f8c6c3c898003332bce41ba51 caches the static obstacle list at scene initialization rather than rebuilding it every frame. Deployment verification for that follow-up is pending.
+- This is waypoint-level avoidance for selected small colliders, not a full navmesh or complete enemy collision solver. Manual browser encounter validation remains NOT RUN.
