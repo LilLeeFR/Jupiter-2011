@@ -21,6 +21,7 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
 - Five Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all five.
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
@@ -51,7 +52,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
+1. Verify the expanded PlayerController tests in Render, then manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
 2. Begin Stage 5 character records and crew behavior against the selected Fanon dossier baseline; preserve disputed outcomes.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.

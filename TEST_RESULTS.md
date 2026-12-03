@@ -60,3 +60,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Next build passed all five tests but TypeScript caught the missing `Action` type re-export from InputManager; corrected it.
 - Final corrected commit cc23afb8cb0caaee5e30ce4f94819e4b5d247197: Node tests PASS (5/5); TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r1v0jo6nc73ffd8jg LIVE.
 - Interactive browser, physical iPad and physical gamepad acceptance: NOT RUN.
+
+
+## 2026-12-03 — PlayerController automated tests
+- Added five tests: reset, acceleration, collision sweep, crouch easing and pitch clamp.
+- Render test/build result: pending.
+- Manual browser/device playthrough remains NOT RUN.

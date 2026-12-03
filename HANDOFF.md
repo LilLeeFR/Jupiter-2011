@@ -25,7 +25,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Side and command-deck doors use edge hinges with direction-aware opening angles rather than center pivots.
 - Communications diagnostics must be read before the engineering power panel can restore auxiliary power; this objective progression persists in versioned local save data.
 - Restored open doors use the same hinge-specific opening angle as doors opened during the current session.
-- A built-in Node test suite now exercises the pure key-binding sanitizer; production builds run it before TypeScript compilation and Vite bundling. The latest Render run passed all five tests.
+- A built-in Node test suite now exercises key-binding sanitization and PlayerController behavior; production builds run it before TypeScript compilation and Vite bundling. The current five input tests passed; five player tests are being added.
 - Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.

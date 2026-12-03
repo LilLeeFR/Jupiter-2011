@@ -79,3 +79,9 @@
 - Re-exported the Action type and verified the corrected commit cc23afb8cb0caaee5e30ce4f94819e4b5d247197 reached LIVE as dep-dc8r1v0jo6nc73ffd8jg. Render logs show five tests passed, zero failed, followed by a successful TypeScript/Vite build.
 - Selected the November 27 Fanon dossier summary as the game's working adaptation branch; updated the character and lore records to preserve its disputed statuses and contradictions, without claiming official canon.
 - Browser/device acceptance tests remain outstanding.
+
+
+## 2026-12-03 — Player movement regression coverage
+- Added automated tests for player spawn reset, smooth acceleration, collision sweep blocking, crouch camera easing and pitch clamping.
+- Tests use Node's built-in runner and the project's existing Three.js dependency; no new package dependency is required.
+- Production test/build result is pending.
