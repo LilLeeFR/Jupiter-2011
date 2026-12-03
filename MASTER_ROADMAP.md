@@ -80,7 +80,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Add simple corner-waypoint avoidance for small active prop colliders; add regression coverage for blocked/clear paths.
 - [x] Add an expanding eight-point search sweep around the last known position, with a gradually increasing radius and persisted/sanitized elapsed search time.
 - [x] Add a local visibility-graph path planner that routes around multiple rectangular obstacles in sequence; refresh route waypoints at 5 Hz to limit per-frame pathfinding cost (83/83 tests and production build verified on Render).
-- [ ] Add vent behavior, full navmesh/robust prop avoidance, richer attack variety and encounter progression.
+- [ ] Add hostile vent route planning/entry, full navmesh/robust prop avoidance, richer attack variety and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
 
 
@@ -89,3 +89,4 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Add endpoint-only exit behavior, reverse crawling, look controls and concealment while inside.
 - [ ] Add hostile vent route planning/entry and encounter balancing.
 - [ ] Validate hatch visibility, collision clearance and full traversal in a browser.
+- [x] Add a connected player maintenance-duct route with two endpoint hatches, bounded traversal and endpoint-only exits (92/92 tests; Render production build verified).
