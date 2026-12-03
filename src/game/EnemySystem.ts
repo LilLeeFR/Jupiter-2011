@@ -16,7 +16,13 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
  if(mode==='pursuit'&&!visible&&(sightBlocked||hidden||distance>1.45)){mode='search';const goal=movementTarget??{x:lastKnownX,z:lastKnownZ};searchTime=Math.max(16,Math.min(65,Math.hypot(goal.x-x,goal.z-z)/1.25+16));searchElapsed=0;searchTravelGrace=false;}
  if(mode!=='pursuit'){attackWindup=0;attackRecovery=0;}
  if(mode==='pursuit'){
-  if(distance>1.35){const travel=Math.min(distance-1.25,1.65*step);if(distance>0){x+=dx/distance*travel;z+=dz/distance*travel;}attackWindup=0;attackRecovery=0;}
+  if(distance>1.35){
+   // Follow the navigation system's current safe waypoint instead of steering
+   // directly through bulkheads and room obstacles toward the player.
+   const route=movementTarget??{x:playerX,z:playerZ},rx=route.x-x,rz=route.z-z,routeDistance=Math.hypot(rx,rz),travel=Math.min(routeDistance,1.65*step);
+   if(routeDistance>.001){x+=rx/routeDistance*travel;z+=rz/routeDistance*travel;}
+   attackWindup=0;attackRecovery=0;
+  }
   else if(attackRecovery>0){attacking=true;attackType=(attackCount-1)%2===0?'slash':'lunge';}
   else if(attackCooldown<=0){
    attackType=attackCount%2===0?'slash':'lunge';
