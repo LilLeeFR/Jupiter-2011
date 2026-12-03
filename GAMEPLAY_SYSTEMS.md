@@ -133,3 +133,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## Hostile pursuit navigation — verified 2026-12-03
 Pursuit movement consumes the current safe navigation waypoint from the route planner, preserving doorway, vent-hatch and obstacle detours instead of moving directly toward the player through geometry. The obstacle visibility graph and fallback corner selection now constrain candidate waypoints to the spacecraft navigation bounds (x -13.7..13.7; z -80.8..8.9), preventing hull-edge obstacles from pushing the hostile outside the playable space. Render deployment `dep-dc8ueoau06gc73ch2fcg` is LIVE; 164 automated tests passed, TypeScript compilation and Vite production build succeeded. Runtime behavior still requires manual playtesting.
+
+## Doorway target selection and embedded-goal safety — verified 2026-12-03
+Hostile room routing now selects the closest valid door rather than the first door in the array. Obstacle-contained destination projection rejects escape corners outside the spacecraft hull, including at the forward and aft limits. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE; 167 automated tests pass, TypeScript and Vite build pass. Door transitions still require manual gameplay validation.
