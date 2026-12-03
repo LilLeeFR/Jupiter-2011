@@ -140,3 +140,7 @@ The hostile now uses the hearing radius carried by the strongest audible environ
 
 ## Search waypoint dwell — 2026-12-03
 During a lost-target search, the hostile first inspects the last-known position for 1.2 seconds. It then holds each perimeter waypoint for 6.5 seconds, giving it time to walk toward and inspect the clue location before moving to the next leg. The radius expands after four legs (26 seconds), up to the existing 6 m cap. Automated verification pending; actual in-game timing and pathing still require manual playtesting.
+
+
+## Acoustic bulkhead attenuation — 2026-12-03 (verification pending)
+`NoiseSystem.ts` now estimates sound transmission across the side-room bulkhead boundaries. Open doorways transmit 0.88, closed doorways 0.22, and crossings outside a doorway 0.10; paths that do not cross a bulkhead remain unchanged. The hostile's strongest-audible-noise query receives current door states, so closed room doors can muffle an event without changing visual pursuit. Four regression tests added. Render build verification and deployment pending; manual in-game sound testing remains outstanding.
