@@ -90,7 +90,7 @@ export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:num
  const seed=Math.abs(Math.round(lastX*3)+Math.round(lastZ*5))%4;
  const offset=offsets[(phase+seed*2)%8];
  const rotate=seed===1?{x:-offset.z,z:offset.x}:seed===2?{x:-offset.x,z:-offset.z}:seed===3?{x:offset.z,z:-offset.x}:offset;
- return {x:lastX+rotate.x,z:lastZ+rotate.z};
+ return {x:Math.max(-13.7,Math.min(13.7,lastX+rotate.x)),z:Math.max(-80.8,Math.min(8.9,lastZ+rotate.z))};
 }
 
 
