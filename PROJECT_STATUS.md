@@ -150,3 +150,6 @@ Hide state now records the actual hiding-space coordinates separately from the p
 
 ## Final verification — 2026-12-03
 Fair hiding-place inspection is live. Render deployment `dep-dc8t4fjdrqsc73dc1c50` is **LIVE** for commit `9361b2dab064241905d2dd05dd9ddeb7d965d089`. Build reports **119/119 tests passing, 0 failing** and Vite production build passed. Manual browser/visual/device playtesting remains outstanding.
+
+## Search pattern variation — 2026-12-03
+Hostile perimeter searches now use one of four deterministic orientations selected from the last-known location. The same incident location produces a repeatable pattern, while different encounter locations produce differently oriented sweeps. This varies approach angles without random teleportation or changing the underlying search radius/timing. Verification pending.
