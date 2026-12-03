@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyPose,enemyMotionFromDelta,enemyNeckPose} from '../src/game/EnemyAnimation.ts';
+import {enemyPose,enemyMotionFromDelta,enemyNeckPose,blendEnemyPose} from '../src/game/EnemyAnimation.ts';
 
 test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
  const pose=enemyPose(true,1,true,false);
