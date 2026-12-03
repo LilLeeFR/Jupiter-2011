@@ -142,3 +142,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Raised chest tension during attack windup to distinguish calm breathing from pre-strike effort.
 - Added three breathing/tension regression tests and adjusted the idle envelope after the first test run.
 - Verified LIVE on Render: 198 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
+
+## 2026-12-03 — Hostile neck follow-through
+- Added secondary neck yaw/pitch following the head's scan and pitch.
+- Bounded the neck response and guarded invalid pose inputs.
+- Added two regression tests for follow-through and pose bounds.
+- Verified LIVE on Render: 200 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
