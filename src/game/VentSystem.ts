@@ -8,10 +8,10 @@ export function enterVent(state:VentState,route:VentRoute,from:'start'|'end'):Ve
  if(state.active||!validRoute(route)||(from!=='start'&&from!=='end'))return null;
  return {active:true,routeId:route.id,progress:from==='start'?0:1,enteredFrom:from};
 }
-export function advanceVent(state:VentState,forward:number,dt:number,speed=1.25):VentState{
- if(!state.active||!Number.isFinite(forward)||!Number.isFinite(dt)||!Number.isFinite(speed)||speed<=0)return state;
+export function advanceVent(state:VentState,forward:number,dt:number,speed=1.25,route:VentRoute=SPINE_VENT):VentState{
+ if(!state.active||state.routeId!==route.id||!validRoute(route)||!Number.isFinite(forward)||!Number.isFinite(dt)||!Number.isFinite(speed)||speed<=0)return state;
  const progress=Number.isFinite(state.progress)?state.progress:state.enteredFrom==='end'?1:0;
- const length=49.6;
+ const length=Math.hypot(route.end.x-route.start.x,route.end.z-route.start.z);
  return {...state,progress:Math.max(0,Math.min(1,progress+(Math.max(-1,Math.min(1,forward))*Math.max(0,Math.min(dt,.1))*speed)/length))};
 }
 export function ventPosition(state:VentState,route:VentRoute):{x:number;z:number}|null{
