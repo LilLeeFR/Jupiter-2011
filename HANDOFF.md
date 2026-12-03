@@ -123,3 +123,7 @@ The feature is live at `https://jupiter-2011-last-transmission.onrender.com`. Re
 
 ## Latest work — coolant machinery alarm (verification pending)
 Added recurring coolant fault alarm pulses at the valve source, a two-tone synthesized player warning, and a pulsing red beacon. The hostile can investigate the alarm source without learning the player's position. Repairing coolant flow stops the pulses/beacon. Tests added in `tests/noise-system.test.mjs` and `tests/audio-manager.test.mjs`. Check Render logs/deployment before marking this work verified; manual gameplay/audio checks are still required.
+
+
+## Coolant machinery alarm — verified 2026-12-03
+The alarm is live in the browser build. Render deployment `dep-dc8takune75s73a0enf0` is LIVE for commit `02f66bd2f9a095804d18b9b484ba0c0ec7285dbe`; build logs confirm **134/134 tests passed** and Vite production assets generated. The active coolant bypass now emits immediate and recurring sound from the valve, plays a two-tone player warning and pulses a red point light; repair stops future warnings. New coverage is in `tests/noise-system.test.mjs` and `tests/audio-manager.test.mjs`. Manual gameplay/audio/device checks remain unperformed.
