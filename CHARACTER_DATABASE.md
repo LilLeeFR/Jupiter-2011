@@ -32,3 +32,17 @@ The dossier infobox reports five occupants, four official fatalities and one sur
 ## Required character implementation records
 
 For each implemented character, add: source provenance, role, scene appearances, objective behavior, original game dialogue, relationship evidence, timeline events, dossier status, disputed evidence and test coverage.
+
+## Implemented original adaptation dialogue
+Six short text-only dialogue beats now give each roster member an operational voice in the playable slice. They are newly written connective dialogue, not quotations from the source dossier and not imitations of the real creators' voices.
+
+| Character | Trigger | Purpose |
+|---|---|---|
+| Nicholas Stewart | Read communications terminal | CAPCOM acknowledges unstable telemetry |
+| Case D. Baker | Restore auxiliary bus | Commander confirms power restoration |
+| Darren Watkins Jr. | Restore coolant flow | Flight engineer reports regulator safety |
+| Joseph J. Bartolozzi | Stabilize life support | Science officer flags an anomalous signal trace |
+| Forrest Waldron | Energize communications relay | Pilot reports navigation drift |
+| Mateo O. Algo | Recover signal-lab transmission | Mission specialist reports a second scan return |
+
+Dialogue-seen IDs persist in save schema v9. These lines are adaptation additions; they do not establish unverified relationships, definitive character fates or universal canon.
