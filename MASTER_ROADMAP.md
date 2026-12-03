@@ -82,3 +82,10 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Add a local visibility-graph path planner that routes around multiple rectangular obstacles in sequence; refresh route waypoints at 5 Hz to limit per-frame pathfinding cost (83/83 tests and production build verified on Render).
 - [ ] Add vent behavior, full navmesh/robust prop avoidance, richer attack variety and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
+
+
+## Maintenance vent milestone
+- [x] Create a connected service-duct route with two explicit access hatches and bounded player traversal.
+- [x] Add endpoint-only exit behavior, reverse crawling, look controls and concealment while inside.
+- [ ] Add hostile vent route planning/entry and encounter balancing.
+- [ ] Validate hatch visibility, collision clearance and full traversal in a browser.
