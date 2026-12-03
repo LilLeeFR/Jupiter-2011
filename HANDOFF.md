@@ -213,3 +213,6 @@ The creature rig now has separate knee and ankle/foot pivots. Lower-limb animati
 
 ## Latest continuation update — chest breathing and attack tension
 Added visible chest expansion/relaxation to the hostile's idle and vent poses, with a stronger tension envelope during attack windup. Added three regression tests; the first run caught overlap between idle and attack ranges, which was corrected before the live build. Latest Render deployment `dep-dc8us949v7es73b97kq0` is LIVE for commit `ed3c2ea949cb1612785eb506d150d77399ea1d2c`; 198 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
+
+## Latest continuation update — neck follow-through
+Added bounded secondary neck movement that follows head yaw/pitch during scans and attack poses. Two regression tests cover reduced follow-through and invalid/extreme input handling. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE for commit `776a79f314cec96fdab4ceccb8fcd962de1f5792`; 200 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
