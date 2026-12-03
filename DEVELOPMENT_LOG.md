@@ -246,3 +246,5 @@
 - Added a second interactable hiding locker in the storage room. Commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 passed 63/63 tests and production build; deployment dep-dc8s386tlv9c73cqt8kg is LIVE.
 
 - Added radio-static bursts and state-specific warning toasts when the hostile transitions into search or pursuit. The hide-exit prompt remains visible for the entire hidden state. Commit 501337ead6f354772a2f9f9d34df7715c1a48929 passed 63/63 tests and production build; deployment dep-dc8s45mtlv9c73cqut60 is LIVE.
+
+- Added a full-screen dark locker-concealment overlay that appears on hide entry and clears on exit; the exit prompt remains visible above it. Commit c8246829248ba1b5d82f11a101eafd7676b8c3db passed the 63-test suite and Vite production build; deployment dep-dc8s53d0qpps73ff06c0 is LIVE.
