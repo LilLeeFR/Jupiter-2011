@@ -47,7 +47,7 @@ test('vent crawl progress uses the selected route length rather than a fixed duc
 
 test('vent exit position is calculated from the selected route endpoint',()=>{
  const angledRoute={id:SPINE_VENT.id,start:{x:2,z:3},end:{x:12,z:3}};
- const state=advanceVent(enterVent(initialVentState(),angledRoute,'start'),1,10,10,angledRoute);
+ const state=advanceVent(enterVent(initialVentState(),angledRoute,'start'),1,.1,1000,angledRoute);
  const result=exitVent(state,angledRoute);
  assert.ok(result);
  assert.ok(Math.abs(result.position.x-13.1)<1e-9);
