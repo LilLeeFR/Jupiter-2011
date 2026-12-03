@@ -152,3 +152,20 @@ test('enemy recovery timer is clamped during save restoration',()=>{
  const restored=restoreEnemyState({...createEnemyState(),attackRecovery:9});
  assert.equal(restored.attackRecovery,.55);
 });
+
+test('ordinary walking creates a quieter sound investigation than sprinting',()=>{
+ let state={...createEnemyState(),x:0,z:-20};
+ for(let i=0;i<60;i++)state=advanceEnemy(state,0,-12,.1,true,false,true,null,false,false,false,.45).state;
+ assert.equal(state.mode,'search');
+});
+test('crouched movement suppresses footstep noise even when a noise sample is supplied',()=>{
+ let state={...createEnemyState(),x:0,z:-20};
+ for(let i=0;i<80;i++)state=advanceEnemy(state,0,-12,.1,true,false,true,null,true,false,false,.9).state;
+ assert.equal(state.mode,'dormant');
+});
+test('quiet player outside hearing radius does not update the hostile investigation target',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const tick=advanceEnemy(state,0,-2,.1,true,false,true,null,false,false,false,.2);
+ assert.equal(tick.state.lastKnownZ,-69);
+ assert.equal(tick.state.mode,'dormant');
+});
