@@ -108,3 +108,7 @@
 - Added `src/game/EnemyAnimation.ts`, a deterministic pose module for horizontal low-profile crawling, alternating arm/leg movement, idle vent posture, normal upright locomotion and attack telegraphs.
 - Integrated the pose into the Three.js hostile model. The model pitches horizontally while its position is within the connected service duct, and returns upright outside it. Corrected hostile route target selection so both X and Z remain at the last known vent location while the player is concealed.
 - Five animation regression tests added; expected full suite 101. Render verification and browser visual acceptance pending.
+
+
+## Hostile crawling animation — production verified
+- Source/test commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as Render deployment `dep-dc8ss1jdrqsc73dbrcug`. Render build logs confirm **101/101 Node tests PASS**, TypeScript gate PASS and Vite production build PASS (24 modules transformed). Browser animation appearance, vent clearance and player/hostile encounter behavior remain NOT RUN.
