@@ -1,56 +1,54 @@
 # Handoff
 
-## Current state
-Early playable Three.js first-person spacecraft slice. This is not the finished campaign. Foundation and substantial Stage 3/4 work exist; acceptance testing remains open.
+## Project state
+**JUPITER 2011: THE LAST TRANSMISSION** is an early playable Three.js first-person spacecraft slice, not a finished campaign. The foundation, engineering/survival systems and hostile prototype are implemented; manual acceptance and most campaign content remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
-- Branch: main
+- Branch: `main`
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
-- Render service: srv-dc8qeo3m8hqs73c6hde0
-- Auto deploy from main: enabled.
-- Latest verified gameplay LIVE deployment: dep-dc8ru9vavr4c73flim2g (commit 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130); Render passed 55/55 Node tests, TypeScript and Vite production build.
+- Render service: `srv-dc8qeo3m8hqs73c6hde0`
+- Auto-deploy from `main`: enabled
+- Latest verified gameplay source commit: `f0e79255eeda95dbbc8049759c442120079a2f25`
+- Latest verified LIVE deployment: `dep-dc8s2elrh4dc73bqt1p0`
+- Latest Render build: **63/63 Node tests passed**, TypeScript compilation passed, Vite production build passed.
 
-## Implemented slice
-- Vite + TypeScript + Three.js first-person scene.
-- Transit spine, six side compartments and a command/flight deck.
-- Procedural floor plates, structural ribs, service trays, hazard markings, alarms and room-specific dressing.
-- Keyboard/mouse movement and look; touch joystick/look/action controls.
-- Gamepad API movement/look/action mapping.
-- Rebindable keyboard controls; persisted look sensitivity and invert-Y.
-- Flashlight, pressure doors, terminal, auxiliary power, evidence pickup and local save flags.
-- Survival resources and coolant hazard; hostile pursuit with contact damage, geometry-raycast line of sight, closed-door occlusion, distance-scaled search, door-aware multi-room waypoints, crouch stealth, sprint-noise hearing, 10 Hz raycast checks and procedural gait/eye-state animation and a 0.35-second telegraphed attack/impact pose (63/63 tests and production build verified LIVE).
+## Implemented systems
+- Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
+- Keyboard/mouse, touch joystick/look/actions and Gamepad API controls; rebindable keys, sensitivity and invert-Y settings.
+- Flashlight, raycast interactions, pressure doors, communications terminal and a gated engineering restoration sequence.
+- Four recoverable crew transmission records, a dossier archive and evidence pickup. Adaptation dialogue is original game text, not canon quotations.
+- Survival schema v7: bounded health, stamina, flashlight battery and medical-kit inventory; coolant exposure hazard, damage, death screen and safe-point restart.
+- Procedural Web Audio ambience, radio static, door motors and confirmation tones with a persistent audio toggle.
+- Hostile prototype: relay-gated activation, flashlight-sensitive visual range, geometry-raycast sight occlusion (including closed doors), corridor/room perception, door-aware waypoints, multi-room exit routing, distance-scaled search, crouch stealth, sprint-noise hearing and 10 Hz sightline checks.
+- Hostile animation: procedural gait, state-dependent eye glow and a 0.35-second telegraphed contact-attack windup. Leaving contact range cancels the windup; impact applies 18 damage and starts a 1.4-second cooldown.
+- Crew-quarters locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position.
+- Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Older saves without hostile data safely restore a dormant default. Hide state itself is transient.
 
-## Current QA hardening
-- Fresh-session start resets player position, velocity, view direction, flashlight state, door state, saved flags and stale power/status/objective readouts.
-- Side and command-deck doors use edge hinges with direction-aware opening angles rather than center pivots.
-- Communications diagnostics must be read before the engineering power panel can restore auxiliary power; this objective progression persists in versioned local save data.
-- Restored open doors use the same hinge-specific opening angle as doors opened during the current session.
-- A built-in Node test suite now exercises key-binding sanitization and PlayerController behavior; production builds run it before TypeScript compilation and Vite bundling. Latest Render build passed all 10 tests.
-- Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
-- A source-attributed six-person crew dossier panel is deployed and accessible from the title screen and terminal; it is not a substitute for later character simulation, dialogue and animation.
-- Four crew transmission recorders are deployed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4. The transcript archive is reachable by interacting with a recorder or from inventory after at least one has been found. Invisible raycast hitboxes were added at reticle height for the terminal, maintenance case, power panel and recorders. Latest confirmed production build passed 63 automated tests; TypeScript compilation and Vite production build also passed. Engineering restoration now includes physical fault isolation (replace the auxiliary fuse → restore auxiliary distribution → open coolant bypass → stabilize life-support regulator → energize communications relay). Repair/circuit state saves in schema v6; prior saves migrate fuse/coolant flags from existing auxiliary/life-support progress. Survival resources are persisted in schema v7: health, stamina, flashlight battery and medical kits. Sprinting drains stamina, resting recovers it, the flashlight drains its battery, and one medical kit can restore up to 45 health. Procedural Web Audio adds low spacecraft hum, filtered ventilation noise, radio static bursts, door-motor effects and confirmation tones; audio can be switched off in settings and the preference persists.
-- Fifty-five automated regression tests pass in the production build.
-- Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
-- Key rebinding consumes the captured key before gameplay sees it.
-- Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.
-- Persisted key bindings are validated for unsupported/reserved keys and duplicate assignments; fallback assignments remain unique even when a custom key collides with another action's default.
-- Focus loss and gamepad disconnect clear one-shot input edge state.
+## Story continuity and character safeguards
+- The selected working baseline is the Creepypasta Fanon Wiki / Fanon dossier revision summarized by the Jupiter 2011 Incident archive. It is a fan-created continuity, **not official canon or a real event**.
+- The working roster is Case D. Baker, Forrest Waldron, Mateo O. Algo, Joseph J. Bartolozzi, Darren Watkins Jr. aboard; Nicholas Stewart is CAPCOM/Flight Director on the ground.
+- Preserve dossier labels: Case survived; Forrest and Darren presumed dead; Mateo missing; Joseph disputed; Nicholas on the ground.
+- Mateo's recovery and Joseph's final voice remain contradictory evidence. Do not invent definitive outcomes.
+- Do not portray the real creators as having gone to space, died, or participated in a real incident. Do not clone their voices. Use original game dialogue and clearly mark adaptation material.
+- The ship floorplan and room dressing are provisional, not canon-verified.
 
-## Verification
-- Earlier TypeScript/Vite production build passed and prior source/docs revisions deployed.
-- Player reset, key-binding collision, hinged-door geometry, terminal progression and saved-door orientation fixes are confirmed LIVE as dep-dc8r0ujdhnjs73btu7vg.
-- Browser interactive playthrough not performed.
-- Physical iPad and controller testing not performed.
-- Performance profiling not performed.
+## Verification boundaries
+- Automated tests: **63/63 PASS** on the latest verified production deployment.
+- TypeScript and Vite production build: PASS.
+- Manual browser playthrough: NOT RUN.
+- Physical iPad and controller testing: NOT RUN.
+- Active-encounter save/reload, locker hiding, door traversal and enemy pacing: NOT manually tested.
+- Performance profiling: NOT RUN. The 10 Hz raycast throttle is a code-level optimization, not a measured performance claim.
+- Never report the game or a stage as finished based only on automated tests.
 
-## Important limitations
-- Floorplan, room names and terminal narrative are provisional placeholders, not verified canon.
-- No canon-verified character chronology or Keys design. The hostile has waypoint-based room-door navigation but not full navmesh/prop avoidance, hiding/vent behavior, multiple attack types, vent behavior and a fully polished attack animation or saved AI state. Ammunition, full engineering campaign, complete audio library and investigation mode remain outstanding.
-- Do not describe the game as finished or Stage 3/4 as accepted.
+## Main remaining work
+1. Perform a real browser playthrough: start/continue, engineering sequence, coolant hazard, locker entry/exit, enemy sightline/door/room navigation, telegraphed attack, death/restart and save/reload.
+2. Complete hostile navmesh/prop avoidance, vents, richer attack types, hiding variety and encounter progression.
+3. Implement crew presence, character behavior, original dialogue and animation using the selected dossier without inventing canon facts.
+4. Build the complete chronological campaign, evidence chain, locations and aftermath from the selected source branch; keep conflicting claims explicitly unresolved.
+5. Complete full physics/zero-gravity gameplay, weapons/ammunition, expanded inventory, investigation mode, accessibility and performance acceptance.
+6. Test keyboard/mouse, touch/iPad and Xbox-compatible gamepad on actual devices.
 
-## Next actions
-1. Manually test the current hostile in a browser: relay activation, sightline occlusion, closed/open doors, room transitions, crouch stealth, sprint hearing, contact damage and death/restart.
-2. Complete actual browser/device acceptance tests; do not mark tests passed without execution.
-3. Research primary Jupiter 2011 source continuity and reconcile canon before finalizing ship layout.
-4. Continue Stage 5 character simulation and Stage 6 enemy encounter work after source continuity and the open acceptance gates are addressed.
+## Key project documents
+`PROJECT_STATUS.md`, `MASTER_ROADMAP.md`, `DEVELOPMENT_LOG.md`, `CHANGELOG.md`, `TEST_PLAN.md`, `TEST_RESULTS.md`, `LORE_BIBLE.md`, `CHARACTER_DATABASE.md`, `ENEMY_DATABASE.md`, `ENVIRONMENT_DATABASE.md`, `GAMEPLAY_SYSTEMS.md`, `ASSET_REGISTER.md`, `PERFORMANCE_REPORT.md`, `DEPLOYMENT.md`, and this handoff.
