@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveEnemyPosition,ENEMY_HULL_BOUNDS} from '../src/game/EnemyCollision.ts';
+import {resolveEnemyPosition,ENEMY_HULL_BOUNDS,collectEnemyObstacles} from '../src/game/EnemyCollision.ts';
 
 test('hostile cannot tunnel through a narrow obstacle during a long movement step',()=>{
  const obstacles=[{minX:1,maxX:1.2,minZ:-1,maxZ:1}];
@@ -31,4 +31,27 @@ test('malformed obstacle rectangles are ignored safely',()=>{
 test('non-finite desired positions do not corrupt hostile coordinates',()=>{
  const p=resolveEnemyPosition({x:2,z:3},{x:Number.NaN,z:4},[]);
  assert.deepEqual(p,{x:2,z:3});
+});
+
+test('closed pressure door blocks hostile crossing but an open door does not',()=>{
+ const door={minX:4.9,maxX:5.1,minZ:-1.4,maxZ:1.4};
+ const closed=collectEnemyObstacles([],[{...door,active:true}]);
+ const open=collectEnemyObstacles([],[{...door,active:false}]);
+ const stopped=resolveEnemyPosition({x:0,z:0},{x:8,z:0},closed);
+ const passed=resolveEnemyPosition({x:0,z:0},{x:8,z:0},open);
+ assert.ok(stopped.x<4.55,'closed door crossing x='+stopped.x);
+ assert.ok(passed.x>7.9,'open door crossing x='+passed.x);
+});
+
+test('door collider state is read dynamically instead of retaining a stale closed-door box',()=>{
+ const door={minX:4.9,maxX:5.1,minZ:-1.4,maxZ:1.4};
+ const closed=collectEnemyObstacles([],[{...door,active:true}]);
+ const open=collectEnemyObstacles([],[{...door,active:false}]);
+ assert.equal(closed.length,1);
+ assert.equal(open.length,0);
+});
+
+test('invalid dynamic door bounds are ignored',()=>{
+ const result=collectEnemyObstacles([],[{minX:4,maxX:3,minZ:-1,maxZ:1,active:true}]);
+ assert.deepEqual(result,[]);
 });
