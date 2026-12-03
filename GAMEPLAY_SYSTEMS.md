@@ -148,3 +148,6 @@ Hostile collision now combines static scenery with the current active pressure-d
 
 ## Hostile doorway clearance — verified 2026-12-03
 Door routing now requires the hostile to align within 0.35 m of a doorway center before crossing the threshold. This is tighter than the former 1 m tolerance and reduces hinge-side scraping against the open leaf and frame. Both room-to-spine and spine-to-room approaches retain a staging waypoint; closed doors remain blocking barriers. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE for commit `4cb01b64256c7de2702b33424b30f8fee87c8d9e`; 182 tests passed, 0 failed; TypeScript and Vite production build passed. Manual in-game traversal remains unverified.
+
+## Doorway geometry regression extension — verified 2026-12-03
+Extended the doorway suite with mirrored left-side traversal checks and a path-planner fixture using the actual authored bulkhead gap and open-leaf bounds. The route remains direct through the clear centerline. Latest Render gameplay deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; **184 tests passed, 0 failed**, TypeScript and Vite production build passed. Manual in-game traversal remains unverified.
