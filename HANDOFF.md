@@ -71,3 +71,8 @@
 ## Hostile vent crawl animation — verification pending
 - `src/game/EnemyAnimation.ts` returns a horizontal low-profile pose and alternating limb movement for duct traversal, plus idle and normal attack poses. `main.ts` applies the pose when the hostile is inside the single service duct.
 - The hostile's X/Z route goal now remains at the last known duct location while the player is concealed. Five new tests are included. Wait for Render verification; browser visual validation remains required.
+
+
+## Latest hostile animation verification
+- `EnemyAnimation.ts` supplies horizontal vent crawling, alternating limb movement, idle vent pose and upright attack poses. The main scene applies this when the hostile is within the duct; hidden-player route targeting retains both last-known coordinates.
+- Commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as `dep-dc8ss1jdrqsc73dbrcug`; 101/101 tests PASS, TypeScript and Vite build PASS. Manual visual and gameplay acceptance remains outstanding.
