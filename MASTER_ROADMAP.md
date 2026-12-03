@@ -100,3 +100,9 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 
 
 - [x] Implement and production-verify the first hostile duct crawl pose: 101/101 tests, TypeScript and Vite build pass; manual browser animation review remains open.
+
+
+## Creature visual and animation upgrade
+- [x] Replace the simple blob-like enemy silhouette with a multi-part articulated procedural creature rig.
+- [x] Add separate shoulder, elbow, knee, claw and talon geometry; add search head-scanning and attack body telegraphs.
+- [ ] Validate creature scale, limb clipping, crawl clearance and animation readability in a real browser; refine materials, skin detail and personality after visual review.
