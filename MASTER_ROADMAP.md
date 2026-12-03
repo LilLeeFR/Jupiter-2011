@@ -66,6 +66,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Added automated coverage for corridor/room perception, open/closed door routing, multi-room transitions and same-room pursuit.
 - [x] Crouching reduces visual detection range; sprinting creates a short-range sound cue, suppressed while crouched.
 - [x] Sightline raycasts are throttled to 10 Hz to reduce per-frame geometry-query cost.
+- [x] Added procedural hostile leg/arm gait and eye-glow changes for dormant, searching and pursuit states.
+- [ ] Add a complete attack windup/lunge animation and validate the encounter visually in a browser.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
 - [ ] Add traversable door/room navigation, hiding/vent behavior, richer animation and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
