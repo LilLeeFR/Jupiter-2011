@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay source revision:** a2d14c0dcf1e0d1e2f37967e9c7fedf5e3952ea7 (alternating hostile slash/lunge animation; Render verification pending)  
-**Latest previously verified deployment:** dep-dc8s95o9kt9s73fb0eog — LIVE (commit 16cbb25e391695188a58ef34bc5b11f26ff8073c). Newer attack-pattern commits are awaiting Render verification.
+**Latest verified source revision:** 7d3af47d0b095208e4536aa7528729fcc662db0a (alternating hostile slash/lunge attacks)  
+**Latest verified deployment:** dep-dc8saop7lnhs73a5fovg — LIVE (commit 7d3af47d0b095208e4536aa7528729fcc662db0a).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -30,7 +30,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Seventy Node regression tests passed on the prior verified Render build; the current attack-pattern revision adds two tests and awaits deployment verification; TypeScript compilation and Vite production build PASS on commit 16cbb25e391695188a58ef34bc5b11f26ff8073c (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
+- Seventy-two Node regression tests PASS on the latest verified Render build; TypeScript compilation and Vite production build PASS on commit 16cbb25e391695188a58ef34bc5b11f26ff8073c (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
