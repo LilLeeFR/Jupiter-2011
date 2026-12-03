@@ -60,7 +60,10 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Flashlight-sensitive perception envelope and alert buildup.
 - [x] Pursuit, last-known-position tracking and timed search state.
 - [x] Contact damage integrated with player health and recovery/death handling.
-- [x] Geometry raycast occlusion: opaque spacecraft meshes can break enemy sight and trigger search; enemy's own meshes and interaction proxies are excluded.
+- [x] Geometry raycast occlusion: opaque spacecraft meshes and closed pressure-door panels break enemy sight; enemy's own meshes and invisible interaction proxies are excluded.
+- [x] Search duration scales to the distance of a reachable waypoint.
+- [x] Door-aware route waypoints align the hostile with a room's pressure door, cross only open doors, and exit its current room before pursuing into another room.
+- [x] Added automated coverage for corridor/room perception, open/closed door routing, multi-room transitions and same-room pursuit.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
 - [ ] Add traversable door/room navigation, hiding/vent behavior, richer animation and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
