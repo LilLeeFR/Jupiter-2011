@@ -37,3 +37,4 @@
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
 - Investigation mode.
+- Mission chronology panel: a source-qualified timeline from 2009 planning through 2016 recorder recovery. Version-dependent incident details are labeled; unresolved crew outcomes remain unresolved.
