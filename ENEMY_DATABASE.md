@@ -80,3 +80,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - The planner is recalculated every 0.2 seconds rather than every render frame to bound its runtime cost. Door routing remains upstream of obstacle routing, so pressure-door thresholds remain the intended transition points.
 - Three automated tests cover sequential obstacles, clear routes and empty obstacle input. Render verification and manual movement/performance acceptance are pending.
 - This is still local static-collider pathfinding, not a full deck navmesh, dynamic obstacle planner or vent traversal system.
+
+
+- Production verification: final source commit dc948d06e661e9050914ce49b89370371c81673e deployed LIVE as dep-dc8slgo9kt9s73fba290. Render verified **83/83 Node tests**, TypeScript compilation and Vite production build. Three new pathfinding tests cover multi-obstacle sequences, clear routes and empty obstacle input. Browser visual and runtime performance acceptance remain NOT RUN.
