@@ -22,7 +22,7 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   shoulderRoll:attacking?(slash?.18+.42*windup:.12+.18*windup):0,
   headYaw:attacking?(slash?.16:0):searching?Math.sin(phase*3.1)*.12:Math.sin(phase*1.7)*.055,
   bodyLean:attacking?(slash?-.04-.22*windup:.08+.24*windup):0,
-  jawOpen:attacking?.16+.22*windup:searching?.035:0,
+  jawOpen:attacking?.16+.22*windup:searching?.035:.012+Math.max(0,Math.sin(phase*2.3))*.018,
   torsoTwist:attacking?(slash?.5*windup:.12*windup):Math.sin(phase*1.1)*.018,
   wristSnap:attacking?strike*(slash?-.75:.25):0
  };
