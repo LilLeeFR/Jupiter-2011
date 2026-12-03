@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {activateCircuit,emptyEngineering,emptyFaults,engineeringComplete,engineeringObjective,restoreEngineering,restoreFaults} from '../src/game/EngineeringSystem.ts';
+import {activateCircuit,emptyEngineering,emptyFaults,engineeringComplete,engineeringObjective,repairFault,restoreEngineering,restoreFaults} from '../src/game/EngineeringSystem.ts';
 
 test('engineering circuits cannot bypass the communications diagnostic gate',()=>{
  const state=emptyEngineering(),faults={fuseInstalled:true,coolantFlow:true};
@@ -36,4 +36,14 @@ test('restored save data is sanitized and legacy progress migrates',()=>{
  assert.deepEqual(restoreEngineering({auxiliary:true,lifeSupport:false,relay:true}),{auxiliary:true,lifeSupport:false,relay:false});
  assert.deepEqual(restoreEngineering(null,true),{auxiliary:true,lifeSupport:true,relay:true});
  assert.deepEqual(restoreFaults(null,{auxiliary:true,lifeSupport:true}),{fuseInstalled:true,coolantFlow:true});
+});
+
+test('coolant bypass cannot be opened until auxiliary distribution is online',()=>{
+ const faults={fuseInstalled:true,coolantFlow:false};
+ const blocked=repairFault(faults,'coolant',emptyEngineering());
+ assert.equal(blocked.ok,false);
+ const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,faults).state;
+ const repaired=repairFault(faults,'coolant',auxiliary);
+ assert.equal(repaired.ok,true);
+ assert.equal(repaired.state.coolantFlow,true);
 });
