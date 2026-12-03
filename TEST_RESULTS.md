@@ -229,3 +229,11 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Expected total: 72 Node tests (previously verified suite: 70/70).
 - Latest integration source commit: a2d14c0dcf1e0d1e2f37967e9c7fedf5e3952ea7.
 - TypeScript, Vite production build, Render deployment and manual browser attack animation: pending verification.
+
+
+## 2026-12-03 — Alternating hostile attack patterns verified
+- Final commit: 7d3af47d0b095208e4536aa7528729fcc662db0a.
+- Node regression suite: **72/72 PASS, 0 FAIL**. Includes quick-slash/heavy-lunge alternation, distinct damage/cooldowns and attack-index persistence.
+- TypeScript compilation: PASS. Vite production build: PASS (22 modules transformed; production assets emitted).
+- Render deployment: dep-dc8saop7lnhs73a5fovg — **LIVE**.
+- Browser visual/encounter acceptance: NOT RUN.
