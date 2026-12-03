@@ -3,14 +3,14 @@ export type EnemyState={x:number;z:number;mode:EnemyMode;alert:number;lastKnownX
 export type EnemyTick={state:EnemyState;damage:number;visible:boolean};
 export type EnemyMovementTarget={x:number;z:number};
 export const createEnemyState=():EnemyState=>({x:0,z:-69,mode:'dormant',alert:0,lastKnownX:0,lastKnownZ:-69,searchTime:0,attackCooldown:0});
-export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:number,enabled:boolean,flashlightOn:boolean,sightBlocked=false,movementTarget:EnemyMovementTarget|null=null):EnemyTick{
+export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:number,enabled:boolean,flashlightOn:boolean,sightBlocked=false,movementTarget:EnemyMovementTarget|null=null,crouched=false,sprinting=false):EnemyTick{
  const step=Math.max(0,Math.min(dt,.1));
  if(!enabled)return {state:{...state,mode:'dormant',alert:0},damage:0,visible:false};
  const dx=playerX-state.x,dz=playerZ-state.z,distance=Math.hypot(dx,dz);
- const visible=!sightBlocked&&distance<=(flashlightOn?31:22);
- let alert=visible?Math.min(2.2,state.alert+step):Math.max(0,state.alert-step*.25);
+ const visualRange=crouched?(flashlightOn?20:12):(flashlightOn?31:22),visible=!sightBlocked&&distance<=visualRange,heard=sprinting&&!crouched&&distance<=12;
+ let alert=visible||heard?Math.min(2.2,state.alert+step*(visible?1:.65)):Math.max(0,state.alert-step*.25);
  let mode=state.mode,lastKnownX=state.lastKnownX,lastKnownZ=state.lastKnownZ,searchTime=Math.max(0,state.searchTime-step),attackCooldown=Math.max(0,state.attackCooldown),x=state.x,z=state.z,damage=0;
- if(visible){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6)mode='pursuit';}
+ if(visible){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6)mode='pursuit';}else if(heard){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6&&mode==='dormant'){mode='search';const goal=movementTarget??{x:lastKnownX,z:lastKnownZ};searchTime=Math.max(5,Math.min(65,Math.hypot(goal.x-x,goal.z-z)/1.25+2));}}
  if(mode==='pursuit'&&!visible&&(sightBlocked||distance>1.45)){mode='search';const goal=movementTarget??{x:lastKnownX,z:lastKnownZ};searchTime=Math.max(5,Math.min(65,Math.hypot(goal.x-x,goal.z-z)/1.25+2));}
  if(mode==='pursuit'){
   if(distance>1.35){const travel=Math.min(distance-1.25,1.65*step);if(distance>0){x+=dx/distance*travel;z+=dz/distance*travel;}}
