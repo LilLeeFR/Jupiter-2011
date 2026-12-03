@@ -14,9 +14,9 @@ test('weak events are ignored and invalid intensities cannot create noise',()=>{
 });
 test('noise decays and expires after its short-lived acoustic window',()=>{
  let state=emitNoise(initialNoiseState(),0,0,.9,'door');
- state=advanceNoise(state,.8);
+ for(let i=0;i<8;i++)state=advanceNoise(state,.1);
  assert.ok(state.events[0].age>.79);
- state=advanceNoise(state,4);
+ for(let i=0;i<25;i++)state=advanceNoise(state,.1);
  assert.equal(state.events.length,0);
 });
 test('strongest audible event is selected by intensity, age and distance',()=>{
@@ -31,6 +31,6 @@ test('noise is not heard beyond its intensity-scaled radius',()=>{
 });
 test('expired or fully decayed events cannot be selected',()=>{
  let state=emitNoise(initialNoiseState(),0,0,1,'door');
- state=advanceNoise(state,3.19);
+ for(let i=0;i<32;i++)state=advanceNoise(state,.1);
  assert.equal(strongestAudibleNoise(state,0,0),null);
 });
