@@ -51,3 +51,5 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 
 - Hiding: the crew-quarters locker is an interactable hide spot. While hidden, the player cannot move, the flashlight is forced off, and the hostile cannot visually detect or hear the player. Exiting returns the player to the position from which they entered. This is an original gameplay abstraction, not a source-verified canonical hiding mechanic.
 - Latest production verification: commit ee0bf8ad6c8ddff8fa03605c90762cc6a036e8d0 passed 63/63 tests, TypeScript and Vite build; deployment dep-dc8s1pk9v7es73cgbc10 is LIVE.
+
+- Hide investigation: when a player enters the locker, the hostile does not learn the hidden position; it searches the last position where it saw the player. This avoids the AI pathing directly to the hiding spot. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
