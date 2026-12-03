@@ -9,8 +9,8 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay source commit: `f0e79255eeda95dbbc8049759c442120079a2f25`
-- Latest verified LIVE deployment: `dep-dc8s2elrh4dc73bqt1p0`
+- Latest verified gameplay source commit: `501337ead6f354772a2f9f9d34df7715c1a48929`
+- Latest verified LIVE deployment: `dep-dc8s45mtlv9c73cqut60`
 - Latest Render build: **63/63 Node tests passed**, TypeScript compilation passed, Vite production build passed.
 
 ## Implemented systems
@@ -22,7 +22,7 @@
 - Procedural Web Audio ambience, radio static, door motors and confirmation tones with a persistent audio toggle.
 - Hostile prototype: relay-gated activation, flashlight-sensitive visual range, geometry-raycast sight occlusion (including closed doors), corridor/room perception, door-aware waypoints, multi-room exit routing, distance-scaled search, crouch stealth, sprint-noise hearing and 10 Hz sightline checks.
 - Hostile animation: procedural gait, state-dependent eye glow and a 0.35-second telegraphed contact-attack windup. Leaving contact range cancels the windup; impact applies 18 damage and starts a 1.4-second cooldown.
-- Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position.
+- Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position, and a persistent exit prompt remains visible. Radio static and state-specific warnings signal hostile alert changes.
 - Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Older saves without hostile data safely restore a dormant default. Hide state itself is transient.
 
 ## Story continuity and character safeguards
