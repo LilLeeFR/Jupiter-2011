@@ -122,3 +122,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added gradual shortest-arc yaw turning and stationary target-facing fallback.
 - Added regression tests for direction, turn smoothing, angle wraparound and invalid inputs.
 - Verified LIVE on Render: 189 tests passed, 0 failed; TypeScript and Vite production build passed. Manual animation review remains outstanding.
+
+## 2026-12-03 — Movement-aware creature gait
+- Creature walking/crawling animation now follows collision-resolved displacement, not AI intent.
+- Stops foot-cycle motion when blocked; gait amplitude and cadence scale with actual speed.
+- Added regression coverage for blocked idle, speed scaling and invalid motion timing.
+- Corrected an initial unused-variable TypeScript failure before the successful deployment.
+- Verified LIVE on Render: 192 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
