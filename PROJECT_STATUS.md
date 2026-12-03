@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** dae6f104591942f98816cf826a3bd946bd64ef60  
-**Latest verified production deployment:** dep-dc8rmhe7bikc73b6umi0 — LIVE (commit dae6f104591942f98816cf826a3bd946bd64ef60)
+**Latest gameplay source revision:** 9815f5d07803a08022dd46ae2c9017ed63ba2d03 (enemy line-of-sight raycast; production validation pending)  
+**Latest verified production deployment:** dep-dc8rn0u8n64s738goj80 — LIVE (docs-only commit 36957fde228adf33ae1a00e4c26f47fd900945f8); latest gameplay source deployment verification pending
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | Not started | Keys AI, navigation, perception and encounter tuning remain unimplemented |
+| 6. Enemy systems | In progress | Hostile pursuit prototype, contact damage, search state and geometry-based line-of-sight occlusion; room navigation and canonical Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
@@ -30,7 +30,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Forty-one Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all forty-one (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
+- Forty-one previously verified Node tests passed before the latest two enemy sightline tests were added; the updated 43-test suite is pending Render validation (five input-binding, five player-controller, three crew-database, three recording-system, two interaction-hitbox, two audio-manager, seven engineering-system, five survival-system, four hazard-system and five enemy-system tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -70,7 +70,7 @@
 ## Next work
 1. Manually verify recorder discovery, transcript UI, medical-kit pickup and inventory use in a browser session.
 2. Manually test the fuse → auxiliary bus → coolant bypass → life-support → relay sequence, all interlocks and save/reload.
-3. Add Keys AI and enemy damage; expand environmental hazards and verify the medkit/death/restart loop in a browser.
+3. Expand Keys navigation/stealth and verify enemy pursuit, contact, death/restart and medkit recovery in a browser.
 3. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
 1. Manually test the crew dossier UI on desktop and touch layouts.
 2. Expand Stage 5 from the crew dossier into in-world crew records, transmissions and character behavior.
