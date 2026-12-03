@@ -263,3 +263,7 @@ Hostile animation transitions now blend smoothly between procedural poses rather
 
 ## Latest verified gameplay update — 2026-12-03
 Hostile locomotion now includes gait-driven torso counter-rotation and lateral weight transfer, with a restrained profile for vent crawling. Deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`; 205/205 tests pass, TypeScript and Vite production build pass. Visual/browser acceptance remains outstanding; the procedural creature is not final bespoke art.
+
+
+## Latest verified gameplay update — 2026-12-03
+Hostile attack cooldown now counts down correctly, allowing repeated alternating attacks instead of permanently disabling attacks after the first hit. Regression tests cover cooldown countdown and a subsequent slash-to-lunge sequence. Latest Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE; 207/207 automated tests passed, TypeScript compilation and Vite production build passed. Manual browser combat testing and balance review remain outstanding. The game is still in active development and is not complete.
