@@ -188,3 +188,11 @@
 - Added a minimal procedural humanoid silhouette with dim red eyes. This is a placeholder encounter actor, not a completed canonical Keys model or animation set.
 - Commit dae6f104591942f98816cf826a3bd946bd64ef60: 41/41 Node tests PASS, TypeScript PASS and Vite production build PASS; Render deployment dep-dc8rmhe7bikc73b6umi0 reached LIVE.
 - Enemy currently patrols/pursues along the open transit spine and does not path through side-room doors. Manual in-browser sight, chase, attack and escape testing remains NOT RUN.
+
+## 2026-12-03 — Enemy line-of-sight and occlusion pass
+- Added a geometry-backed raycast from the hostile actor toward the player's camera, limited to the enemy's active detection envelope to avoid unnecessary long-range raycasts.
+- Excluded the enemy's own model and invisible interaction hitboxes from occlusion checks.
+- Blocked sight now prevents detection and contact damage; an active pursuer transitions into a five-second search of its last known position, and a clear sightline can reacquire the player.
+- Added two focused regression tests. Updated suite total is expected to be 43; Render test, TypeScript, Vite build and deployment verification are pending.
+- Source revision: 9815f5d07803a08022dd46ae2c9017ed63ba2d03.
+- Manual browser validation of bulkhead occlusion, room-door traversal, pursuit and contact remains NOT RUN.
