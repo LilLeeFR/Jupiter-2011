@@ -15,7 +15,8 @@ export function enemyRouteTarget(enemyX:number,enemyZ:number,playerX:number,play
  const enemyDoor=roomDoor(enemyX,enemyZ,doors);
  const playerDoor=roomDoor(playerX,playerZ,doors);
  const sameRoom=!!enemyDoor&&!!playerDoor&&enemyDoor.side===playerDoor.side&&Math.abs(enemyDoor.z-playerDoor.z)<1;
- if(enemyDoor&&!sameRoom){
+ if(sameRoom)return {x:playerX,z:playerZ};
+ if(enemyDoor){
   if(Math.abs(enemyZ-enemyDoor.z)>1)return {x:enemyDoor.side*6.3,z:enemyDoor.z};
   if(!enemyDoor.open)return {x:enemyDoor.side*6.3,z:enemyDoor.z};
   return {x:enemyDoor.side*4.1,z:enemyDoor.z};
