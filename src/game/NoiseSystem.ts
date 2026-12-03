@@ -19,7 +19,7 @@ export function strongestAudibleNoise(state:NoiseState,x:number,z:number):Audibl
   const distance=Math.hypot(x-event.x,z-event.z),range=4+event.intensity*13;
   if(event.age>=3.2||distance>range)continue;
   const strength=event.intensity*(1-event.age/3.2)*(1-distance/range);
-  if(strength>score){score=strength;strongest={x:event.x,z:event.z,intensity:Math.max(0,Math.min(1,strength))};}
+  if(strength>score){score=strength;strongest={x:event.x,z:event.z,intensity:Math.max(0,Math.min(1,event.intensity*(1-event.age/3.2)))};}
  }
  return strongest&&score>=.12?strongest:null;
 }
