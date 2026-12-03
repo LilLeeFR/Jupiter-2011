@@ -1,6 +1,10 @@
 export type EnemyDoor={side:-1|1;z:number;open:boolean};
 export type EnemyWaypoint={x:number;z:number};
 
+// The open leaf and its collision margin narrow the usable threshold. Requiring
+// close alignment prevents the hostile from scraping the hinge-side doorframe.
+const DOORWAY_ALIGNMENT_TOLERANCE=.35;
+
 function roomDoor(x:number,z:number,doors:EnemyDoor[]):EnemyDoor|null{
  if(Math.abs(x)<=5.2)return null;
  const side=x<0?-1:1;
@@ -19,12 +23,12 @@ export function enemyRouteTarget(enemyX:number,enemyZ:number,playerX:number,play
  const sameRoom=!!enemyDoor&&!!playerDoor&&enemyDoor.side===playerDoor.side&&Math.abs(enemyDoor.z-playerDoor.z)<1;
  if(sameRoom)return {x:playerX,z:playerZ};
  if(enemyDoor){
-  if(Math.abs(enemyZ-enemyDoor.z)>1)return {x:enemyDoor.side*6.3,z:enemyDoor.z};
+  if(Math.abs(enemyZ-enemyDoor.z)>DOORWAY_ALIGNMENT_TOLERANCE)return {x:enemyDoor.side*6.3,z:enemyDoor.z};
   if(!enemyDoor.open)return {x:enemyDoor.side*6.3,z:enemyDoor.z};
   return {x:enemyDoor.side*4.1,z:enemyDoor.z};
  }
  if(playerDoor){
-  if(Math.abs(enemyZ-playerDoor.z)>1){
+  if(Math.abs(enemyZ-playerDoor.z)>DOORWAY_ALIGNMENT_TOLERANCE){
    const corridorX=Math.abs(enemyX)<=5.2&&enemyX*playerDoor.side>0?playerDoor.side*Math.min(Math.abs(enemyX),4.1):0;
    return {x:corridorX,z:playerDoor.z};
   }
