@@ -485,3 +485,10 @@ Added two tests covering reduced neck response during head scans and clamping/no
 - Final Render deployment: `dep-dc8uu88m7kps73f3gfrg` (LIVE), source commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`.
 - Result: **203 tests passed, 0 failed**. TypeScript build and Vite production build passed.
 - An earlier build exposed a missing test import and an incorrect directional assertion in the new test; both were corrected before the final LIVE deployment. Manual browser visual acceptance remains outstanding.
+
+
+## 2026-12-03 — secondary hostile locomotion motion
+- Added two animation tests: alternating gait-phase weight shift/counter-rotation, and restrained vent-crawl torso motion.
+- Final Render deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`.
+- Result: **205 tests passed, 0 failed**. TypeScript compilation and Vite production build passed.
+- The production bundle still emits the existing Three.js chunk-size advisory (>500 kB); build succeeds. Manual visual review remains outstanding.
