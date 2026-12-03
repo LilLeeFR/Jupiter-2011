@@ -201,3 +201,6 @@ Tightened the hostile's doorway alignment tolerance from 1 m to 0.35 m before it
 
 ## Latest verification addendum — doorway geometry
 Added mirrored left-side doorway tests and a path-planner fixture matching the actual bulkhead gap and open pressure-door leaf bounds. Latest Render gameplay deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; 184 tests passed, 0 failed; TypeScript and Vite build passed. The latest code is on `main`; manual traversal still needs real gameplay validation.
+
+## Latest continuation update — hostile movement-facing
+The hostile now turns toward its actual collision-resolved movement direction rather than looking at the player while moving laterally around obstacles. A smooth shortest-arc yaw function handles angle wraparound and invalid inputs. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE for commit `5bf22f98ba087a3ccbdea88c40c47d5f3bce790c`; 189 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual validation remains outstanding.
