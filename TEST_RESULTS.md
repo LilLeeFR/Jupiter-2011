@@ -445,3 +445,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## Hostile pursuit routing and hull-boundary regression suite — verified 2026-12-03
 Added tests confirming pursuit follows a supplied safe waypoint and preserves direct movement when no waypoint is provided. Added forward- and aft-hull obstacle cases to ensure detour waypoints remain within x -13.7..13.7 and z -80.8..8.9. Render deployment `dep-dc8ueoau06gc73ch2fcg` is LIVE for commit `d4638a99d02587833a080eec827d5e1ecd54b641`. Build logs: **164 tests passed, 0 failed**; `tsc -b` passed; Vite production build completed. These are automated tests, not manual browser/device gameplay tests.
+
+## Doorway selection and embedded-target hull regression tests — verified 2026-12-03
+Added a case where two room doors both qualify and the nearer door must be selected. Added forward/aft hull cases where the requested destination is embedded inside an obstacle; the selected detour must remain inside x -13.7..13.7 and z -80.8..8.9. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE for commit `8fb08dc2bc5a0cd67b3c03efd9476c831710202e`. Build logs confirm **167 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed. No manual browser/device validation is implied.
