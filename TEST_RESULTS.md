@@ -182,3 +182,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added procedural limb gait and alert-state eye glow.
 - Commit 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130: PASS 55/55 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8ru9vavr4c73flim2g reached LIVE.
 - Visual animation, attack timing and device rendering are not covered by the automated suite and remain NOT manually tested.
+
+## 2026-12-03 — Telegraph-based hostile attack production verification
+- Added tests for the 0.35-second attack windup, contact-range cancellation, impact pulse and cooldown.
+- Commit 29493388e8f9265e9f009aa642b3b9960b959f94: PASS 56/56 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8rv6k5qc1s739eg9n0 reached LIVE.
+- Visual attack timing and browser gameplay acceptance remain NOT RUN.
