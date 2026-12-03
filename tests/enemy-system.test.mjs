@@ -116,3 +116,18 @@ test('enemy attack pattern index survives save restoration',()=>{
  assert.equal(restored.attackWindup,.5);
  assert.equal(restored.attackCooldown,2);
 });
+
+test('hostile search timer resets on entering search and tracks elapsed time',()=>{
+ const pursuit={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
+ const first=advanceEnemy(pursuit,0,-20,.1,true,false,true,{x:0,z:-20});
+ assert.equal(first.state.mode,'search');
+ assert.equal(first.state.searchElapsed,0);
+ const next=advanceEnemy(first.state,0,-20,.1,true,false,true,{x:1.8,z:-20});
+ assert.ok(next.state.searchElapsed>.09);
+});
+test('hostile search elapsed time is sanitized when restoring saves',()=>{
+ const restored=restoreEnemyState({...createEnemyState(),mode:'search',searchElapsed:999});
+ assert.equal(restored.searchElapsed,65);
+ const invalid=restoreEnemyState({...createEnemyState(),searchElapsed:NaN});
+ assert.equal(invalid.searchElapsed,0);
+});
