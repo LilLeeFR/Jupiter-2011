@@ -399,3 +399,7 @@ Render confirmed **134 tests passed, 0 failed**, with Vite production assets gen
 
 ## 2026-12-03 — Coolant leak visual feedback
 Added a lightweight 24-point vapor plume around the coolant bypass. Particle positions are updated deterministically from elapsed time; the plume is visible only while the fault is active and disappears when coolant flow is restored. This avoids introducing a continuous loud hiss or extra interaction burden.
+
+
+## 2026-12-03 — Source-specific acoustic propagation
+Implemented distinct propagation ranges for machinery, doors, repairs, terminals and evidence interactions. The noise resolver returns the selected event's effective hearing radius; hostile AI consumes that value rather than applying one universal radius. Added regression coverage proving machinery is audible farther away than evidence handling and that the hostile respects a supplied event-specific range. Render LIVE: `dep-dc8tfms1fsvs73focsq0`; **136/136 tests PASS**, TypeScript and Vite build PASS.
