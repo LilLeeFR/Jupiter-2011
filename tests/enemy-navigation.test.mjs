@@ -245,3 +245,22 @@ test('hostile waits at the corridor threshold when the door is closed even after
  assert.deepEqual(enemyRouteTarget(0,-11.8,10,-12,doors),{x:4.1,z:-12});
  assert.deepEqual(enemyRouteTarget(6.3,-11.8,0,-12,doors),{x:6.3,z:-12});
 });
+
+
+test('left-side doorway uses the same narrow alignment and crossing rules',()=>{
+ const door={side:-1,z:-34,open:true};
+ assert.deepEqual(enemyRouteTarget(-6.3,-33.5,0,-34,[door]),{x:-6.3,z:-34});
+ assert.deepEqual(enemyRouteTarget(-6.3,-33.8,0,-34,[door]),{x:-4.1,z:-34});
+ assert.deepEqual(enemyRouteTarget(0,-33.5,-10,-34,[door]),{x:0,z:-34});
+ assert.deepEqual(enemyRouteTarget(0,-33.8,-10,-34,[door]),{x:-6.3,z:-34});
+});
+
+test('open pressure doorway remains a clear path through the authored bulkhead gap',()=>{
+ const bulkhead=[
+  {minX:4.945,maxX:5.295,minZ:-10.55,maxZ:11},
+  {minX:4.945,maxX:5.295,minZ:-32.55,maxZ:-13.45},
+  // The open leaf lies along the room wall, away from the centerline.
+  {minX:5,maxX:7.72,minZ:-13.49,maxZ:-13.23}
+ ];
+ assert.deepEqual(enemyPathWaypoint(8,-12,{x:4.1,z:-12},bulkhead),{x:4.1,z:-12});
+});
