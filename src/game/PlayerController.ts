@@ -1,16 +1,10 @@
 import * as T from 'three';import type {Collider} from './WorldBuilder';import type {Frame} from './InputManager';
 export class PlayerController{
- readonly camera:T.PerspectiveCamera;readonly position=new T.Vector3(0,.45,8);private velocity=new T.Vector3();private yaw=0;private pitch=0;sensitivity=1;
+ readonly camera:T.PerspectiveCamera;readonly position=new T.Vector3(0,.45,8);private velocity=new T.Vector3();private yaw=0;private pitch=0;private eyeHeight=.45;private readonly radius=.32;sensitivity=1;invertY=false;
  constructor(camera:T.PerspectiveCamera){this.camera=camera;}
- rotate(dx:number,dy:number){this.yaw-=dx*.0022*this.sensitivity;this.pitch=T.MathUtils.clamp(this.pitch-dy*.0022*this.sensitivity,-1.48,1.48);}
- update(dt:number,f:Frame,colliders:Collider[]){
-  this.rotate(f.lookX*2.4,f.lookY*2.4);const len=Math.hypot(f.moveX,f.moveY),scale=len>1?1/len:1,speed=f.crouch?1.45:f.sprint?5.2:3.1;
-  const dir=new T.Vector3(f.moveX*scale,0,-f.moveY*scale).applyAxisAngle(new T.Vector3(0,1,0),this.yaw),blend=Math.min(1,dt*12);
-  this.velocity.x=T.MathUtils.lerp(this.velocity.x,dir.x*speed,blend);this.velocity.z=T.MathUtils.lerp(this.velocity.z,dir.z*speed,blend);
-  const hit=(x:number,z:number)=>{if(Math.abs(x)>14.35||z>9.6||z< -81.5)return true;const b=new T.Box3(new T.Vector3(x-.32,-1.4,z-.32),new T.Vector3(x+.32,f.crouch?.2:.85,z+.32));return colliders.some(c=>c.active&&b.intersectsBox(c.box));};
-  const nx=this.position.x+this.velocity.x*dt;if(!hit(nx,this.position.z))this.position.x=nx;else this.velocity.x=0;
-  const nz=this.position.z+this.velocity.z*dt;if(!hit(this.position.x,nz))this.position.z=nz;else this.velocity.z=0;
-  this.camera.position.set(this.position.x,f.crouch?.05:.45,this.position.z);this.camera.rotation.order='YXZ';this.camera.rotation.set(this.pitch,this.yaw,0);
- }
+ rotate(dx:number,dy:number){this.yaw-=dx*.0022*this.sensitivity;this.pitch+=(this.invertY?1:-1)*dy*.0022*this.sensitivity;this.pitch=T.MathUtils.clamp(this.pitch,-1.48,1.48);}
+ private blocked(x:number,z:number,crouch:boolean,colliders:Collider[]){if(Math.abs(x)>14.35||z>9.6||z< -81.5)return true;const body=new T.Box3(new T.Vector3(x-this.radius,-1.4,z-this.radius),new T.Vector3(x+this.radius,crouch?.35:.85,z+this.radius));return colliders.some(c=>c.active&&body.intersectsBox(c.box));}
+ private sweep(axis:'x'|'z',distance:number,crouch:boolean,colliders:Collider[]){if(!distance)return;const steps=Math.max(1,Math.ceil(Math.abs(distance)/.16)),step=distance/steps;for(let i=0;i<steps;i++){const x=this.position.x+(axis==='x'?step:0),z=this.position.z+(axis==='z'?step:0);if(this.blocked(x,z,crouch,colliders)){if(axis==='x')this.velocity.x=0;else this.velocity.z=0;break;}if(axis==='x')this.position.x=x;else this.position.z=z;}}
+ update(dt:number,f:Frame,colliders:Collider[]){const safeDt=Math.min(Math.max(dt,0),.05);this.rotate(f.lookX*2.4*(f.gamepad?safeDt*60:1),f.lookY*2.4*(f.gamepad?safeDt*60:1));const length=Math.hypot(f.moveX,f.moveY),normal=length>1?1/length:1,speed=f.crouch?1.35:f.sprint?4.65:2.9;const direction=new T.Vector3(f.moveX*normal,0,-f.moveY*normal).applyAxisAngle(new T.Vector3(0,1,0),this.yaw),acceleration=direction.lengthSq()>0?14:18,blend=Math.min(1,safeDt*acceleration);this.velocity.x=T.MathUtils.lerp(this.velocity.x,direction.x*speed,blend);this.velocity.z=T.MathUtils.lerp(this.velocity.z,direction.z*speed,blend);this.sweep('x',this.velocity.x*safeDt,f.crouch,colliders);this.sweep('z',this.velocity.z*safeDt,f.crouch,colliders);this.eyeHeight=T.MathUtils.damp(this.eyeHeight,f.crouch?.05:.45,14,safeDt);this.camera.position.set(this.position.x,this.eyeHeight,this.position.z);this.camera.rotation.order='YXZ';this.camera.rotation.set(this.pitch,this.yaw,0);}
  getDirection(){return this.camera.getWorldDirection(new T.Vector3());}
 }
