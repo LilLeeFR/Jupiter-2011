@@ -99,3 +99,7 @@ Noise events have source-kind propagation profiles: machinery receives the longe
 
 ## Hostile search pacing — 2026-12-03
 The search planner now uses a 6.5-second dwell per perimeter waypoint and expands its radius after four legs (26 seconds). This replaces the previous 2.4-second waypoint changes that could redirect the hostile before it had time to reach a farther offset. The first 1.2 seconds still inspect the exact last-known position. Render verification pending.
+
+
+## Acoustic bulkhead attenuation — 2026-12-03 (verification pending)
+`NoiseSystem.ts` now estimates sound transmission across the side-room bulkhead boundaries. Open doorways transmit 0.88, closed doorways 0.22, and crossings outside a doorway 0.10; paths that do not cross a bulkhead remain unchanged. The hostile's strongest-audible-noise query receives current door states, so closed room doors can muffle an event without changing visual pursuit. Four regression tests added. Render build verification and deployment pending; manual in-game sound testing remains outstanding.
