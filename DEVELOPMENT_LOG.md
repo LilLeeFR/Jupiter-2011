@@ -262,3 +262,5 @@
 - Entries carry explicit dossier/version-dependent certainty labels; disputed Mateo and Joseph outcomes are not resolved. The UI clearly identifies the source as a fan-created continuity, not official canon.
 - Added three tests for chronology ordering, source attribution and uncertainty labels. Commit 980c5b8ae6d367cde76b02f61344010dccdab925 passed 69/69 tests, TypeScript and Vite build; Render deployment dep-dc8s7i3026pc73a2m1r0 is LIVE.
 - Browser layout and timeline reading on mobile remain NOT RUN.
+
+- Timeline refinement: split First Contact, Ambush and Survival into separate named entries while preserving unknown timestamps and version-dependent certainty. Commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 passed 70/70 tests and production build; deployment dep-dc8s89j026pc73a2mjv0 is LIVE.
