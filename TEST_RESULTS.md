@@ -96,3 +96,11 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - TypeScript compilation PASS; Vite production build PASS; deployment dep-dc8r6diths7c73e76l0g LIVE.
 - Two earlier intermediate builds failed: first due to source commit ordering for the new Target field, second due to literal escaped newline characters in WorldBuilder and CSS. Both were corrected and the final full build succeeded.
 - Manual recorder discovery, transcript review, save/reload, desktop browser and touch interaction tests: NOT RUN.
+
+
+## 2026-12-03 — Reticle hitbox tests and production result
+- Added two tests verifying interaction hitbox scene attachment, authored position, dimensions, opacity and frustum behavior.
+- Initial test file failed because TypeScript `as` assertions were placed in a `.mjs` file; converted the assertions to plain JavaScript.
+- Initial strict typecheck then identified unused scene prop references after switching to proxies; removed those unused bindings.
+- Final commit 69ec9c959c82cfa8347d2f83ff030db13815ff12: PASS 18/18 tests, TypeScript PASS, Vite production build PASS; deployment dep-dc8r7q0u01pc73e6grpg LIVE.
+- Manual browser interaction is still NOT RUN.
