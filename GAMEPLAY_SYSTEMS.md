@@ -84,3 +84,7 @@ The creature's eight-point search sweep is now rotated into one of four determin
 
 ## Environmental noise
 `NoiseSystem` stores at most ten transient events and expires them after 3.2 seconds. Door cycles, terminal access, successful engineering repairs/circuit activation and evidence/transmission recovery emit sound at the player's current position. The hostile evaluates the strongest audible event using intensity, age and distance, then searches its recorded source location. Environmental noise does not expose the live player position and cannot override active visual pursuit.
+
+
+## Machinery fault alarms
+The unrepaired coolant bypass emits a short acoustic warning from the valve location immediately on activation and repeats every 4.5 seconds. The hostile can investigate these pulses using the same range/intensity-limited environmental hearing model. A synthesized two-tone warning plays for the player and a red point-light beacon pulses at the valve. Restoring coolant flow ends the repeating alarm and turns off the beacon. The alarm event is transient and is not saved as player inventory/state.
