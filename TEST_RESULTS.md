@@ -220,3 +220,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Browser/mobile visual acceptance of the chronology panel: NOT RUN.
 
 - Added a chronology regression test that preserves First Contact → Ambush → Survival order while requiring unknown timestamps. Commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 passed 70/70 tests and production build; deployment dep-dc8s89j026pc73a2mjv0 is LIVE.
+
+- Per-character dialogue log UI was included in commit 16cbb25e391695188a58ef34bc5b11f26ff8073c; Render passed 70/70 tests and production build; deployment dep-dc8s95o9kt9s73fb0eog is LIVE.
