@@ -93,3 +93,6 @@ Hostile perception now responds to graded movement noise (walk/sprint/crouch) ra
 
 ## Latest verified deployment — 2026-12-03
 Graded hostile footstep perception is live. Final source commit `c3c7fbe66c56f06da095e17f649b2a17f8033770`; Render deployment `dep-dc8t1fg9kt9s73fbitng` is LIVE. Build reports 114/114 tests passing and Vite production build passing. Sprint compatibility regression found during rollout was fixed before this live deployment. Manual browser/device playtesting has not been performed.
+
+## Latest in-progress update — 2026-12-03
+Hostile search behavior refined: the creature inspects the last-known location before sweeping an eight-point perimeter at a slower cadence. New tests cover pause, waypoint sequence and radius expansion. Awaiting Render verification.
