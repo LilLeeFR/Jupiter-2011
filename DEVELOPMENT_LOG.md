@@ -120,3 +120,11 @@
 - Final commit 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204 passed all 16 Node tests, TypeScript compilation and Vite production bundling.
 - Render deployment dep-dc8r6diths7c73e76l0g reached LIVE.
 - Four in-world recorder props and the persistent transcript panel are now deployed. Manual browser interaction remains NOT RUN.
+
+
+## 2026-12-03 — Reticle-aligned interaction target correction
+- Source review found that several existing interactable prop meshes were below the camera's horizontal reticle ray, making terminal, evidence, power-panel and recorder interaction unreliable or impossible despite proximity.
+- Added transparent, non-rendering raycast hitboxes aligned to the player's reticle while preserving the visible prop meshes and their placement.
+- Extracted the helper into InteractionTargets.ts and added two Three.js tests for scene attachment, authored position, dimensions and transparent/non-rendering behavior.
+- Final commit 69ec9c959c82cfa8347d2f83ff030db13815ff12 passed 18/18 tests, TypeScript and Vite; Render deployment dep-dc8r7q0u01pc73e6grpg reached LIVE.
+- Actual browser aiming/interaction remains NOT RUN; this is a tested geometry correction, not a claimed playtest.
