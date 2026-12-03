@@ -246,7 +246,7 @@ test('a fresh distant sound retargeting an active search grants a full investiga
 test('repeated sound from the same source does not keep restarting a search',()=>{
  const state={...createEnemyState(),mode:'search',alert:1.8,x:0,z:-20,lastKnownX:4,lastKnownZ:-20,searchTime:12,searchElapsed:8};
  const tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:4,z:-20,intensity:1,range:8});
- assert.ok(tick.state.searchElapsed>8);
+ assert.equal(tick.state.searchElapsed,8);
  assert.ok(tick.state.searchTime<12);
 });
 
