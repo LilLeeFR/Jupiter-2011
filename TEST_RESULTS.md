@@ -203,3 +203,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Hidden-player search regression: confirmed the hostile preserves the prior last-known position while the player is hidden. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
 
 - Added the storage-room locker as a second hiding location. Commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 passed 63/63 tests and production build; deployment dep-dc8s386tlv9c73cqt8kg is LIVE.
+
+- Latest source commit 501337ead6f354772a2f9f9d34df7715c1a48929 adds radio-static hostile state cues and a persistent exit-hiding prompt. Render passed 63/63 tests and production build; deployment dep-dc8s45mtlv9c73cqut60 is LIVE.
