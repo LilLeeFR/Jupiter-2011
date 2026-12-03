@@ -311,3 +311,25 @@ test('pursuit still moves directly toward the player when no navigation waypoint
  assert.ok(tick.state.x>0);
  assert.equal(tick.state.z,-20);
 });
+
+
+test('hostile attack cooldown counts down in simulation time',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,attackCooldown:1.4};
+ const tick=advanceEnemy(state,0,-20,.1,true,false);
+ assert.ok(Math.abs(tick.state.attackCooldown-1.3)<1e-9);
+});
+
+test('hostile can perform a second alternating attack after its cooldown expires',()=>{
+ let state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ let firstHit;
+ for(let i=0;i<8;i++){const tick=advanceEnemy(state,0,-20,.1,true,false);state=tick.state;if(tick.damage>0){firstHit=tick;break;}}
+ assert.ok(firstHit);
+ assert.equal(firstHit.damage,18);
+ assert.equal(state.attackCooldown,1.4);
+ let secondHit=null;
+ for(let i=0;i<40;i++){const tick=advanceEnemy(state,0,-20,.1,true,false);state=tick.state;if(tick.damage>0){secondHit=tick;break;}}
+ assert.ok(secondHit,'the next attack should become available after cooldown');
+ assert.equal(secondHit.attackType,'lunge');
+ assert.equal(secondHit.damage,24);
+ assert.equal(secondHit.state.attackCooldown,2.2);
+});
