@@ -237,3 +237,6 @@ Hostile obstacle data now refreshes pressure-door leaf colliders dynamically: cl
 
 ## Latest hostile doorway verification — 2026-12-03
 Hostile navigation now requires alignment within 0.35 m of a pressure-door center before crossing, reducing the chance of scraping the open leaf or frame. Both traversal directions and closed-door waiting are covered by regression tests. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE; 182 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual in-game traversal remains outstanding. Overall game remains in development.
+
+## Latest doorway navigation verification — 2026-12-03
+The hostile now aligns within 0.35 m before crossing doors. Regression coverage includes both sides of the ship, both traversal directions, closed-door waiting, and a path-planner fixture using the authored bulkhead opening and open-leaf bounds. Render deployment `dep-dc8umnppa3es73fad320` is LIVE; **184 automated tests passed, 0 failed**; TypeScript and Vite production build passed. Manual in-game traversal remains outstanding. Overall game remains in development.
