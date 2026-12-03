@@ -201,3 +201,6 @@ The creature's locomotion animation is now driven by its collision-resolved disp
 
 ## Articulated knee and ankle motion — verified 2026-12-03
 The hostile's lower limbs now have independent knee and ankle pivots rather than moving as one rigid leg segment. Knee flex and foot pitch vary through the gait, settle while stationary, adapt to vent crawling, and brace during attack windups. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE; 195 tests passed, 0 failed; TypeScript and Vite build passed. Visual inspection in gameplay is still required.
+
+## Chest breathing and attack tension — verified 2026-12-03
+The torso now expands and relaxes subtly during idle and vent concealment. Attack windup raises chest tension above the normal breathing range, reinforcing the hostile's physical effort before a strike. Render deployment `dep-dc8us949v7es73b97kq0` is LIVE; 198 tests passed, 0 failed; TypeScript and Vite build passed. Visual inspection remains outstanding.
