@@ -91,3 +91,8 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 ## Current vent behavior — 2026-12-03
 - The hostile can route to the nearest of the two service hatches and proceed along the connected duct to the last heard crawl position. The route function respects existing room-door routing before the hatch. The player is not tracked live while hidden.
 - Render verification: `dep-dc8sqcc84ncc73altuq0` LIVE; 96/96 tests and production build gates PASS. Visual/browser encounter acceptance NOT RUN.
+
+
+## Crawl animation — implementation pending verification
+- The procedural hostile switches to a horizontal low-profile pose when within the starboard service duct and animates opposing arm/leg movement. It returns upright outside the duct and retains distinct attack telegraph poses.
+- Pose logic is isolated in `src/game/EnemyAnimation.ts` with five regression tests. Anatomical detail remains primitive; browser visual acceptance is pending.
