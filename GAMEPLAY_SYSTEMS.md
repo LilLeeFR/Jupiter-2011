@@ -95,3 +95,7 @@ The unrepaired coolant bypass also displays a subtle 24-particle vapor plume ris
 
 ## Environmental sound propagation — 2026-12-03
 Noise events have source-kind propagation profiles: machinery receives the longest base radius and gain, followed by doors and repair activity, while terminals and evidence handling remain more localized. The resolver scores candidate events by intensity, age and distance, then returns the effective radius with the selected source. Enemy AI uses that radius for environmental investigation; player movement perception remains a separate crouch/walk/sprint path. Automated verification: 136/136 tests PASS; live build deployed.
+
+
+## Hostile search pacing — 2026-12-03
+The search planner now uses a 6.5-second dwell per perimeter waypoint and expands its radius after four legs (26 seconds). This replaces the previous 2.4-second waypoint changes that could redirect the hostile before it had time to reach a farther offset. The first 1.2 seconds still inspect the exact last-known position. Render verification pending.
