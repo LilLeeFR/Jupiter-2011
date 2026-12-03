@@ -240,3 +240,5 @@
 - Added hostile-state coverage for hidden detection and three hide-system tests for entry, exit and invalid transitions.
 - Commit ee0bf8ad6c8ddff8fa03605c90762cc6a036e8d0 passed 63/63 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8s1pk9v7es73cgbc10 reached LIVE.
 - Actual browser interaction and enemy search-around-locker playtesting remain NOT RUN.
+
+- Follow-up stealth review: the hostile now routes to its last seen position when the player hides, rather than using the hidden player's live coordinates as its search destination. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and Vite production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
