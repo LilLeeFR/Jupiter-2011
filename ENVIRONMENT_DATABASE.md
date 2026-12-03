@@ -19,3 +19,9 @@ Keep the current slice explicitly provisional. Before final environment producti
 3. Build a source-linked room/deck map.
 4. Label inferred geometry separately from source-visible details.
 5. Preserve gameplay-critical additions as adaptation design, not source canon.
+
+
+## Starboard service duct — adaptation geometry (verification pending)
+- A low-clearance maintenance passage is built along the starboard edge of the transit spine, connecting hatch A near crew quarters to hatch B near the signal lab.
+- The passage is an explicit gameplay addition, not canon-verified. It has a continuous shell and two marked entry/exit points; traversal is constrained to the passage rather than free teleportation.
+- Clearance, hatch visibility and actual player collision behavior require browser playtesting. Hostile vent traversal is not implemented.
