@@ -334,3 +334,10 @@ Added coverage for walking-generated investigation, crouched footstep suppressio
 
 ## 2026-12-03 — Hostile search inspection tests
 Added coverage for the initial last-known-position inspection pause, eight-point perimeter cycle, and slower radius expansion. Render build verification pending.
+
+## 2026-12-03 — Search waypoint regression resolved
+- First rollout exposed a stale/updated test mismatch, then a floating-point boundary issue in the deterministic waypoint cadence.
+- Added a tiny epsilon to phase and radius bucket calculations so exact nominal interval boundaries remain stable.
+- Final verification: **116 tests, 116 passed, 0 failed**.
+- Vite production build passed; Render deployment `dep-dc8t3ics728c73fhbg6g` is **LIVE** for `bacfce99934f01e6400f1c0f5abbdf3c5942dd8e`.
+- Manual browser/device tests remain outstanding.
