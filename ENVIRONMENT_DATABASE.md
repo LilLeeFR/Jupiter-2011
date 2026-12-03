@@ -7,6 +7,7 @@
 - Pressure doors with open/closed collision updates.
 - Structural ribs, ceiling service runs, floor safety strips, vents, alarm fixtures, cable trunking and room labels.
 - Distinct room dressing: bunks/desks, medical consoles and transparent tank, engineering pipes/valves, navigation/lab consoles and specimen vials, storage shelving and lockers.
+- Interactable hiding lockers in crew quarters and storage; these are original gameplay additions, not source-verified canonical fixtures.
 
 ## Canon status
 **None of the current room names, number of decks, room adjacency, measurements, corridor lengths or ship dressing has been verified against a primary story source.** The 80-metre spine and six-room layout are game-development placeholders. The fan fiction has no single official ship schematic; fan retellings and simulations may depict different interiors.
