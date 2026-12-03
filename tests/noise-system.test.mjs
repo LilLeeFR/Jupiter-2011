@@ -43,20 +43,20 @@ test('active coolant machinery fault emits a warning at the source on activation
  assert.equal(state.events[0].intensity,.76);
 });
 test('unrepaired machinery alarm repeats at a controlled interval, not every frame',()=>{
- let state=initialNoiseState();
- for(let i=0;i<17;i++)state=advanceNoise(state,.25,true);
+ let state=advanceNoise(initialNoiseState(),.1,true);
  assert.equal(state.events.length,1);
- for(let i=0;i<18;i++)state=advanceNoise(state,.25,true);
- assert.equal(state.events.length,2);
+ for(let i=0;i<17;i++)state=advanceNoise(state,.25,true);
+ assert.equal(state.events.length,0);
+ state=advanceNoise(state,.25,true);
+ assert.equal(state.events.length,1);
 });
 test('repairing the coolant fault stops future alarm pulses',()=>{
  let state=advanceNoise(initialNoiseState(),.1,true);
  for(let i=0;i<18;i++)state=advanceNoise(state,.25,true);
- const count=state.events.length;
+ assert.ok(state.events.length>0);
  for(let i=0;i<40;i++)state=advanceNoise(state,.25,false);
  assert.equal(state.events.length,0);
  assert.equal(state.alarmElapsed,0);
- assert.equal(state.events.length,count===0?0:0);
 });
 test('machinery alarm can be heard by the hostile at the leak location',()=>{
  const state=advanceNoise(initialNoiseState(),.1,true,12.1,-37.5);
