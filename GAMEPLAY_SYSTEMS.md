@@ -40,7 +40,8 @@
 - Mission chronology panel: a source-qualified timeline from 2009 planning through 2016 recorder recovery. Version-dependent incident details are labeled; unresolved crew outcomes remain unresolved.
 
 
-## Maintenance vent traversal (verification pending)
+## Maintenance vent traversal (production build verified)
 - `VentSystem` tracks active route, selected hatch and normalized crawl progress. Entry is allowed at either endpoint; forward/reverse input advances along the fixed route; exit is rejected in the middle and permitted at either hatch.
 - While inside, player position follows the duct centerline, look controls remain active and the hostile treats the player as concealed while searching the last known position.
 - Hostile pathfinding into/through vents, saved vent state, additional duct branches and browser/device validation remain outstanding.
+- Six automated tests pass in the 92/92 Render suite. Source deployment `dep-dc8spg4tif2c73cfvt70` is LIVE. Hostile vent entry, save persistence, additional branches and browser/device validation remain outstanding.
