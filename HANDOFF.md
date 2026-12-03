@@ -96,3 +96,6 @@ Graded hostile footstep perception is live. Final source commit `c3c7fbe66c56f06
 
 ## Latest in-progress update — 2026-12-03
 Hostile search behavior refined: the creature inspects the last-known location before sweeping an eight-point perimeter at a slower cadence. New tests cover pause, waypoint sequence and radius expansion. Awaiting Render verification.
+
+## Latest verified gameplay deployment — 2026-12-03
+Hostile last-known-position inspection and measured perimeter search are live. Source commit `bacfce99934f01e6400f1c0f5abbdf3c5942dd8e`; Render deployment `dep-dc8t3ics728c73fhbg6g` is LIVE. Build reports 116/116 tests passing and Vite production build passing. Manual browser/device validation has not been performed.
