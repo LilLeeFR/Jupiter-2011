@@ -215,3 +215,7 @@ Pose channels now blend toward new animation states using frame-time-aware expon
 
 ## Locomotion secondary motion — 2026-12-03
 The procedural creature gait now includes subtle torso counter-rotation and lateral weight transfer. The vent crawl uses a reduced motion profile distinct from upright walking. Both are smoothed with the existing animation transition system. Automated checks pass; visual acceptance in a running browser is still required.
+
+
+## Combat cadence correction — 2026-12-03
+Fixed a hostile combat state bug: attack cooldown now counts down in simulation time rather than remaining frozen after the first successful hit. The alternating pattern can progress from slash to lunge after the configured cooldown. Two regression tests cover countdown and repeated attack sequence. Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE with 207/207 tests passing. Damage values and timings still require hands-on gameplay balance testing.
