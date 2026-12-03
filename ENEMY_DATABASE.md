@@ -121,3 +121,6 @@ When visual contact is lost, the hostile now inspects the exact last-known posit
 
 ## Hiding-place inspection
 HideState now carries `spotX` and `spotZ` separately from `returnX` and `returnZ`. `advanceEnemy` accepts an optional `hiddenSpot`; while in search mode, if the hostile reaches within 1.65m of that point, it pauses for 1.5 seconds, then marks that spot check complete and resumes the sweep. The check does not reveal or damage the occupant. The hostile still navigates using the search waypoint and last-known player position, not the live hidden player position. `hideCheckElapsed` and `hideCheckDone` are sanitized and persisted in EnemyState saves.
+
+## Search behavior variation
+The eight-point expanding perimeter remains consistent in size and cadence, but now uses one of four deterministic orientations derived from the last-known position. This changes the creature's sweep direction/approach angles between encounter locations without making its navigation random or omniscient.
