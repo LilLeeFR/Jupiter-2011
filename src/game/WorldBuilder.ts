@@ -12,7 +12,7 @@ export function buildSpacecraft(){
   const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);
   if(solid)colliders.push({box:new T.Box3().setFromObject(o).expandByScalar(-.035),active:true});return o;
  }
- function sign(text:string,x:number,y:number,z:number,rot=0){
+ function targetProxy(x:number,y:number,z:number,w:number,h:number,d:number){const hitbox=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}));hitbox.position.set(x,y,z);hitbox.frustumCulled=false;scene.add(hitbox);return hitbox;}\n function sign(text:string,x:number,y:number,z:number,rot=0){
   const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');if(!ctx)return;
   ctx.fillStyle='#101b1e';ctx.fillRect(0,0,512,96);ctx.strokeStyle='#718783';ctx.lineWidth=3;ctx.strokeRect(5,5,502,86);
   ctx.font='bold 36px monospace';ctx.fillStyle='#c0d0c9';ctx.textAlign='center';ctx.fillText(text,256,61,470);
@@ -71,11 +71,11 @@ export function buildSpacecraft(){
  box(.35,5.7,10,-5.12,1.15,-76,wall,true);box(.35,5.7,10,5.12,1.15,-76,wall,true);sign('COMMAND / FLIGHT DECK',0,3.35,-80.7);
  const bridgeLight=new T.PointLight(0x9bc3c0,16,18,2);bridgeLight.position.set(0,3.2,-76);scene.add(bridgeLight);
  for(const x of [-3.5,-1.2,1.2,3.5]){box(1.1,1.2,1,x,-.65,-78.5,trim,true);box(.9,.7,.06,x,-.35,-79.05,panel);}
- function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name:string,x:number,z:number){const device=box(.62,.28,.42,x,-.52,z,trim);box(.32,.035,.2,x,-.36,z-.02,new T.MeshStandardMaterial({color:0x85b7a8,emissive:0x427d6d,emissiveIntensity:1.1}));const led=new T.PointLight(0x68bba1,.55,1.4);led.position.set(x,-.2,z);scene.add(led);interactables.push({mesh:device,action:'recording',name,detail:'Recover and review a crew transmission.',recordingId:id});}
+ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name:string,x:number,z:number){const device=box(.62,.28,.42,x,-.52,z,trim);box(.32,.035,.2,x,-.36,z-.02,new T.MeshStandardMaterial({color:0x85b7a8,emissive:0x427d6d,emissiveIntensity:1.1}));const led=new T.PointLight(0x68bba1,.55,1.4);led.position.set(x,-.2,z);scene.add(led);interactables.push({mesh:targetProxy(x,-.2,z,.9,1.6,.9),action:'recording',name,detail:'Recover and review a crew transmission.',recordingId:id});}
  recorder('quarters-01','Crew quarters voice note',-8,-9);recorder('navigation-01','Navigation maintenance note',8,-9);recorder('medical-01','Medical bay incident report',-8,-31);recorder('signal-01','Unsent engineering transmission',8,-53);
  const terminal=box(1.15,1.6,.48,-3.9,-.55,-3,trim,true);box(.98,.86,.06,-3.9,-.34,-3.28,panel);
- interactables.push({mesh:terminal,action:'terminal',name:'Communications terminal',detail:'Read the local communications diagnostics.'});
- const caseBox=box(1,.8,.85,-2.8,-.95,-17,warn,true);interactables.push({mesh:caseBox,action:'evidence',name:'Sealed equipment case',detail:'A sealed maintenance case.'});
- const powerPanel=box(1,1.3,.28,13.8,-.55,-34,trim,true);interactables.push({mesh:powerPanel,action:'system',name:'Engineering power panel',detail:'Auxiliary power distribution.'});
+ interactables.push({mesh:targetProxy(-3.9,.3,-3,1.5,1.8,1.1),action:'terminal',name:'Communications terminal',detail:'Read the local communications diagnostics.'});
+ const caseBox=box(1,.8,.85,-2.8,-.95,-17,warn,true);interactables.push({mesh:targetProxy(-2.8,-.2,-17,1.2,1.6,1.2),action:'evidence',name:'Sealed equipment case',detail:'A sealed maintenance case.'});
+ const powerPanel=box(1,1.3,.28,13.8,-.55,-34,trim,true);interactables.push({mesh:targetProxy(13.8,.3,-34,1.3,1.8,.9),action:'system',name:'Engineering power panel',detail:'Auxiliary power distribution.'});
  return {scene,colliders,interactables,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
 }
