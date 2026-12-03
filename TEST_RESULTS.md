@@ -320,3 +320,6 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 
 ## 2026-12-03 — Attack follow-through test additions
 Added regression coverage for post-hit recovery animation, no repeated damage during recovery, range-escape cancellation, and recovery-state save sanitization. Render build verification pending.
+
+## 2026-12-03 — Footstep perception tests
+Added coverage for walking-generated investigation, crouched footstep suppression, and quiet movement outside hearing range. Render verification pending.
