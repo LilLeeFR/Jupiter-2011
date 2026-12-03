@@ -151,3 +151,6 @@ Door routing now requires the hostile to align within 0.35 m of a doorway center
 
 ## Doorway geometry regression extension — verified 2026-12-03
 Extended the doorway suite with mirrored left-side traversal checks and a path-planner fixture using the actual authored bulkhead gap and open-leaf bounds. The route remains direct through the clear centerline. Latest Render gameplay deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; **184 tests passed, 0 failed**, TypeScript and Vite production build passed. Manual in-game traversal remains unverified.
+
+## Doorway geometry regression extension — verified 2026-12-03
+Extended the doorway suite with mirrored left-side traversal checks and a path-planner fixture using the actual authored bulkhead gap and open-leaf bounds. The route remains direct through the clear centerline. Latest Render gameplay deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; **184 tests passed, 0 failed**, TypeScript and Vite production build passed. Manual in-game traversal remains unverified.
