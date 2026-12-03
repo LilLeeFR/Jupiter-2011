@@ -60,3 +60,8 @@
 ## Hostile vent animation — production verified
 - Hostile crawl pose, limb alternation, idle vent posture and upright attack pose are covered by five tests. Full Render suite is **101/101 PASS**; TypeScript and Vite production build pass.
 - Commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as `dep-dc8ss1jdrqsc73dbrcug`. Browser visual acceptance, dynamic vent encounters and more elaborate anatomy remain outstanding.
+
+
+## Hostile rig and pose channels
+- The Three.js hostile is now a pivot-based articulated procedural model rather than a single blob-like body. `EnemyAnimation.ts` drives body pitch/bob/lean, limb swing, elbow bend, shoulder roll and head pitch/yaw for vent crawling, ordinary movement, search and attacks.
+- Three additional tests cover elbow flex, attack telegraph and search scanning. Render verification is pending; visual browser testing and vent clearance acceptance are not complete.
