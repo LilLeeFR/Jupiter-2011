@@ -249,3 +249,15 @@ test('repeated sound from the same source does not keep restarting a search',()=
  assert.ok(tick.state.searchElapsed>8);
  assert.ok(tick.state.searchTime<12);
 });
+
+test('search sweep timer pauses while the hostile is still travelling to its waypoint',()=>{
+ const state={...createEnemyState(),mode:'search',x:0,z:-30,lastKnownX:0,lastKnownZ:-20,searchTime:20,searchElapsed:4};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.equal(tick.state.searchElapsed,4);
+ assert.ok(tick.state.z>-30&&tick.state.z<-20);
+});
+test('search sweep timer advances after the hostile reaches its waypoint',()=>{
+ const state={...createEnemyState(),mode:'search',x:0,z:-20,lastKnownX:0,lastKnownZ:-20,searchTime:20,searchElapsed:4};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.ok(tick.state.searchElapsed>4);
+});
