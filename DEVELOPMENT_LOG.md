@@ -341,3 +341,9 @@
 - Added `enemyVentWaypoint` to route the hostile to the nearest connected hatch before traversing the duct toward the last heard crawl location. Doorway routing remains active when approaching from a side room. Entering a vent records the hatch and a short point inside as the last heard position, not the live player position.
 - Four new regression tests cover hatch selection, in-duct movement, side-room door approach and non-vent targets.
 - Source/test commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b` is LIVE as `dep-dc8sqcc84ncc73altuq0`. Render verified 96/96 tests PASS, TypeScript build gate PASS and Vite production build PASS (23 modules transformed). Browser encounter validation remains NOT RUN.
+
+
+## 2026-12-03 — Hostile crawling pose implementation (verification pending)
+- Added pure `EnemyAnimation.ts` pose calculation with horizontal vent posture, alternating arm/leg crawl cycles, idle vent pose, upright locomotion and attack telegraph values.
+- Integrated the pose with the Three.js enemy group and limb meshes. The enemy adopts the crawl posture only when inside the service-duct corridor and returns upright outside it.
+- Corrected a route-goal asymmetry so both coordinates target the last known position while the player is inside a vent. Five animation tests added. Render build and browser visual acceptance pending.
