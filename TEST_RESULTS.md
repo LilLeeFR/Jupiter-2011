@@ -199,3 +199,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Three HideSystem tests and one enemy hidden-perception test were added.
 - Commit ee0bf8ad6c8ddff8fa03605c90762cc6a036e8d0: PASS 63/63 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s1pk9v7es73cgbc10 reached LIVE.
 - Manual browser entry/exit, flashlight behavior, door traversal and enemy search around the locker: NOT RUN.
+
+- Hidden-player search regression: confirmed the hostile preserves the prior last-known position while the player is hidden. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
