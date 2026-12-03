@@ -97,3 +97,6 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Add a separate low-profile crawl pose with alternating limb movement while the hostile is inside the service duct.
 - [x] Restore upright posture and attack telegraphs outside the duct; keep concealed-player search target anchored to the last known vent position.
 - [ ] Expand the creature into a more anatomically detailed, fully articulated model and validate the animation in a browser.
+
+
+- [x] Implement and production-verify the first hostile duct crawl pose: 101/101 tests, TypeScript and Vite build pass; manual browser animation review remains open.
