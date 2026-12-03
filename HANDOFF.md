@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay source commit: `7d3af47d0b095208e4536aa7528729fcc662db0a`.
-- Latest verified LIVE deployment: `dep-dc8saop7lnhs73a5fovg`.
-- Latest Render build: **70/70 Node tests passed**, TypeScript compilation passed, Vite production build passed.
+- Latest source commit: `43a6051f6ebbe87f8c6c3c898003332bce41ba51` (obstacle cache optimization; Render verification pending). Latest verified gameplay commit: `980c1b0be2766e90427d8d9d566b90d27ab40330`.
+- Latest verified LIVE deployment: `dep-dc8sc1036c3s738f0sgg`.
+- Latest verified Render build: **75/75 Node tests passed**, TypeScript compilation passed, Vite production build passed. The subsequent static-obstacle caching optimization is awaiting deployment verification.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -36,7 +36,7 @@
 - The ship floorplan and room dressing are provisional, not canon-verified.
 
 ## Verification boundaries
-- Automated tests: **72/72 PASS** on the latest verified production deployment.
+- Automated tests: **75/75 PASS** on the latest verified production deployment.
 - TypeScript and Vite production build: PASS.
 - Manual browser playthrough: NOT RUN.
 - Physical iPad and controller testing: NOT RUN.
@@ -46,7 +46,7 @@
 
 ## Main remaining work
 1. Perform a real browser playthrough: start/continue, engineering sequence, coolant hazard, locker entry/exit, enemy sightline/door/room navigation, telegraphed attack, death/restart and save/reload.
-2. Complete hostile navmesh/prop avoidance, vents, richer attack types, hiding variety and encounter progression.
+2. Complete hostile navmesh/robust prop avoidance, vents, richer attack types, hiding variety and encounter progression.
 3. Implement physical crew presence, character behavior, relationships and animation; six text-only original dialogue beats are already wired to progression. Expand the timeline only when source-backed details are verified.
 4. Build the complete chronological campaign, evidence chain, locations and aftermath from the selected source branch; keep conflicting claims explicitly unresolved.
 5. Complete full physics/zero-gravity gameplay, weapons/ammunition, expanded inventory, investigation mode, accessibility and performance acceptance.
