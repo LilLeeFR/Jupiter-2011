@@ -403,3 +403,7 @@ Added a lightweight 24-point vapor plume around the coolant bypass. Particle pos
 
 ## 2026-12-03 — Source-specific acoustic propagation
 Implemented distinct propagation ranges for machinery, doors, repairs, terminals and evidence interactions. The noise resolver returns the selected event's effective hearing radius; hostile AI consumes that value rather than applying one universal radius. Added regression coverage proving machinery is audible farther away than evidence handling and that the hostile respects a supplied event-specific range. Render LIVE: `dep-dc8tfms1fsvs73focsq0`; **136/136 tests PASS**, TypeScript and Vite build PASS.
+
+
+## 2026-12-03 — Deliberate hostile search pacing
+Adjusted `enemySearchWaypoint` so each perimeter point remains active for 6.5 seconds, enough time to traverse even the largest current offset at the hostile's 1.25 m/s search speed. The sweep expands every four legs (26 seconds) instead of widening too quickly. Added tests for dwell timing, transitions and radius expansion. Render test/build verification pending.
