@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay source revision:** 43a6051f6ebbe87f8c6c3c898003332bce41ba51 (cached obstacle-aware hostile navigation). **Latest repository documentation revision:** 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46.  
-**Latest verified deployment:** dep-dc8scm836c3s738f1cvg — LIVE (commit 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46; includes gameplay source 43a6051f6ebbe87f8c6c3c898003332bce41ba51).
+**Latest gameplay source revision:** ad184afb86b51f507ae6e4907dfc5f11331ffc49 (expanding hostile search sweep). Documentation update pending.  
+**Latest verified deployment:** dep-dc8sda3lmp6s7384peh0 — LIVE (includes obstacle navigation). New search-sweep commits are awaiting deployment verification.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, simple prop-obstacle corner waypoints, alternating slash/lunge attacks and hiding; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
+| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, simple prop-obstacle corner waypoints, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
@@ -27,10 +27,11 @@
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Added an expanding eight-point search sweep around the last known player position. Search elapsed time is now tracked separately from the countdown duration and sanitized when restoring saves; the hostile cycles around the area and increases its search radius over time. Five regression tests cover sweep progression, perimeter cycling, invalid timers, elapsed-time tracking and save sanitization. Production verification pending.
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Seventy-five Node regression tests PASS on Render deployment dep-dc8sc1036c3s738f0sgg (commit 980c1b0be2766e90427d8d9d566b90d27ab40330); TypeScript compilation and Vite production build PASS. The suite includes three obstacle-navigation regression tests.
+- Seventy-five Node regression tests PASS on the latest verified Render build; five additional search-sweep tests have been added in source and await production verification. TypeScript/Vite verification for the latest source is pending.
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
