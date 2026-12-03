@@ -118,3 +118,6 @@ The enemy state now stores `attackRecovery`. A successful slash holds a 0.32-sec
 
 ## Search behavior update
 When visual contact is lost, the hostile now inspects the exact last-known position for 1.2 seconds before starting its perimeter sweep. It then advances through eight search points at 2.4-second intervals; the radius expands in 1.4m increments every 9.6 seconds up to the existing 6m cap. This creates a readable investigation pause without giving the AI knowledge of the player's hidden location.
+
+## Hiding-place inspection
+HideState now carries `spotX` and `spotZ` separately from `returnX` and `returnZ`. `advanceEnemy` accepts an optional `hiddenSpot`; while in search mode, if the hostile reaches within 1.65m of that point, it pauses for 1.5 seconds, then marks that spot check complete and resumes the sweep. The check does not reveal or damage the occupant. The hostile still navigates using the search waypoint and last-known player position, not the live hidden player position. `hideCheckElapsed` and `hideCheckDone` are sanitized and persisted in EnemyState saves.
