@@ -9,8 +9,8 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest previously verified gameplay source commit: `16cbb25e391695188a58ef34bc5b11f26ff8073c`; newer slash/lunge attack changes are awaiting verification.
-- Latest previously verified LIVE deployment: `dep-dc8s95o9kt9s73fb0eog` (newer commits pending).
+- Latest verified gameplay source commit: `7d3af47d0b095208e4536aa7528729fcc662db0a`.
+- Latest verified LIVE deployment: `dep-dc8saop7lnhs73a5fovg`.
 - Latest Render build: **70/70 Node tests passed**, TypeScript compilation passed, Vite production build passed.
 
 ## Implemented systems
@@ -21,7 +21,7 @@
 - Survival schema v7: bounded health, stamina, flashlight battery and medical-kit inventory; coolant exposure hazard, damage, death screen and safe-point restart.
 - Procedural Web Audio ambience, radio static, door motors and confirmation tones with a persistent audio toggle.
 - Hostile prototype: relay-gated activation, flashlight-sensitive visual range, geometry-raycast sight occlusion (including closed doors), corridor/room perception, door-aware waypoints, multi-room exit routing, distance-scaled search, crouch stealth, sprint-noise hearing and 10 Hz sightline checks.
-- Hostile animation: procedural gait, state-dependent eye glow and alternating telegraphed attacks: quick slash (0.35 s, 18 damage, 1.4 s cooldown) and heavy lunge (0.6 s, 24 damage, 2.2 s cooldown). Leaving contact range cancels the windup. New attack-pattern revision is not yet Render-verified.
+- Hostile animation: procedural gait, state-dependent eye glow and alternating telegraphed attacks: quick slash (0.35 s, 18 damage, 1.4 s cooldown) and heavy lunge (0.6 s, 24 damage, 2.2 s cooldown). Leaving contact range cancels the windup. Attack-pattern revision is Render-verified; browser visual acceptance remains NOT RUN.
 - Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position, and a dark concealment overlay plus persistent exit prompt remain visible. Radio static and state-specific warnings signal hostile alert changes.
 - Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Save schema v9 adds validated dialogue-seen IDs. Older saves without these fields safely restore defaults. Hide state itself is transient.
 - Six original text-only crew dialogue beats are triggered by progression for all six dossier characters and can be reviewed in the per-character crew radio log. These are original game adaptation lines, not source quotations or voice imitations.
@@ -36,7 +36,7 @@
 - The ship floorplan and room dressing are provisional, not canon-verified.
 
 ## Verification boundaries
-- Automated tests: **70/70 PASS** on the latest verified production deployment; two additional attack-pattern tests are awaiting build verification.
+- Automated tests: **72/72 PASS** on the latest verified production deployment.
 - TypeScript and Vite production build: PASS.
 - Manual browser playthrough: NOT RUN.
 - Physical iPad and controller testing: NOT RUN.
