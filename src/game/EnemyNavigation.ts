@@ -109,7 +109,16 @@ export function enemyPathWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoi
  const relevant=obstacles.filter(o=>[o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ&&o.maxX>=minX&&o.minX<=maxX&&o.maxZ>=minZ&&o.minZ<=maxZ);
  const pad=.58;let destination={x:target.x,z:target.z};
  const containing=relevant.filter(o=>destination.x>=o.minX-pad*.72&&destination.x<=o.maxX+pad*.72&&destination.z>=o.minZ-pad*.72&&destination.z<=o.maxZ+pad*.72);
- if(containing.length){const o=containing[0],candidates=[{x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},{x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}].filter(p=>!relevant.some(q=>p.x>=q.minX-pad*.5&&p.x<=q.maxX+pad*.5&&p.z>=q.minZ-pad*.5&&p.z<=q.maxZ+pad*.5));candidates.sort((a,b)=>Math.hypot(a.x-target.x,a.z-target.z)-Math.hypot(b.x-target.x,b.z-target.z));if(candidates.length)destination=candidates[0];}
+ if(containing.length){
+  // A target may sit inside intersecting props. Consider the outer corners of every
+  // containing rectangle, then reject any candidate still inside any other obstacle.
+  const candidates=containing.flatMap(o=>[
+   {x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},
+   {x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}
+  ]).filter(p=>!relevant.some(q=>p.x>=q.minX-pad*.5&&p.x<=q.maxX+pad*.5&&p.z>=q.minZ-pad*.5&&p.z<=q.maxZ+pad*.5));
+  candidates.sort((a,b)=>Math.hypot(a.x-target.x,a.z-target.z)-Math.hypot(b.x-target.x,b.z-target.z));
+  if(candidates.length)destination=candidates[0];
+ }
  const nodes:EnemyWaypoint[]=[{x:enemyX,z:enemyZ},destination];
  for(const o of relevant)for(const p of [{x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},{x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}])if(!relevant.some(q=>q!==o&&p.x>q.minX-.12&&p.x<q.maxX+.12&&p.z>q.minZ-.12&&p.z<q.maxZ+.12))nodes.push(p);
  const clear=(a:EnemyWaypoint,b:EnemyWaypoint)=>{
