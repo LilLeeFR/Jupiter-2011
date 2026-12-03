@@ -46,3 +46,5 @@ Six short text-only dialogue beats now give each roster member an operational vo
 | Mateo O. Algo | Recover signal-lab transmission | Mission specialist reports a second scan return |
 
 Dialogue-seen IDs persist in save schema v9. These lines are adaptation additions; they do not establish unverified relationships, definitive character fates or universal canon.
+
+The crew dossier now includes a per-character radio log. Each dialogue beat is marked RECOVERED or LOCKED and updates after progression triggers and save restoration, allowing the player to review the original adaptation text.
