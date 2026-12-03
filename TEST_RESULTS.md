@@ -469,3 +469,6 @@ Added five tests covering actual movement-facing, stationary fallback, gradual y
 
 ## Movement-aware creature animation — verified 2026-12-03
 Added three regression tests: blocked hostile does not walk in place, gait amplitude scales with actual resolved speed, and motion estimation rejects invalid timing/clamps speed. The first integration build exposed an unused motion variable; wired the estimator into the animation call and rebuilt. Latest Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE for commit `4cf9a77f1a32006eefe9ae79dad4b072a3503d05`; **192 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
+
+## Articulated hostile lower limbs — verified 2026-12-03
+Added three tests for land knee/ankle gait, vent crawl flexion and stillness, and attack bracing. The first test deployment exposed missing lower-limb fields in the upright pose; those fields were added and the corrected commit was redeployed. Latest Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE for commit `1f7ce9de6da452b613b7c74bf006c6fe1f77d4a2`; **195 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
