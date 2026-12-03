@@ -277,3 +277,21 @@ test('search grace period does not extend after the hostile reaches its inspecti
  assert.equal(tick.state.searchTime,9.9);
  assert.ok(tick.state.searchElapsed>4);
 });
+
+
+test('search travel grace is granted once per waypoint and cannot keep an unreachable search alive forever',()=>{
+ let state={...createEnemyState(),mode:'search',x:0,z:-69,lastKnownX:0,lastKnownZ:-20,searchTime:.1,searchElapsed:4};
+ const first=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.equal(first.state.searchTravelGrace,true);
+ state={...first.state,searchTime:.1};
+ const second=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.equal(second.state.searchTime,0);
+ assert.equal(second.state.mode,'dormant');
+});
+
+test('search travel grace resets after reaching an inspection waypoint',()=>{
+ const state={...createEnemyState(),mode:'search',x:0,z:-20,lastKnownX:0,lastKnownZ:-20,searchTime:10,searchElapsed:4,searchTravelGrace:true};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,{x:0,z:-20});
+ assert.equal(tick.state.searchTravelGrace,false);
+ assert.ok(tick.state.searchElapsed>4);
+});
