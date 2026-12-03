@@ -471,3 +471,6 @@ Rebuilt the creature's lower leg as an upper-leg pivot, independent knee/lower-l
 
 ## 2026-12-03 — chest breathing and attack tension
 Added a subtle chest expansion value to the hostile pose and applied it to torso scale. Calm idle breathing remains restrained; the attack windup uses a higher tension envelope. The first regression run showed idle could exceed attack tension at one phase, so the envelopes were separated and the corrected build verified. Render deployment `dep-dc8us949v7es73b97kq0` is LIVE; 198 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual inspection remains outstanding.
+
+## 2026-12-03 — neck follow-through
+Added a bounded neck-pose helper and applied a smaller neck rotation beneath the hostile's head yaw/pitch. This adds secondary movement during search scans and attack posture changes without allowing extreme or invalid values through. Two tests cover the follow-through and input bounds. Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE; 200 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
