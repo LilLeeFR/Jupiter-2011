@@ -89,3 +89,10 @@
 ## Latest navigation optimization — production verified
 - Visibility-graph input is now filtered to valid, nearby obstacle rectangles within a three-metre-expanded route envelope; non-finite enemy coordinates receive a finite fallback. Three regression tests were added. Source commits: 00e7e5d771643ca9188a4098de00b62dbd9bd208 and 192b8c32b21cadaf77293fcca62a09d2b4fd05eb.
 - Render source deployment dep-dc8sn3g9kt9s73fbbcbg is LIVE. Build logs confirm 86/86 Node tests PASS and Vite production build PASS (22 modules transformed); TypeScript production gate completed without a reported error. Manual browser navigation and measured performance acceptance remain NOT RUN.
+
+
+## Connected maintenance vent implementation — verification pending
+- Added a rendered, low-clearance service duct along the starboard transit spine with two physical access hatches. Player traversal is constrained to the connected duct route; forward/back input advances along it, look controls remain active, and exiting is only permitted at either hatch.
+- The hostile treats a player inside the duct as concealed and searches the last known position; enemy vent entry/traversal is not implemented yet.
+- Added `src/game/VentSystem.ts` and six automated tests. Expected suite count: 92. Source commits: d17248dd6c4d04c56f9cf18fb17d26c769095eb, 6486c55d1033239022da923c3d752a8fabe57465, 5c0b1a2e7dc1a6dec5b65baa9e1e9a4c5ea0147b, 6e27c644e91dc194087ecf94ff7aa2735a30557a, 0be15dac23d13258891ce11f3cdf60073d1c2bf2.
+- Render verification, browser traversal, collision feel and visual acceptance pending.
