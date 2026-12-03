@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest source commit: `43a6051f6ebbe87f8c6c3c898003332bce41ba51` (obstacle cache optimization; Render verification pending). Latest verified gameplay commit: `980c1b0be2766e90427d8d9d566b90d27ab40330`.
-- Latest verified LIVE deployment: `dep-dc8sc1036c3s738f0sgg`.
-- Latest verified Render build: **75/75 Node tests passed**, TypeScript compilation passed, Vite production build passed. The subsequent static-obstacle caching optimization is awaiting deployment verification.
+- Latest gameplay source commit: `43a6051f6ebbe87f8c6c3c898003332bce41ba51`. Latest documentation commit: `4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46`.
+- Latest verified LIVE deployment: `dep-dc8scm836c3s738f1cvg` (includes the cached obstacle navigation update).
+- Latest verified Render build: **75/75 Node tests passed**, TypeScript compilation passed, Vite production build passed; obstacle caching is included.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
