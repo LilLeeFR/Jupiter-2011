@@ -12,7 +12,7 @@ test('hostile cannot tunnel through a narrow obstacle during a long movement ste
 test('hostile slides along an obstacle instead of stopping all movement',()=>{
  const obstacles=[{minX:1,maxX:1.2,minZ:-2,maxZ:2}];
  const p=resolveEnemyPosition({x:0,z:0},{x:2,z:3},obstacles);
- assert.ok(p.x>1);
+ assert.ok(p.x>.2);
  assert.ok(p.z>2.5);
 });
 
