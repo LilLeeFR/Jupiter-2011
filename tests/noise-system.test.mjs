@@ -97,3 +97,17 @@ test('closed doors can suppress a distant otherwise-audible sound cue',()=>{
  assert.ok(open);
  assert.equal(closed,null);
 });
+
+test('audible sound selection keeps the active investigation source through small strength fluctuations',()=>{
+ let state=emitNoise(initialNoiseState(),0,0,.8,'machinery');
+ state=emitNoise(state,2,0,.82,'door');
+ const selected=strongestAudibleNoise(state,0,0,[],{x:0,z:0});
+ assert.equal(selected.x,0);
+ assert.equal(selected.z,0);
+});
+test('a substantially stronger new sound can replace the preferred investigation source',()=>{
+ let state=emitNoise(initialNoiseState(),0,0,.3,'evidence');
+ state=emitNoise(state,3,0,1,'machinery');
+ const selected=strongestAudibleNoise(state,0,0,[],{x:0,z:0});
+ assert.equal(selected.x,3);
+});
