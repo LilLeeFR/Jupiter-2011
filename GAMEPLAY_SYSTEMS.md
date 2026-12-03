@@ -23,7 +23,8 @@
 - Hostile search uses distance-scaled time and waypoint routing: it aligns with pressure doors, waits at closed doors, crosses open doors, exits its current room before routing to another room, and pursues directly within the same room.
 - Crouching reduces enemy visual detection range; sprinting can be heard within 12 m unless the player is crouched. Geometry line-of-sight raycasts are throttled to 10 Hz.
 - Hostile limbs animate with a basic alternating gait during search/pursuit; eye glow changes with dormant, search and pursuit state. Contact attacks telegraph for 0.35 seconds, cancel if the player escapes range, then trigger an impact pose and 18 damage with a 1.4-second cooldown.
-- Crew-quarters and storage locker hiding: entering freezes movement, forces the flashlight off and makes the player invisible/inaudible to hostile perception; exiting returns to the entry position. The hostile investigates the last position it saw rather than the hidden locker location.
+- Crew-quarters and storage locker hiding: entering freezes movement, forces the flashlight off and makes the player invisible/inaudible to hostile perception; exiting returns to the entry position. A persistent exit prompt remains visible, and the hostile investigates the last position it saw rather than the hidden locker location.
+- Hostile state transitions trigger radio static and a state-specific warning toast.
 - Enemy perception/navigation is covered by nine enemy-state tests and seven navigation tests within the 55-test production suite; manual browser encounter testing remains outstanding.
 
 ## Not yet implemented
