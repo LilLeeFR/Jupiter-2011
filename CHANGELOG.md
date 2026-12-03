@@ -136,3 +136,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added three lower-limb animation regression tests.
 - Corrected missing upright-pose fields found during the first integration build.
 - Verified LIVE on Render: 195 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
+
+## 2026-12-03 — Hostile chest breathing
+- Added subtle visible chest expansion and relaxation to idle and vent poses.
+- Raised chest tension during attack windup to distinguish calm breathing from pre-strike effort.
+- Added three breathing/tension regression tests and adjusted the idle envelope after the first test run.
+- Verified LIVE on Render: 198 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
