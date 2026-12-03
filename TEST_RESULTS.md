@@ -472,3 +472,6 @@ Added three regression tests: blocked hostile does not walk in place, gait ampli
 
 ## Articulated hostile lower limbs — verified 2026-12-03
 Added three tests for land knee/ankle gait, vent crawl flexion and stillness, and attack bracing. The first test deployment exposed missing lower-limb fields in the upright pose; those fields were added and the corrected commit was redeployed. Latest Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE for commit `1f7ce9de6da452b613b7c74bf006c6fe1f77d4a2`; **195 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
+
+## Creature breathing and tension tests — verified 2026-12-03
+Added three tests for inhale/exhale variation, restrained vent breathing, and elevated attack-windup tension. The first test run showed the attack breathing envelope did not exceed the upper idle range; reduced the idle envelope and raised attack tension, then rebuilt. Latest Render deployment `dep-dc8us949v7es73b97kq0` is LIVE for commit `ed3c2ea949cb1612785eb506d150d77399ea1d2c`; **198 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
