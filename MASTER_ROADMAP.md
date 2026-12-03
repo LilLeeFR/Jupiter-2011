@@ -71,5 +71,6 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Persist sanitized hostile state in save schema v8 with defensive migration from older saves.
 - [ ] Add multiple attack types and validate the encounter visually in a browser.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
-- [ ] Add full navmesh/prop avoidance, hiding/vent behavior, richer attack variety and encounter progression.
+- [x] Add a locker hiding spot that breaks hostile sight/hearing and restores the player's prior position on exit.
+- [ ] Add vent behavior, full navmesh/prop avoidance, richer attack variety and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
