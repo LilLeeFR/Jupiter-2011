@@ -11,6 +11,8 @@
 - Look sensitivity and vertical inversion settings persist locally.
 - Flashlight spot light.
 - Raycast-based interactions, doors, terminal, auxiliary power and evidence pickup.
+- Engineering fault isolation: replace a failed auxiliary fuse, restore the auxiliary bus, open the coolant bypass, stabilize life support and energize the communications relay.
+- Save schema v6 preserves engineering circuit and fault-repair progress with migration from older engineering saves.
 - LocalStorage save flags for progress and open doors.
 
 ## Not yet implemented
@@ -19,7 +21,7 @@
 - Character simulation and dialogue system.
 - Key AI and navigation.
 - Weapons, ammunition and full item management.
-- Engineering puzzle framework.
+- Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
 - Audio system.
 - Versioned save migration.
