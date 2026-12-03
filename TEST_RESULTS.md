@@ -138,3 +138,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Commit 4726663bbae02b08c0e0bc97e1d95873279530ab: PASS 32/32 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rdim0tbcc73ed90fg LIVE.
 - The initial test run failed because the helper intentionally caps elapsed delta to 0.1 seconds; assertions were corrected to exercise the supported bounded interval. Final run passed.
 - Browser pickup/use, save/reload, stamina pacing and flashlight depletion acceptance: NOT RUN.
+
+
+## 2026-12-03 — Survival autosave production verification
+- Commit 5935c2128621244de39138c190b17e7a33bead7c: PASS 32/32 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8re5rdhnjs73bu8j90 LIVE.
+- Added five-second in-session autosave for progression and survival state. No new test count change; browser reload/persistence acceptance remains NOT RUN.
