@@ -2,7 +2,7 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** dc948d06e661e9050914ce49b89370371c81673e (multi-obstacle visibility-graph routing).  
+**Latest gameplay/source revision:** 192b8c32b21cadaf77293fcca62a09d2b4fd05eb (navigation graph filtering; Render verification pending).  
 **Latest verified deployment:** dep-dc8slgo9kt9s73fba290 — LIVE (commit dc948d06e661e9050914ce49b89370371c81673e).
 
 ## Repository and deployment
@@ -84,3 +84,8 @@
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.
 5. Research primary Jupiter 2011 source continuity before locking the floorplan or writing canonical story content.
+
+
+## Latest navigation optimization — verification pending
+- Visibility-graph input is now filtered to valid, nearby obstacle rectangles within a three-metre-expanded route envelope; non-finite enemy coordinates receive a finite fallback. Three regression tests were added. Source commits: 00e7e5d771643ca9188a4098de00b62dbd9bd208 and 192b8c32b21cadaf77293fcca62a09d2b4fd05eb.
+- Expected suite count is 86. Render build/deployment verification is pending; manual browser navigation and measured performance acceptance remain NOT RUN.
