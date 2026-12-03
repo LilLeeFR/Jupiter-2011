@@ -198,3 +198,6 @@ During movement the creature now faces its collision-resolved direction, which p
 
 ## Movement-aware locomotion — verified 2026-12-03
 The creature's locomotion animation is now driven by its collision-resolved displacement rather than its AI mode. If blocked by a wall or closed door, gait stops instead of foot-sliding in place. Gait amplitude and cadence scale with measured movement speed, including vent crawling. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE; 192 tests passed, 0 failed; TypeScript and Vite build passed. Visual validation in a running browser remains outstanding.
+
+## Articulated knee and ankle motion — verified 2026-12-03
+The hostile's lower limbs now have independent knee and ankle pivots rather than moving as one rigid leg segment. Knee flex and foot pitch vary through the gait, settle while stationary, adapt to vent crawling, and brace during attack windups. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE; 195 tests passed, 0 failed; TypeScript and Vite build passed. Visual inspection in gameplay is still required.
