@@ -111,3 +111,7 @@ Hostile search patterns now vary deterministically by last-known location, retai
 
 ## Latest verified gameplay update — 2026-12-03
 Search patterns now vary deterministically by last-known location. Render deployment `dep-dc8t517avr4c73fnp9vg` is LIVE for source commit `3c070c27d2bc1a82f36ae942086da0d6d8282888`; 119/119 automated tests passed and Vite production build completed. Manual visual/browser/device validation remains outstanding.
+
+
+## Latest implementation in progress — environmental sound investigation
+Added `NoiseSystem.ts` and integrated event emissions for doors, terminal use, engineering repairs/circuit activation and evidence/transmission recovery. Hostile AI can investigate the event's source location using a short-lived, distance/intensity-limited acoustic cue; active visual pursuit has priority. Tests were added for event lifecycle and AI response. Check the latest Render build/deployment and update this handoff with verified test totals before claiming this feature is live. Manual browser/audio/device validation remains outstanding.
