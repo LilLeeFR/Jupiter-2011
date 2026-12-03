@@ -1,6 +1,14 @@
 export type EnemyPose={bodyPitch:number;legSwing:number;armSwing:number;headPitch:number;bodyBob:number;elbowBend:number;shoulderRoll:number;headYaw:number;bodyLean:number;jawOpen:number;torsoTwist:number;wristSnap:number;kneeBend:number;anklePitch:number;breath:number};
 export type EnemyAttackPose='slash'|'lunge'|null;
 export type EnemyMotion={moving:boolean;speed:number};
+export type EnemyNeckPose={yaw:number;pitch:number};
+
+/** Lets the neck follow the head's lead without making the head and torso one rigid pivot. */
+export function enemyNeckPose(headYaw:number,headPitch:number):EnemyNeckPose{
+ const yaw=Number.isFinite(headYaw)?Math.max(-.5,Math.min(.5,headYaw)):0;
+ const pitch=Number.isFinite(headPitch)?Math.max(-.5,Math.min(.5,headPitch)):0;
+ return {yaw:yaw*.34,pitch:pitch*.42};
+}
 
 /** Measures animation drive from collision-resolved displacement, not AI intent. */
 export function enemyMotionFromDelta(previous:{x:number;z:number},current:{x:number;z:number},dt:number,maxSpeed=1.65):EnemyMotion{
