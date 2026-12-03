@@ -1,7 +1,7 @@
 import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number}};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end'};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -80,5 +80,17 @@ export function buildSpacecraft(){
  box(1,1.3,.28,13.8,-.55,-34,trim,true);interactables.push({mesh:createInteractionHitbox(scene,13.8,.3,-34,1.3,1.8,.9),action:'system',name:'Engineering power panel',detail:'Auxiliary power distribution.'});
  box(1.05,.7,.7,11.5,-.85,-31.5,trim,true);box(.5,.36,.08,11.5,-.7,-31.9,warn);interactables.push({mesh:createInteractionHitbox(scene,11.5,-.1,-31.5,1.3,1.8,1.1),action:'repair',name:'Auxiliary fuse rack',detail:'Isolate and replace the failed distribution fuse.',repairId:'fuse'});
  box(.55,1.1,.55,12.1,-.45,-37.5,trim,true);const valve=new T.Mesh(new T.TorusGeometry(.32,.065,8,20),warn);valve.position.set(12.1,.1,-37.5);scene.add(valve);interactables.push({mesh:createInteractionHitbox(scene,12.1,.2,-37.5,1.2,1.8,1.2),action:'repair',name:'Coolant bypass valve',detail:'Restore coolant flow to the life-support regulator.',repairId:'coolant'});
+ // A physically modelled low-clearance service duct runs along the starboard transit spine.
+ // Its open end hatches are the only entry/exit points; movement inside is constrained by VentSystem.
+ box(.14,1.85,49.6,3.02,-.52,-34,wall,true);
+ box(.14,1.85,49.6,4.48,-.52,-34,wall,true);
+ box(1.6,.12,49.6,3.75,.42,-34,trim,true);
+ for(let z=-10;z>=-58;z-=2){box(1.35,.045,.06,3.75,.28,z,pipe);box(.08,.08,.08,3.02,.3,z,warn);box(.08,.08,.08,4.48,.3,z,warn);}
+ for(const [id,z,label] of [['start',-9.2,'SERVICE VENT ACCESS / A'],['end',-58.8,'SERVICE VENT ACCESS / B']] as const){
+  box(1.25,1.7,.14,3.75,-.52,z,trim);
+  box(1.02,1.45,.055,3.75,-.48,z-.09,panel);
+  for(const y of [-1.05,-.72,-.39,-.06,.27])box(.86,.045,.035,3.75,y,z-.13,pipe);
+  interactables.push({mesh:createInteractionHitbox(scene,3.75,.05,z-.35,1.35,1.8,1.2),action:'vent',name:label,detail:'Crawl through the connected maintenance duct.',ventId:id});
+ }
  return {scene,colliders,interactables,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
 }
