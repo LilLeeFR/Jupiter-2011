@@ -42,3 +42,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 
 - Visual behavior: the prototype now animates a basic alternating limb gait while searching/pursuing and changes eye glow by state (dim dormant, red search, bright red pursuit). This is an original placeholder animation, not a source-verified canonical creature design.
 - Animation source revision 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130 passed the full 55-test suite, TypeScript and Vite build; deployment dep-dc8ru9vavr4c73flim2g is LIVE. The automated tests validate gameplay state, not visual animation.
+
+- Attack telegraph: contact attacks now have a 0.35-second windup; leaving contact range cancels the windup. The impact pulse applies 18 damage and starts a 1.4-second cooldown. The procedural arms/body pose signals the windup and impact. This is prototype tuning, not canon-established behavior.
+- Latest build: commit 29493388e8f9265e9f009aa642b3b9960b959f94 passed 56/56 tests, TypeScript and Vite build; deployment dep-dc8rv6k5qc1s739eg9n0 is LIVE.
