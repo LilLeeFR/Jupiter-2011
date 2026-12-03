@@ -157,3 +157,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Commit dae6f104591942f98816cf826a3bd946bd64ef60: PASS 41/41 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rmhe7bikc73b6umi0 LIVE.
 - Two intermediate QA runs caught issues before the final release: TypeScript syntax accidentally left in a .mjs test, then a pursuit test player placed outside perception range. Both were corrected; final production run passed.
 - Manual in-browser enemy visibility, pursuit, contact, death/restart and room escape acceptance remain NOT RUN.
+
+## 2026-12-03 — Enemy line-of-sight regression additions
+- Added tests for blocked sight preventing detection/contact damage and for reacquisition when the sightline clears.
+- Expected automated suite: 43 tests (41 previously verified + 2 new enemy perception tests).
+- Render execution, TypeScript compilation, Vite production build and deployment for source revision 9815f5d07803a08022dd46ae2c9017ed63ba2d03: PENDING.
+- Manual browser/device tests: NOT RUN.
