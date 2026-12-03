@@ -213,3 +213,9 @@
 - Throttled geometry line-of-sight raycasts to 10 Hz while the hostile is active and within the maximum detection envelope.
 - Added regression coverage for crouch visibility and sprint-noise suppression. Commit 2248b1e47cf4263da30e3d2fdb8a644bb1eebb7f passed 55/55 Node tests; TypeScript and Vite production build passed; deployment dep-dc8rtas5qc1s739eev0g reached LIVE.
 - Manual stealth tuning, real-world frame-time profiling and browser encounter tests remain NOT RUN.
+
+## 2026-12-03 — Procedural hostile movement animation
+- Added simple alternating leg and arm gait while the hostile searches or pursues.
+- Enemy eyes now transition between dim dormant, red search and bright red pursuit states; the placeholder creature remains explicitly non-canonical.
+- Commit 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130 passed 55/55 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8ru9vavr4c73flim2g reached LIVE.
+- Automated tests do not validate the rendered animation; browser visual inspection and a full attack windup/lunge remain outstanding.
