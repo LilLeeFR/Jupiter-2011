@@ -478,3 +478,7 @@ Added a bounded neck-pose helper and applied a smaller neck rotation beneath the
 
 ## 2026-12-03 — smooth hostile animation transitions
 Implemented `blendEnemyPose` in `EnemyAnimation.ts` and integrated it into the main simulation loop. Pose channels transition with frame-time-aware exponential smoothing, including crawl/upright, locomotion/search and attack-state changes. Added three regression tests. Final verified Render deployment `dep-dc8uu88m7kps73f3gfrg` is LIVE for commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`; 203 tests passed, 0 failed, TypeScript and Vite production build passed. Two initial test-build issues were fixed before the successful deployment. Manual visual review remains outstanding.
+
+
+## 2026-12-03 — secondary hostile locomotion motion
+Added gait-phase-driven lateral weight shifts and torso counter-rotation to upright locomotion, with a smaller separately tuned counter-motion for vent crawling. The feature uses the existing smoothed animation pose channels. Added two regression tests. Render deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`; 205 tests passed, 0 failed; TypeScript and Vite production build passed. Visual browser validation is still outstanding.
