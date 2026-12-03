@@ -180,3 +180,6 @@ Room navigation now chooses the nearest pressure door on the hostile's current s
 
 ## Vent navigation integration note — 2026-12-03
 The hostile's duct-navigation behavior continues to use the spine vent route, while player vent traversal now uses route-relative movement and exits. This keeps the route geometry contract consistent if additional ducts are added. Current route is still the single `SPINE_VENT`; no new vent branches or manual enemy-in-vent gameplay validation are claimed. Latest verified Render deployment `dep-dc8ugj67696c739fng80` includes 171 passing tests and successful TypeScript/Vite builds.
+
+## Ground-plane collision and wall sliding — verified 2026-12-03
+The hostile's proposed movement is now resolved through `resolveEnemyPosition` before updating its state. The solver uses a 0.38 m body radius, incremental substeps, axis-separated movement, wall sliding, malformed-obstacle filtering and hull bounds. A first test run exposed tunnelling when the solver sampled absolute desired positions; the solver was corrected to advance from its last accepted position by a small incremental delta. Render deployment `dep-dc8uifp5efls73ce5tk0` is LIVE; 176 tests passed, 0 failed, TypeScript and Vite build passed. Static obstacle collision is implemented; manual gameplay and moving-door collision validation are still outstanding.
