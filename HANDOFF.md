@@ -28,6 +28,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - A built-in Node test suite now exercises key-binding sanitization and PlayerController behavior; production builds run it before TypeScript compilation and Vite bundling. Latest Render build passed all 10 tests.
 - Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
 - A source-attributed six-person crew dossier panel is deployed and accessible from the title screen and terminal; it is not a substitute for later character simulation, dialogue and animation.
+- Four crew transmission recorders are placed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4.
 - Thirteen automated regression tests pass in the production build.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
