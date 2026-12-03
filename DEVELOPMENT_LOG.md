@@ -453,3 +453,6 @@ Created `src/game/EnemyCollision.ts`, wired it into the main hostile update, and
 
 ## 2026-12-03 — dynamic pressure-door collision
 Fixed the mismatch between doorway navigation and physical collision: the hostile now receives current door-leaf collider bounds each simulation tick, and open doors are excluded while closed doors block. Route planning uses the same live obstacle set on refresh. Door closure is prevented when either the player or hostile occupies the threshold. Added three regression tests; Render deployment `dep-dc8ujdsfe5mc73fabplg` is LIVE; 179 tests passed, 0 failed; TypeScript and Vite build passed. Manual in-game movement testing is not claimed.
+
+## 2026-12-03 — hostile doorway alignment
+Tightened the doorway alignment gate from 1 m to 0.35 m on both room-side and corridor-side approaches. The creature now completes a closer alignment step before attempting to pass the open pressure-door leaf; closed doors continue to block. Added three regression tests for the two traversal directions and closed-door waiting. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE; 182 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay validation is not claimed.
