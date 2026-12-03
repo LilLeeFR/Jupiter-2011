@@ -216,3 +216,7 @@ Added visible chest expansion/relaxation to the hostile's idle and vent poses, w
 
 ## Latest continuation update — neck follow-through
 Added bounded secondary neck movement that follows head yaw/pitch during scans and attack poses. Two regression tests cover reduced follow-through and invalid/extreme input handling. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE for commit `776a79f314cec96fdab4ceccb8fcd962de1f5792`; 200 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
+
+
+## Latest continuation point — 2026-12-03
+The newest verified feature is smooth hostile animation transition blending. `src/game/EnemyAnimation.ts` exports `blendEnemyPose`, and `src/main.ts` applies the smoothed pose each simulation tick, resetting it on a fresh session. Three tests cover interpolation, convergence and invalid input. Latest LIVE Render deployment: `dep-dc8uu88m7kps73f3gfrg`; source commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`; 203 tests passed, 0 failed; TypeScript and Vite production build passed. The earlier missing test import and test assertion issue were corrected before this deployment. Do not claim visual acceptance: browser creature animation, attack transitions, vent posture and doorway traversal still require hands-on testing. Continue with higher-quality creature animation/articulation and prioritize an actual browser QA pass when available.
