@@ -35,3 +35,7 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - Search duration scales with the distance to its current route waypoint (bounded at 65 seconds), avoiding the earlier fixed five-second timeout for long routes.
 - Regression status: the full 53-test suite passed on Render, including seven navigation tests and nine enemy-state tests. TypeScript and Vite production build passed; deployment dep-dc8rs9l11dhc73et88eg is LIVE.
 - Remaining limitations: movement is waypoint-guided, not a full navmesh or obstacle-avoidance solver. Enemy collision against room props, vents, hiding behavior, attack animation and persistence remain unimplemented.
+
+- Stealth perception: crouching reduces visual detection range (12 m without flashlight, 20 m with flashlight); sprinting can create a sound cue within 12 m, unless the player is crouched. Visual detection still requires an unobstructed ray.
+- Performance safeguard: geometry sightline checks are throttled to 10 Hz while the relay is active and the hostile is within the 31 m maximum detection envelope.
+- Latest regression/build status: 55/55 tests passed, TypeScript and Vite production build passed; deployment dep-dc8rtas5qc1s739eev0g is LIVE.
