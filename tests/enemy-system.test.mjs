@@ -20,7 +20,7 @@ test('enemy pursues a visible player and records last known position',()=>{
 test('enemy searches last known location when player leaves corridor sight',()=>{
  const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-35,lastKnownX:0,lastKnownZ:-35};
  const tick=advanceEnemy(state,9,-35,.1,true,false,true);
- assert.equal(tick.state.mode,'search');assert.equal(tick.state.searchTime,5);
+ assert.equal(tick.state.mode,'search');assert.equal(tick.state.searchTime,16);
 });
 test('enemy telegraphs contact attacks before applying rate-limited damage',()=>{
  let state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
@@ -42,7 +42,7 @@ test('blocked line of sight prevents detection and contact damage',()=>{
  assert.equal(blocked.visible,false);
  assert.equal(blocked.damage,0);
  assert.equal(blocked.state.mode,'search');
- assert.equal(blocked.state.searchTime,5);
+ assert.equal(blocked.state.searchTime,16);
 });
 test('enemy can reacquire the player after a sightline clears',()=>{
  const searching={...createEnemyState(),mode:'search',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20,searchTime:3};
@@ -213,4 +213,24 @@ test('hostile uses the supplied sound-specific hearing radius',()=>{
  const muffled=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-2,intensity:.8,range:12});
  assert.equal(machinery.state.lastKnownZ,-2);
  assert.equal(muffled.state.lastKnownZ,-69);
+});
+
+test('nearby lost-player searches last long enough to inspect multiple perimeter points',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
+ const tick=advanceEnemy(state,0,-20,.1,true,false,true,{x:0,z:-20});
+ assert.equal(tick.state.mode,'search');
+ assert.ok(tick.state.searchTime>=15.9);
+ assert.ok(tick.state.searchTime>1.2+6.5);
+});
+test('environmental disturbances receive enough investigation time to reach and inspect their source',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-19,intensity:1,range:8});
+ assert.equal(tick.state.mode,'search');
+ assert.ok(tick.state.searchTime>=15.9);
+});
+test('distant search duration still scales with the actual navigation waypoint',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-69,lastKnownX:10,lastKnownZ:-12};
+ const tick=advanceEnemy(state,10,-12,.1,true,false,true,{x:0,z:-12});
+ assert.ok(tick.state.searchTime>40);
+ assert.ok(tick.state.searchTime<=65);
 });
