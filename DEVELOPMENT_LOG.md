@@ -373,3 +373,6 @@ Added graded movement noise to the hostile AI. Walking can attract investigation
 
 ## 2026-12-03 — Deliberate hostile search inspection
 Changed the search waypoint schedule: the hostile first checks the exact last-known position for 1.2 seconds, then sweeps eight perimeter points with a 2.4-second cadence. Search radius expansion is slower to make nearby inspection legible and less mechanically frantic. Added tests for the initial inspection, eight-point sequence and expanding radius.
+
+## 2026-12-03 — Fair hiding-place inspection
+Added hide-spot coordinates to HideState and connected them to the hostile search AI. When a searching hostile reaches within 1.65m of the actual hiding space, it pauses for 1.5 seconds to inspect before moving on. It does not automatically discover the occupant, attack through the locker, or receive live player coordinates. Added tests for inspection pause, non-discovery, distant spots, and hide-location state transitions.
