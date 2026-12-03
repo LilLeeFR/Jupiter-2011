@@ -478,3 +478,10 @@ Added three tests for inhale/exhale variation, restrained vent breathing, and el
 
 ## Neck follow-through regression tests — verified 2026-12-03
 Added two tests covering reduced neck response during head scans and clamping/non-finite input handling. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE for commit `776a79f314cec96fdab4ceccb8fcd962de1f5792`; **200 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
+
+
+## 2026-12-03 — smooth hostile pose blending
+- Added three tests for transition interpolation, convergence over successive frames, and safe handling of initial/invalid timing.
+- Final Render deployment: `dep-dc8uu88m7kps73f3gfrg` (LIVE), source commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`.
+- Result: **203 tests passed, 0 failed**. TypeScript build and Vite production build passed.
+- An earlier build exposed a missing test import and an incorrect directional assertion in the new test; both were corrected before the final LIVE deployment. Manual browser visual acceptance remains outstanding.
