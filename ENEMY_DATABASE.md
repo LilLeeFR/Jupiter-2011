@@ -96,3 +96,8 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 ## Crawl animation — implementation pending verification
 - The procedural hostile switches to a horizontal low-profile pose when within the starboard service duct and animates opposing arm/leg movement. It returns upright outside the duct and retains distinct attack telegraph poses.
 - Pose logic is isolated in `src/game/EnemyAnimation.ts` with five regression tests. Anatomical detail remains primitive; browser visual acceptance is pending.
+
+
+## Crawl animation — production build verified
+- Horizontal duct posture and alternating crawl limbs are implemented; upright locomotion and attack telegraphs remain outside the duct. Five animation tests are included in the 101/101 passing Render suite.
+- Deployment `dep-dc8ss1jdrqsc73dbrcug` is LIVE; TypeScript and Vite production gates pass. Browser visual acceptance and full anatomical refinement remain outstanding.
