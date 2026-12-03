@@ -244,3 +244,5 @@
 - Follow-up stealth review: the hostile now routes to its last seen position when the player hides, rather than using the hidden player's live coordinates as its search destination. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and Vite production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
 
 - Added a second interactable hiding locker in the storage room. Commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 passed 63/63 tests and production build; deployment dep-dc8s386tlv9c73cqt8kg is LIVE.
+
+- Added radio-static bursts and state-specific warning toasts when the hostile transitions into search or pursuit. The hide-exit prompt remains visible for the entire hidden state. Commit 501337ead6f354772a2f9f9d34df7715c1a48929 passed 63/63 tests and production build; deployment dep-dc8s45mtlv9c73cqut60 is LIVE.
