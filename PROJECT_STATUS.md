@@ -153,3 +153,6 @@ Fair hiding-place inspection is live. Render deployment `dep-dc8t4fjdrqsc73dc1c5
 
 ## Search pattern variation — 2026-12-03
 Hostile perimeter searches now use one of four deterministic orientations selected from the last-known location. The same incident location produces a repeatable pattern, while different encounter locations produce differently oriented sweeps. This varies approach angles without random teleportation or changing the underlying search radius/timing. Verification pending.
+
+## Final verification — 2026-12-03
+Deterministic search-pattern variation is live. Render deployment `dep-dc8t517avr4c73fnp9vg` is LIVE for gameplay source commit `3c070c27d2bc1a82f36ae942086da0d6d8282888`. Build reports **119/119 tests passing, 0 failing** and Vite production build completed. Manual browser/visual/device playtesting remains outstanding.
