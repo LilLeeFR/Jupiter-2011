@@ -158,3 +158,10 @@ test('hostile search perimeter stays inside the spacecraft navigation bounds',()
  const aft=enemySearchWaypoint(-14.35,-81.5,65);
  assert.ok(aft.x>=-13.7&&aft.z>=-80.8);
 });
+
+test('hostile path planner moves an investigation target out of an obstructing crate',()=>{
+ const obstacles=[{minX:4,maxX:6,minZ:-1,maxZ:1}];
+ const waypoint=enemyPathWaypoint(0,0,{x:5,z:0},obstacles);
+ assert.notDeepEqual(waypoint,{x:5,z:0});
+ assert.ok(waypoint.x<4||waypoint.x>6||waypoint.z<-1||waypoint.z>1);
+});
