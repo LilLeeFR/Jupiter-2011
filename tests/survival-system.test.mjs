@@ -6,13 +6,13 @@ test('survival defaults and saved values are bounded',()=>{
  assert.deepEqual(restoreSurvival({health:140,stamina:-2,battery:55,medkits:9}),{health:100,stamina:0,battery:55,medkits:2});
 });
 test('sprinting drains stamina and recovery restores it',()=>{
- const tired=advanceSurvival(initialSurvival(),1,true,false);
- assert.equal(tired.stamina,78);
- assert.equal(advanceSurvival(tired,1,false,false).stamina,93);
+ const tired=advanceSurvival(initialSurvival(),.1,true,false);
+ assert.equal(tired.stamina,97.8);
+ assert.equal(advanceSurvival(tired,.1,false,false).stamina,99.3);
 });
 test('flashlight battery drains only while the light is on',()=>{
- assert.equal(advanceSurvival(initialSurvival(),2,false,true).battery,97.3);
- assert.equal(advanceSurvival(initialSurvival(),2,false,false).battery,100);
+ assert.equal(advanceSurvival(initialSurvival(),.1,false,true).battery,99.865);
+ assert.equal(advanceSurvival(initialSurvival(),.1,false,false).battery,100);
 });
 test('damage is clamped and medical kits restore health once',()=>{
  const injured=applyDamage(initialSurvival(),70),withKit=addMedkit(injured),used=useMedkit(withKit);
