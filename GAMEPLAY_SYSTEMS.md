@@ -50,3 +50,8 @@
 ## Hostile vent routing — production verified
 - The hostile uses the nearest real hatch, follows the existing pressure-door route from side rooms, and can travel along the connected duct to the last heard crawl position. This is a single-duct implementation, not a general vent network or live player tracking.
 - Deployment `dep-dc8sqcc84ncc73altuq0` LIVE; 96/96 tests PASS, TypeScript and Vite build PASS. Browser traversal/encounter testing NOT RUN.
+
+
+## Hostile vent animation — implementation pending verification
+- `EnemyAnimation.ts` calculates horizontal crawl, alternating limb motion, idle vent posture, upright movement and attack pose. Main scene applies the pose only when the hostile is inside the connected duct.
+- Hostile hidden-player route target now retains both last-known coordinates. Five tests added; Render verification and manual browser visual acceptance pending.
