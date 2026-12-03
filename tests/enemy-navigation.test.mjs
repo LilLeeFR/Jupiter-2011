@@ -58,7 +58,7 @@ test('hostile search sweep expands around the last known position',()=>{
  assert.ok(Math.hypot(later.x-2,later.z+8)>Math.hypot(early.x-2,early.z+8));
 });
 test('hostile search sweep cycles through a deterministic eight-point perimeter',()=>{
- const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,64-i*1.8));
+ const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,i*1.8));
  assert.equal(new Set(points.map(p=>p.x.toFixed(2)+','+p.z.toFixed(2))).size,8);
 });
 test('hostile search sweep clamps invalid timer values to a finite waypoint',()=>{
