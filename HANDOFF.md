@@ -76,3 +76,8 @@
 ## Latest hostile animation verification
 - `EnemyAnimation.ts` supplies horizontal vent crawling, alternating limb movement, idle vent pose and upright attack poses. The main scene applies this when the hostile is within the duct; hidden-player route targeting retains both last-known coordinates.
 - Commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as `dep-dc8ss1jdrqsc73dbrcug`; 101/101 tests PASS, TypeScript and Vite build PASS. Manual visual and gameplay acceptance remains outstanding.
+
+
+## Latest hostile creature rig work — verification pending
+- `main.ts` now builds a multi-part skeletal creature with separate head/jaw/neck, spine and rib plates, pelvis, shoulder pivots, upper/lower arms, hands/claws, legs, knees, feet and talons. Limb groups rotate at pivots instead of rotating centered capsules.
+- `EnemyAnimation.ts` includes elbow bend, shoulder roll, head yaw and body lean. Search head scanning and attack telegraph channels are integrated. New tests added; await Render verification. Browser appearance and vent clearance still need manual acceptance.
