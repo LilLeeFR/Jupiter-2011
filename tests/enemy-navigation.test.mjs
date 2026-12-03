@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyRouteTarget,enemyObstacleWaypoint,enemyPathWaypoint,enemySearchWaypoint} from '../src/game/EnemyNavigation.ts';
+import {enemyRouteTarget,enemyObstacleWaypoint,enemyPathWaypoint,enemySearchWaypoint,enemyVentWaypoint} from '../src/game/EnemyNavigation.ts';
 const openRight={side:1,z:-12,open:true};
 const closedLeft={side:-1,z:-34,open:false};
 
@@ -98,4 +98,22 @@ test('hostile path planner ignores distant scenery outside its route envelope',(
 test('hostile path planner returns a finite fallback for non-finite enemy coordinates',()=>{
  const waypoint=enemyPathWaypoint(Number.NaN,0,{x:8,z:-4},[]);
  assert.deepEqual(waypoint,{x:8,z:-4});
+});
+
+const serviceVent={start:{x:3.75,z:-9.2},end:{x:3.75,z:-58.8}};
+test('hostile approaches the nearest vent hatch before entering the duct',()=>{
+ const waypoint=enemyVentWaypoint(0,-30,{x:3.75,z:-10.4},serviceVent,[]);
+ assert.deepEqual(waypoint,serviceVent.start);
+});
+test('hostile already inside the vent can follow the duct to a search position',()=>{
+ const target={x:3.75,z:-45};
+ assert.deepEqual(enemyVentWaypoint(3.75,-20,target,serviceVent,[]),target);
+});
+test('hostile in a side room routes to the doorway before reaching the vent hatch',()=>{
+ const doors=[{side:1,z:-12,open:true}];
+ assert.deepEqual(enemyVentWaypoint(8,-12,{x:3.75,z:-10.4},serviceVent,doors),{x:6.3,z:-12});
+});
+test('hostile ignores vent routing for targets outside the duct',()=>{
+ const target={x:0,z:-30};
+ assert.deepEqual(enemyVentWaypoint(0,-20,target,serviceVent,[]),target);
 });
