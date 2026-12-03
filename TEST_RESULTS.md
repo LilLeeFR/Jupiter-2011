@@ -150,3 +150,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Commit ab9ccf0a8e4933c23118b8bb46324ad197f001ca: PASS 36/36 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rks6m1avs73b1s3fg LIVE.
 - An intermediate test revision had one cooldown-timing assertion wrong; it was corrected and the final production run passed all 36 tests.
 - Manual browser traversal, exposure pacing, death/restart and medkit recovery remain NOT RUN.
+
+
+## 2026-12-03 — Hostile pursuit prototype production verification
+- Added five enemy-state tests for dormant activation, flashlight detection range/alert buildup, pursuit and last-known tracking, search transition, and rate-limited contact damage.
+- Commit dae6f104591942f98816cf826a3bd946bd64ef60: PASS 41/41 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rmhe7bikc73b6umi0 LIVE.
+- Two intermediate QA runs caught issues before the final release: TypeScript syntax accidentally left in a .mjs test, then a pursuit test player placed outside perception range. Both were corrected; final production run passed.
+- Manual in-browser enemy visibility, pursuit, contact, death/restart and room escape acceptance remain NOT RUN.
