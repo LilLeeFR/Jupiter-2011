@@ -303,3 +303,11 @@
 - Added five regression tests across navigation and enemy state: expanding radius, eight-point cycle, invalid timer handling, elapsed-time progression and save sanitization.
 - Source integration commits: 006588bfe55ba62c96b3342adde424404554055c, 20475d1ae92b02c7c3bdd9c0b52f77f9c76c823f, 3f7435c74c0a2b66e4cd26b6e63b4790da75bd77, 11eb1feffc1405ecbb1736c007f7bfa0c087f427, 86a57286009136b3347a53a15b86c40ed58953f6, db4f04efdfb12b90e4deb1b01408bf6f266802ec, 5300ad388ecb8f737f94d58567ab4497a6a410b3 and ad184afb86b51f507ae6e4907dfc5f11331ffc49.
 - Render test/build/deployment verification pending. Browser encounter testing remains NOT RUN.
+
+
+## 2026-12-03 — Expanding hostile search sweep verified LIVE
+- Corrected the search sweep to use a dedicated elapsed timer rather than infer elapsed time from the remaining countdown; this keeps the first search point close to the last known position even for short searches.
+- Fixed save restoration to clamp and restore searchElapsed, and corrected the perimeter/radius test inputs. Three earlier deployment attempts failed while the new tests exposed the timer/restore and test-input issues; the final revision corrected all three failures.
+- Final branch commit bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3 deployed LIVE as dep-dc8sf3fg7sqs73f97ib0.
+- Render build: **80/80 Node tests PASS, zero failures**; TypeScript compilation PASS; Vite production build PASS (22 modules transformed).
+- Browser testing of the sweep's visual movement, reacquisition and pressure-door/obstacle interactions remains NOT RUN.
