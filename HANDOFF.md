@@ -142,3 +142,10 @@ The plume implementation is included in the LIVE deployment `dep-dc8tb7bn47kc73c
 - `EnemySystem.ts` respects that event-specific range when investigating environmental disturbances. Visual pursuit priority is unchanged.
 - Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0ff39bc04d255a67117b5a558b`; **136/136 automated tests PASS**, TypeScript and Vite production build PASS.
 - Manual browser/audio/gameplay/device testing has not been performed. Next: continue expanding environmental events and hostile investigation behavior, then pursue the outstanding full-story, level, asset and device-validation work.
+
+
+## Pending verification — hostile search pacing
+- `EnemyNavigation.ts` now holds each perimeter search waypoint for 6.5 seconds and expands the search radius every four legs (26 seconds). The initial 1.2-second last-known-position inspection remains.
+- Regression tests were added for dwell stability, phase transitions, eight-point uniqueness and radius expansion.
+- Source commits: `d5255077edb108871ea81f0245050f440549fd82`, `f1df464f817675d0c8d783fe989f208da9784628`, `8ec9f614a94b15c63731c961669de3064df26332`.
+- Render test/build verification and deployment are still pending. Do not claim this change is live until the deployment for the latest `main` commit reaches LIVE.
