@@ -462,3 +462,6 @@ Added left-side mirror coverage and a path-planner fixture built from the spacec
 
 ## 2026-12-03 — hostile movement-facing and smooth turns
 Changed hostile orientation to follow its actual collision-resolved movement vector, avoiding sideways-looking pursuit during obstacle detours. Added a smooth shortest-arc yaw turn with safe handling for invalid timing and coincident targets. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE; 189 tests passed, 0 failed; TypeScript and Vite build passed. Visual quality still requires manual gameplay review.
+
+## 2026-12-03 — movement-aware creature gait
+Added a collision-resolved motion estimator and fed it into the hostile pose system. Gait now stops when the creature is blocked and scales in amplitude/cadence with actual movement speed, including vent crawling. Three regression tests cover blocked idle, speed scaling and invalid timing. An initial TypeScript build caught an unused integration variable; corrected the animation call and verified the corrected commit. Render deployment `dep-dc8uqb6q1p3s73b6d1ug` is LIVE; 192 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
