@@ -90,3 +90,26 @@ test('hostile motion estimator ignores invalid timing and clamps speed',()=>{
  assert.deepEqual(enemyMotionFromDelta({x:0,z:0},{x:1,z:0},1/60),{moving:true,speed:1});
  assert.deepEqual(enemyMotionFromDelta({x:0,z:0},{x:0,z:0},1/60),{moving:false,speed:0});
 });
+
+
+test('hostile articulates its knees and ankles during a land gait',()=>{
+ const left=enemyPose(false,.4,true,false,false,null,0,1);
+ const right=enemyPose(false,1.1,true,false,false,null,0,1);
+ assert.ok(left.kneeBend>=0&&left.kneeBend<=.5);
+ assert.ok(left.anklePitch<=0);
+ assert.notEqual(left.kneeBend,right.kneeBend);
+});
+
+test('hostile flexes its lower limbs during a vent crawl and settles them when still',()=>{
+ const moving=enemyPose(true,.8,true,false,false,null,0,.8);
+ const still=enemyPose(true,.8,false,false,false,null,0,0);
+ assert.ok(moving.kneeBend>0);
+ assert.equal(still.kneeBend,0);
+ assert.equal(still.anklePitch,0);
+});
+
+test('attack pose braces the knees and ankles independently of locomotion speed',()=>{
+ const pose=enemyPose(false,1,false,true,false,'lunge',.3,0);
+ assert.ok(pose.kneeBend>.3);
+ assert.equal(pose.anklePitch,-.12);
+});
