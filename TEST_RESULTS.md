@@ -117,3 +117,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - First strict TypeScript attempt found the generic DOM helper typed button elements as HTMLElement; explicitly cast engineering controls to HTMLButtonElement.
 - Final commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a: PASS 25/25 tests; TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
 - Manual engineering puzzle interaction and reload tests: NOT RUN.
+
+
+## 2026-12-03 — Engineering fault-isolation regression suite
+- Expanded EngineeringSystem with validated fuse replacement and coolant-bypass repair transitions; coolant cannot be restored until auxiliary distribution is online.
+- Added six focused engineering-system tests plus one additional coolant-interlock regression, increasing the full production suite from 25 to 27 tests.
+- Source commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render production build verification pending at log entry time.
+- Manual browser interaction, puzzle progression and save/reload acceptance: NOT RUN.
