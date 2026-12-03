@@ -210,3 +210,6 @@ Creature locomotion now derives from collision-resolved displacement rather than
 
 ## Latest continuation update — articulated hostile lower limbs
 The creature rig now has separate knee and ankle/foot pivots. Lower-limb animation flexes through the walking gait, adapts to vent crawling, settles when still, and braces for attacks. Added three regression tests; corrected missing upright-pose fields after the first integration build caught them. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE for commit `1f7ce9de6da452b613b7c74bf006c6fe1f77d4a2`; 195 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
+
+## Latest continuation update — chest breathing and attack tension
+Added visible chest expansion/relaxation to the hostile's idle and vent poses, with a stronger tension envelope during attack windup. Added three regression tests; the first run caught overlap between idle and attack ranges, which was corrected before the live build. Latest Render deployment `dep-dc8us949v7es73b97kq0` is LIVE for commit `ed3c2ea949cb1612785eb506d150d77399ea1d2c`; 198 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
