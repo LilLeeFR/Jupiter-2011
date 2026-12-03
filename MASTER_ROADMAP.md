@@ -19,3 +19,10 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 
 ## Stage gate policy
 A stage remains in progress until acceptance criteria are tested. Record exact commands, results, commit SHA and deployment state in TEST_RESULTS.md and DEVELOPMENT_LOG.md.
+
+## Stage 5 — Crew records and transmissions (in progress)
+- [x] Six-person source-attributed crew dossier.
+- [x] Typed, persistent crew transmission catalog foundation (four original adaptation transcripts).
+- [ ] Verify recorder discovery and transcript UI in browser.
+- [ ] Add full crew behavior, relationship-driven scenes, animation and dialogue performance.
+- [ ] Cross-check each event against the selected fan dossier and document unresolved contradictions.
