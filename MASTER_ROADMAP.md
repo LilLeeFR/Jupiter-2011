@@ -23,6 +23,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 ## Stage 5 — Crew records and transmissions (in progress)
 - [x] Six-person source-attributed crew dossier.
 - [x] Typed, persistent crew transmission catalog foundation (four original adaptation transcripts).
+- [x] Six original text-only adaptation dialogue beats for all roster members, gated by campaign progression and saved as seen in schema v9.
 - [ ] Verify recorder discovery and transcript UI in browser.
 - [ ] Add full crew behavior, relationship-driven scenes, animation and dialogue performance.
 - [ ] Cross-check each event against the selected fan dossier and document unresolved contradictions.
