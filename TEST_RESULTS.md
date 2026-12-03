@@ -26,3 +26,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Source-level check: saved key-binding sanitizer rejects duplicate candidates and ensures fallback assignments do not duplicate accepted custom bindings.
 - Runtime/browser acceptance: NOT RUN.
 - Build/deployment for this follow-up: pending.
+
+
+## 2026-12-03 — Pressure-door hinge source review
+- Source check: each side door's mesh is offset from an edge hinge; its collider is regenerated from the transformed mesh after opening/closing.
+- Source check: each side door swings into its room; command-deck hatch swings from its left edge.
+- Runtime doorway clearance and collision checks: NOT RUN.
+- Production build/deployment for this door patch: pending.

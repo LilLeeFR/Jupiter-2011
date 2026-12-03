@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 09ef6282488492083a1f1494d3c99bf3cab71411  
-**Latest verified production deployment:** dep-dc8qtj4ipgvc739l5v20 — LIVE (commit 09ef6282488492083a1f1494d3c99bf3cab71411)
+**Latest gameplay QA source revision:** c42dab56dad6fe1e675fb12b1c98313afee7eafb  
+**Latest verified production deployment:** dep-dc8qvt95efls73e35o7g — LIVE (commit c42dab56dad6fe1e675fb12b1c98313afee7eafb)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -21,6 +21,8 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Player restart now resets the spawn position, velocity, yaw, pitch, crouch camera height and flashlight state.
+- Door panels now pivot from their side hinges instead of rotating around their centers; side doors swing into their respective compartments and the command bulkhead swings from its left hinge. Runtime traversal validation remains pending.
 - Fresh-session start resets player position, velocity, view direction, flashlight state, door state, saved flags and visible auxiliary-bus/life-support/objective readouts.
 - Captured keyboard rebinding events are stopped before gameplay input.
 - Touch look deltas and gamepad right-stick input are independent; gamepad look is time-scaled.
@@ -29,6 +31,7 @@
 
 ## Verification boundaries
 - Commit 09ef6282488492083a1f1494d3c99bf3cab71411 was confirmed LIVE on Render as dep-dc8qtj4ipgvc739l5v20.
+- Follow-up commit c42dab56dad6fe1e675fb12b1c98313afee7eafb was confirmed LIVE on Render as dep-dc8qvt95efls73e35o7g.
 - No interactive browser smoke test has been performed in this environment.
 - Physical iPad and Xbox-compatible controller tests have not been performed.
 - Scene performance profiling has not been performed.
@@ -40,7 +43,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Verify the fresh-session reset and key-binding fallback patch builds and deploys.
+1. Verify hinged-door traversal and collision on a live browser session.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.

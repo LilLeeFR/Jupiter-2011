@@ -44,3 +44,10 @@
 - Fresh starts now also restore the flashlight and its HUD state, preventing a restart from inheriting the previous session's orientation or light toggle.
 - Reworked persisted binding sanitization into validation and assignment passes so a custom key cannot silently collide with another action's default fallback.
 - These are source changes only until a production build/deployment is verified; interactive acceptance tests remain pending.
+
+
+## 2026-12-03 — Corrected pressure-door hinge geometry
+- Side-compartment access doors now pivot from an edge hinge, swing into their own room and use a direction-specific 90-degree opening angle.
+- The command-deck bulkhead now pivots from its left edge; the interaction system uses each door's explicit open angle.
+- This addresses the center-pivot geometry that left the open leaf obstructing the doorway. Collision and traversal still require a live browser playtest.
+- Previous player-reset/key-sanitizer revision c42dab56dad6fe1e675fb12b1c98313afee7eafb was confirmed LIVE on Render as dep-dc8qvt95efls73e35o7g.

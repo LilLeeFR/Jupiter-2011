@@ -1,7 +1,7 @@
 import * as T from 'three';
 export type Kind='terminal'|'evidence'|'door'|'system';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -30,11 +30,11 @@ export function buildSpacecraft(){
  // Segmented corridor bulkheads preserve a physical opening for each pressure door.
  for(const side of [-1,1]){let start=11;for(const [,z] of rooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}const len=start+71;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-71)/2,wall,true);}
  function door(side:number,z:number,name:string){
-  const g=new T.Group();g.position.set(side*5,-.15,z);scene.add(g);
-  const leaf=new T.Mesh(new T.BoxGeometry(.16,2.95,2.72),mat(0x344146,.72,.4));leaf.castShadow=true;g.add(leaf);
+  const g=new T.Group();g.position.set(side*5,-.15,z-1.36);scene.add(g);
+  const leaf=new T.Mesh(new T.BoxGeometry(.16,2.95,2.72),mat(0x344146,.72,.4));leaf.position.z=1.36;leaf.castShadow=true;g.add(leaf);
   const stripe=new T.Mesh(new T.BoxGeometry(.18,.12,2.45),warn);stripe.position.y=.72;g.add(stripe);
   const collider={box:new T.Box3().setFromObject(leaf).expandByScalar(.05),active:true};colliders.push(collider);
-  interactables.push({mesh:leaf,action:'door',name,detail:'Cycle the pressure-rated access door.',door:g,collider});
+  interactables.push({mesh:leaf,action:'door',name,detail:'Cycle the pressure-rated access door.',door:g,collider,openAngle:side*Math.PI/2});
  }
  for(const [side,z,name,kind] of rooms){
   const cx=side*10.05;
@@ -63,10 +63,10 @@ export function buildSpacecraft(){
  }
  // Command/flight deck at the end of the spine.
  box(3.75,5.7,.35,-3.25,1.15,-71,wall,true);box(3.75,5.7,.35,3.25,1.15,-71,wall,true);
- const hatch=new T.Group();hatch.position.set(0,-.15,-71);scene.add(hatch);
- const hatchLeaf=new T.Mesh(new T.BoxGeometry(2.72,2.95,.16),mat(0x344146,.72,.4));hatchLeaf.castShadow=true;hatch.add(hatchLeaf);
+ const hatch=new T.Group();hatch.position.set(-1.36,-.15,-71);scene.add(hatch);
+ const hatchLeaf=new T.Mesh(new T.BoxGeometry(2.72,2.95,.16),mat(0x344146,.72,.4));hatchLeaf.position.x=1.36;hatchLeaf.castShadow=true;hatch.add(hatchLeaf);
  const hatchCollider={box:new T.Box3().setFromObject(hatchLeaf).expandByScalar(.05),active:true};colliders.push(hatchCollider);
- interactables.push({mesh:hatchLeaf,action:'door',name:'COMMAND DECK BULKHEAD',detail:'Open the forward pressure bulkhead.',door:hatch,collider:hatchCollider});
+ interactables.push({mesh:hatchLeaf,action:'door',name:'COMMAND DECK BULKHEAD',detail:'Open the forward pressure bulkhead.',door:hatch,collider:hatchCollider,openAngle:Math.PI/2});
  box(10.3,.35,10,0,-1.65,-76,floor,true);box(10.3,.35,10,0,4.05,-76,trim);
  box(.35,5.7,10,-5.12,1.15,-76,wall,true);box(.35,5.7,10,5.12,1.15,-76,wall,true);sign('COMMAND / FLIGHT DECK',0,3.35,-80.7);
  const bridgeLight=new T.PointLight(0x9bc3c0,16,18,2);bridgeLight.position.set(0,3.2,-76);scene.add(bridgeLight);
