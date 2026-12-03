@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay source commit: `c8246829248ba1b5d82f11a101eafd7676b8c3db`
-- Latest verified LIVE deployment: `dep-dc8s53d0qpps73ff06c0`
-- Latest Render build: **63/63 Node tests passed**, TypeScript compilation passed, Vite production build passed.
+- Latest verified gameplay source commit: `2f4aac2d1423c92481e881fca583db27602247e0`
+- Latest verified LIVE deployment: `dep-dc8s6eu8bjmc73e9jnf0`
+- Latest Render build: **66/66 Node tests passed**, TypeScript compilation passed, Vite production build passed.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -23,7 +23,8 @@
 - Hostile prototype: relay-gated activation, flashlight-sensitive visual range, geometry-raycast sight occlusion (including closed doors), corridor/room perception, door-aware waypoints, multi-room exit routing, distance-scaled search, crouch stealth, sprint-noise hearing and 10 Hz sightline checks.
 - Hostile animation: procedural gait, state-dependent eye glow and a 0.35-second telegraphed contact-attack windup. Leaving contact range cancels the windup; impact applies 18 damage and starts a 1.4-second cooldown.
 - Crew-quarters and storage locker hiding: player movement stops, flashlight switches off, and the hostile cannot see or hear the player. The hostile investigates the last position it saw, not the hidden locker. Exiting returns the player to the saved entry position, and a dark concealment overlay plus persistent exit prompt remain visible. Radio static and state-specific warnings signal hostile alert changes.
-- Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Older saves without hostile data safely restore a dormant default. Hide state itself is transient.
+- Save schema v8 persists sanitized hostile position, mode, alert/search timers, last-known location, attack cooldown and attack windup. Save schema v9 adds validated dialogue-seen IDs. Older saves without these fields safely restore defaults. Hide state itself is transient.
+- Six original text-only crew dialogue beats are triggered by progression for all six dossier characters. These are original game adaptation lines, not source quotations or voice imitations.
 
 ## Story continuity and character safeguards
 - The selected working baseline is the Creepypasta Fanon Wiki / Fanon dossier revision summarized by the Jupiter 2011 Incident archive. It is a fan-created continuity, **not official canon or a real event**.
@@ -45,7 +46,7 @@
 ## Main remaining work
 1. Perform a real browser playthrough: start/continue, engineering sequence, coolant hazard, locker entry/exit, enemy sightline/door/room navigation, telegraphed attack, death/restart and save/reload.
 2. Complete hostile navmesh/prop avoidance, vents, richer attack types, hiding variety and encounter progression.
-3. Implement crew presence, character behavior, original dialogue and animation using the selected dossier without inventing canon facts.
+3. Implement physical crew presence, character behavior, relationships and animation; six text-only original dialogue beats are already wired to progression.
 4. Build the complete chronological campaign, evidence chain, locations and aftermath from the selected source branch; keep conflicting claims explicitly unresolved.
 5. Complete full physics/zero-gravity gameplay, weapons/ammunition, expanded inventory, investigation mode, accessibility and performance acceptance.
 6. Test keyboard/mouse, touch/iPad and Xbox-compatible gamepad on actual devices.
