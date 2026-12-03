@@ -20,7 +20,7 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
  const phase=Number.isFinite(time)?time:0,speed=Number.isFinite(movementSpeed)?Math.max(0,Math.min(1,movementSpeed)):0;
  if(inVent){
   const cycle=phase*5.2*(.55+speed*.45),crawl=moving?Math.sin(cycle)*.34*speed:0;
-  return {bodyPitch:-Math.PI/2,legSwing:crawl,armSwing:moving?Math.sin(cycle+Math.PI)*.48*speed:0,headPitch:-.12,bodyBob:moving?Math.abs(Math.sin(cycle))*.025*speed:0,elbowBend:.42+(moving?Math.sin(cycle+Math.PI)*.2:0),shoulderRoll:.12,headYaw:Math.sin(phase*1.7)*.055,bodyLean:0,jawOpen:.025+Math.max(0,Math.sin(phase*2.3))*.025,torsoTwist:Math.sin(cycle)*.025,wristSnap:0,kneeBend:moving?.18+Math.max(0,Math.sin(cycle))*.32*speed:0,anklePitch:moving?-Math.max(0,Math.sin(cycle+Math.PI*.5))*.16*speed:0,breath:.012+(Math.sin(phase*1.1)*.5+.5)*.018};
+  return {bodyPitch:-Math.PI/2,legSwing:crawl,armSwing:moving?Math.sin(cycle+Math.PI)*.48*speed:0,headPitch:-.12,bodyBob:moving?Math.abs(Math.sin(cycle))*.025*speed:0,elbowBend:.42+(moving?Math.sin(cycle+Math.PI)*.2:0),shoulderRoll:.12,headYaw:Math.sin(phase*1.7)*.055,bodyLean:moving?Math.sin(cycle*2)*.026*speed:0,jawOpen:.025+Math.max(0,Math.sin(phase*2.3))*.025,torsoTwist:moving?-Math.sin(cycle)*.045*speed:Math.sin(phase*1.1)*.012,wristSnap:0,kneeBend:moving?.18+Math.max(0,Math.sin(cycle))*.32*speed:0,anklePitch:moving?-Math.max(0,Math.sin(cycle+Math.PI*.5))*.16*speed:0,breath:.012+(Math.sin(phase*1.1)*.5+.5)*.018};
  }
  const gaitPhase=phase*4.8*(.55+speed*.45),gait=moving?Math.sin(gaitPhase)*.62*speed:0;
  const duration=attackType==='lunge'?.6:.35;
@@ -37,9 +37,9 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   elbowBend:attacking?(slash?.38+.62*windup:.82+.24*windup):Math.max(0,gait)*.12,
   shoulderRoll:attacking?(slash?.18+.42*windup:.12+.18*windup):0,
   headYaw:attacking?(slash?.16:0):searching?Math.sin(phase*3.1)*.12:Math.sin(phase*1.7)*.055,
-  bodyLean:attacking?(slash?-.04-.22*windup:.08+.24*windup):0,
+  bodyLean:attacking?(slash?-.04-.22*windup:.08+.24*windup):moving?Math.sin(gaitPhase*2)*.022*speed:0,
   jawOpen:attacking?.16+.22*windup:searching?.035:.012+Math.max(0,Math.sin(phase*2.3))*.018,
-  torsoTwist:attacking?(slash?.5*windup:.12*windup):Math.sin(phase*1.1)*.018,
+  torsoTwist:attacking?(slash?.5*windup:.12*windup):moving?-Math.sin(gaitPhase)*.04*speed:Math.sin(phase*1.1)*.012,
   wristSnap:attacking?strike*(slash?-.75:.25):0,
   kneeBend:attacking?(slash?.18:.38+.12*windup):moving?Math.max(0,Math.sin(gaitPhase))*.5*speed:0,
   anklePitch:attacking?-.12:moving?-Math.max(0,Math.sin(gaitPhase+Math.PI*.5))*.22*speed:0,
