@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyPose} from '../src/game/EnemyAnimation.ts';
+import {enemyPose,enemyMotionFromDelta} from '../src/game/EnemyAnimation.ts';
 
 test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
  const pose=enemyPose(true,1,true,false);
@@ -68,4 +68,25 @@ test('vent idle keeps a faint breathing motion without standing upright',()=>{
  const pose=enemyPose(true,.7,false,false);
  assert.equal(pose.bodyPitch,-Math.PI/2);
  assert.ok(pose.jawOpen>0);
+});
+
+
+test('blocked hostile does not play a walking gait just because its AI is active',()=>{
+ const motion=enemyMotionFromDelta({x:2,z:3},{x:2,z:3},1/60);
+ assert.deepEqual(motion,{moving:false,speed:0});
+ const pose=enemyPose(false,2,motion.moving,false,false,null,0,motion.speed);
+ assert.equal(pose.legSwing,0);
+ assert.equal(pose.armSwing,0);
+});
+
+test('hostile gait amplitude scales with actual resolved movement speed',()=>{
+ const slow=enemyPose(false,1,true,false,false,null,0,.2);
+ const fast=enemyPose(false,1,true,false,false,null,0,1);
+ assert.ok(Math.abs(slow.legSwing)<Math.abs(fast.legSwing));
+});
+
+test('hostile motion estimator ignores invalid timing and clamps speed',()=>{
+ assert.deepEqual(enemyMotionFromDelta({x:0,z:0},{x:1,z:0},0),{moving:false,speed:0});
+ assert.deepEqual(enemyMotionFromDelta({x:0,z:0},{x:1,z:0},1/60),{moving:true,speed:1});
+ assert.deepEqual(enemyMotionFromDelta({x:0,z:0},{x:0,z:0},1/60),{moving:false,speed:0});
 });
