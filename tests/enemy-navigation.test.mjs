@@ -54,11 +54,12 @@ test('hostile search sweep expands around the last known position',()=>{
  const early=enemySearchWaypoint(2,-8,0);
  const later=enemySearchWaypoint(2,-8,20);
  assert.notDeepEqual(early,later);
- assert.ok(Math.hypot(early.x-2,early.z+8)>=1.7);
+ assert.deepEqual(early,{x:2,z:-8});
+ assert.ok(Math.hypot(later.x-2,later.z+8)>0);
  assert.ok(Math.hypot(later.x-2,later.z+8)>Math.hypot(early.x-2,early.z+8));
 });
 test('hostile search sweep cycles through a deterministic eight-point perimeter',()=>{
- const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,i*1.8));
+ const points=Array.from({length:8},(_,i)=>enemySearchWaypoint(0,0,1.2+i*2.4));
  assert.equal(new Set(points.map(p=>p.x.toFixed(2)+','+p.z.toFixed(2))).size,8);
 });
 test('hostile search sweep clamps invalid timer values to a finite waypoint',()=>{
@@ -116,4 +117,16 @@ test('hostile in a side room routes to the doorway before reaching the vent hatc
 test('hostile ignores vent routing for targets outside the duct',()=>{
  const target={x:0,z:-30};
  assert.deepEqual(enemyVentWaypoint(0,-20,target,serviceVent,[]),target);
+});
+
+test('hostile pauses at the last-known position before widening its search sweep',()=>{
+ const inspect=enemySearchWaypoint(4,-9,0);
+ const sweep=enemySearchWaypoint(4,-9,1.2);
+ assert.deepEqual(inspect,{x:4,z:-9});
+ assert.notDeepEqual(sweep,inspect);
+});
+test('hostile search radius expands more slowly to allow close inspection of clues',()=>{
+ const near=enemySearchWaypoint(0,0,1.2);
+ const far=enemySearchWaypoint(0,0,11);
+ assert.ok(Math.hypot(far.x,far.z)>Math.hypot(near.x,near.z));
 });
