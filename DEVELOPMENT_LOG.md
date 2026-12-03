@@ -387,3 +387,7 @@ Added `src/game/NoiseSystem.ts` with finite-coordinate sanitation, normalized in
 
 ## 2026-12-03 — Environmental sound verification
 Render build verified **129/129 tests passing**, TypeScript and Vite production build successful. Deployment `dep-dc8t8nobhdps73do4gkg` is LIVE for commit `5cb8900a640ca7d8facb2a1835e37af712148feb`. Manual browser/audio/device testing remains outstanding.
+
+
+## 2026-12-03 — Coolant machinery alarm
+Extended `NoiseSystem` with an alarm-active latch and 4.5-second repeat cadence, emitting from the coolant bypass coordinates rather than the player. Connected the sound to hostile acoustic investigation, added a short two-tone `AudioManager.alarmPulse`, and placed a pulsing red warning light at the faulty valve. Alarm stops and light extinguishes when coolant flow is restored. Added cadence, repair-shutdown and no-browser-audio tests.
