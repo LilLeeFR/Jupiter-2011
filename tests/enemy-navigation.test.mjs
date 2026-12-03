@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyRouteTarget,enemyObstacleWaypoint,enemyPathWaypoint,enemySearchWaypoint,enemyVentWaypoint,enemyFacingWaypoint} from '../src/game/EnemyNavigation.ts';
+import {enemyRouteTarget,enemyObstacleWaypoint,enemyPathWaypoint,enemySearchWaypoint,enemyVentWaypoint,enemyFacingWaypoint,enemyTurnYaw} from '../src/game/EnemyNavigation.ts';
 const openRight={side:1,z:-12,open:true};
 const closedLeft={side:-1,z:-34,open:false};
 
@@ -274,4 +274,22 @@ test('hostile faces its actual resolved movement around an obstacle instead of s
 test('stationary hostile keeps facing its intended target',()=>{
  const fallback={x:8,z:-4};
  assert.deepEqual(enemyFacingWaypoint({x:2,z:3},{x:2.005,z:3},fallback),fallback);
+});
+
+
+test('hostile turns gradually toward the resolved movement direction',()=>{
+ const yaw=enemyTurnYaw(0,{x:0,z:0},{x:1,z:0},.05);
+ assert.ok(yaw>0&&yaw<Math.PI/2);
+});
+
+test('hostile turning takes the short path across the angle wrap boundary',()=>{
+ const current=Math.PI-.05,targetYaw=-Math.PI+.05;
+ const target={x:Math.sin(targetYaw),z:Math.cos(targetYaw)};
+ const next=enemyTurnYaw(current,{x:0,z:0},target,.05);
+ assert.ok(Math.abs(Math.atan2(Math.sin(next-targetYaw),Math.cos(next-targetYaw)))<.1);
+});
+
+test('hostile yaw remains unchanged for invalid timing or a coincident target',()=>{
+ assert.equal(enemyTurnYaw(.7,{x:0,z:0},{x:1,z:0},0),.7);
+ assert.equal(enemyTurnYaw(.7,{x:0,z:0},{x:0,z:0},.05),.7);
 });
