@@ -14,3 +14,5 @@
 .death-screen{z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));border-color:#a34d42;box-shadow:0 0 50px #000}.death-screen h2{color:#e17b69;letter-spacing:.12em}.death-screen p{line-height:1.65;color:#c0c9c6}#health-readout{color:#d18b78}
 
 /* Hostile silhouette remains intentionally low-detail in the first encounter pass. */
+
+.hide-overlay{position:absolute;z-index:2.5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,rgba(12,17,18,.96),rgba(0,0,0,.995));color:#a9bcb5;pointer-events:none;text-align:center;letter-spacing:.2em}.hide-overlay:before{content:'';position:absolute;inset:18px;border:1px solid rgba(125,151,142,.12);box-shadow:inset 0 0 70px rgba(0,0,0,.9)}.hide-overlay b{font:600 20px Rajdhani;letter-spacing:.3em;color:#bd7860}.hide-overlay span{font-size:9px}.hide-overlay small{font-size:7px;color:#647772;letter-spacing:.16em}
