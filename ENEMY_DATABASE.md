@@ -204,3 +204,6 @@ The hostile's lower limbs now have independent knee and ankle pivots rather than
 
 ## Chest breathing and attack tension — verified 2026-12-03
 The torso now expands and relaxes subtly during idle and vent concealment. Attack windup raises chest tension above the normal breathing range, reinforcing the hostile's physical effort before a strike. Render deployment `dep-dc8us949v7es73b97kq0` is LIVE; 198 tests passed, 0 failed; TypeScript and Vite build passed. Visual inspection remains outstanding.
+
+## Neck follow-through — verified 2026-12-03
+Head scans and pitch now propagate into a smaller neck response, giving the creature's upper body a secondary motion instead of rotating the skull as an isolated rigid piece. The response is clamped and ignores invalid pose values. Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE; 200 tests passed, 0 failed; TypeScript and Vite build passed. Visual review remains outstanding.
