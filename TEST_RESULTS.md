@@ -441,3 +441,7 @@ Fixed an AI edge case where a new environmental sound could redirect an already-
 5. **Compartment-aware sweep:** pressure-door topology constrains search points to the hostile's current room or the transit spine, so a perimeter leg does not jump across a bulkhead into a neighboring compartment.
 
 Regression coverage added for waypoint dwell, hull limits, obstacle-contained targets, sound-source stability and compartment bounds. Render deployment for source commit `34e23dd36013fe6a9b562c69968ab1af69ad8456` is LIVE; build logs confirm 155 tests passed, 0 failed, TypeScript compilation passed, and Vite production build completed. Earlier intermediate builds exposed two regression-test expectation/bounds issues; both were corrected before this successful deployment. No manual browser, touch, controller or vent encounter validation has been performed. These are navigation/AI prototype improvements, not proof of final Keys behavior or canon accuracy.
+
+
+## Hostile pursuit routing and hull-boundary regression suite — verified 2026-12-03
+Added tests confirming pursuit follows a supplied safe waypoint and preserves direct movement when no waypoint is provided. Added forward- and aft-hull obstacle cases to ensure detour waypoints remain within x -13.7..13.7 and z -80.8..8.9. Render deployment `dep-dc8ueoau06gc73ch2fcg` is LIVE for commit `d4638a99d02587833a080eec827d5e1ecd54b641`. Build logs: **164 tests passed, 0 failed**; `tsc -b` passed; Vite production build completed. These are automated tests, not manual browser/device gameplay tests.
