@@ -127,3 +127,7 @@ Added recurring coolant fault alarm pulses at the valve source, a two-tone synth
 
 ## Coolant machinery alarm — verified 2026-12-03
 The alarm is live in the browser build. Render deployment `dep-dc8takune75s73a0enf0` is LIVE for commit `02f66bd2f9a095804d18b9b484ba0c0ec7285dbe`; build logs confirm **134/134 tests passed** and Vite production assets generated. The active coolant bypass now emits immediate and recurring sound from the valve, plays a two-tone player warning and pulses a red point light; repair stops future warnings. New coverage is in `tests/noise-system.test.mjs` and `tests/audio-manager.test.mjs`. Manual gameplay/audio/device checks remain unperformed.
+
+
+## Follow-up visual feedback — coolant leak vapor
+Added a small animated 24-particle plume around the faulty coolant bypass. It is visible only while coolant flow is unrepaired and disappears after repair. Changes are in `src/game/WorldBuilder.ts` and `src/main.ts`; Render build verification pending.
