@@ -65,3 +65,6 @@
 ## Hostile rig and pose channels
 - The Three.js hostile is now a pivot-based articulated procedural model rather than a single blob-like body. `EnemyAnimation.ts` drives body pitch/bob/lean, limb swing, elbow bend, shoulder roll and head pitch/yaw for vent crawling, ordinary movement, search and attacks.
 - Three additional tests cover elbow flex, attack telegraph and search scanning. Render verification is pending; visual browser testing and vent clearance acceptance are not complete.
+
+## Hostile attack recovery — 2026-12-03
+Attack execution now has three distinct phases: windup, impact, and follow-through. Slash and lunge use different recovery lengths. The follow-through keeps the creature in its committed pose without reapplying damage; moving out of range cancels the sequence. State is included in the existing enemy save object and restored with bounds.
