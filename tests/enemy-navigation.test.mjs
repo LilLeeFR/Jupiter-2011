@@ -83,3 +83,19 @@ test('hostile path planner keeps a direct route when all obstacles are clear',()
 test('hostile path planner returns finite waypoints with no obstacles',()=>{
  assert.deepEqual(enemyPathWaypoint(-2,3,{x:8,z:-4},[]),{x:8,z:-4});
 });
+
+test('hostile path planner ignores malformed obstacle rectangles',()=>{
+ const target={x:10,z:0},obstacles=[{minX:4,maxX:3,minZ:-1,maxZ:1},{minX:4,maxX:6,minZ:-1,maxZ:1}];
+ const waypoint=enemyPathWaypoint(0,0,target,obstacles);
+ assert.notDeepEqual(waypoint,target);
+ assert.ok(Number.isFinite(waypoint.x)&&Number.isFinite(waypoint.z));
+});
+test('hostile path planner ignores distant scenery outside its route envelope',()=>{
+ const target={x:10,z:0},obstacles=[{minX:4,maxX:6,minZ:-1,maxZ:1},{minX:100,maxX:104,minZ:-2,maxZ:2}];
+ const waypoint=enemyPathWaypoint(0,0,target,obstacles);
+ assert.ok(waypoint.x<10&&Math.abs(waypoint.z)>1.5);
+});
+test('hostile path planner returns a finite fallback for non-finite enemy coordinates',()=>{
+ const waypoint=enemyPathWaypoint(Number.NaN,0,{x:8,z:-4},[]);
+ assert.deepEqual(waypoint,{x:8,z:-4});
+});
