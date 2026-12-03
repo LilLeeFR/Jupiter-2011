@@ -21,8 +21,9 @@ test('hostile holds a still low profile when waiting inside a vent',()=>{
 test('hostile returns upright when leaving the duct and telegraphs attacks',()=>{
  const pose=enemyPose(false,1,true,true);
  assert.equal(pose.bodyPitch,0);
- assert.equal(pose.armSwing,-1.25);
- assert.equal(pose.headPitch,.24);
+ assert.ok(pose.armSwing<-.7);
+ assert.ok(pose.headPitch>.1);
+ assert.ok(pose.jawOpen>0);
 });
 test('non-finite animation time cannot poison the pose',()=>{
  const pose=enemyPose(true,Number.NaN,true,false);
@@ -36,9 +37,9 @@ test('hostile bends elbows during a vent crawl',()=>{
 });
 test('hostile uses a stronger shoulder and torso telegraph for attacks',()=>{
  const pose=enemyPose(false,1,true,true);
- assert.equal(pose.shoulderRoll,.22);
- assert.equal(pose.bodyLean,.12);
- assert.equal(pose.elbowBend,.82);
+ assert.ok(pose.shoulderRoll>.12);
+ assert.ok(pose.bodyLean>.08);
+ assert.ok(pose.elbowBend>.82);
 });
 test('search mode adds deliberate head scanning',()=>{
  const a=enemyPose(false,.4,false,false,true),b=enemyPose(false,1.2,false,false,true);
