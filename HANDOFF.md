@@ -186,3 +186,6 @@ Recent hostile AI changes: pursuit movement follows the safe route waypoint inst
 
 ## Latest continuation update — 2026-12-03
 Hostile navigation now selects the nearest qualifying pressure doorway instead of the first array match. When a route destination is embedded in an obstacle, candidate projection corners are filtered to stay inside the playable hull. Regression coverage includes multiple nearby doors and embedded targets near forward/aft boundaries. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE; 167 tests pass, 0 fail, TypeScript and Vite build pass. Manual doorway, vent and full in-game pursuit testing remains outstanding.
+
+## Latest continuation update — 2026-12-03
+Vent-system hardening is complete: crawl distance is calculated from route length, exit coordinates derive from route endpoint direction, malformed routes and invalid entry sides are rejected, and corrupted progress cannot trigger an exit. Main now supplies the active vent route during crawl updates. Render deployment `dep-dc8ugj67696c739fng80` is LIVE; 171 tests pass, 0 fail, TypeScript and Vite build pass. Manual gameplay validation remains outstanding.
