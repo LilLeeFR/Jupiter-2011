@@ -91,11 +91,17 @@ export function enemySearchWaypoint(lastX:number,lastZ:number,elapsedSeconds:num
 
 /** Visibility-graph route around multiple static rectangular obstacles. */
 export function enemyPathWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoint,obstacles:EnemyObstacle[]):EnemyWaypoint{
+ if(![enemyX,enemyZ,target.x,target.z].every(Number.isFinite))return {x:Number.isFinite(target.x)?target.x:enemyX,z:Number.isFinite(target.z)?target.z:enemyZ};
+ if(Math.hypot(target.x-enemyX,target.z-enemyZ)<.08)return target;
+ // Ignore malformed rectangles and distant scenery before constructing the visibility graph.
+ // The corridor envelope keeps obstacles that may block a modest detour, not only the direct ray.
+ const minX=Math.min(enemyX,target.x)-3,maxX=Math.max(enemyX,target.x)+3,minZ=Math.min(enemyZ,target.z)-3,maxZ=Math.max(enemyZ,target.z)+3;
+ const relevant=obstacles.filter(o=>[o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ&&o.maxX>=minX&&o.minX<=maxX&&o.maxZ>=minZ&&o.minZ<=maxZ);
  const pad=.58,nodes:EnemyWaypoint[]=[{x:enemyX,z:enemyZ},target];
- for(const o of obstacles)for(const p of [{x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},{x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}])if(!obstacles.some(q=>q!==o&&p.x>q.minX-.12&&p.x<q.maxX+.12&&p.z>q.minZ-.12&&p.z<q.maxZ+.12))nodes.push(p);
+ for(const o of relevant)for(const p of [{x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},{x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}])if(!relevant.some(q=>q!==o&&p.x>q.minX-.12&&p.x<q.maxX+.12&&p.z>q.minZ-.12&&p.z<q.maxZ+.12))nodes.push(p);
  const clear=(a:EnemyWaypoint,b:EnemyWaypoint)=>{
   const dx=b.x-a.x,dz=b.z-a.z;
-  for(const o of obstacles){const minX=o.minX-pad*.72,maxX=o.maxX+pad*.72,minZ=o.minZ-pad*.72,maxZ=o.maxZ+pad*.72;let lo=0,hi=1;
+  for(const o of relevant){const minX=o.minX-pad*.72,maxX=o.maxX+pad*.72,minZ=o.minZ-pad*.72,maxZ=o.maxZ+pad*.72;let lo=0,hi=1;
    for(const [origin,delta,min,max] of [[a.x,dx,minX,maxX],[a.z,dz,minZ,maxZ]] as const){if(Math.abs(delta)<1e-8){if(origin<min||origin>max){lo=1;hi=0;break;}continue;}let t0=(min-origin)/delta,t1=(max-origin)/delta;if(t0>t1)[t0,t1]=[t1,t0];lo=Math.max(lo,t0);hi=Math.min(hi,t1);}
    if(hi>=Math.max(lo,0)+1e-6&&hi>1e-5&&lo<.99999)return false;
   }return true;
@@ -104,7 +110,7 @@ export function enemyPathWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoi
  for(let n=0;n<nodes.length;n++){let at=-1;for(let i=0;i<nodes.length;i++)if(!used[i]&&(at<0||dist[i]<dist[at]))at=i;if(at<0||!Number.isFinite(dist[at]))break;if(at===1)break;used[at]=true;
   for(let j=1;j<nodes.length;j++){if(used[j]||j===at||!clear(nodes[at],nodes[j]))continue;const cost=dist[at]+Math.hypot(nodes[j].x-nodes[at].x,nodes[j].z-nodes[at].z);if(cost<dist[j]){dist[j]=cost;prev[j]=at;}}
  }
- if(!Number.isFinite(dist[1]))return enemyObstacleWaypoint(enemyX,enemyZ,target,obstacles);
+ if(!Number.isFinite(dist[1]))return enemyObstacleWaypoint(enemyX,enemyZ,target,relevant);
  let step=1,guard=0;while(prev[step]!==0&&prev[step]!==-1&&guard++<nodes.length)step=prev[step];
  return prev[1]===-1?target:nodes[step];
 }
