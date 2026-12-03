@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {advanceEnemy,createEnemyState} from '../src/game/EnemySystem.ts';
+test('enemy remains dormant until the communications relay activates it',()=>{
+ const result=advanceEnemy(createEnemyState(),0,0,.1,false,true);
+ assert.equal(result.state.mode,'dormant');assert.equal(result.damage,0);assert.equal(result.state.z,-69);
+});
+test('flashlight increases detection range and alert accumulates before pursuit',()=>{
+ let state=createEnemyState();
+ const dark=advanceEnemy(state,0,-42,.1,true,false);assert.equal(dark.visible,false);
+ let tick=advanceEnemy(state,0,-42,.1,true,true);assert.equal(tick.visible,true);state=tick.state;
+ for(let i=0;i<16;i++)state=advanceEnemy(state,0,-42,.1,true,true).state;
+ assert.equal(state.mode,'pursuit');
+});
+test('enemy pursues a visible player and records last known position',()=>{
+ let state={...createEnemyState(),mode:'pursuit' as const,alert:2};
+ const tick=advanceEnemy(state,0,-30,.1,true,true);
+ assert.ok(tick.state.z>state.z);assert.equal(tick.state.lastKnownZ,-30);
+});
+test('enemy searches last known location when player leaves corridor sight',()=>{
+ const state={...createEnemyState(),mode:'pursuit' as const,alert:2,x:0,z:-35,lastKnownX:0,lastKnownZ:-35};
+ const tick=advanceEnemy(state,9,-35,.1,true,false);
+ assert.equal(tick.state.mode,'search');assert.equal(tick.state.searchTime,5);
+});
+test('enemy inflicts rate-limited contact damage at close range',()=>{
+ const state={...createEnemyState(),mode:'pursuit' as const,alert:2,x:0,z:-20};
+ const hit=advanceEnemy(state,0,-20,.1,true,false);
+ assert.equal(hit.damage,18);assert.equal(hit.state.attackCooldown,1.4);
+ const blocked=advanceEnemy(hit.state,0,-20,.1,true,false);
+ assert.equal(blocked.damage,0);
+});
