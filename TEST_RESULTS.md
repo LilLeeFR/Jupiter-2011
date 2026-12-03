@@ -66,3 +66,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added five tests: reset, acceleration, collision sweep, crouch easing and pitch clamp.
 - Render test/build result: pending.
 - Manual browser/device playthrough remains NOT RUN.
+
+
+## 2026-12-03 — Player regression suite result
+- Commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211: Node test runner PASS (10/10; zero failures).
+- Covered binding defaults, malformed data, duplicate assignments, custom swaps, fallback collisions, reserved keys, player reset, acceleration, collision sweep, crouch easing and pitch clamp.
+- TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r2km417fc73a5v7t0 LIVE.
+- Browser interaction and physical iPad/controller acceptance: NOT RUN.

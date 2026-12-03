@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** cc23afb8cb0caaee5e30ce4f94819e4b5d247197  
-**Latest verified production deployment:** dep-dc8r1v0jo6nc73ffd8jg — LIVE (commit cc23afb8cb0caaee5e30ce4f94819e4b5d247197)
+**Latest gameplay QA source revision:** 2cf6c4f0c0b0589358ec55e5b601269534eb5211  
+**Latest verified production deployment:** dep-dc8r2km417fc73a5v7t0 — LIVE (commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -22,7 +22,7 @@
 
 ## Latest QA source review
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Five Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all five.
+- Ten Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all ten (five input-binding tests and five player-controller tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -52,7 +52,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Verify the expanded PlayerController tests in Render, then manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
+1. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
 2. Begin Stage 5 character records and crew behavior against the selected Fanon dossier baseline; preserve disputed outcomes.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.

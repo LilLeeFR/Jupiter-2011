@@ -85,3 +85,9 @@
 - Added automated tests for player spawn reset, smooth acceleration, collision sweep blocking, crouch camera easing and pitch clamping.
 - Tests use Node's built-in runner and the project's existing Three.js dependency; no new package dependency is required.
 - Production test/build result is pending.
+
+
+## 2026-12-03 — Player regression suite verified
+- Commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211 ran ten tests successfully on Render: five input-binding tests and five PlayerController tests.
+- TypeScript compilation and Vite production build passed; deployment dep-dc8r2km417fc73a5v7t0 reached LIVE.
+- Manual browser, iPad and gamepad acceptance remains outstanding.
