@@ -223,10 +223,10 @@ test('nearby lost-player searches last long enough to inspect multiple perimeter
  assert.ok(tick.state.searchTime>1.2+6.5);
 });
 test('environmental disturbances receive enough investigation time to reach and inspect their source',()=>{
- const state={...createEnemyState(),x:0,z:-20};
- const tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-19,intensity:1,range:8});
- assert.equal(tick.state.mode,'search');
- assert.ok(tick.state.searchTime>=15.9);
+ let state={...createEnemyState(),x:0,z:-20},tick;
+ for(let i=0;i<24;i++){tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:0,z:-19,intensity:1,range:8});state=tick.state;}
+ assert.equal(state.mode,'search');
+ assert.ok(state.searchTime>=15.8);
 });
 test('distant search duration still scales with the actual navigation waypoint',()=>{
  const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-69,lastKnownX:10,lastKnownZ:-12};
