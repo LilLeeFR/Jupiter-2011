@@ -225,3 +225,6 @@ Hostile pursuit now follows the safe waypoint supplied by the navigation planner
 
 ## Latest hostile-navigation verification — 2026-12-03
 Door selection now prefers the nearest qualifying pressure door, and obstacle-contained goal projection keeps escape corners within spacecraft hull bounds. Tests cover multiple nearby doors and embedded goals near both hull ends. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE; 167 tests passed, 0 failed; TypeScript and Vite production build passed. Manual in-game doorway/vent traversal remains unverified. Overall game remains in development.
+
+## Latest vent-system verification — 2026-12-03
+Vent movement now uses actual route geometry, and exits are positioned beyond the selected route endpoint. Invalid routes/entry sides and corrupted exit progress are rejected safely. Render deployment `dep-dc8ugj67696c739fng80` is LIVE; 171 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual vent traversal and creature encounter testing remain outstanding. Overall game remains in development.
