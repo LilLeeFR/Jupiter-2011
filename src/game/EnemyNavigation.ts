@@ -4,7 +4,9 @@ export type EnemyWaypoint={x:number;z:number};
 function roomDoor(x:number,z:number,doors:EnemyDoor[]):EnemyDoor|null{
  if(Math.abs(x)<=5.2)return null;
  const side=x<0?-1:1;
- return doors.find(d=>d.side===side&&Math.abs(z-d.z)<=7)??null;
+ let nearest:EnemyDoor|null=null,nearestDistance=Infinity;
+ for(const door of doors){const distance=Math.abs(z-door.z);if(door.side===side&&distance<=7&&distance<nearestDistance){nearest=door;nearestDistance=distance;}}
+ return nearest;
 }
 
 /**
