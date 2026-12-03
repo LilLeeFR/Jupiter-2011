@@ -22,14 +22,8 @@
 - Full gamepad remapping and comprehensive per-controller layouts.
 - Full rigid-body physics and zero gravity.
 - Character simulation and dialogue system.
-- Key AI and navigation.
 - Weapons, ammunition and full item management.
-- The unrepaired engineering coolant bypass produces a localized exposure hazard: 12 damage every 1.5 seconds within a 2.15 m radius; restoring coolant disables it.
-- Fatal exposure opens an operator-loss screen and allows restart at the entry safe point with at least 55 health.
-- First hostile pursuit prototype activates after relay restoration, detects corridor-visible players, searches last known position and applies 18 contact damage on a 1.4-second cooldown.
-- Enemy currently lacks side-room door navigation, full animation, hiding/vent behavior and saved AI state; this is not yet a completed Keys encounter.
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
-- Audio system.
-- Versioned save migration.
+- Investigation mode.
 - Investigation mode.
