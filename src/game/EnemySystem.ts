@@ -11,7 +11,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
  let alert=visible?Math.min(2.2,state.alert+step):Math.max(0,state.alert-step*.25);
  let mode=state.mode,lastKnownX=state.lastKnownX,lastKnownZ=state.lastKnownZ,searchTime=Math.max(0,state.searchTime-step),attackCooldown=Math.max(0,state.attackCooldown),x=state.x,z=state.z,damage=0;
  if(visible){lastKnownX=playerX;lastKnownZ=playerZ;if(alert>=1.6)mode='pursuit';}
- if(mode==='pursuit'&&!visible&&(sightBlocked||distance>1.45)){mode='search';searchTime=5;}
+ if(mode==='pursuit'&&!visible&&(sightBlocked||distance>1.45)){mode='search';const goal=movementTarget??{x:lastKnownX,z:lastKnownZ};searchTime=Math.max(5,Math.min(65,Math.hypot(goal.x-x,goal.z-z)/1.25+2));}
  if(mode==='pursuit'){
   if(distance>1.35){const travel=Math.min(distance-1.25,1.65*step);if(distance>0){x+=dx/distance*travel;z+=dz/distance*travel;}}
   else if(attackCooldown<=0){damage=18;attackCooldown=1.4;}
