@@ -228,3 +228,6 @@ Door selection now prefers the nearest qualifying pressure door, and obstacle-co
 
 ## Latest vent-system verification — 2026-12-03
 Vent movement now uses actual route geometry, and exits are positioned beyond the selected route endpoint. Invalid routes/entry sides and corrupted exit progress are rejected safely. Render deployment `dep-dc8ugj67696c739fng80` is LIVE; 171 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual vent traversal and creature encounter testing remain outstanding. Overall game remains in development.
+
+## Latest hostile collision verification — 2026-12-03
+Hostile movement now passes through a swept, incremental, axis-separated collision solver for static obstacle rectangles. It can slide along obstacles and is clamped to hull bounds. Render deployment `dep-dc8uifp5efls73ce5tk0` is LIVE; 176 automated tests passed, 0 failed; TypeScript and Vite production build passed. Dynamic door collision and manual in-game creature traversal remain unverified. Overall game remains in development.
