@@ -2,21 +2,30 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest implementation commit:** d36a5c9fd94479158260594fe6941a4e7db03b83
+**Latest source commit:** b66c075e22d98c78d3746fd6598ac21a8d919709
 
-## Baseline inspection
+## Verified repository baseline
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
 - Default branch: main
 - Initial repository contained only README.md.
-- No Render service was attached to this repository at inspection time.
-- The Render workspace contains unrelated services. They were not modified.
+- Project source and documentation are now committed to main.
+
+## Render deployment
+- Static site: jupiter-2011-last-transmission
+- URL: https://jupiter-2011-last-transmission.onrender.com
+- Service ID: srv-dc8qeo3m8hqs73c6hde0
+- Auto deploy: enabled on commits to main.
+- First deploy: dep-dc8qeojm8hqs73c6hhh0
+- Deployed commit: b66c075e22d98c78d3746fd6598ac21a8d919709
+- Render status: live.
+- Build: npm ci && npm run build — passed; Vite emitted a non-blocking large-chunk warning.
 
 ## Stage status
 | Stage | Status | Notes |
 |---|---|---|
-| 1. Repository foundation | Implemented; build/deploy verification pending | Vite, TypeScript, Three.js, source layout |
-| 2. Core 3D engine | First playable slice implemented; verification pending | Scene, corridor, tile floor, lighting, player, interactions |
-| 3. Player controls | Partial | Keyboard/mouse and touch foundations; gamepad and rebinding remain |
+| 1. Repository foundation | Implemented; build and first deployment passed | Vite, TypeScript, Three.js, docs, Render static site |
+| 2. Core 3D engine | First playable slice implemented; browser playtest pending | Scene, corridor, tile floor, lighting, player, interactions |
+| 3. Player controls | Partial foundation | Keyboard/mouse and touch foundations; gamepad and rebinding remain |
 | 4–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Known limitations
@@ -26,11 +35,11 @@
 - Touch input requires physical iPad verification.
 - Gamepad support is not implemented.
 - No complete browser playthrough has been performed.
-- Render build and live URL verification remain pending.
+- Live deploy is confirmed, but direct interactive browser smoke testing remains pending.
+- Vite reports the initial JS chunk is larger than 500 kB; consider code splitting.
 
-## Immediate next steps
-1. Add and verify project documentation.
-2. Create Render static site for this repository with automatic deploy from main.
-3. Verify build logs and live smoke test; fix any issues.
-4. Add automated tests and improve controls/collision.
-5. Research primary Jupiter 2011 source continuity before writing story content.
+## Next work
+1. Open the live URL in a real browser and test the first-person controls/interactions.
+2. Fix any issues discovered and address the chunk-size warning.
+3. Expand automated test coverage and improve controls/collision.
+4. Research primary Jupiter 2011 source continuity before writing story content.
