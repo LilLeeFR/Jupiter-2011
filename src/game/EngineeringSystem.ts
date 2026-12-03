@@ -2,6 +2,13 @@ export type Circuit='auxiliary'|'lifeSupport'|'relay';
 export type EngineeringState={auxiliary:boolean;lifeSupport:boolean;relay:boolean};
 export type FaultState={fuseInstalled:boolean;coolantFlow:boolean};
 export type EngineeringResult={ok:boolean;state:EngineeringState;reason?:string};
+export type FaultResult={ok:boolean;state:FaultState;reason?:string};
+export function repairFault(state:FaultState,fault:'fuse'|'coolant',engineering:EngineeringState):FaultResult{
+ if(fault==='fuse'){if(state.fuseInstalled)return {ok:false,state,reason:'REPLACEMENT FUSE IS ALREADY INSTALLED.'};return {ok:true,state:{...state,fuseInstalled:true}};}
+ if(state.coolantFlow)return {ok:false,state,reason:'COOLANT BYPASS IS ALREADY OPEN.'};
+ if(!engineering.auxiliary)return {ok:false,state,reason:'RESTORE AUXILIARY DISTRIBUTION BEFORE OPENING THE COOLANT BYPASS.'};
+ return {ok:true,state:{...state,coolantFlow:true}};
+}
 export const emptyEngineering=():EngineeringState=>({auxiliary:false,lifeSupport:false,relay:false});
 export const emptyFaults=():FaultState=>({fuseInstalled:false,coolantFlow:false});
 export function restoreFaults(value:unknown,legacyEngineering?:unknown):FaultState{
