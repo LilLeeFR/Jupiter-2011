@@ -68,3 +68,6 @@
 
 ## Hostile attack recovery — 2026-12-03
 Attack execution now has three distinct phases: windup, impact, and follow-through. Slash and lunge use different recovery lengths. The follow-through keeps the creature in its committed pose without reapplying damage; moving out of range cancels the sequence. State is included in the existing enemy save object and restored with bounds.
+
+## Hostile perception update — 2026-12-03
+The player now emits a graded noise signal based on movement: normal walking is detectable nearby, sprinting carries farther, and crouching suppresses footstep noise. Sound-only detection feeds the existing last-known-position and search behavior without granting visual detection through walls. Hidden and vent states emit no player noise to this AI channel.
