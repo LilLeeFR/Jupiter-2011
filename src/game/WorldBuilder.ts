@@ -79,7 +79,7 @@ export function buildSpacecraft(){
  box(1,.8,.85,-2.8,-.95,-17,warn,true);interactables.push({mesh:createInteractionHitbox(scene,-2.8,-.2,-17,1.2,1.6,1.2),action:'evidence',name:'Sealed equipment case',detail:'A sealed maintenance case.'});
  box(1,1.3,.28,13.8,-.55,-34,trim,true);interactables.push({mesh:createInteractionHitbox(scene,13.8,.3,-34,1.3,1.8,.9),action:'system',name:'Engineering power panel',detail:'Auxiliary power distribution.'});
  box(1.05,.7,.7,11.5,-.85,-31.5,trim,true);box(.5,.36,.08,11.5,-.7,-31.9,warn);interactables.push({mesh:createInteractionHitbox(scene,11.5,-.1,-31.5,1.3,1.8,1.1),action:'repair',name:'Auxiliary fuse rack',detail:'Isolate and replace the failed distribution fuse.',repairId:'fuse'});
- box(.55,1.1,.55,12.1,-.45,-37.5,trim,true);const valve=new T.Mesh(new T.TorusGeometry(.32,.065,8,20),warn);valve.position.set(12.1,.1,-37.5);scene.add(valve);interactables.push({mesh:createInteractionHitbox(scene,12.1,.2,-37.5,1.2,1.8,1.2),action:'repair',name:'Coolant bypass valve',detail:'Restore coolant flow to the life-support regulator.',repairId:'coolant'});
+ box(.55,1.1,.55,12.1,-.45,-37.5,trim,true);const valve=new T.Mesh(new T.TorusGeometry(.32,.065,8,20),warn);valve.position.set(12.1,.1,-37.5);scene.add(valve);interactables.push({mesh:createInteractionHitbox(scene,12.1,.2,-37.5,1.2,1.8,1.2),action:'repair',name:'Coolant bypass valve',detail:'Restore coolant flow to the life-support regulator.',repairId:'coolant'});const coolantAlarmLight=new T.PointLight(0xff3929,0,5,2);coolantAlarmLight.position.set(12.1,1.35,-37.5);scene.add(coolantAlarmLight);
  // A physically modelled low-clearance service duct runs along the starboard transit spine.
  // Its open end hatches are the only entry/exit points; movement inside is constrained by VentSystem.
  box(.14,1.85,49.6,3.02,-.52,-34,wall,true);
@@ -92,5 +92,5 @@ export function buildSpacecraft(){
   for(const y of [-1.05,-.72,-.39,-.06,.27])box(.86,.045,.035,3.75,y,z-.13,pipe);
   interactables.push({mesh:createInteractionHitbox(scene,2.75,.05,z-.35,1.35,1.8,1.2),action:'vent',name:label,detail:'Crawl through the connected maintenance duct.',ventId:id});
  }
- return {scene,colliders,interactables,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
+ return {scene,colliders,interactables,coolantAlarmLight,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
 }
