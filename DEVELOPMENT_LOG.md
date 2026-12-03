@@ -482,3 +482,7 @@ Implemented `blendEnemyPose` in `EnemyAnimation.ts` and integrated it into the m
 
 ## 2026-12-03 — secondary hostile locomotion motion
 Added gait-phase-driven lateral weight shifts and torso counter-rotation to upright locomotion, with a smaller separately tuned counter-motion for vent crawling. The feature uses the existing smoothed animation pose channels. Added two regression tests. Render deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`; 205 tests passed, 0 failed; TypeScript and Vite production build passed. Visual browser validation is still outstanding.
+
+
+## 2026-12-03 — hostile combat cooldown fix
+A code review of the active hostile AI found that `attackCooldown` was initialized from saved state and set after damage, but was never decremented. This meant the creature could successfully attack once and then remain unable to attack again. The timer now decreases by the clamped simulation step. Added regression coverage for countdown and the subsequent slash-to-lunge sequence. Render verified deployment `dep-dc8v42d69vvs73c6lck0` is LIVE; 207/207 tests passed, TypeScript and Vite production build passed. Real gameplay tuning/visual validation remains open.
