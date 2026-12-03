@@ -14,6 +14,7 @@
 - Engineering fault isolation: replace a failed auxiliary fuse, restore the auxiliary bus, open the coolant bypass, stabilize life support and energize the communications relay.
 - Save schema v6 preserves engineering circuit and fault-repair progress with migration from older engineering saves.
 - Survival schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory.
+- Save schema v8 also persists sanitized hostile AI state, including position, mode, alert/search timers, attack cooldown and attack windup; older saves without this field restore a dormant hostile safely.
 - Sprint stamina drains while moving and regenerates while resting; flashlight battery drains while illuminated and the light shuts off at depletion.
 - Emergency medical kit pickup in the medical bay; inventory use restores up to 45 health and consumes one kit.
 - LocalStorage save flags for progress and open doors.
