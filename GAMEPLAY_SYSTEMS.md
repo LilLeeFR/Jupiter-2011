@@ -88,3 +88,6 @@ The creature's eight-point search sweep is now rotated into one of four determin
 
 ## Machinery fault alarms
 The unrepaired coolant bypass emits a short acoustic warning from the valve location immediately on activation and repeats every 4.5 seconds. The hostile can investigate these pulses using the same range/intensity-limited environmental hearing model. A synthesized two-tone warning plays for the player and a red point-light beacon pulses at the valve. Restoring coolant flow ends the repeating alarm and turns off the beacon. The alarm event is transient and is not saved as player inventory/state.
+
+
+The unrepaired coolant bypass also displays a subtle 24-particle vapor plume rising from the valve. It animates locally while the fault is active and is hidden as soon as the bypass is repaired.
