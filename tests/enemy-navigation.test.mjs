@@ -165,3 +165,14 @@ test('hostile path planner moves an investigation target out of an obstructing c
  assert.notDeepEqual(waypoint,{x:5,z:0});
  assert.ok(waypoint.x<4||waypoint.x>6||waypoint.z<-1||waypoint.z>1);
 });
+
+test('room search sweep remains inside its compartment instead of crossing the bulkhead',()=>{
+ const doors=[{side:1,z:-12,open:true}];
+ const points=[1.2,8,27.2,53,65].map(time=>enemySearchWaypoint(6.1,-12,time,doors));
+ for(const p of points){assert.ok(p.x>=5.8);assert.ok(p.z>=-18.4&&p.z<=-5.6);}
+});
+test('corridor search sweep stays on the corridor side of room bulkheads',()=>{
+ const doors=[{side:-1,z:-34,open:true},{side:1,z:-12,open:true}];
+ const points=[8,27.2,53].map(time=>enemySearchWaypoint(0,-20,time,doors));
+ for(const p of points)assert.ok(p.x>=-4.6&&p.x<=4.6);
+});
