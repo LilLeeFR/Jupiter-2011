@@ -474,3 +474,7 @@ Added a subtle chest expansion value to the hostile pose and applied it to torso
 
 ## 2026-12-03 — neck follow-through
 Added a bounded neck-pose helper and applied a smaller neck rotation beneath the hostile's head yaw/pitch. This adds secondary movement during search scans and attack posture changes without allowing extreme or invalid values through. Two tests cover the follow-through and input bounds. Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE; 200 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual review remains outstanding.
+
+
+## 2026-12-03 — smooth hostile animation transitions
+Implemented `blendEnemyPose` in `EnemyAnimation.ts` and integrated it into the main simulation loop. Pose channels transition with frame-time-aware exponential smoothing, including crawl/upright, locomotion/search and attack-state changes. Added three regression tests. Final verified Render deployment `dep-dc8uu88m7kps73f3gfrg` is LIVE for commit `335f61c8481b1728f1eb67dd64fbce6e027b8769`; 203 tests passed, 0 failed, TypeScript and Vite production build passed. Two initial test-build issues were fixed before the successful deployment. Manual visual review remains outstanding.
