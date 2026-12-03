@@ -21,7 +21,8 @@ Keep the current slice explicitly provisional. Before final environment producti
 5. Preserve gameplay-critical additions as adaptation design, not source canon.
 
 
-## Starboard service duct — adaptation geometry (verification pending)
+## Starboard service duct — adaptation geometry (production build verified)
 - A low-clearance maintenance passage is built along the starboard edge of the transit spine, connecting hatch A near crew quarters to hatch B near the signal lab.
 - The passage is an explicit gameplay addition, not canon-verified. It has a continuous shell and two marked entry/exit points; traversal is constrained to the passage rather than free teleportation.
 - Clearance, hatch visibility and actual player collision behavior require browser playtesting. Hostile vent traversal is not implemented.
+- Source deployment `dep-dc8spg4tif2c73cfvt70` is LIVE with 92/92 tests passing and production build gates passing. Browser hatch visibility, duct clearance and collision behavior still require manual validation.
