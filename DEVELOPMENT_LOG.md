@@ -347,3 +347,8 @@
 - Added pure `EnemyAnimation.ts` pose calculation with horizontal vent posture, alternating arm/leg crawl cycles, idle vent pose, upright locomotion and attack telegraph values.
 - Integrated the pose with the Three.js enemy group and limb meshes. The enemy adopts the crawl posture only when inside the service-duct corridor and returns upright outside it.
 - Corrected a route-goal asymmetry so both coordinates target the last known position while the player is inside a vent. Five animation tests added. Render build and browser visual acceptance pending.
+
+
+## 2026-12-03 — Hostile crawl animation production verification
+- Fixed the crawl pitch direction and aligned the idle-pose regression expectation. Final source/test commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as `dep-dc8ss1jdrqsc73dbrcug`.
+- Render build logs confirm **101/101 Node tests PASS**, TypeScript gate PASS and Vite production build PASS (24 modules transformed). Manual browser animation, duct clearance and encounter acceptance remain NOT RUN.
