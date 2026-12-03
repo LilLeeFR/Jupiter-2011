@@ -226,3 +226,22 @@ test('hostile selects the nearest doorway when multiple room doors are within ra
  const waypoint=enemyRouteTarget(8,-10.5,0,-12,doors);
  assert.deepEqual(waypoint,{x:6.3,z:-12});
 });
+
+
+test('room-side hostile centers on the narrow doorway before crossing its open leaf',()=>{
+ const doors=[{side:1,z:-12,open:true}];
+ assert.deepEqual(enemyRouteTarget(6.3,-11.5,0,-12,doors),{x:6.3,z:-12});
+ assert.deepEqual(enemyRouteTarget(6.3,-11.8,0,-12,doors),{x:4.1,z:-12});
+});
+
+test('corridor-side hostile finishes doorway alignment before entering a room',()=>{
+ const doors=[{side:1,z:-12,open:true}];
+ assert.deepEqual(enemyRouteTarget(0,-11.5,10,-12,doors),{x:0,z:-12});
+ assert.deepEqual(enemyRouteTarget(0,-11.8,10,-12,doors),{x:6.3,z:-12});
+});
+
+test('hostile waits at the corridor threshold when the door is closed even after alignment',()=>{
+ const doors=[{side:1,z:-12,open:false}];
+ assert.deepEqual(enemyRouteTarget(0,-11.8,10,-12,doors),{x:4.1,z:-12});
+ assert.deepEqual(enemyRouteTarget(6.3,-11.8,0,-12,doors),{x:6.3,z:-12});
+});
