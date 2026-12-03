@@ -136,3 +136,6 @@ Pursuit movement consumes the current safe navigation waypoint from the route pl
 
 ## Doorway target selection and embedded-goal safety — verified 2026-12-03
 Hostile room routing now selects the closest valid door rather than the first door in the array. Obstacle-contained destination projection rejects escape corners outside the spacecraft hull, including at the forward and aft limits. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE; 167 automated tests pass, TypeScript and Vite build pass. Door transitions still require manual gameplay validation.
+
+## Vent-route validation and geometry-aware traversal — verified 2026-12-03
+Vent entry now rejects invalid sides and zero-length/malformed routes. Crawl progress uses the selected route's actual length rather than a fixed 49.6 m constant, and the main loop passes the active spine vent geometry into the movement system. Vent exit coordinates are derived from the selected route endpoint and its outward direction. Position lookup safely clamps non-finite progress for display, while exit rejects corrupted progress and mismatched route IDs. Render deployment `dep-dc8ugj67696c739fng80` is LIVE; 171 tests passed, 0 failed; TypeScript and Vite production build passed.
