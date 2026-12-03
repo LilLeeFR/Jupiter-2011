@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 4726663bbae02b08c0e0bc97e1d95873279530ab  
-**Latest verified production deployment:** dep-dc8rdim0tbcc73ed90fg — LIVE (commit 4726663bbae02b08c0e0bc97e1d95873279530ab)
+**Latest gameplay QA source revision:** 5935c2128621244de39138c190b17e7a33bead7c  
+**Latest verified production deployment:** dep-dc8re5rdhnjs73bu8j90 — LIVE (commit 5935c2128621244de39138c190b17e7a33bead7c)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -45,7 +45,7 @@
 
 ## Verification boundaries
 - Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.
-- Survival foundation commit 4726663bbae02b08c0e0bc97e1d95873279530ab: Render tests PASS (32/32), TypeScript PASS, Vite production build PASS; deployment dep-dc8rdim0tbcc73ed90fg LIVE. Save schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory.
+- Survival foundation commit 4726663bbae02b08c0e0bc97e1d95873279530ab: Render tests PASS (32/32), TypeScript PASS, Vite production build PASS; deployment dep-dc8rdim0tbcc73ed90fg LIVE. Save schema v7 stores bounded health, stamina, flashlight battery and medical-kit inventory; progression and survival values autosave every five seconds.
 - Engineering fault-isolation commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143: Render tests PASS (27/27), TypeScript PASS, Vite production build PASS; deployment dep-dc8rc7ueddts73dpd63g LIVE.
 - Procedural Web Audio layer is integrated with the recovery start, door interactions, evidence recovery and auxiliary-power/terminal confirmations. Audio preference persists and can be disabled in settings. Browser audio hardware playback is not manually verified.
 - Audio integration commit a643e2862f14886768d6c116b9516cce0e0b2357: Render tests PASS (20/20), TypeScript PASS, Vite production build PASS; deployment dep-dc8r8o2ths7c73e78gfg LIVE.
