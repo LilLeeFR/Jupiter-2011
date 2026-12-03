@@ -8,3 +8,5 @@
 .recording-panel{width:min(700px,94vw);max-height:88dvh;overflow:auto}.recording-panel h3{margin:12px 0 4px}.recording-speaker{font-size:9px;color:#b77b5e}.recording-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071013;border:1px solid #304440;padding:16px;color:#c5d3cd;font:10px/1.8 monospace;max-height:36dvh;overflow:auto}.recording-panel h4{font-size:9px;letter-spacing:.12em}.recording-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.recording-list button{min-width:0;margin:0;text-align:left;font-size:8px;padding:9px}.recording-list button.selected{border-color:#9ab9ad;background:#203632}@media(max-width:520px){.recording-list{grid-template-columns:1fr}}
 
 .engineering-panel{width:min(560px,92vw);max-height:88dvh;overflow:auto}.engineering-panel>button{display:block;width:100%;min-width:0;text-align:left;margin:7px 0}.panel button:disabled{opacity:.35;cursor:not-allowed;border-color:#344441;color:#71817c}
+
+#stamina-readout{color:#a6b9af}.panel #use-medkit{width:100%;min-width:0;margin:4px 0 12px}.panel #use-medkit:disabled{opacity:.4}
