@@ -93,3 +93,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Vent exits are calculated relative to route endpoints rather than hard-coded world coordinates.
 - Invalid routes, entry sides, mismatched route IDs and corrupted exit progress are guarded.
 - Verified LIVE on Render: 171 tests passed, 0 failed; TypeScript and production build passed.
+
+## 2026-12-03 — Hostile movement collision
+- Added ground-plane collision against static obstacle rectangles with a 0.38 m hostile radius.
+- Incremental substeps prevent tunnelling; axis-separated resolution allows wall sliding.
+- Hostile movement is clamped to spacecraft hull bounds and malformed obstacles are ignored.
+- Verified LIVE on Render: 176 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay testing remains outstanding.
