@@ -147,3 +147,6 @@ The search waypoint schedule now includes floating-point boundary tolerance, pre
 
 ## Hiding-place investigation — 2026-12-03
 Hide state now records the actual hiding-space coordinates separately from the player's return position. During an existing search, if the hostile physically reaches within 1.65m of that hiding location, it pauses for up to 1.5 seconds to inspect the space, then resumes its search. This does not automatically reveal or damage the hidden player; the creature only checks a hiding place it actually reaches. Added state restoration, transition and AI tests. Render verification pending.
+
+## Final verification — 2026-12-03
+Fair hiding-place inspection is live. Render deployment `dep-dc8t4fjdrqsc73dc1c50` is **LIVE** for commit `9361b2dab064241905d2dd05dd9ddeb7d965d089`. Build reports **119/119 tests passing, 0 failing** and Vite production build passed. Manual browser/visual/device playtesting remains outstanding.
