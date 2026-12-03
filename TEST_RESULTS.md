@@ -323,3 +323,11 @@ Added regression coverage for post-hit recovery animation, no repeated damage du
 
 ## 2026-12-03 — Footstep perception tests
 Added coverage for walking-generated investigation, crouched footstep suppression, and quiet movement outside hearing range. Render verification pending.
+
+## 2026-12-03 — Graded footstep perception final verification
+- Regression caught: the legacy sprint-only call path no longer accumulated suspicion quickly enough.
+- Fix: sprinting without an explicit noise sample now defaults to full noise intensity; crouch still suppresses it.
+- Final build: **114 tests, 114 passed, 0 failed**.
+- Vite production build: passed.
+- Render deployment `dep-dc8t1fg9kt9s73fbitng`: **LIVE** for commit `c3c7fbe66c56f06da095e17f649b2a17f8033770`.
+- Browser visual, gameplay feel, and device testing remain outstanding.
