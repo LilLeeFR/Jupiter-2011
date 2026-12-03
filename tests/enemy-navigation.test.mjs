@@ -130,3 +130,10 @@ test('hostile search radius expands more slowly to allow close inspection of clu
  const far=enemySearchWaypoint(0,0,11);
  assert.ok(Math.hypot(far.x,far.z)>Math.hypot(near.x,near.z));
 });
+
+test('hostile search patterns vary by last-known location but remain deterministic',()=>{
+ const originA=enemySearchWaypoint(0,0,3.6);
+ const originB=enemySearchWaypoint(1,0,3.6);
+ assert.notDeepEqual({x:originA.x,z:originA.z},{x:originB.x-1,z:originB.z});
+ assert.deepEqual(enemySearchWaypoint(1,0,3.6),originB);
+});
