@@ -22,12 +22,18 @@ test('enemy searches last known location when player leaves corridor sight',()=>
  const tick=advanceEnemy(state,9,-35,.1,true,false,true);
  assert.equal(tick.state.mode,'search');assert.equal(tick.state.searchTime,5);
 });
-test('enemy inflicts rate-limited contact damage at close range',()=>{
- const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
- const hit=advanceEnemy(state,0,-20,.1,true,false);
- assert.equal(hit.damage,18);assert.equal(hit.state.attackCooldown,1.4);
+test('enemy telegraphs contact attacks before applying rate-limited damage',()=>{
+ let state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ let hit;let ticks=0;
+ do{hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;ticks++;}while(hit.damage===0&&ticks<6);
+ assert.equal(hit.damage,18);assert.ok(ticks>=4);assert.equal(hit.state.attackCooldown,1.4);
  const blocked=advanceEnemy(hit.state,0,-20,.1,true,false);
  assert.equal(blocked.damage,0);
+});
+test('moving out of contact range cancels the attack windup',()=>{
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,attackWindup:.2};
+ const escaped=advanceEnemy(state,0,-10,.1,true,false);
+ assert.equal(escaped.damage,0);assert.equal(escaped.state.attackWindup,0);
 });
 
 test('blocked line of sight prevents detection and contact damage',()=>{
