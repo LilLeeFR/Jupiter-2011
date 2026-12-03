@@ -90,7 +90,7 @@ export function buildSpacecraft(){
   box(1.25,1.7,.14,3.75,-.52,z,trim);
   box(1.02,1.45,.055,3.75,-.48,z-.09,panel);
   for(const y of [-1.05,-.72,-.39,-.06,.27])box(.86,.045,.035,3.75,y,z-.13,pipe);
-  interactables.push({mesh:createInteractionHitbox(scene,3.75,.05,z-.35,1.35,1.8,1.2),action:'vent',name:label,detail:'Crawl through the connected maintenance duct.',ventId:id});
+  interactables.push({mesh:createInteractionHitbox(scene,2.75,.05,z-.35,1.35,1.8,1.2),action:'vent',name:label,detail:'Crawl through the connected maintenance duct.',ventId:id});
  }
  return {scene,colliders,interactables,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
 }
