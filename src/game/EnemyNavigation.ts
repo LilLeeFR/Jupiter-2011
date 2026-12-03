@@ -69,3 +69,21 @@ export function enemyObstacleWaypoint(enemyX:number,enemyZ: number,target:EnemyW
  });
  return candidates[0];
 }
+
+
+/**
+ * Creates a deterministic sweep around the last known player position.
+ * The search timer selects four expanding offsets before the hostile gives up.
+ */
+export function enemySearchWaypoint(lastX:number,lastZ:number,remaining:number):EnemyWaypoint{
+ const elapsed=Math.max(0,65-Math.max(0,Math.min(65,remaining)));
+ const phase=Math.floor(elapsed/1.8)%8;
+ const radius=1.8+Math.min(4.2,Math.floor(elapsed/7.2)*1.4);
+ const offsets:EnemyWaypoint[]=[
+  {x:radius,z:0},{x:radius,z:radius*.65},{x:0,z:radius},
+  {x:-radius,z:radius*.65},{x:-radius,z:0},{x:-radius,z:-radius*.65},
+  {x:0,z:-radius},{x:radius,z:-radius*.65}
+ ];
+ const offset=offsets[phase];
+ return {x:lastX+offset.x,z:lastZ+offset.z};
+}
