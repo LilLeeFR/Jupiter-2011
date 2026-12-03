@@ -252,3 +252,6 @@ The hostile now has articulated lower legs with separate knee and ankle/foot piv
 
 ## Latest hostile animation verification — 2026-12-03
 The creature has articulated knee/ankle motion, gait driven by actual collision-resolved movement, and visible chest breathing. Breathing remains subtle at rest and tightens during attack windup. Render deployment `dep-dc8us949v7es73b97kq0` is LIVE; 198 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual browser-based visual review remains outstanding. Overall game remains in development.
+
+## Latest hostile rig verification — 2026-12-03
+The creature now has collision-driven locomotion, articulated knee/ankle pivots, visible breathing and attack tension, and secondary neck movement following head scans. Latest Render deployment `dep-dc8uspb1r82c73etf77g` is LIVE; 200 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual in-game visual review remains outstanding. Overall game remains in development.
