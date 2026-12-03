@@ -1,0 +1,19 @@
+export type Action='forward'|'back'|'left'|'right'|'sprint'|'crouch'|'interact'|'flashlight'|'inventory';
+export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean};
+const defaults:Record<Action,string>={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',crouch:'ControlLeft',interact:'KeyE',flashlight:'KeyF',inventory:'Tab'};
+export class InputManager{
+ readonly bindings:Record<Action,string>;private keys=new Set<string>();private prev=new Set<Action>();private tx=0;private ty=0;private ts=false;private tc=false;private lx=0;private ly=0;private padIndex:number|null=null;
+ private kd=(e:KeyboardEvent)=>{if(Object.values(this.bindings).includes(e.code)||e.code==='Tab')e.preventDefault();this.keys.add(e.code);};
+ private ku=(e:KeyboardEvent)=>this.keys.delete(e.code);
+ private con=(e:GamepadEvent)=>{this.padIndex=e.gamepad.index;};private dis=(e:GamepadEvent)=>{if(this.padIndex===e.gamepad.index)this.padIndex=null;};
+ constructor(){let stored:Partial<Record<Action,string>>={};try{stored=JSON.parse(localStorage.getItem('jupiter2011-controls-v1')||'{}') as Partial<Record<Action,string>>;}catch{}this.bindings={...defaults,...stored};window.addEventListener('keydown',this.kd);window.addEventListener('keyup',this.ku);window.addEventListener('gamepadconnected',this.con);window.addEventListener('gamepaddisconnected',this.dis);}
+ setTouchMove(x:number,y:number){this.tx=x;this.ty=y;}setTouchAction(a:'sprint'|'crouch',v:boolean){if(a==='sprint')this.ts=v;else this.tc=v;}setLookDelta(x:number,y:number){this.lx+=x;this.ly+=y;}
+ rebind(a:Action,code:string){this.bindings[a]=code;try{localStorage.setItem('jupiter2011-controls-v1',JSON.stringify(this.bindings));}catch{}}
+ restoreDefaults(){Object.assign(this.bindings,defaults);try{localStorage.setItem('jupiter2011-controls-v1',JSON.stringify(this.bindings));}catch{}}
+ private down(a:Action){return this.keys.has(this.bindings[a]);}
+ frame():Frame{const pads=typeof navigator.getGamepads==='function'?navigator.getGamepads():null;const p=this.padIndex===null||!pads?null:pads[this.padIndex];const axis=(i:number)=>{const v=p?.axes[i]??0;return Math.abs(v)<.16?0:v;};const btn=(i:number)=>!!p?.buttons[i]?.pressed;
+ const edge=(a:Action,b:number)=>{const now=this.down(a)||btn(b),was=this.prev.has(a);if(now)this.prev.add(a);else this.prev.delete(a);return now&&!was;};
+ const f:Frame={moveX:Math.max(-1,Math.min(1,Number(this.down('right'))-Number(this.down('left'))+this.tx+axis(0))),moveY:Math.max(-1,Math.min(1,Number(this.down('forward'))-Number(this.down('back'))-this.ty-axis(1))),lookX:this.lx+axis(2)*1.5,lookY:this.ly+axis(3)*1.5,sprint:this.down('sprint')||this.ts||btn(4),crouch:this.down('crouch')||this.tc||btn(1),interactPressed:edge('interact',0),flashlightPressed:edge('flashlight',2),inventoryPressed:edge('inventory',3)};
+ this.lx=0;this.ly=0;return f;}
+ dispose(){window.removeEventListener('keydown',this.kd);window.removeEventListener('keyup',this.ku);window.removeEventListener('gamepadconnected',this.con);window.removeEventListener('gamepaddisconnected',this.dis);}
+}
