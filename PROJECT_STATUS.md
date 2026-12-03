@@ -138,3 +138,6 @@
 
 ## Verification follow-up — 2026-12-03
 The graded footstep perception change initially exposed one legacy sprint-noise regression in the existing test suite. The compatibility path was corrected so a sprint flag still implies full noise when no explicit noise sample is provided. Final Render build for commit `c3c7fbe66c56f06da095e17f649b2a17f8033770` is **LIVE**: 114/114 tests pass, 0 fail; Vite production build passes. This does not replace browser/device playtesting.
+
+## Search behavior refinement — 2026-12-03
+Hostile search now deliberately inspects the exact last-known player position for 1.2 seconds before beginning its perimeter sweep. The sweep advances through eight waypoints at 2.4-second intervals and expands its radius more gradually, giving the creature time to investigate nearby clues instead of immediately wandering away. Added navigation tests for the inspection pause, sweep cycling and radius expansion. Deployment verification pending.
