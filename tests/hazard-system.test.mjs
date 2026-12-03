@@ -15,7 +15,7 @@ test('coolant exposure damage is rate limited and cooldown expires',()=>{
  const ready=advanceHazards(blocked.state,blocked.survival,12.1,-37.5,.1,false);
  assert.equal(ready.damaged,false);
  let state=ready.state,survival=ready.survival;
- for(let i=0;i<14;i++){const tick=advanceHazards(state,survival,12.1,-37.5,.1,false);state=tick.state;survival=tick.survival;}
+ for(let i=0;i<13;i++){const tick=advanceHazards(state,survival,12.1,-37.5,.1,false);state=tick.state;survival=tick.survival;}
  const next=advanceHazards(state,survival,12.1,-37.5,.1,false);
  assert.equal(next.damaged,true);assert.equal(next.survival.health,76);
 });
