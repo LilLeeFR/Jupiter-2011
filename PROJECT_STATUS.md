@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest source revision:** 43a6051f6ebbe87f8c6c3c898003332bce41ba51 (cached obstacle-aware hostile navigation; deployment verification pending)  
-**Latest verified gameplay deployment:** dep-dc8sc1036c3s738f0sgg — LIVE (commit 980c1b0be2766e90427d8d9d566b90d27ab40330). Newer obstacle-cache optimization is pending deployment verification.
+**Latest gameplay source revision:** 43a6051f6ebbe87f8c6c3c898003332bce41ba51 (cached obstacle-aware hostile navigation). **Latest repository documentation revision:** 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46.  
+**Latest verified deployment:** dep-dc8scm836c3s738f1cvg — LIVE (commit 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46; includes gameplay source 43a6051f6ebbe87f8c6c3c898003332bce41ba51).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
