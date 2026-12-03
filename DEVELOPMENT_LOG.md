@@ -294,3 +294,12 @@
 - The follow-up source commit 43a6051f6ebbe87f8c6c3c898003332bce41ba51 moves static collider filtering out of the animation loop and caches the obstacle rectangles once during scene initialization.
 - Documentation revision 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46 deployed LIVE as dep-dc8scm836c3s738f1cvg. The deployed source includes the obstacle waypoint helper, three new navigation tests and the cache optimization.
 - Latest verified suite remains 75/75 PASS, TypeScript PASS and Vite production build PASS. Manual browser encounter validation remains NOT RUN.
+
+
+## 2026-12-03 — Expanding hostile search sweep (verification pending)
+- Added a deterministic eight-point perimeter sweep around the hostile's last known player position. The hostile cycles through nearby search points and increases its radius over the search interval rather than walking directly to one static point.
+- Added a dedicated searchElapsed state field, reset when the hostile enters search and sanitized on save restoration. The existing searchTime remains the independent countdown for the search duration.
+- Integrated the sweep with the existing door-aware route planner and cached obstacle-corner waypoint system.
+- Added five regression tests across navigation and enemy state: expanding radius, eight-point cycle, invalid timer handling, elapsed-time progression and save sanitization.
+- Source integration commits: 006588bfe55ba62c96b3342adde424404554055c, 20475d1ae92b02c7c3bdd9c0b52f77f9c76c823f, 3f7435c74c0a2b66e4cd26b6e63b4790da75bd77, 11eb1feffc1405ecbb1736c007f7bfa0c087f427, 86a57286009136b3347a53a15b86c40ed58953f6, db4f04efdfb12b90e4deb1b01408bf6f266802ec, 5300ad388ecb8f737f94d58567ab4497a6a410b3 and ad184afb86b51f507ae6e4907dfc5f11331ffc49.
+- Render test/build/deployment verification pending. Browser encounter testing remains NOT RUN.
