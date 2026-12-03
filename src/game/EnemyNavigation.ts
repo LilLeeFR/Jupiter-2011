@@ -31,3 +31,41 @@ export function enemyRouteTarget(enemyX:number,enemyZ:number,playerX:number,play
  }
  return {x:playerX,z:playerZ};
 }
+
+
+export type EnemyObstacle={minX:number;maxX:number;minZ:number;maxZ:number};
+
+/** Returns a safe corner waypoint when a small piece of room dressing blocks a route. */
+export function enemyObstacleWaypoint(enemyX:number,enemyZ: number,target:EnemyWaypoint,obstacles:EnemyObstacle[]):EnemyWaypoint{
+ const dx=target.x-enemyX,dz=target.z-enemyZ,lengthSq=dx*dx+dz*dz;
+ if(lengthSq<.01)return target;
+ const intersects=(box:EnemyObstacle,ax:number,az:number,bx:number,bz:number)=>{
+  const vx=bx-ax,vz=bz-az;let low=0,high=1;
+  for(const [origin,delta,min,max] of [[ax,vx,box.minX-.48,box.maxX+.48],[az,vz,box.minZ-.48,box.maxZ+.48]] as const){
+   if(Math.abs(delta)<1e-8){if(origin<min||origin>max)return false;continue;}
+   let a=(min-origin)/delta,b=(max-origin)/delta;if(a>b)[a,b]=[b,a];low=Math.max(low,a);high=Math.min(high,b);if(low>high)return false;
+  }
+  return high>=.025&&low<=.98;
+ };
+ const blocked=obstacles.filter(o=>enemyX<o.maxX+.48&&enemyX>o.minX-.48&&enemyZ<o.maxZ+.48&&enemyZ>o.minZ-.48?false:intersects(o,enemyX,enemyZ,target.x,target.z));
+ if(!blocked.length)return target;
+ blocked.sort((a,b)=>{
+  const projection=(o:EnemyObstacle)=>{const cx=(o.minX+o.maxX)/2,cz=(o.minZ+o.maxZ)/2;return ((cx-enemyX)*dx+(cz-enemyZ)*dz)/lengthSq;};
+  return projection(a)-projection(b);
+ });
+ const obstacle=blocked[0],pad=.62;
+ const corners:EnemyWaypoint[]=[
+  {x:obstacle.minX-pad,z:obstacle.minZ-pad},
+  {x:obstacle.minX-pad,z:obstacle.maxZ+pad},
+  {x:obstacle.maxX+pad,z:obstacle.minZ-pad},
+  {x:obstacle.maxX+pad,z:obstacle.maxZ+pad}
+ ];
+ const candidates=corners.filter(p=>!obstacles.some(o=>o!==obstacle&&p.x>o.minX-.5&&p.x<o.maxX+.5&&p.z>o.minZ-.5&&p.z<o.maxZ+.5));
+ if(!candidates.length)return target;
+ candidates.sort((a,b)=>{
+  const da=Math.hypot(a.x-enemyX,a.z-enemyZ)+Math.hypot(target.x-a.x,target.z-a.z);
+  const db=Math.hypot(b.x-enemyX,b.z-enemyZ)+Math.hypot(target.x-b.x,target.z-b.z);
+  return da-db;
+ });
+ return candidates[0];
+}
