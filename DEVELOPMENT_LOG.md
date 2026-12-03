@@ -335,3 +335,9 @@
 - Added a pure `VentSystem` with safe entry, forward/reverse progress, route-position interpolation and endpoint exit. The camera remains controllable while crawling. A player inside the duct is concealed from the hostile; the hostile currently searches the last known position and does not yet traverse vents.
 - Added six tests for hatch selection, traversal bounds, mid-duct exit rejection, endpoint exit and invalid input. Render build and manual traversal verification pending.
 - Source commit `997af61e1bba6f4dd78fc35a9038b6cfee7fcde2` reached LIVE as Render deployment `dep-dc8spg4tif2c73cfvt70`. Render logs confirm **92/92 tests PASS**, zero failures, TypeScript build gate PASS and Vite production build PASS (23 modules transformed). The first test revision exposed a test-input/newline issue; the regression inputs were corrected before this successful deployment. Browser traversal, visual clearance and runtime collision acceptance remain NOT RUN.
+
+
+## 2026-12-03 — Hostile vent routing deployed
+- Added `enemyVentWaypoint` to route the hostile to the nearest connected hatch before traversing the duct toward the last heard crawl location. Doorway routing remains active when approaching from a side room. Entering a vent records the hatch and a short point inside as the last heard position, not the live player position.
+- Four new regression tests cover hatch selection, in-duct movement, side-room door approach and non-vent targets.
+- Source/test commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b` is LIVE as `dep-dc8sqcc84ncc73altuq0`. Render verified 96/96 tests PASS, TypeScript build gate PASS and Vite production build PASS (23 modules transformed). Browser encounter validation remains NOT RUN.
