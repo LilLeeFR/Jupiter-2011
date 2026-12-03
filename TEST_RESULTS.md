@@ -207,3 +207,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Latest source commit 501337ead6f354772a2f9f9d34df7715c1a48929 adds radio-static hostile state cues and a persistent exit-hiding prompt. Render passed 63/63 tests and production build; deployment dep-dc8s45mtlv9c73cqut60 is LIVE.
 
 - Locker concealment now displays a dark overlay while preserving the exit prompt. Commit c8246829248ba1b5d82f11a101eafd7676b8c3db passed the 63-test suite and production build; deployment dep-dc8s53d0qpps73ff06c0 is LIVE.
+
+## 2026-12-03 — Crew dialogue and save schema v9 verification
+- Added six original adaptation dialogue beats and validated persistent seen-state.
+- Three tests cover unique dialogue IDs/attributions, lookup and malformed/duplicate seen-state restoration.
+- Commit 2f4aac2d1423c92481e881fca583db27602247e0: PASS 66/66 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s6eu8bjmc73e9jnf0 reached LIVE.
+- Manual dialogue timing and browser UI verification: NOT RUN.
