@@ -22,6 +22,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
    else{const active:EnemyAttack=(attackCount-1)%2===0?'slash':'lunge';attackType=active;attackWindup=Math.max(0,attackWindup-step);attacking=true;if(attackWindup<=0){damage=active==='slash'?18:24;attackCooldown=active==='slash'?1.4:2.2;}}
   }
  }else if(mode==='search'){
+  searchElapsed=Math.min(65,searchElapsed+step);
   const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);
   if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}
   if(visible&&alert>=1.6)mode='pursuit';
@@ -44,6 +45,7 @@ export function restoreEnemyState(value:unknown):EnemyState{
   lastKnownX:number(data.lastKnownX,fallback.lastKnownX,-14.35,14.35),
   lastKnownZ:number(data.lastKnownZ,fallback.lastKnownZ,-81.5,9.6),
   searchTime:number(data.searchTime,0,0,65),
+  searchElapsed:number(data.searchElapsed,0,0,65),
   attackCooldown:number(data.attackCooldown,0,0,2.2),
   attackWindup:number(data.attackWindup,0,0,.6),
   attackCount:number(data.attackCount,0,0,1000000)
