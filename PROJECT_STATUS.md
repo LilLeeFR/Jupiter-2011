@@ -184,3 +184,7 @@ The vapor plume source build is verified: Render deployment `dep-dc8tb7bn47kc73c
 
 ## Acoustic investigation refinement — 2026-12-03
 Environmental noise now carries a source-specific hearing radius. Heavy machinery alarms propagate farther than doors, repairs, terminal activity and small evidence-handling sounds; the hostile uses the emitted signal's radius when deciding whether to investigate. Sound selection still weights source intensity, age and distance, and active visual pursuit retains priority. Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0ff39bc04d255a67117b5a558b`; build reports **136/136 tests PASS**, TypeScript gate and Vite production build PASS. Manual in-game acoustic balancing and hostile behavior remain untested.
+
+
+## Hostile search pacing refinement — 2026-12-03
+The eight-point search perimeter now holds each waypoint for 6.5 seconds rather than switching every 2.4 seconds. This gives the hostile time to physically travel to an offset and inspect it before choosing the next direction. The radius expands after four inspection legs (26 seconds), reaching its existing maximum gradually. Regression tests cover stable waypoint dwell, waypoint transitions, eight-point cycling and expansion. Render verification is pending.
