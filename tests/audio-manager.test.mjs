@@ -13,3 +13,9 @@ test('audio enable state can be changed without creating browser globals',()=>{
  assert.doesNotThrow(()=>audio.setEnabled(true));
  audio.dispose();
 });
+
+test('alarm pulse safely no-ops when browser audio is unavailable',()=>{
+ const audio=new AudioManager();
+ assert.doesNotThrow(()=>audio.alarmPulse());
+ audio.dispose();
+});
