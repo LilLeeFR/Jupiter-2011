@@ -131,3 +131,7 @@ The alarm is live in the browser build. Render deployment `dep-dc8takune75s73a0e
 
 ## Follow-up visual feedback — coolant leak vapor
 Added a small animated 24-particle plume around the faulty coolant bypass. It is visible only while coolant flow is unrepaired and disappears after repair. Changes are in `src/game/WorldBuilder.ts` and `src/main.ts`; Render build verification pending.
+
+
+## Coolant vapor visual verification — 2026-12-03
+The plume implementation is included in the LIVE deployment `dep-dc8tb7bn47kc73c21l2g` for commit `1b87ad532a6561620ad599b9e20615b93797e467`; the Render build passed **134/134 tests** and generated Vite production assets. Documentation commit `0771711f1dcf070d58995933018b9b15fc869c71` also reached LIVE. Manual in-game visual inspection remains outstanding.
