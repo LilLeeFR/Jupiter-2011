@@ -36,3 +36,32 @@ test('invalid input cannot move the player through a vent wall',()=>{
  assert.equal(advanceVent(state,Number.NaN,1).progress,0);
  assert.equal(advanceVent(state,1,-2).progress,0);
 });
+
+
+test('vent crawl progress uses the selected route length rather than a fixed duct distance',()=>{
+ const shortRoute={id:SPINE_VENT.id,start:{x:0,z:0},end:{x:0,z:-10}};
+ const state=enterVent(initialVentState(),shortRoute,'start');
+ const moved=advanceVent(state,1,.1,1.25,shortRoute);
+ assert.equal(moved.progress,.0125);
+});
+
+test('vent exit position is calculated from the selected route endpoint',()=>{
+ const angledRoute={id:SPINE_VENT.id,start:{x:2,z:3},end:{x:12,z:3}};
+ const state=advanceVent(enterVent(initialVentState(),angledRoute,'start'),1,10,10,angledRoute);
+ const result=exitVent(state,angledRoute);
+ assert.ok(result);
+ assert.ok(Math.abs(result.position.x-13.1)<1e-9);
+ assert.ok(Math.abs(result.position.z-3)<1e-9);
+});
+
+test('vent state rejects invalid entry sides and zero-length routes',()=>{
+ const zeroRoute={id:SPINE_VENT.id,start:{x:1,z:1},end:{x:1,z:1}};
+ assert.equal(enterVent(initialVentState(),zeroRoute,'start'),null);
+ assert.equal(enterVent(initialVentState(),SPINE_VENT,'invalid'),null);
+});
+
+test('vent position and exit safely reject corrupted progress values',()=>{
+ const corrupt={active:true,routeId:SPINE_VENT.id,progress:Number.NaN,enteredFrom:'start'};
+ assert.equal(ventPosition(corrupt,SPINE_VENT).z,SPINE_VENT.start.z);
+ assert.equal(exitVent(corrupt,SPINE_VENT),null);
+});
