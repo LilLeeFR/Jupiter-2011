@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Latest confirmed LIVE deployment: dep-dc8r7q0u01pc73e6grpg (commit 69ec9c959c82cfa8347d2f83ff030db13815ff12).
+- Latest confirmed LIVE deployment: dep-dc8r8o2ths7c73e78gfg (commit a643e2862f14886768d6c116b9516cce0e0b2357).
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.
@@ -28,7 +28,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - A built-in Node test suite now exercises key-binding sanitization and PlayerController behavior; production builds run it before TypeScript compilation and Vite bundling. Latest Render build passed all 10 tests.
 - Campaign reference baseline is the Fanon dossier summary (not official canon); the roster preserves disputed/presumed-dead/missing statuses and conflicting evidence.
 - A source-attributed six-person crew dossier panel is deployed and accessible from the title screen and terminal; it is not a substitute for later character simulation, dialogue and animation.
-- Four crew transmission recorders are deployed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4. The transcript archive is reachable by interacting with a recorder or from inventory after at least one has been found. Invisible raycast hitboxes were added at reticle height for the terminal, maintenance case, power panel and recorders. Latest production build passed 18 automated tests.
+- Four crew transmission recorders are deployed in quarters, navigation, medical and signal lab. Their original adaptation transcripts are explicitly labeled as such; discovered recording IDs persist in save schema v4. The transcript archive is reachable by interacting with a recorder or from inventory after at least one has been found. Invisible raycast hitboxes were added at reticle height for the terminal, maintenance case, power panel and recorders. Latest production build passed 20 automated tests. Procedural Web Audio adds low spacecraft hum, filtered ventilation noise, radio static bursts, door-motor effects and confirmation tones; audio can be switched off in settings and the preference persists.
 - Thirteen automated regression tests pass in the production build.
 - Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
