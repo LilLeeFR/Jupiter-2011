@@ -448,3 +448,6 @@ Added tests confirming pursuit follows a supplied safe waypoint and preserves di
 
 ## Doorway selection and embedded-target hull regression tests — verified 2026-12-03
 Added a case where two room doors both qualify and the nearer door must be selected. Added forward/aft hull cases where the requested destination is embedded inside an obstacle; the selected detour must remain inside x -13.7..13.7 and z -80.8..8.9. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE for commit `8fb08dc2bc5a0cd67b3c03efd9476c831710202e`. Build logs confirm **167 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed. No manual browser/device validation is implied.
+
+## Vent route validation and route-relative exit tests — verified 2026-12-03
+Added tests for progress based on actual route length, route-relative exit positions on an angled duct, invalid entry side, zero-length route rejection, and corrupted progress handling. The first test deployment exposed a test-fixture speed value that did not reach the endpoint; the fixture was corrected and the final build passed. Render deployment `dep-dc8ugj67696c739fng80` is LIVE for commit `7da6ab4b8172b2e185da9e6999cb9270dcc939f9`. Build logs confirm **171 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
