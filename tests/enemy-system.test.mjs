@@ -234,3 +234,18 @@ test('distant search duration still scales with the actual navigation waypoint',
  assert.ok(tick.state.searchTime>40);
  assert.ok(tick.state.searchTime<=65);
 });
+
+test('a fresh distant sound retargeting an active search grants a full investigation window',()=>{
+ const state={...createEnemyState(),mode:'search',alert:1.8,x:0,z:-20,lastKnownX:0,lastKnownZ:-20,searchTime:1,searchElapsed:12};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:4,z:-20,intensity:1,range:8});
+ assert.equal(tick.state.mode,'search');
+ assert.equal(tick.state.lastKnownX,4);
+ assert.ok(tick.state.searchTime>=15.9);
+ assert.ok(tick.state.searchElapsed<.2);
+});
+test('repeated sound from the same source does not keep restarting a search',()=>{
+ const state={...createEnemyState(),mode:'search',alert:1.8,x:0,z:-20,lastKnownX:4,lastKnownZ:-20,searchTime:12,searchElapsed:8};
+ const tick=advanceEnemy(state,12,-30,.1,true,false,true,null,false,false,false,0,null,{x:4,z:-20,intensity:1,range:8});
+ assert.ok(tick.state.searchElapsed>8);
+ assert.ok(tick.state.searchTime<12);
+});
