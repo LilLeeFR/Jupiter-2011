@@ -101,3 +101,8 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 ## Crawl animation — production build verified
 - Horizontal duct posture and alternating crawl limbs are implemented; upright locomotion and attack telegraphs remain outside the duct. Five animation tests are included in the 101/101 passing Render suite.
 - Deployment `dep-dc8ss1jdrqsc73dbrcug` is LIVE; TypeScript and Vite production gates pass. Browser visual acceptance and full anatomical refinement remain outstanding.
+
+
+## Procedural anatomy and personality pass
+- The hostile now has a distinct skeletal silhouette with head/jaw, neck, segmented torso details, pelvis, shoulder joints, articulated upper/lower arms, hands/claws, thighs, knees, shins, feet and talons.
+- Search mode adds head scanning; attacks add shoulder/elbow/torso telegraphs; vent mode uses a horizontal crawl with flexed elbows. This is procedural geometry and animation, not final creature art. Browser review and collision clearance tests remain open.
