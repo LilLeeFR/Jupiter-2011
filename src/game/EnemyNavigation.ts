@@ -166,3 +166,16 @@ export function enemyFacingWaypoint(previous:EnemyWaypoint,current:EnemyWaypoint
  if(Math.hypot(dx,dz)<.015)return fallback;
  return {x:current.x+dx,z:current.z+dz};
 }
+
+
+/** Smoothly turns a ground-plane actor toward its target using the shortest yaw arc. */
+export function enemyTurnYaw(currentYaw:number,origin:EnemyWaypoint,target:EnemyWaypoint,dt:number,turnRate=7):number{
+ if(![currentYaw,origin.x,origin.z,target.x,target.z,dt,turnRate].every(Number.isFinite)||dt<=0||turnRate<=0)return currentYaw;
+ const dx=target.x-origin.x,dz=target.z-origin.z;
+ if(Math.hypot(dx,dz)<.001)return currentYaw;
+ const desired=Math.atan2(dx,dz);
+ const delta=Math.atan2(Math.sin(desired-currentYaw),Math.cos(desired-currentYaw));
+ const blend=1-Math.exp(-Math.min(dt,.1)*turnRate);
+ const next=currentYaw+delta*blend;
+ return Math.atan2(Math.sin(next),Math.cos(next));
+}
