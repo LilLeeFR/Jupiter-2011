@@ -29,3 +29,18 @@ test('enemy inflicts rate-limited contact damage at close range',()=>{
  const blocked=advanceEnemy(hit.state,0,-20,.1,true,false);
  assert.equal(blocked.damage,0);
 });
+
+test('blocked line of sight prevents detection and contact damage',()=>{
+ const pursuing={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
+ const blocked=advanceEnemy(pursuing,0,-20,.1,true,false,true);
+ assert.equal(blocked.visible,false);
+ assert.equal(blocked.damage,0);
+ assert.equal(blocked.state.mode,'search');
+ assert.equal(blocked.state.searchTime,5);
+});
+test('enemy can reacquire the player after a sightline clears',()=>{
+ const searching={...createEnemyState(),mode:'search',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20,searchTime:3};
+ const reacquired=advanceEnemy(searching,0,-20,.1,true,true,false);
+ assert.equal(reacquired.visible,true);
+ assert.equal(reacquired.state.mode,'pursuit');
+});
