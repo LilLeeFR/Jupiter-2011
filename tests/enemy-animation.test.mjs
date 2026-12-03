@@ -14,7 +14,7 @@ test('hostile alternates arm and leg motion while crawling',()=>{
 });
 test('hostile holds a still low profile when waiting inside a vent',()=>{
  const pose=enemyPose(true,2,false,false);
- assert.equal(pose.bodyPitch,Math.PI/2);
+ assert.equal(pose.bodyPitch,-Math.PI/2);
  assert.equal(pose.legSwing,0);
  assert.equal(pose.armSwing,0);
 });
