@@ -198,3 +198,11 @@
 - Manual browser validation of bulkhead occlusion, room-door traversal, pursuit and contact remains NOT RUN.
 
 - Follow-up source review caught a close-range edge case: an occluded player could still receive contact damage if already within attack distance. The pursuit-to-search transition now also triggers whenever sight is explicitly blocked, preventing attacks through intervening geometry. Corrective source commit: 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf. Render then passed all 43 tests, TypeScript compilation and Vite production build; deployment dep-dc8rpgjisias73eh46kg reached LIVE.
+
+## 2026-12-03 — Door-aware multi-room hostile navigation
+- Added a pure navigation planner that routes search movement through authored pressure-door waypoints rather than cutting diagonally across bulkheads.
+- The hostile aligns with a room door, waits on the safe side of a closed door, crosses an open door, exits its current room before targeting another room, and pursues directly when already sharing the player's room.
+- Removed the corridor-only perception restriction; the geometry raycast now determines visibility in side rooms, and closed pressure-door panels remain sight blockers.
+- Search duration scales to the route waypoint distance, bounded to 65 seconds, so a long approach does not expire after a fixed five seconds.
+- Added seven navigation tests and expanded enemy state tests. Commit 81fa28a814fa551ed773399c5ee0e08dfb81ea62 passed 53/53 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8rs9l11dhc73et88eg reached LIVE.
+- Manual room traversal, door-opening timing, line-of-sight and enemy encounter playtesting remain NOT RUN.
