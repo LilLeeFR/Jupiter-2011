@@ -2,7 +2,7 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay source revision:** 9815f5d07803a08022dd46ae2c9017ed63ba2d03 (enemy line-of-sight raycast; production validation pending)  
+**Latest gameplay source revision:** 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf (enemy line-of-sight raycast; production validation pending)  
 **Latest verified production deployment:** dep-dc8rn0u8n64s738goj80 — LIVE (docs-only commit 36957fde228adf33ae1a00e4c26f47fd900945f8); latest gameplay source deployment verification pending
 
 ## Repository and deployment
