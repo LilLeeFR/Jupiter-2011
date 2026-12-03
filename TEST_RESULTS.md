@@ -305,3 +305,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 ## 2026-12-03 — Hostile crawl animation production verification
 - Final suite: **101/101 PASS, 0 FAIL**. Includes five new animation tests for crawl pitch, alternating limbs, idle pose, upright attack pose and invalid time handling.
 - Source/test commit `cc5363fc73820db8cc6b9852cf97d76addd212c6`; Render deployment `dep-dc8ss1jdrqsc73dbrcug` — LIVE. TypeScript gate PASS; Vite build PASS (24 modules transformed). Manual browser visual validation NOT RUN.
+
+
+## 2026-12-03 — Articulated hostile animation regression coverage
+- Added tests for crawl elbow flex, attack shoulder/torso telegraph, and searching head scan. Existing tests continue to cover vent posture, limb alternation, idle posture, upright attack pose and invalid time values.
+- Latest source commit `a12f2aa3ee0c3ead4d266e2abb101f950164b03c`; Render build verification pending. No browser-based visual or collision tests have been run.
