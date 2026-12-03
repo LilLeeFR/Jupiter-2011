@@ -169,3 +169,20 @@ test('quiet player outside hearing radius does not update the hostile investigat
  assert.equal(tick.state.lastKnownZ,-69);
  assert.equal(tick.state.mode,'dormant');
 });
+
+test('hostile pauses to inspect a nearby hiding place but does not reveal the occupant',()=>{
+ let state={...createEnemyState(),mode:'search',x:0,z:-20,searchTime:10};
+ const spot={x:0,z:-20};
+ for(let i=0;i<10;i++){const tick=advanceEnemy(state,0,-20,.1,true,false,true,{x:0,z:-25},false,false,true,0,spot);state=tick.state;assert.equal(tick.damage,0);}
+ assert.ok(state.hideCheckElapsed>0);
+ assert.equal(state.hideCheckDone,false);
+ for(let i=0;i<8;i++)state=advanceEnemy(state,0,-20,.1,true,false,true,{x:0,z:-25},false,false,true,0,spot).state;
+ assert.equal(state.hideCheckDone,true);
+ assert.equal(state.mode,'search');
+});
+test('hostile does not inspect a hiding place it has not reached',()=>{
+ const state={...createEnemyState(),mode:'search',x:0,z:-30,searchTime:10};
+ const tick=advanceEnemy(state,0,-20,.1,true,false,true,{x:0,z:-29},false,false,true,0,{x:8,z:-20});
+ assert.equal(tick.state.hideCheckElapsed,0);
+ assert.equal(tick.state.hideCheckDone,false);
+});
