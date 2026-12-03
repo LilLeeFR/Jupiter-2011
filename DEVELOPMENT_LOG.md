@@ -358,3 +358,9 @@
 - Rebuilt the hostile in `src/main.ts` from a single capsule/sphere silhouette into a multi-part skeletal creature with skull, jaw, neck, rib/spine plates, pelvis, shoulder joints, articulated upper/lower arms, claws, thighs, knees, shins, feet and talons.
 - Added pivot groups and expanded `EnemyAnimation.ts` with elbow bend, shoulder roll, head yaw and torso lean. Main scene drives those channels for vent crawling, idle/search scanning and attack telegraphs. Added three focused animation tests. Production verification pending.
 - Visual browser inspection and vent collision/clearance validation remain required; the creature's anatomy is still a procedural prototype rather than a finished bespoke art asset.
+
+## 2026-12-03 — Hostile attack animation phase pass
+- Replaced the single generic attack pose with attack-type-aware slash and lunge anticipation/strike curves.
+- Added jaw articulation, torso twist, wrist snap, attack-driven shoulder/elbow movement, subtle idle breathing, and vent idle motion.
+- Expanded animation tests to cover distinct attack styles and progression through windup.
+- Render build verified: 108/108 tests pass, TypeScript gate passes, Vite production build passes. Deployment is live. No manual browser/device playtest has been performed.
