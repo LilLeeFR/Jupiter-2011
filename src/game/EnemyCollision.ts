@@ -16,10 +16,10 @@ export function resolveEnemyPosition(
  let x=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,start.x));
  let z=Math.max(bounds.minZ+radius,Math.min(bounds.maxZ-radius,start.z));
  const blocked=(px:number,pz:number)=>valid.some(o=>px>=o.minX-radius&&px<=o.maxX+radius&&pz>=o.minZ-radius&&pz<=o.maxZ+radius);
- for(let i=1;i<=steps;i++){
-  const t=i/steps,tx=start.x+(desired.x-start.x)*t,tz=start.z+(desired.z-start.z)*t;
-  const nx=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,tx));
-  const nz=Math.max(bounds.minZ+radius,Math.min(bounds.maxZ-radius,tz));
+ const stepX=(desired.x-start.x)/steps,stepZ=(desired.z-start.z)/steps;
+ for(let i=0;i<steps;i++){
+  const nx=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,x+stepX));
+  const nz=Math.max(bounds.minZ+radius,Math.min(bounds.maxZ-radius,z+stepZ));
   if(!blocked(nx,z))x=nx;
   if(!blocked(x,nz))z=nz;
  }
