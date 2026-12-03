@@ -344,3 +344,12 @@ Added coverage for the initial last-known-position inspection pause, eight-point
 
 ## 2026-12-03 — Hiding-place investigation tests
 Added tests that a hostile pauses when it physically reaches a hiding location without automatically revealing the player, and does not inspect an unreached/distant hiding spot. Hide state tests verify locker coordinates are separate from the player's exit-return position. Render verification pending.
+
+## 2026-12-03 — Hiding-place inspection verification
+- Hide state now records physical hiding-space coordinates independently from the player's return position.
+- Hostile pauses for up to 1.5 seconds only after physically reaching within 1.65m of a hiding space during a search; it then resumes the sweep without automatic occupant detection.
+- Added AI and hide-state tests.
+- Final build: **119 tests, 119 passed, 0 failed**.
+- Vite production build passed.
+- Render deployment `dep-dc8t4fjdrqsc73dc1c50`: **LIVE**.
+- Manual browser/device tests remain outstanding.
