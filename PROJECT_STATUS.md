@@ -124,3 +124,9 @@
 - Added progressive arm extension, elbow flex, shoulder roll, torso lean/twist, wrist snap, jaw opening, and body anticipation/recoil channels.
 - Added low-amplitude idle breathing and vent jaw/torsion motion; connected animation channels to the procedural rig.
 - 108 automated tests pass; TypeScript gate and Vite production build pass. Render deploy is live. Browser visual and gameplay review remains outstanding.
+
+## Hostile attack follow-through — 2026-12-03
+- Added a short attack recovery state after confirmed contact damage. Slash and lunge have different recovery durations.
+- The hostile holds its committed strike pose during recovery; no second damage event is emitted during the follow-through.
+- Breaking contact range cancels windup and recovery. Recovery state is sanitized and saved/restored.
+- Automated verification and Render deployment for this follow-up are pending.
