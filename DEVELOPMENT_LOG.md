@@ -206,3 +206,10 @@
 - Search duration scales to the route waypoint distance, bounded to 65 seconds, so a long approach does not expire after a fixed five seconds.
 - Added seven navigation tests and expanded enemy state tests. Commit 81fa28a814fa551ed773399c5ee0e08dfb81ea62 passed 53/53 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8rs9l11dhc73et88eg reached LIVE.
 - Manual room traversal, door-opening timing, line-of-sight and enemy encounter playtesting remain NOT RUN.
+
+## 2026-12-03 — Enemy stealth perception and raycast performance
+- Crouching now reduces visual detection range to 12 m without the flashlight or 20 m with it.
+- Sprinting creates a short-range 12 m sound cue through occlusion; crouching suppresses that sprint noise. Sound-only detection sends the hostile to search rather than permitting an attack through a wall.
+- Throttled geometry line-of-sight raycasts to 10 Hz while the hostile is active and within the maximum detection envelope.
+- Added regression coverage for crouch visibility and sprint-noise suppression. Commit 2248b1e47cf4263da30e3d2fdb8a644bb1eebb7f passed 55/55 Node tests; TypeScript and Vite production build passed; deployment dep-dc8rtas5qc1s739eev0g reached LIVE.
+- Manual stealth tuning, real-world frame-time profiling and browser encounter tests remain NOT RUN.
