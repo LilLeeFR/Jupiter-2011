@@ -77,3 +77,6 @@ Search now begins with a 1.2-second inspection of the last-known position, then 
 
 ## Hiding and hostile behavior update — 2026-12-03
 Hiding spaces now expose their physical location to the AI only as a place to inspect when the hostile independently reaches nearby during a search. It pauses briefly, then continues. The occupant is not automatically detected, and the AI does not gain live coordinates for the hidden player.
+
+## Hostile search variation — 2026-12-03
+The creature's eight-point search sweep is now rotated into one of four deterministic orientations based on the location where it last detected the player. Different encounters therefore produce different search approach angles, while repeated searches from the same location remain predictable and reproducible.
