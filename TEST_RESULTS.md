@@ -201,3 +201,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Manual browser entry/exit, flashlight behavior, door traversal and enemy search around the locker: NOT RUN.
 
 - Hidden-player search regression: confirmed the hostile preserves the prior last-known position while the player is hidden. Commit f0e79255eeda95dbbc8049759c442120079a2f25 passed 63/63 tests and production build; deployment dep-dc8s2elrh4dc73bqt1p0 is LIVE.
+
+- Added the storage-room locker as a second hiding location. Commit ce64b0bf7d8c8e6f37df7301bdd9d31e2502cd05 passed 63/63 tests and production build; deployment dep-dc8s386tlv9c73cqt8kg is LIVE.
