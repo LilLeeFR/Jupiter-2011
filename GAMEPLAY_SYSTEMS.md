@@ -55,3 +55,8 @@
 ## Hostile vent animation — implementation pending verification
 - `EnemyAnimation.ts` calculates horizontal crawl, alternating limb motion, idle vent posture, upright movement and attack pose. Main scene applies the pose only when the hostile is inside the connected duct.
 - Hostile hidden-player route target now retains both last-known coordinates. Five tests added; Render verification and manual browser visual acceptance pending.
+
+
+## Hostile vent animation — production verified
+- Hostile crawl pose, limb alternation, idle vent posture and upright attack pose are covered by five tests. Full Render suite is **101/101 PASS**; TypeScript and Vite production build pass.
+- Commit `cc5363fc73820db8cc6b9852cf97d76addd212c6` is LIVE as `dep-dc8ss1jdrqsc73dbrcug`. Browser visual acceptance, dynamic vent encounters and more elaborate anatomy remain outstanding.
