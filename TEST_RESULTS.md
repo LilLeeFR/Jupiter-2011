@@ -6,7 +6,9 @@
 - Separated touch and gamepad look input paths in current QA patch: code change committed; runtime test pending.
 - Previous TypeScript/Vite production build: PASS on 30bba5913a374f1fe94dd8f5c2def9e0ba335aee.
 - Render deployment of 716d97044e963236561822a7299237ba8fba0ccc: LIVE.
-- Current QA patch build/deploy: pending.
+- QA patch commit cdc54dd5bd680d2947cf41c67e5f687631e8d00a: Render TypeScript/Vite build PASS; deployment dep-dc8qo36c6qcc73cl9vfg: LIVE.
+- Lore/source documentation commit dccef7eeb75d8f2b02d89828ac376212ae2a0625: Render deployment dep-dc8qolec6qcc73clam7g: LIVE.
+- Large JavaScript chunk advisory remains (about 517 kB minified).
 - Browser gameplay smoke test: NOT RUN.
 - Physical iPad test: NOT RUN.
 - Physical gamepad test: NOT RUN.

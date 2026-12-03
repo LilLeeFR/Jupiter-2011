@@ -9,7 +9,7 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: srv-dc8qeo3m8hqs73c6hde0
 - Auto deploy from main: enabled.
-- Last confirmed LIVE deployment before current QA patch: dep-dc8qmtu7bikc73b501b0, commit 716d97044e963236561822a7299237ba8fba0ccc.
+- Latest confirmed LIVE deployment: dep-dc8qolec6qcc73clam7g (documentation commit dccef7eeb75d8f2b02d89828ac376212ae2a0625). The current gameplay source changes are in cdc54dd5bd680d2947cf41c67e5f687631e8d00a.
 
 ## Implemented slice
 - Vite + TypeScript + Three.js first-person scene.

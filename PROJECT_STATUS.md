@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest source revision:** 716d97044e963236561822a7299237ba8fba0ccc  
-**Latest verified deployment before this QA patch:** dep-dc8qmtu7bikc73b501b0 — LIVE
+**Latest source code revision:** cdc54dd5bd680d2947cf41c67e5f687631e8d00a  
+**Latest verified deployment:** dep-dc8qolec6qcc73clam7g — LIVE (documentation commit dccef7eeb75d8f2b02d89828ac376212ae2a0625)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
