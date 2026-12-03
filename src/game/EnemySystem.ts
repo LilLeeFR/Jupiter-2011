@@ -29,8 +29,6 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
   else{const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}}
   if(visible&&alert>=1.6)mode='pursuit';
   else if(searchTime<=0){mode='dormant';alert=0;}
-  if(visible&&alert>=1.6)mode='pursuit';
-  else if(searchTime<=0){mode='dormant';alert=0;}
  }
  return {state:{x,z,mode,alert,lastKnownX,lastKnownZ,searchTime,searchElapsed,attackCooldown,attackWindup,attackRecovery,hideCheckElapsed,hideCheckDone,attackCount},damage,visible,attacking,attackType};
 }
