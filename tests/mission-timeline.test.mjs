@@ -15,3 +15,9 @@ test('incident events preserve version-dependent uncertainty',()=>{
 test('timeline lookup rejects unknown event IDs',()=>{
  assert.equal(getTimelineEvent('not-a-real-event'),null);
 });
+
+test('incident beat order is preserved without inventing exact timestamps',()=>{
+ const beats=missionTimeline.filter(event=>['first-contact','ambush','survival'].includes(event.id));
+ assert.deepEqual(beats.map(event=>event.id),['first-contact','ambush','survival']);
+ assert.ok(beats.every(event=>event.date.includes('TIME NOT GIVEN')&&event.certainty==='version-dependent'));
+});
