@@ -57,3 +57,19 @@ test('search duration scales to a distant navigation waypoint',()=>{
  assert.ok(result.state.searchTime>40);
  assert.ok(result.state.searchTime<=65);
 });
+
+test('crouching reduces visual detection range',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const standing=advanceEnemy(state,0,-5,.1,true,false,false,null,false,false);
+ const crouched=advanceEnemy(state,0,-5,.1,true,false,false,null,true,false);
+ assert.equal(standing.visible,true);
+ assert.equal(crouched.visible,false);
+});
+test('sprinting creates a sound cue while crouch suppresses sprint noise',()=>{
+ let state={...createEnemyState(),x:0,z:-20};
+ for(let i=0;i<25;i++)state=advanceEnemy(state,0,-10,.1,true,false,true,null,false,true).state;
+ assert.equal(state.mode,'search');
+ let quiet={...createEnemyState(),x:0,z:-20};
+ for(let i=0;i<30;i++)quiet=advanceEnemy(quiet,0,-10,.1,true,false,true,null,true,true).state;
+ assert.equal(quiet.mode,'dormant');
+});
