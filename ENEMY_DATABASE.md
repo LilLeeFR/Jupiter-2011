@@ -70,3 +70,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 - A dedicated elapsed timer is reset on entering search and is independent of the remaining search countdown. It is included in hostile save restoration and clamped to a safe range.
 - Search targets still pass through pressure-door routing and the small-prop corner waypoint helper. This remains lightweight waypoint logic, not a navmesh, vent route or global obstacle solver.
 - Five new automated tests were added. Render verification is pending; visual encounter and reacquisition behavior have not been tested in a browser.
+
+
+- Production verification update: final commit bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3 passed **80/80 Node tests**, TypeScript compilation and Vite production build; Render deployment dep-dc8sf3fg7sqs73f97ib0 is LIVE. The five search-sweep tests cover radius progression, deterministic perimeter cycling, invalid elapsed input, elapsed-time tracking and save sanitization. Browser visual acceptance remains NOT RUN.
