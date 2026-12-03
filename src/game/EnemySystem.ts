@@ -15,7 +15,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
  if(mode!=='pursuit')attackWindup=0;
  if(mode==='pursuit'){
   if(distance>1.35){const travel=Math.min(distance-1.25,1.65*step);if(distance>0){x+=dx/distance*travel;z+=dz/distance*travel;}attackWindup=0;}
-  else if(attackCooldown<=0){if(attackWindup<=0){attackWindup=.35;attacking=true;}else{attackWindup=Math.max(0,attackWindup-step);attacking=true;if(attackWindup<=0){damage=18;attackCooldown=1.4;attacking=false;}}}
+  else if(attackCooldown<=0){if(attackWindup<=0){attackWindup=.35;attacking=true;}else{attackWindup=Math.max(0,attackWindup-step);attacking=true;if(attackWindup<=0){damage=18;attackCooldown=1.4;attacking=true;}}}
  }else if(mode==='search'){
   const target=movementTarget??{x:lastKnownX,z:lastKnownZ},sx=target.x-x,sz=target.z-z,sd=Math.hypot(sx,sz);
   if(sd>.65){const travel=Math.min(sd,1.25*step);x+=sx/sd*travel;z+=sz/sd*travel;}
