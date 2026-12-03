@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3` (expanding hostile search sweep). New multi-obstacle pathfinding source is at `c6da07afb646b232269d0a203a5c6562fa3aaea3`, awaiting deployment verification.
+- Latest verified source commit: `dc948d06e661e9050914ce49b89370371c81673e` (multi-obstacle visibility-graph routing).
 - Latest verified LIVE deployment: `dep-dc8scm836c3s738f1cvg` (includes the cached obstacle navigation update).
-- Latest verified Render build: **80/80 Node tests passed**, TypeScript compilation passed, Vite production build passed. Three new visibility-graph tests and pathfinding changes await verification.
+- Latest verified Render build: **83/83 Node tests passed**, TypeScript compilation passed, Vite production build passed; visibility-graph pathfinding is included.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
