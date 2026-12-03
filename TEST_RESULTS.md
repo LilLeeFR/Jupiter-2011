@@ -222,3 +222,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added a chronology regression test that preserves First Contact → Ambush → Survival order while requiring unknown timestamps. Commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 passed 70/70 tests and production build; deployment dep-dc8s89j026pc73a2mjv0 is LIVE.
 
 - Per-character dialogue log UI was included in commit 16cbb25e391695188a58ef34bc5b11f26ff8073c; Render passed 70/70 tests and production build; deployment dep-dc8s95o9kt9s73fb0eog is LIVE.
+
+
+## 2026-12-03 — Hostile attack-pattern regression tests (verification pending)
+- Added tests for the heavy-lunge windup/damage/cooldown and persistence of the attack sequence index.
+- Expected total: 72 Node tests (previously verified suite: 70/70).
+- Latest integration source commit: a2d14c0dcf1e0d1e2f37967e9c7fedf5e3952ea7.
+- TypeScript, Vite production build, Render deployment and manual browser attack animation: pending verification.
