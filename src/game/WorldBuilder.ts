@@ -47,7 +47,12 @@ export function buildSpacecraft(){
   for(const x of [side*6.2,side*14])box(.12,.16,11.5,x,2.9,z,pipe);
  }
  // Command/flight deck at the end of the spine.
- box(10.3,5.7,.35,0,1.15,-71,wall,true);box(10.3,.35,10,0,-1.65,-76,floor,true);box(10.3,.35,10,0,4.05,-76,trim);
+ box(3.75,5.7,.35,-3.25,1.15,-71,wall,true);box(3.75,5.7,.35,3.25,1.15,-71,wall,true);
+ const hatch=new T.Group();hatch.position.set(0,-.15,-71);scene.add(hatch);
+ const hatchLeaf=new T.Mesh(new T.BoxGeometry(2.72,2.95,.16),mat(0x344146,.72,.4));hatchLeaf.castShadow=true;hatch.add(hatchLeaf);
+ const hatchCollider={box:new T.Box3().setFromObject(hatchLeaf).expandByScalar(.05),active:true};colliders.push(hatchCollider);
+ interactables.push({mesh:hatchLeaf,action:'door',name:'COMMAND DECK BULKHEAD',detail:'Open the forward pressure bulkhead.',door:hatch,collider:hatchCollider});
+ box(10.3,.35,10,0,-1.65,-76,floor,true);box(10.3,.35,10,0,4.05,-76,trim);
  box(.35,5.7,10,-5.12,1.15,-76,wall,true);box(.35,5.7,10,5.12,1.15,-76,wall,true);sign('COMMAND / FLIGHT DECK',0,3.35,-80.7);
  const bridgeLight=new T.PointLight(0x9bc3c0,16,18,2);bridgeLight.position.set(0,3.2,-76);scene.add(bridgeLight);
  for(const x of [-3.5,-1.2,1.2,3.5]){box(1.1,1.2,1,x,-.65,-78.5,trim,true);box(.9,.7,.06,x,-.35,-79.05,panel);}
