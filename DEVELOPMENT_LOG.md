@@ -320,3 +320,11 @@
 - Throttled path recalculation to 5 Hz (every 0.2 seconds) rather than running graph construction every rendered frame.
 - Source commits: 1efffc1aeec1acd8341451a7f8cb82811ee730da, 8ee6b0f49ddc98c56383d237c78f3a1471cfc508, f6c11e2b73be7f53f2163f7374fccfa2b1da9132, c6da07afb646b232269d0a203a5c6562fa3aaea3.
 - Render test, TypeScript, production build and deployment verification pending. Browser navigation and performance acceptance NOT RUN.
+
+
+## 2026-12-03 — Multi-obstacle hostile pathfinding deployed
+- Corrected the first integration build failure: TypeScript's no-unused-local check identified the superseded single-obstacle helper import; removed it and redeployed.
+- Final source commit dc948d06e661e9050914ce49b89370371c81673e deployed LIVE as dep-dc8slgo9kt9s73fba290.
+- Render production build: **83/83 Node tests PASS, zero failures**; TypeScript compilation PASS; Vite production build PASS (22 modules transformed).
+- Three new visibility-graph tests cover a route around two obstacles, an unobstructed direct route and empty obstacle input.
+- Browser gameplay and runtime performance acceptance remain NOT RUN.
