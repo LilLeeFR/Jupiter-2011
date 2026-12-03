@@ -1,9 +1,9 @@
 export type Action='forward'|'back'|'left'|'right'|'sprint'|'crouch'|'interact'|'flashlight'|'inventory';
-const defaults:Record<Action,string>={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',crouch:'ControlLeft',interact:'KeyE',flashlight:'KeyF',inventory:'Tab'};
-const actions=Object.keys(defaults) as Action[];
-const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
-const dead=(v:number,d=.17)=>Math.abs(v)<d?0:Math.sign(v)*((Math.abs(v)-d)/(1-d));
-const bindable=(code:string)=>!!code&&code!=='Escape'&&!/^F(?:[1-9]|1[0-2])$/.test(code)&&!/^Meta/.test(code)&&!/^Alt/.test(code);
+export const defaults:Record<Action,string>={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',crouch:'ControlLeft',interact:'KeyE',flashlight:'KeyF',inventory:'Tab'};
+export const actions=Object.keys(defaults) as Action[];
+export const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
+export const dead=(v:number,d=.17)=>Math.abs(v)<d?0:Math.sign(v)*((Math.abs(v)-d)/(1-d));
+export const bindable=(code:string)=>!!code&&code!=='Escape'&&!/^F(?:[1-9]|1[0-2])$/.test(code)&&!/^Meta/.test(code)&&!/^Alt/.test(code);
 export function sanitizeBindings(value:unknown):Record<Action,string>{
  const result={} as Record<Action,string>;
  if(!value||typeof value!=='object')return {...defaults};

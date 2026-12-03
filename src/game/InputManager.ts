@@ -1,4 +1,4 @@
-import {actions,defaults,clamp,dead,sanitizeBindings,type Action} from './bindings';
+import {actions,defaults,clamp,dead,bindable,sanitizeBindings,type Action} from './bindings';
 export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;gamepadLookX:number;gamepadLookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean;gamepad:boolean};
 export class InputManager{
  readonly bindings:Record<Action,string>;private keys=new Set<string>();private prev=new Set<Action>();private tx=0;private ty=0;private ts=false;private tc=false;private lx=0;private ly=0;private padIndex:number|null=null;
