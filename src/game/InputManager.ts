@@ -1,5 +1,5 @@
 export type Action='forward'|'back'|'left'|'right'|'sprint'|'crouch'|'interact'|'flashlight'|'inventory';
-export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean;gamepad:boolean};
+export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;gamepadLookX:number;gamepadLookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean;gamepad:boolean};
 const defaults:Record<Action,string>={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',crouch:'ControlLeft',interact:'KeyE',flashlight:'KeyF',inventory:'Tab'};
 const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
 const dead=(v:number,d=.17)=>Math.abs(v)<d?0:Math.sign(v)*((Math.abs(v)-d)/(1-d));
@@ -17,6 +17,6 @@ export class InputManager{
  frame():Frame{const pads=typeof navigator.getGamepads==='function'?navigator.getGamepads():null;let p:Gamepad|null=null;if(pads){if(this.padIndex!==null)p=pads[this.padIndex]??null;if(!p)for(let i=0;i<pads.length;i++)if(pads[i]){p=pads[i];this.padIndex=i;break;}}
  const axis=(i:number)=>dead(p?.axes[i]??0),btn=(i:number)=>!!p?.buttons[i]?.pressed;
  const edge=(a:Action,b:number)=>{const now=this.down(a)||btn(b),was=this.prev.has(a);if(now)this.prev.add(a);else this.prev.delete(a);return now&&!was;};
- const f:Frame={moveX:clamp(Number(this.down('right'))-Number(this.down('left'))+this.tx+axis(0)),moveY:clamp(Number(this.down('forward'))-Number(this.down('back'))-this.ty-axis(1)),lookX:this.lx+axis(2)*1.5,lookY:this.ly+axis(3)*1.5,sprint:this.down('sprint')||this.ts||btn(4),crouch:this.down('crouch')||this.tc||btn(1),interactPressed:edge('interact',0),flashlightPressed:edge('flashlight',2),inventoryPressed:edge('inventory',3),gamepad:!!p};this.lx=0;this.ly=0;return f;}
+ const f:Frame={moveX:clamp(Number(this.down('right'))-Number(this.down('left'))+this.tx+axis(0)),moveY:clamp(Number(this.down('forward'))-Number(this.down('back'))-this.ty-axis(1)),lookX:this.lx,lookY:this.ly,gamepadLookX:axis(2),gamepadLookY:axis(3),sprint:this.down('sprint')||this.ts||btn(4),crouch:this.down('crouch')||this.tc||btn(1),interactPressed:edge('interact',0),flashlightPressed:edge('flashlight',2),inventoryPressed:edge('inventory',3),gamepad:!!p};this.lx=0;this.ly=0;return f;}
  dispose(){window.removeEventListener('keydown',this.kd);window.removeEventListener('keyup',this.ku);window.removeEventListener('blur',this.blur);window.removeEventListener('gamepadconnected',this.con);window.removeEventListener('gamepaddisconnected',this.dis);}
 }

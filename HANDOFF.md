@@ -1,42 +1,44 @@
 # Handoff
 
 ## Current state
-The project is an early playable Three.js first-person spacecraft slice, not the finished campaign. Work has progressed through the foundation and substantial Stage 3/4 implementation.
+Early playable Three.js first-person spacecraft slice. This is not the finished campaign. Foundation and substantial Stage 3/4 work exist; acceptance testing remains open.
 
-## Live deployment
-- URL: https://jupiter-2011-last-transmission.onrender.com
-- Service ID: srv-dc8qeo3m8hqs73c6hde0
+## Repository and live deployment
+- Repository: https://github.com/LilLeeFR/Jupiter-2011
 - Branch: main
-- Automatic deploy: enabled.
-- Latest verified deployed commit: 30bba5913a374f1fe94dd8f5c2def9e0ba335aee
-- Latest deploy ID: dep-dc8qmjuc6qcc73cl7d40 — LIVE.
+- Render URL: https://jupiter-2011-last-transmission.onrender.com
+- Render service: srv-dc8qeo3m8hqs73c6hde0
+- Auto deploy from main: enabled.
+- Last confirmed LIVE deployment before current QA patch: dep-dc8qmtu7bikc73b501b0, commit 716d97044e963236561822a7299237ba8fba0ccc.
 
-## Current features
-- Vite + TypeScript + Three.js.
-- First-person corridor and six side compartments plus command deck.
-- Procedural floor plates, props, lights, structural ribs, service trays, safety markings, room-specific dressing.
-- Keyboard/mouse and touch input.
-- Gamepad API polling with common standard mapping and analog deadzone.
-- Rebinding with duplicate-key rejection.
-- Persisted sensitivity and invert-Y settings.
-- Flashlight, doors, raycast interactions, terminal, auxiliary power and evidence pickup.
-- Local save flags.
+## Implemented slice
+- Vite + TypeScript + Three.js first-person scene.
+- Transit spine, six side compartments and a command/flight deck.
+- Procedural floor plates, structural ribs, service trays, hazard markings, alarms and room-specific dressing.
+- Keyboard/mouse movement and look; touch joystick/look/action controls.
+- Gamepad API movement/look/action mapping.
+- Rebindable keyboard controls; persisted look sensitivity and invert-Y.
+- Flashlight, pressure doors, terminal, auxiliary power, evidence pickup and local save flags.
 
-## Verification status
-- TypeScript/Vite production build: passed on latest deployed revision.
-- Render deployment: live.
-- Two intermediate build failures were fixed before final deployment.
-- Browser interactive playthrough: not performed.
-- Physical iPad and controller testing: not performed.
-- Scene performance profiling: not performed.
+## Current QA patch
+- Key rebinding now stops the captured key from also triggering gameplay.
+- Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.
+
+## Verification
+- Previous TypeScript/Vite build passed on 30bba5913a374f1fe94dd8f5c2def9e0ba335aee.
+- Revision 716d97044e963236561822a7299237ba8fba0ccc was confirmed LIVE on Render.
+- Current QA patch deployment is pending confirmation.
+- Browser interactive playthrough not performed.
+- Physical iPad and controller testing not performed.
+- Performance profiling not performed.
 
 ## Important limitations
-- Current layout and terminal content are provisional technical placeholders, not verified canon.
-- No original character cast, canonical chronology, Key AI, full campaign, weapons, full engineering tasks, audio library or investigation mode.
-- Current spacecraft layout must be revised after source research if it conflicts with established canon.
+- Floorplan, room names and terminal narrative are provisional placeholders, not verified canon.
+- No canonical character cast/chronology, Keys enemy AI, full campaign, weapons, full engineering tasks, complete audio library or investigation mode.
+- Do not describe the game as finished or Stage 3/4 as accepted.
 
-## Immediate next steps
-1. Test the live game in a browser: menu, keyboard/mouse movement, crouch/sprint, flashlight, pressure doors, terminal, power panel, evidence, inventory and reload persistence.
-2. Fix any discovered issues and measure performance.
-3. Research primary Jupiter 2011 source continuity and lock the canonical spacecraft map before final environment production.
-4. Continue with Stage 5 character systems once Stage 3/4 test gates and source requirements are satisfied.
+## Next actions
+1. Verify Render build/deploy for the latest QA patch.
+2. Complete actual browser/device acceptance tests; do not mark tests passed without execution.
+3. Research primary Jupiter 2011 source continuity and reconcile canon before finalizing ship layout.
+4. Continue Stage 5 character systems only after Stage 3/4 acceptance gates close.

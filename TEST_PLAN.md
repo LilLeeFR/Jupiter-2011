@@ -1,10 +1,10 @@
 # Test Plan
 
-## Build checks
-- [x] Render dependency install completed.
-- [x] Render TypeScript/Vite production build passed for the preceding environment commit.
-- [ ] Latest settings commit build/deploy confirmed.
-- [ ] Resolve or measure the Vite large-chunk advisory.
+## Build and deployment
+- [x] Earlier Render dependency install and TypeScript/Vite production build passed.
+- [x] Revision 716d97044e963236561822a7299237ba8fba0ccc confirmed LIVE.
+- [ ] Build and deploy current QA patch.
+- [ ] Resolve or measure Vite large-chunk advisory.
 
 ## Stage 3 controls
 - [ ] Diagonal keyboard movement does not exceed cardinal speed.
@@ -12,9 +12,11 @@
 - [ ] Sprint and crouch transition smoothly without camera jitter.
 - [ ] Player cannot tunnel through doors/walls at sprint speed.
 - [ ] Duplicate key binding is rejected; defaults restore correctly.
+- [ ] Captured rebind key does not trigger the underlying gameplay action.
 - [ ] Look sensitivity and invert-Y persist after reload.
 - [ ] Gamepad reconnect/disconnect and deadzone work.
-- [ ] Touch joystick and camera can be used simultaneously.
+- [ ] Gamepad look speed remains stable at varying frame rates.
+- [ ] Touch joystick and camera can be used simultaneously without cross-input scaling.
 
 ## Stage 4 environment
 - [ ] Each room is accessible through its pressure door.

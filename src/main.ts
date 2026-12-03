@@ -17,7 +17,7 @@ function storeSettings(){try{localStorage.setItem('jupiter2011-settings-v1',JSON
 function bindings(){document.querySelectorAll<HTMLButtonElement>('[data-bind]').forEach(b=>{const a=b.dataset.bind as Action;b.textContent=capture===a?'PRESS A KEY…':input.bindings[a];});$('gamepad-state').textContent=navigator.getGamepads?.().some(p=>!!p)?'CONNECTED':'NOT DETECTED';}
 document.querySelectorAll<HTMLButtonElement>('[data-bind]').forEach(b=>b.addEventListener('click',()=>{capture=b.dataset.bind as Action;bindings();toast('PRESS THE KEY YOU WANT TO ASSIGN.');}));
 $('reset-controls').addEventListener('click',()=>{input.restoreDefaults();capture=null;bindings();});
-window.addEventListener('keydown',e=>{if(!capture||e.code==='Escape'){if(e.code==='Escape')capture=null;bindings();return;}if(!input.rebind(capture,e.code))toast('THAT KEY IS ALREADY ASSIGNED. CHOOSE AN UNUSED KEY.');capture=null;bindings();},true);bindings();
+window.addEventListener('keydown',e=>{if(!capture||e.code==='Escape'){if(e.code==='Escape')capture=null;bindings();return;}e.preventDefault();e.stopImmediatePropagation();if(!input.rebind(capture,e.code))toast('THAT KEY IS ALREADY ASSIGNED. CHOOSE AN UNUSED KEY.');capture=null;bindings();},true);bindings();
 function overlay(){return ['terminal','inventory','settings'].some(id=>!$(id).classList.contains('hidden'));}
 function inventory(){$('inventory').classList.toggle('hidden');}
 function flashlight(){flashOn=!flashOn;light.visible=flashOn;$('flash-state').textContent=flashOn?'ON':'OFF';}
