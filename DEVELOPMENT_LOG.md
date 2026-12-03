@@ -105,3 +105,11 @@
 - Crew dossier commit 949cfa5f4203d8f3c8a3730e01cba94887d6cb76 passed 13/13 automated tests, TypeScript compilation and Vite production build.
 - Render deployment dep-dc8r36gu01pc73e67720 reached LIVE.
 - Crew dossier panel is now reachable from the title screen and communications terminal. Desktop/touch runtime interaction has not been manually tested.
+
+
+## 2026-12-03 — Crew transmission evidence system
+- Added a typed recording catalog with four attributed, timestamped original adaptation transcripts; none are represented as verbatim canon dialogue.
+- Placed physical recorder props in crew quarters, navigation, medical bay and signal lab; each is raycast-interactable.
+- Added a transcript panel with recovered-record navigation, inventory review, recovered-log count and local-save persistence (save schema v4, while reading older saves defensively).
+- Added Node tests for recording ID uniqueness, required metadata, attribution and lookup validation.
+- Render production build and deployment verification pending.
