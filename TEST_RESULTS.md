@@ -163,3 +163,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Expected automated suite: 43 tests (41 previously verified + 2 new enemy perception tests).
 - Render execution, TypeScript compilation, Vite production build and deployment for source revision 9815f5d07803a08022dd46ae2c9017ed63ba2d03: PENDING.
 - Manual browser/device tests: NOT RUN.
+
+- A source review identified and corrected a close-range occlusion edge case before acceptance: blocked sight now forces search even when the player is within contact distance. Corrective commit 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf; rerun of the 43-test suite and production build pending.
