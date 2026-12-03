@@ -35,6 +35,6 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   wristSnap:attacking?strike*(slash?-.75:.25):0,
   kneeBend:attacking?(slash?.18:.38+.12*windup):moving?Math.max(0,Math.sin(gaitPhase))*.5*speed:0,
   anklePitch:attacking?-.12:moving?-Math.max(0,Math.sin(gaitPhase+Math.PI*.5))*.22*speed:0,
-  breath:attacking?.008+windup*.025:.012+(Math.sin(phase*1.35)*.5+.5)*.028
+  breath:attacking?.03+windup*.025:.008+(Math.sin(phase*1.35)*.5+.5)*.018
  };
 }
