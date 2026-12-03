@@ -403,3 +403,7 @@ Added coverage ensuring hostile perimeter searches are deterministically oriente
 - Full suite remained **134 passed, 0 failed**.
 - Source deployment `dep-dc8tb7bn47kc73c21l2g` and follow-up docs deployment `dep-dc8tb8n2jvos73clba0g` reached LIVE.
 - Manual visual inspection remains outstanding.
+
+
+## Acoustic propagation verification — 2026-12-03
+Render deployment `dep-dc8tfms1fsvs73focsq0` is LIVE for commit `a04cd5055d885e0ff39bc04d255a67117b5a558b`. Build logs confirm **136 tests passed, 0 failed**, TypeScript compilation completed and Vite production assets were generated. New tests cover long-range machinery versus short-range evidence sounds and hostile acceptance/rejection of event-specific hearing radii. Browser audio mix and real gameplay validation remain NOT RUN.
