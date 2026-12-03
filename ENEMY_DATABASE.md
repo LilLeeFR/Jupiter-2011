@@ -112,3 +112,6 @@ The procedural rig now supports distinct slash and lunge attack signatures. Slas
 
 ## Attack recovery state — 2026-12-03
 The enemy state now stores `attackRecovery`. A successful slash holds a 0.32-second follow-through; a lunge holds 0.55 seconds. The tick reports `attacking=true` throughout recovery while damage remains zero after the initial impact. Leaving contact range or leaving pursuit cancels the recovery. Older saves without the field restore safely to zero.
+
+## Movement sound perception
+`advanceEnemy` accepts an optional normalized `noiseLevel` in addition to sprint/crouch state. Ordinary movement sends 0.45, sprinting sends 1.0, and crouching/stationary/hidden movement sends 0. The hearing radius scales from 6 to 16 metres with sound intensity; sprinting has a loud-footstep radius of 14 metres. Hearing requires unobstructed awareness state but can investigate sound without visual line of sight. Crouch suppresses the noise channel. These are gameplay tuning values, not final audio-mix measurements.
