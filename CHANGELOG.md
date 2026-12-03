@@ -129,3 +129,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added regression coverage for blocked idle, speed scaling and invalid motion timing.
 - Corrected an initial unused-variable TypeScript failure before the successful deployment.
 - Verified LIVE on Render: 192 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
+
+## 2026-12-03 — Articulated creature lower limbs
+- Added separate knee and ankle/foot pivots to the hostile rig.
+- Added alternating knee flex and ankle pitch for walking, vent crawling and attack bracing.
+- Added three lower-limb animation regression tests.
+- Corrected missing upright-pose fields found during the first integration build.
+- Verified LIVE on Render: 195 tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual validation remains outstanding.
