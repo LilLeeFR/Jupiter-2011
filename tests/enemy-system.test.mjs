@@ -93,9 +93,10 @@ test('legacy saves without enemy data restore a safe dormant state',()=>{
 });
 
 test('hiding prevents visual detection and sprint-noise tracking',()=>{
- const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-20};
- const result=advanceEnemy(state,0,-20,.1,true,true,false,null,false,true,true);
+ const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20,lastKnownX:0,lastKnownZ:-15};
+ const result=advanceEnemy(state,0,-20,.1,true,true,false,{x:0,z:-15},false,true,true);
  assert.equal(result.visible,false);
  assert.equal(result.damage,0);
  assert.equal(result.state.mode,'search');
+ assert.equal(result.state.lastKnownZ,-15);
 });
