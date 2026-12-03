@@ -185,3 +185,20 @@ test('hostile projects a search target out of overlapping obstacles instead of l
  assert.equal(inside,false);
  assert.ok(Number.isFinite(waypoint.x)&&Number.isFinite(waypoint.z));
 });
+
+
+test('hostile obstacle detours stay inside the spacecraft hull near the forward wall',()=>{
+ const obstacles=[{minX:4,maxX:6,minZ:7.5,maxZ:8.7}];
+ const waypoint=enemyPathWaypoint(0,7,{x:10,z:7},obstacles);
+ assert.ok(waypoint.x>=-13.7&&waypoint.x<=13.7);
+ assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
+ assert.ok(waypoint.z<7.5);
+});
+
+test('hostile obstacle detours stay inside the spacecraft hull near the aft wall',()=>{
+ const obstacles=[{minX:4,maxX:6,minZ:-80.5,maxZ:-78.5}];
+ const waypoint=enemyPathWaypoint(0,-79.5,{x:10,z:-79.5},obstacles);
+ assert.ok(waypoint.x>=-13.7&&waypoint.x<=13.7);
+ assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
+ assert.ok(waypoint.z> -78.5);
+});
