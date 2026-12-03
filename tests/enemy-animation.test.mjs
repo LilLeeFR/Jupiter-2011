@@ -113,3 +113,23 @@ test('attack pose braces the knees and ankles independently of locomotion speed'
  assert.ok(pose.kneeBend>.3);
  assert.equal(pose.anklePitch,-.12);
 });
+
+
+test('hostile chest visibly expands and relaxes through a breathing cycle',()=>{
+ const inhale=enemyPose(false,Math.PI/(2*1.35),false,false);
+ const exhale=enemyPose(false,3*Math.PI/(2*1.35),false,false);
+ assert.ok(inhale.breath>exhale.breath);
+ assert.ok(exhale.breath>0);
+});
+
+test('hostile keeps a restrained breathing motion while concealed in a vent',()=>{
+ const a=enemyPose(true,.5,false,false),b=enemyPose(true,2,false,false);
+ assert.ok(a.breath>0&&b.breath>0);
+ assert.notEqual(a.breath,b.breath);
+});
+
+test('hostile breathing tightens into an attack windup',()=>{
+ const idle=enemyPose(false,1,false,false);
+ const attack=enemyPose(false,1,false,true,false,'lunge',.3);
+ assert.ok(attack.breath>idle.breath);
+});
