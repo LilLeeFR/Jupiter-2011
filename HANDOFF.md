@@ -108,3 +108,6 @@ Fair hiding-place inspection is deployed. Render deployment `dep-dc8t4fjdrqsc73d
 
 ## Latest in-progress update — 2026-12-03
 Hostile search patterns now vary deterministically by last-known location, retaining the same expanding perimeter and timing. Tests and Render build verification pending.
+
+## Latest verified gameplay update — 2026-12-03
+Search patterns now vary deterministically by last-known location. Render deployment `dep-dc8t517avr4c73fnp9vg` is LIVE for source commit `3c070c27d2bc1a82f36ae942086da0d6d8282888`; 119/119 automated tests passed and Vite production build completed. Manual visual/browser/device validation remains outstanding.
