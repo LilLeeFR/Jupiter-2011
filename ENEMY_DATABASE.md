@@ -73,3 +73,10 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 
 
 - Production verification update: final commit bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3 passed **80/80 Node tests**, TypeScript compilation and Vite production build; Render deployment dep-dc8sf3fg7sqs73f97ib0 is LIVE. The five search-sweep tests cover radius progression, deterministic perimeter cycling, invalid elapsed input, elapsed-time tracking and save sanitization. Browser visual acceptance remains NOT RUN.
+
+
+## Multi-obstacle navigation update — 2026-12-03 (verification pending)
+- Replaced the active single-corner detour with a local visibility graph over padded corners of static rectangular obstacles. A shortest-path search selects the next waypoint and can navigate around multiple colliders in sequence.
+- The planner is recalculated every 0.2 seconds rather than every render frame to bound its runtime cost. Door routing remains upstream of obstacle routing, so pressure-door thresholds remain the intended transition points.
+- Three automated tests cover sequential obstacles, clear routes and empty obstacle input. Render verification and manual movement/performance acceptance are pending.
+- This is still local static-collider pathfinding, not a full deck navmesh, dynamic obstacle planner or vent traversal system.
