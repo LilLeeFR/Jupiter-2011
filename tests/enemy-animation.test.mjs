@@ -169,3 +169,19 @@ test('creature pose blend safely handles first frame, invalid timing and non-fin
  assert.deepEqual(blendEnemyPose(previous,next,0),previous);
  assert.deepEqual(blendEnemyPose(previous,next,.016,Number.NaN),previous);
 });
+
+
+test('hostile gait adds subtle counter-rotation and lateral weight shift',()=>{
+ const a=enemyPose(false,Math.PI/(2*4.8),true,false,false,null,0,1);
+ const b=enemyPose(false,3*Math.PI/(2*4.8),true,false,false,null,0,1);
+ assert.notEqual(a.torsoTwist,b.torsoTwist);
+ assert.notEqual(a.bodyLean,b.bodyLean);
+ assert.ok(Math.abs(a.torsoTwist)<=.04);
+ assert.ok(Math.abs(a.bodyLean)<=.022);
+});
+
+test('hostile vent crawl uses restrained torso counter-motion without upright gait lean',()=>{
+ const pose=enemyPose(true,.7,true,false,false,null,0,1);
+ assert.ok(Math.abs(pose.torsoTwist)<=.045);
+ assert.ok(Math.abs(pose.bodyLean)<=.026);
+});
