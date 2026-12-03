@@ -15,7 +15,7 @@ export function acousticTransmission(fromX:number,fromZ:number,toX:number,toZ:nu
   if(t<=0||t>=1)continue;
   const crossingZ=fromZ+(toZ-fromZ)*t;
   const doorway=doors.find(door=>door.side===side&&Math.abs(door.z-crossingZ)<=1.8);
-  transmission*=doorway?(doorway.open?.88:.22):.1;
+  transmission*=doorway?(doorway.open ? .88 : .22):.1;
  }
  return transmission;
 }
