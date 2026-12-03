@@ -171,3 +171,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Expanded enemy-system coverage for room perception and distance-scaled search persistence.
 - Commit 81fa28a814fa551ed773399c5ee0e08dfb81ea62: PASS 53/53 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rs9l11dhc73et88eg reached LIVE.
 - Manual browser validation of actual door geometry, multi-room traversal, hostile collision and encounter pacing: NOT RUN.
+
+## 2026-12-03 — Enemy stealth and perception optimization production verification
+- Added tests proving crouching reduces visual detection and crouched sprinting suppresses the sprint-noise cue.
+- Raycast checks are now limited to 10 Hz; this is a source-level optimization, not a measured performance claim.
+- Commit 2248b1e47cf4263da30e3d2fdb8a644bb1eebb7f: PASS 55/55 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8rtas5qc1s739eev0g reached LIVE.
+- Manual stealth behavior and device performance profiling: NOT RUN.
