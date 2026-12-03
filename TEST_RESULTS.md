@@ -317,3 +317,6 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Vite production bundle: passed; 24 modules transformed.
 - Render deployment: live for commit `07439250cb180e66e9fdd12537a54a6f24e7dc98`.
 - Limitation: automated tests validate pose math, not rendered animation quality, hit timing feel, or device performance. Those still require browser playtesting.
+
+## 2026-12-03 — Attack follow-through test additions
+Added regression coverage for post-hit recovery animation, no repeated damage during recovery, range-escape cancellation, and recovery-state save sanitization. Render build verification pending.
