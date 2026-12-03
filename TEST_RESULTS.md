@@ -457,3 +457,6 @@ Added five tests for long-step tunnelling prevention, wall sliding, hull-bound c
 
 ## Dynamic pressure-door collision — verified 2026-12-03
 Added three regression tests verifying that a closed pressure door blocks the hostile while an open door permits passage, door collider active state is refreshed rather than cached stale, and malformed dynamic door bounds are ignored. The main loop now merges active door leaf colliders into the hostile's collision and route obstacle sets. Door closure is rejected if the player or hostile occupies the threshold. Render deployment `dep-dc8ujdsfe5mc73fabplg` is LIVE; **179 tests passed, 0 failed**; TypeScript and Vite production build succeeded.
+
+## Hostile doorway alignment regression suite — verified 2026-12-03
+Added three tests for room-side alignment before crossing an open leaf, corridor-side alignment before entering a room, and remaining blocked at a closed threshold. Reduced the alignment tolerance from 1 m to 0.35 m to improve clearance around the hinge-side leaf and frame. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE for commit `4cb01b64256c7de2702b33424b30f8fee87c8d9e`; **182 tests passed, 0 failed**, TypeScript compilation passed, and the Vite production build completed.
