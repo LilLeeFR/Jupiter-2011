@@ -468,3 +468,6 @@ Added a collision-resolved motion estimator and fed it into the hostile pose sys
 
 ## 2026-12-03 — articulated lower-limb animation
 Rebuilt the creature's lower leg as an upper-leg pivot, independent knee/lower-leg group, and ankle/foot group. Added gait-phase knee flex and ankle pitch, with separate crawl and attack-brace values. The first integration build caught missing pose fields in the upright return object; corrected the pose and verified the follow-up commit. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE; 195 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual inspection remains outstanding.
+
+## 2026-12-03 — chest breathing and attack tension
+Added a subtle chest expansion value to the hostile pose and applied it to torso scale. Calm idle breathing remains restrained; the attack windup uses a higher tension envelope. The first regression run showed idle could exceed attack tension at one phase, so the envelopes were separated and the corrected build verified. Render deployment `dep-dc8us949v7es73b97kq0` is LIVE; 198 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual inspection remains outstanding.
