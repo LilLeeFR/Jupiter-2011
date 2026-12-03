@@ -84,3 +84,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Commit 949cfa5f4203d8f3c8a3730e01cba94887d6cb76: PASS 13/13 tests (5 input bindings, 5 player controller, 3 crew database).
 - TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r36gu01pc73e67720 LIVE.
 - Manual crew panel interaction and responsive layout tests: NOT RUN.
+
+
+## 2026-12-03 — Crew recording system tests
+- Added three tests for recording IDs, transcript metadata/source labeling and safe lookup.
+- Render production build result pending; browser traversal/interaction remains untested.
