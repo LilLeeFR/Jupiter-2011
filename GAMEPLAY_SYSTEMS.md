@@ -17,13 +17,16 @@
 - Sprint stamina drains while moving and regenerates while resting; flashlight battery drains while illuminated and the light shuts off at depletion.
 - Emergency medical kit pickup in the medical bay; inventory use restores up to 45 health and consumes one kit.
 - LocalStorage save flags for progress and open doors.
+- Unrepaired engineering coolant bypass causes a localized exposure hazard: 12 damage every 1.5 seconds within a 2.15 m radius; restoring coolant disables it. Fatal exposure opens an operator-loss screen and allows a safe-point restart.
+- Hostile pursuit prototype activates after relay restoration, uses flashlight-sensitive detection and geometry-raycast line of sight, searches the last known position when sight is blocked, and applies 18 contact damage on a 1.4-second cooldown only while the player remains visible.
+- The enemy perception implementation is covered by seven enemy-system tests within the 43-test production suite; manual browser encounter testing remains outstanding.
 
 ## Not yet implemented
 - Full gamepad remapping and comprehensive per-controller layouts.
 - Full rigid-body physics and zero gravity.
 - Character simulation and dialogue system.
+- Enemy side-room navigation, door traversal, hiding/vent behavior, full attack animation and saved AI state.
 - Weapons, ammunition and full item management.
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
-- Investigation mode.
 - Investigation mode.
