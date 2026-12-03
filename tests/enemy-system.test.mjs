@@ -46,7 +46,7 @@ test('enemy can reacquire the player after a sightline clears',()=>{
 });
 
 test('enemy can perceive a player inside a room when the doorway sightline is clear',()=>{
- const state=createEnemyState();
+ const state={...createEnemyState(),x:0,z:-12};
  const tick=advanceEnemy(state,8,-12,.1,true,true,false);
  assert.equal(tick.visible,true);
 });
