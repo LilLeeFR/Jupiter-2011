@@ -99,3 +99,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Incremental substeps prevent tunnelling; axis-separated resolution allows wall sliding.
 - Hostile movement is clamped to spacecraft hull bounds and malformed obstacles are ignored.
 - Verified LIVE on Render: 176 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay testing remains outstanding.
+
+## 2026-12-03 — Dynamic pressure-door collision
+- Hostile collision and route planning now use live pressure-door collider state.
+- Closed doors block the creature; open doors permit traversal.
+- Doors cannot close while the player or creature occupies the threshold.
+- Verified LIVE on Render: 179 tests passed, 0 failed; TypeScript and Vite build passed. Manual gameplay testing remains outstanding.
