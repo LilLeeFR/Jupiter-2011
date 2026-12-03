@@ -20,19 +20,19 @@
 - LocalStorage save flags for progress and open doors.
 - Unrepaired engineering coolant bypass causes a localized exposure hazard: 12 damage every 1.5 seconds within a 2.15 m radius; restoring coolant disables it. Fatal exposure opens an operator-loss screen and allows a safe-point restart.
 - Hostile pursuit prototype activates after relay restoration, uses flashlight-sensitive detection and geometry-raycast line of sight (including closed door panels), searches the last known position when sight is blocked, and applies 18 contact damage on a 1.4-second cooldown only while the player remains visible.
-- Hostile search uses distance-scaled time and waypoint routing: it aligns with pressure doors, waits at closed doors, crosses open doors, exits its current room before routing to another room, and pursues directly within the same room.
+- Hostile search uses distance-scaled time, door-aware waypoint routing and small-prop corner detours:  it aligns with pressure doors, waits at closed doors, crosses open doors, exits its current room before routing to another room, and pursues directly within the same room.
 - Crouching reduces enemy visual detection range; sprinting can be heard within 12 m unless the player is crouched. Geometry line-of-sight raycasts are throttled to 10 Hz.
-- Hostile limbs animate with a basic alternating gait during search/pursuit; eye glow changes with dormant, search and pursuit state. Contact attacks telegraph for 0.35 seconds, cancel if the player escapes range, then trigger an impact pose and 18 damage with a 1.4-second cooldown.
+- Hostile limbs animate with a basic alternating gait during search/pursuit; eye glow changes with dormant, search and pursuit state. Contact attacks alternate a quick slash (0.35-second telegraph, 18 damage, 1.4-second cooldown) and a heavy lunge (0.6-second telegraph, 24 damage, 2.2-second cooldown); leaving contact range cancels the windup.
 - Crew-quarters and storage locker hiding: entering freezes movement, forces the flashlight off, displays a dark concealment overlay and makes the player invisible/inaudible to hostile perception; exiting returns to the entry position. A persistent exit prompt remains visible, and the hostile investigates the last position it saw rather than the hidden locker location.
 - Six original text-only crew dialogue beats are triggered by reading diagnostics, restoring engineering systems and recovering the signal-lab transmission. Seen IDs persist in save schema v9; the lines are explicitly adaptation dialogue and can be reviewed per character as RECOVERED/LOCKED in the crew dossier.
 - Hostile state transitions trigger radio static and a state-specific warning toast.
-- Enemy perception/navigation is covered by nine enemy-state tests and seven navigation tests within the 55-test production suite; manual browser encounter testing remains outstanding.
+- Enemy perception/navigation is covered by automated state and waypoint tests; the latest verified suite is 75/75. Obstacle navigation adds a corner waypoint around a small collider intersecting the route; the obstacle list is cached at scene initialization in the latest unverified source revision. Manual browser encounter testing remains outstanding.
 
 ## Not yet implemented
 - Full gamepad remapping and comprehensive per-controller layouts.
 - Full rigid-body physics and zero gravity.
 - Character simulation and dialogue system.
-- Full navmesh/pathfinding, enemy collision against room props, vent behavior, full attack variety and saved hide-state persistence.
+- Full navmesh/pathfinding, robust enemy collision against room props, vent behavior, additional attack variety and saved hide-state persistence.
 - Weapons, ammunition and full item management.
 - Further machinery-specific engineering tasks and richer fault-diagnostic presentation.
 - Chapter/narrative state machine.
