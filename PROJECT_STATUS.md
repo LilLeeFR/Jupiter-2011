@@ -222,3 +222,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## Latest verified update — 2026-12-03
 Hostile pursuit now follows the safe waypoint supplied by the navigation planner, preserving door, vent-hatch and obstacle routing. Obstacle detour candidates and visibility-graph nodes are filtered to the playable hull bounds. Regression coverage includes pursuit waypoint behavior and obstacles near the forward/aft boundaries. Render deployment `dep-dc8ueoau06gc73ch2fcg` is LIVE; 164 tests passed, 0 failed; TypeScript and Vite production build passed. Manual browser/device gameplay validation remains outstanding. The overall game is still in development; story/canon completeness, final art, full levels, and end-to-end gameplay remain unfinished.
+
+## Latest hostile-navigation verification — 2026-12-03
+Door selection now prefers the nearest qualifying pressure door, and obstacle-contained goal projection keeps escape corners within spacecraft hull bounds. Tests cover multiple nearby doors and embedded goals near both hull ends. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE; 167 tests passed, 0 failed; TypeScript and Vite production build passed. Manual in-game doorway/vent traversal remains unverified. Overall game remains in development.
