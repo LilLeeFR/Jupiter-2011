@@ -1,7 +1,7 @@
 import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01'};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -77,5 +77,7 @@ export function buildSpacecraft(){
  interactables.push({mesh:createInteractionHitbox(scene,-3.9,.3,-3,1.5,1.8,1.1),action:'terminal',name:'Communications terminal',detail:'Read the local communications diagnostics.'});
  box(1,.8,.85,-2.8,-.95,-17,warn,true);interactables.push({mesh:createInteractionHitbox(scene,-2.8,-.2,-17,1.2,1.6,1.2),action:'evidence',name:'Sealed equipment case',detail:'A sealed maintenance case.'});
  box(1,1.3,.28,13.8,-.55,-34,trim,true);interactables.push({mesh:createInteractionHitbox(scene,13.8,.3,-34,1.3,1.8,.9),action:'system',name:'Engineering power panel',detail:'Auxiliary power distribution.'});
+ box(1.05,.7,.7,11.5,-.85,-31.5,trim,true);box(.5,.36,.08,11.5,-.7,-31.9,warn);interactables.push({mesh:createInteractionHitbox(scene,11.5,-.1,-31.5,1.3,1.8,1.1),action:'repair',name:'Auxiliary fuse rack',detail:'Isolate and replace the failed distribution fuse.',repairId:'fuse'});
+ box(.55,1.1,.55,12.1,-.45,-37.5,trim,true);const valve=new T.Mesh(new T.TorusGeometry(.32,.065,8,20),warn);valve.position.set(12.1,.1,-37.5);scene.add(valve);interactables.push({mesh:createInteractionHitbox(scene,12.1,.2,-37.5,1.2,1.8,1.2),action:'repair',name:'Coolant bypass valve',detail:'Restore coolant flow to the life-support regulator.',repairId:'coolant'});
  return {scene,colliders,interactables,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
 }
