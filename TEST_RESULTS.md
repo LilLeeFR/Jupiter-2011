@@ -492,3 +492,7 @@ Added two tests covering reduced neck response during head scans and clamping/no
 - Final Render deployment `dep-dc8uuv6i1gcs73fefqtg` is LIVE for commit `a252bfbf18c9d7d63e9c4c15f67781790222a0f6`.
 - Result: **205 tests passed, 0 failed**. TypeScript compilation and Vite production build passed.
 - The production bundle still emits the existing Three.js chunk-size advisory (>500 kB); build succeeds. Manual visual review remains outstanding.
+
+
+## Hostile attack cooldown — verified 2026-12-03
+Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a76db86c94d069d1a4de0a04276119a4` (gameplay source fix `ed1bf4b94928996d85aa6b72ce8184fdfe49267d`). Build logs confirm **207/207 automated tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed. New tests verify cooldown countdown and a second alternating lunge attack after the first slash. Vite still reports the existing Three.js bundle-size advisory. Manual browser combat and balance testing remains outstanding.
