@@ -119,3 +119,7 @@ Added `NoiseSystem.ts` and integrated event emissions for doors, terminal use, e
 
 ## Environmental sound investigation — verified 2026-12-03
 The feature is live at `https://jupiter-2011-last-transmission.onrender.com`. Render deployment `dep-dc8t8nobhdps73do4gkg` is LIVE for commit `5cb8900a640ca7d8facb2a1835e37af712148feb`; build logs confirm **129/129 tests passed**, TypeScript completed and Vite assets were generated. New source: `src/game/NoiseSystem.ts`; tests: `tests/noise-system.test.mjs` and additions to `tests/enemy-system.test.mjs`. Manual browser/audio/device testing is not performed. Continue next with richer environmental disturbance sources and validate AI response in actual gameplay.
+
+
+## Latest work — coolant machinery alarm (verification pending)
+Added recurring coolant fault alarm pulses at the valve source, a two-tone synthesized player warning, and a pulsing red beacon. The hostile can investigate the alarm source without learning the player's position. Repairing coolant flow stops the pulses/beacon. Tests added in `tests/noise-system.test.mjs` and `tests/audio-manager.test.mjs`. Check Render logs/deployment before marking this work verified; manual gameplay/audio checks are still required.
