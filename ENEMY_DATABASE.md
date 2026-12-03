@@ -186,3 +186,6 @@ The hostile's proposed movement is now resolved through `resolveEnemyPosition` b
 
 ## Pressure-door collision — verified 2026-12-03
 Static room dressing remains in the hostile obstacle set, while pressure-door leaf rectangles are collected dynamically from each door's active collider. Closed leaves block crossing; open leaves are omitted. A door cannot close while the player or hostile intersects its threshold volume. Automated tests cover closed-versus-open traversal, live collider state refresh, and malformed door bounds. Render deployment `dep-dc8ujdsfe5mc73fabplg` is LIVE; 179 tests passed, 0 failed. Manual gameplay validation remains outstanding.
+
+## Doorway alignment and threshold clearance — verified 2026-12-03
+The hostile now aligns to within 0.35 m of a pressure-door center before crossing. The same tolerance is applied from the room side and the corridor side; closed doors still hold the creature on its current side. Three new tests cover both approach directions and closed-door waiting. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE; 182 tests passed, 0 failed; TypeScript and Vite production build passed. Actual in-game doorframe traversal still requires manual validation.
