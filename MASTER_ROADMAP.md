@@ -64,6 +64,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Search duration scales to the distance of a reachable waypoint.
 - [x] Door-aware route waypoints align the hostile with a room's pressure door, cross only open doors, and exit its current room before pursuing into another room.
 - [x] Added automated coverage for corridor/room perception, open/closed door routing, multi-room transitions and same-room pursuit.
+- [x] Crouching reduces visual detection range; sprinting creates a short-range sound cue, suppressed while crouched.
+- [x] Sightline raycasts are throttled to 10 Hz to reduce per-frame geometry-query cost.
 - [ ] Verify sightline behavior around bulkheads and room doors in a live browser session.
 - [ ] Add traversable door/room navigation, hiding/vent behavior, richer animation and encounter progression.
 - [ ] Verify a selected source continuity before finalizing Keys visual design, abilities or canonical rules.
