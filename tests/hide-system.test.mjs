@@ -10,13 +10,13 @@ test('player can enter a hiding spot and retain the return position',()=>{
 });
 test('player can exit a hiding spot to the saved position',()=>{
  const entered=enterHide(initialHideState(),3,-12,{x:13.4,z:-12});
- const exited=exitHide(entered!.state);
+ const exited=exitHide(entered.state);
  assert.deepEqual(exited?.position,{x:3,z:-12});
  assert.equal(exited?.state.hidden,false);
 });
 test('invalid and nested hide transitions are rejected',()=>{
  assert.equal(enterHide(initialHideState(),NaN,0,{x:1,z:2}),null);
  const entered=enterHide(initialHideState(),0,0,{x:1,z:2});
- assert.equal(enterHide(entered!.state,1,1,{x:2,z:3}),null);
+ assert.equal(enterHide(entered.state,1,1,{x:2,z:3}),null);
  assert.equal(exitHide(initialHideState()),null);
 });
