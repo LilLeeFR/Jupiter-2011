@@ -353,3 +353,6 @@ Added tests that a hostile pauses when it physically reaches a hiding location w
 - Vite production build passed.
 - Render deployment `dep-dc8t4fjdrqsc73dc1c50`: **LIVE**.
 - Manual browser/device tests remain outstanding.
+
+## 2026-12-03 — Search variation tests
+Added coverage ensuring hostile perimeter searches are deterministically oriented from the last-known position and vary between locations. Build verification pending.
