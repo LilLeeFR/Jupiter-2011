@@ -12,7 +12,8 @@ export function buildSpacecraft(){
   const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);
   if(solid)colliders.push({box:new T.Box3().setFromObject(o).expandByScalar(-.035),active:true});return o;
  }
- function targetProxy(x:number,y:number,z:number,w:number,h:number,d:number){const hitbox=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}));hitbox.position.set(x,y,z);hitbox.frustumCulled=false;scene.add(hitbox);return hitbox;}\n function sign(text:string,x:number,y:number,z:number,rot=0){
+ function targetProxy(x:number,y:number,z:number,w:number,h:number,d:number){const hitbox=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}));hitbox.position.set(x,y,z);hitbox.frustumCulled=false;scene.add(hitbox);return hitbox;}
+ function sign(text:string,x:number,y:number,z:number,rot=0){
   const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');if(!ctx)return;
   ctx.fillStyle='#101b1e';ctx.fillRect(0,0,512,96);ctx.strokeStyle='#718783';ctx.lineWidth=3;ctx.strokeRect(5,5,502,86);
   ctx.font='bold 36px monospace';ctx.fillStyle='#c0d0c9';ctx.textAlign='center';ctx.fillText(text,256,61,470);
