@@ -87,6 +87,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 ## Maintenance vent milestone
 - [x] Create a connected service-duct route with two explicit access hatches and bounded player traversal.
 - [x] Add endpoint-only exit behavior, reverse crawling, look controls and concealment while inside.
-- [ ] Add hostile vent route planning/entry and encounter balancing.
+- [x] Basic hostile vent routing is implemented: approach the nearest real hatch, then follow the connected duct to the last heard position.
+- [ ] Validate hostile/player vent encounters in-browser and improve dynamic search behavior.
 - [ ] Validate hatch visibility, collision clearance and full traversal in a browser.
 - [x] Add a connected player maintenance-duct route with two endpoint hatches, bounded traversal and endpoint-only exits (92/92 tests; Render production build verified).
