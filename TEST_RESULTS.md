@@ -143,3 +143,10 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 ## 2026-12-03 — Survival autosave production verification
 - Commit 5935c2128621244de39138c190b17e7a33bead7c: PASS 32/32 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8re5rdhnjs73bu8j90 LIVE.
 - Added five-second in-session autosave for progression and survival state. No new test count change; browser reload/persistence acceptance remains NOT RUN.
+
+
+## 2026-12-03 — Environmental hazard production verification
+- Added four hazard tests for unrepaired coolant leak activation, repair shutdown, 1.5-second damage cadence, fatal exposure, and cooldown decay outside the hazard.
+- Commit ab9ccf0a8e4933c23118b8bb46324ad197f001ca: PASS 36/36 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rks6m1avs73b1s3fg LIVE.
+- An intermediate test revision had one cooldown-timing assertion wrong; it was corrected and the final production run passed all 36 tests.
+- Manual browser traversal, exposure pacing, death/restart and medkit recovery remain NOT RUN.
