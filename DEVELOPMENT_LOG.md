@@ -288,3 +288,9 @@
 - Added three tests for blocked paths, clear paths and empty obstacle lists. Render deployment dep-dc8sc1036c3s738f0sgg (commit 980c1b0be2766e90427d8d9d566b90d27ab40330) verified 75/75 tests, TypeScript compilation and Vite build, and reached LIVE.
 - Follow-up source optimization commit 43a6051f6ebbe87f8c6c3c898003332bce41ba51 caches the static obstacle list at scene initialization rather than rebuilding it every frame. Deployment verification for that follow-up is pending.
 - This is waypoint-level avoidance for selected small colliders, not a full navmesh or complete enemy collision solver. Manual browser encounter validation remains NOT RUN.
+
+
+## 2026-12-03 — Obstacle-cache optimization verified LIVE
+- The follow-up source commit 43a6051f6ebbe87f8c6c3c898003332bce41ba51 moves static collider filtering out of the animation loop and caches the obstacle rectangles once during scene initialization.
+- Documentation revision 4a43ad3c4a1b3a85c0799fbc227b62d175e9bc46 deployed LIVE as dep-dc8scm836c3s738f1cvg. The deployed source includes the obstacle waypoint helper, three new navigation tests and the cache optimization.
+- Latest verified suite remains 75/75 PASS, TypeScript PASS and Vite production build PASS. Manual browser encounter validation remains NOT RUN.
