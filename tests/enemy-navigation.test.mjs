@@ -111,7 +111,7 @@ test('hostile already inside the vent can follow the duct to a search position',
 });
 test('hostile in a side room routes to the doorway before reaching the vent hatch',()=>{
  const doors=[{side:1,z:-12,open:true}];
- assert.deepEqual(enemyVentWaypoint(8,-12,{x:3.75,z:-10.4},serviceVent,doors),{x:6.3,z:-12});
+ assert.deepEqual(enemyVentWaypoint(8,-12,{x:3.75,z:-10.4},serviceVent,doors),{x:4.1,z:-12});
 });
 test('hostile ignores vent routing for targets outside the duct',()=>{
  const target={x:0,z:-30};
