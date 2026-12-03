@@ -45,3 +45,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 
 - Attack telegraph: contact attacks now have a 0.35-second windup; leaving contact range cancels the windup. The impact pulse applies 18 damage and starts a 1.4-second cooldown. The procedural arms/body pose signals the windup and impact. This is prototype tuning, not canon-established behavior.
 - Latest build: commit 29493388e8f9265e9f009aa642b3b9960b959f94 passed 56/56 tests, TypeScript and Vite build; deployment dep-dc8rv6k5qc1s739eg9n0 is LIVE.
+
+- Persistence: save schema v8 stores hostile position, state mode, alert, last-known location, search time, attack cooldown and attack windup. Restoration validates enum values, bounds coordinates/timers and falls back to a dormant state for legacy saves without hostile data.
+- Latest production verification: commit ce8f40f940108f818b188767cbdb77862f390467 passed 59/59 tests, TypeScript and Vite build; deployment dep-dc8s0121o9ms7393qeog is LIVE.
