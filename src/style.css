@@ -12,3 +12,5 @@
 #stamina-readout{color:#a6b9af}.panel #use-medkit{width:100%;min-width:0;margin:4px 0 12px}.panel #use-medkit:disabled{opacity:.4}
 
 .death-screen{z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));border-color:#a34d42;box-shadow:0 0 50px #000}.death-screen h2{color:#e17b69;letter-spacing:.12em}.death-screen p{line-height:1.65;color:#c0c9c6}#health-readout{color:#d18b78}
+
+/* Hostile silhouette remains intentionally low-detail in the first encounter pass. */
