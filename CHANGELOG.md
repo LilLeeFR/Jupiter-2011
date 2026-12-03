@@ -105,3 +105,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Closed doors block the creature; open doors permit traversal.
 - Doors cannot close while the player or creature occupies the threshold.
 - Verified LIVE on Render: 179 tests passed, 0 failed; TypeScript and Vite build passed. Manual gameplay testing remains outstanding.
+
+## 2026-12-03 — Hostile doorway clearance
+- Tightened hostile doorway alignment tolerance from 1 m to 0.35 m before crossing.
+- Applied the alignment gate to both room-to-corridor and corridor-to-room movement.
+- Added tests for both approaches and closed-door threshold waiting.
+- Verified LIVE on Render: 182 tests passed, 0 failed; TypeScript and Vite production build passed. Manual gameplay traversal remains outstanding.
