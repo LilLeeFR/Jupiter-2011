@@ -41,7 +41,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Bounded, versioned health/stamina/flashlight-battery/medical-kit state.
 - [x] Sprint stamina drain and recovery; flashlight battery depletion.
 - [x] Medical-kit pickup in the medical bay and one-use healing action in inventory.
-- [ ] Integrate damage from hazards and enemy encounters; test health loss/recovery in a complete run.
+- [x] Integrate a localized unrepaired coolant-leak hazard with rate-limited damage and fatal exposure handling.
+- [ ] Add Keys enemy damage and further environmental hazards; manually test the health/medkit/death/restart loop.
 - [ ] Add further supplies, capacity rules and ammunition where supported by source continuity.
 
 ## Stage 8 — Engineering gameplay (in progress)
