@@ -91,3 +91,11 @@
 - Commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211 ran ten tests successfully on Render: five input-binding tests and five PlayerController tests.
 - TypeScript compilation and Vite production build passed; deployment dep-dc8r2km417fc73a5v7t0 reached LIVE.
 - Manual browser, iPad and gamepad acceptance remains outstanding.
+
+
+## 2026-12-03 — Stage 5 crew dossier foundation
+- Added a typed six-entry crew roster from the selected Fanon dossier baseline: Baker, Waldron, O. Algo, Bartolozzi, Watkins and ground-based Stewart.
+- Added an in-game crew dossier panel accessible from the title screen and terminal; entries preserve the dossier's survived, presumed-dead, missing, disputed and on-the-ground labels.
+- UI explicitly distinguishes fictional character records from the living creators they are associated with.
+- Added selection state and responsive crew list/detail layout. Full character AI, dialogue performances and animation remain future work.
+- Deployment and regression test status pending.

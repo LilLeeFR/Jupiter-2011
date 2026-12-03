@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 2cf6c4f0c0b0589358ec55e5b601269534eb5211  
-**Latest verified production deployment:** dep-dc8r2km417fc73a5v7t0 — LIVE (commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211)
+**Latest gameplay QA source revision:** 7fab4f4fb256fdd1f1b425b52d5788ad369b1ea9  
+**Latest verified production deployment:** dep-dc8r2km417fc73a5v7t0 — LIVE (gameplay commit 2cf6c4f0c0b0589358ec55e5b601269534eb5211; docs-only follow-up pending)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -21,6 +21,7 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- A source-attributed crew dossier UI is being added for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
 - Ten Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all ten (five input-binding tests and five player-controller tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
@@ -53,7 +54,7 @@
 
 ## Next work
 1. Manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
-2. Begin Stage 5 character records and crew behavior against the selected Fanon dossier baseline; preserve disputed outcomes.
+2. Expand Stage 5 from the crew dossier into in-world crew records, transmissions and character behavior.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.

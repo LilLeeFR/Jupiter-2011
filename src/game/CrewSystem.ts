@@ -1,0 +1,11 @@
+export type CrewId='case'|'forrest'|'mateo'|'joseph'|'darren'|'nicholas';
+export type CrewRecord={id:CrewId;name:string;alias:string;role:string;status:string;location:string;record:string;};
+export const crewRoster:CrewRecord[]=[
+ {id:'case',name:'Case D. Baker',alias:'CaseOh-inspired character',role:'Commander (CDR)',status:'SURVIVED — sole escape-pod survivor in the selected dossier',location:'Odyssey 9 / escape pod',record:'The Fanon dossier lists Baker as the sole survivor who leaves in an emergency pod. This is the selected adaptation branch, not a real event.'},
+ {id:'forrest',name:'Forrest Waldron',alias:'KreekCraft-inspired character',role:'Pilot (PLT)',status:'PRESUMED DEAD',location:'Odyssey 9',record:'The dossier marks Waldron presumed dead. The selected record does not establish a confirmed death scene.'},
+ {id:'mateo',name:'Mateo O. Algo',alias:'O. Algo / Meximutt meme character',role:'Mission Specialist (MS)',status:'MISSING — recovery account is contradictory',location:'Callisto / recovery unknown',record:'The dossier labels Algo missing, while its later post-mission text suggests partial recovery. The contradiction is intentionally unresolved.'},
+ {id:'joseph',name:'Joseph J. Bartolozzi',alias:'Joe Bartolozzi-inspired character',role:'Science Officer (SO)',status:'DISPUTED',location:'Odyssey 9 / final recorder uncertain',record:'The dossier counts four official fatalities but marks Bartolozzi disputed and includes a later voice attribution. No definitive fate or motive is asserted.'},
+ {id:'darren',name:'Darren Watkins Jr.',alias:'IShowSpeed-inspired character',role:'Flight Engineer (FE)',status:'PRESUMED DEAD',location:'Odyssey 9 / Camera Room vicinity',record:'The dossier marks Watkins presumed dead. A later cave-photograph interpretation suggests a duplicate, but that remains a theory rather than proof.'},
+ {id:'nicholas',name:'Nicholas Stewart',alias:'Jynxzi-inspired character',role:'CAPCOM / Flight Director (FD)',status:'ON THE GROUND',location:'Earth / Mission Control',record:'The selected dossier says Stewart withdrew from the flight and served as CAPCOM and flight director. A theory that he secretly boarded is unverified.'}
+];
+export function getCrewRecord(id:CrewId){return crewRoster.find(member=>member.id===id)??crewRoster[0];}

@@ -73,3 +73,8 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Covered binding defaults, malformed data, duplicate assignments, custom swaps, fallback collisions, reserved keys, player reset, acceleration, collision sweep, crouch easing and pitch clamp.
 - TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r2km417fc73a5v7t0 LIVE.
 - Browser interaction and physical iPad/controller acceptance: NOT RUN.
+
+
+## 2026-12-03 — Crew dossier UI source review
+- Added a six-record typed roster and a UI panel for inspecting each character's role, dossier status and record summary.
+- Runtime navigation and responsive layout tests: pending.
