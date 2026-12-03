@@ -463,3 +463,6 @@ Added three tests for room-side alignment before crossing an open leaf, corridor
 
 ## Mirrored doorway and authored-gap tests — verified 2026-12-03
 Added two regression tests: left-side doorway alignment/crossing symmetry and a direct route through the authored bulkhead opening with the open leaf represented as an obstacle. Latest Render deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; **184 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
+
+## Hostile movement-facing regression suite — verified 2026-12-03
+Added five tests covering actual movement-facing, stationary fallback, gradual yaw change, shortest-path wraparound, and invalid/coincident turn inputs. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE for commit `5bf22f98ba087a3ccbdea88c40c47d5f3bce790c`; **189 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
