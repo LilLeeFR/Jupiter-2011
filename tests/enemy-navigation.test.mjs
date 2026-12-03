@@ -51,8 +51,8 @@ test('hostile ignores inactive obstacles supplied by the caller',()=>{
 });
 
 test('hostile search sweep expands around the last known position',()=>{
- const early=enemySearchWaypoint(2,-8,60);
- const later=enemySearchWaypoint(2,-8,35);
+ const early=enemySearchWaypoint(2,-8,0);
+ const later=enemySearchWaypoint(2,-8,20);
  assert.notDeepEqual(early,later);
  assert.ok(Math.hypot(early.x-2,early.z+8)>=1.7);
  assert.ok(Math.hypot(later.x-2,later.z+8)>Math.hypot(early.x-2,early.z+8));
