@@ -240,3 +240,6 @@ Hostile navigation now requires alignment within 0.35 m of a pressure-door cente
 
 ## Latest doorway navigation verification — 2026-12-03
 The hostile now aligns within 0.35 m before crossing doors. Regression coverage includes both sides of the ship, both traversal directions, closed-door waiting, and a path-planner fixture using the authored bulkhead opening and open-leaf bounds. Render deployment `dep-dc8umnppa3es73fad320` is LIVE; **184 automated tests passed, 0 failed**; TypeScript and Vite production build passed. Manual in-game traversal remains outstanding. Overall game remains in development.
+
+## Latest hostile animation/navigation verification — 2026-12-03
+The hostile now faces its resolved movement direction while navigating and smoothly turns along the shortest yaw path. Regression coverage includes movement-facing, stationary fallback, angle wraparound and invalid inputs. Render deployment `dep-dc8unqvpmjuc73a47vb0` is LIVE; 189 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual visual review remains outstanding. Overall game remains in development.
