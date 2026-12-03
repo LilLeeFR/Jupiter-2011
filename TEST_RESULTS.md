@@ -218,3 +218,5 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Added a source-qualified mission chronology panel and three timeline-system tests.
 - Commit 980c5b8ae6d367cde76b02f61344010dccdab925: PASS 69/69 Node tests; TypeScript and Vite production build passed; Render deployment dep-dc8s7i3026pc73a2m1r0 reached LIVE.
 - Browser/mobile visual acceptance of the chronology panel: NOT RUN.
+
+- Added a chronology regression test that preserves First Contact → Ambush → Survival order while requiring unknown timestamps. Commit 6634ce647e9f014e270b8c8b3ab7080987b2f0a9 passed 70/70 tests and production build; deployment dep-dc8s89j026pc73a2mjv0 is LIVE.
