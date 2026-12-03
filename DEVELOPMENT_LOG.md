@@ -219,3 +219,10 @@
 - Enemy eyes now transition between dim dormant, red search and bright red pursuit states; the placeholder creature remains explicitly non-canonical.
 - Commit 92c3c5bcf5a0b232176bbb5fe71ef3b4211ec130 passed 55/55 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8ru9vavr4c73flim2g reached LIVE.
 - Automated tests do not validate the rendered animation; browser visual inspection and a full attack windup/lunge remain outstanding.
+
+## 2026-12-03 — Telegraph-based hostile contact attack
+- Added a 0.35-second attack windup before contact damage. Moving out of range cancels the windup; impact applies 18 damage and starts the 1.4-second cooldown.
+- Added a visible attack pose using raised arms, a forward body scale and head tilt; the impact frame is exposed to the animation layer.
+- Added regression tests for telegraph timing, cooldown and windup cancellation.
+- Commit 29493388e8f9265e9f009aa642b3b9960b959f94 passed 56/56 Node tests, TypeScript compilation and Vite production build; Render deployment dep-dc8rv6k5qc1s739eg9n0 reached LIVE.
+- Attack visual inspection and multi-attack variety remain outstanding.
