@@ -231,3 +231,6 @@ Vent movement now uses actual route geometry, and exits are positioned beyond th
 
 ## Latest hostile collision verification — 2026-12-03
 Hostile movement now passes through a swept, incremental, axis-separated collision solver for static obstacle rectangles. It can slide along obstacles and is clamped to hull bounds. Render deployment `dep-dc8uifp5efls73ce5tk0` is LIVE; 176 automated tests passed, 0 failed; TypeScript and Vite production build passed. Dynamic door collision and manual in-game creature traversal remain unverified. Overall game remains in development.
+
+## Latest pressure-door collision verification — 2026-12-03
+Hostile obstacle data now refreshes pressure-door leaf colliders dynamically: closed doors block movement, open doors permit passage, and occupied thresholds cannot be closed on the player or creature. Render deployment `dep-dc8ujdsfe5mc73fabplg` is LIVE; 179 automated tests passed, 0 failed; TypeScript and Vite production build succeeded. Manual doorway traversal and animation validation remain open. Overall game remains in development.
