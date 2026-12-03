@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay source revision:** ad184afb86b51f507ae6e4907dfc5f11331ffc49 (expanding hostile search sweep). Documentation update pending.  
-**Latest verified deployment:** dep-dc8sda3lmp6s7384peh0 — LIVE (includes obstacle navigation). New search-sweep commits are awaiting deployment verification.
+**Latest verified gameplay/source revision:** bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3 (expanding hostile search sweep and test corrections).  
+**Latest verified deployment:** dep-dc8sf3fg7sqs73f97ib0 — LIVE (commit bb4fdbd24f49fdb7ecdf8a091b608eed27c885b3).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -27,11 +27,11 @@
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
-- Added an expanding eight-point search sweep around the last known player position. Search elapsed time is now tracked separately from the countdown duration and sanitized when restoring saves; the hostile cycles around the area and increases its search radius over time. Five regression tests cover sweep progression, perimeter cycling, invalid timers, elapsed-time tracking and save sanitization. Production verification pending.
+- Added an expanding eight-point search sweep around the last known player position. Search elapsed time is now tracked separately from the countdown duration and sanitized when restoring saves; the hostile cycles around the area and increases its search radius over time. Five regression tests cover sweep progression, perimeter cycling, invalid timers, elapsed-time tracking and save sanitization. Render deployment dep-dc8sf3fg7sqs73f97ib0 verified 80/80 tests, TypeScript and Vite build; deployment LIVE.
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Seventy-five Node regression tests PASS on the latest verified Render build; five additional search-sweep tests have been added in source and await production verification. TypeScript/Vite verification for the latest source is pending.
+- Eighty Node regression tests PASS on Render deployment dep-dc8sf3fg7sqs73f97ib0 (80/80, zero failures); TypeScript compilation and Vite production build PASS.
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
