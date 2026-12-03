@@ -87,3 +87,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Obstacle-contained target projection rejects detour corners outside the spacecraft hull.
 - Added regression tests for competing doors and embedded goals near both hull ends.
 - Render verified: 167 tests passed, 0 failed; TypeScript and Vite production build succeeded. Manual gameplay validation remains outstanding.
+
+## 2026-12-03 — Vent traversal hardening
+- Vent movement now scales to actual duct length.
+- Vent exits are calculated relative to route endpoints rather than hard-coded world coordinates.
+- Invalid routes, entry sides, mismatched route IDs and corrupted exit progress are guarded.
+- Verified LIVE on Render: 171 tests passed, 0 failed; TypeScript and production build passed.
