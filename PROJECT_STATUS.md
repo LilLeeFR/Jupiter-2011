@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204  
-**Latest verified production deployment:** dep-dc8r6diths7c73e76l0g — LIVE (commit 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204)
+**Latest gameplay QA source revision:** 69ec9c959c82cfa8347d2f83ff030db13815ff12  
+**Latest verified production deployment:** dep-dc8r7q0u01pc73e6grpg — LIVE (commit 69ec9c959c82cfa8347d2f83ff030db13815ff12)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -25,7 +25,7 @@
 - Four discoverable crew transmission recorders are placed in crew quarters, navigation, medical bay and signal lab; recovered transcripts persist and can be reviewed from inventory. All dialogue is original adaptation text, not verbatim source audio.
 - A source-attributed crew dossier UI is deployed for the six Fanon-baseline roster entries; it distinguishes creator-inspired fictional roles from the real people and retains disputed statuses. Full crew simulation, dialogue and animation remain incomplete.
 - Added automated PlayerController regression tests for spawn reset, smooth acceleration, collision sweep, crouch easing and pitch clamp; these run in the same production test gate.
-- Sixteen Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all sixteen (five input-binding, five player-controller, three crew-database and three recording-system tests).
+- Eighteen Node built-in regression tests now run before TypeScript/Vite production builds; latest Render run passed all eighteen (five input-binding, five player-controller, three crew-database, three recording-system and two interaction-hitbox tests).
 - Working narrative baseline selected for the adaptation: the November 27 Fanon dossier summary, with its disputed statuses and contradictions preserved. This is not an official canon.
 - Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
@@ -39,6 +39,8 @@
 - Focus loss and gamepad disconnect clear edge-trigger state to avoid stale one-shot actions.
 
 ## Verification boundaries
+- Raycast hitboxes now provide reticle-height interaction targets for terminal, evidence case, power panel and all four recorders without changing the visible prop meshes; helper is covered by two automated tests.
+- Interaction hitbox commit 69ec9c959c82cfa8347d2f83ff030db13815ff12: Render tests PASS (18/18), TypeScript PASS, Vite production build PASS; deployment dep-dc8r7q0u01pc73e6grpg LIVE.
 - Crew recording system commit 9ec1c334a388cff6ca52fb1a4fd55a3307c7f204: Render tests PASS (16/16), TypeScript PASS, Vite production build PASS; deployment dep-dc8r6diths7c73e76l0g LIVE.
 - Commit 09ef6282488492083a1f1494d3c99bf3cab71411 was confirmed LIVE on Render as dep-dc8qtj4ipgvc739l5v20.
 - Follow-up commit c42dab56dad6fe1e675fb12b1c98313afee7eafb was confirmed LIVE on Render as dep-dc8qvt95efls73e35o7g.
