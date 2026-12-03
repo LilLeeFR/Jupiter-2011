@@ -249,3 +249,6 @@ Locomotion animation now reflects actual collision-resolved movement. The creatu
 
 ## Latest hostile rig verification — 2026-12-03
 The hostile now has articulated lower legs with separate knee and ankle/foot pivots. Walking, vent crawling, idle settling and attack bracing use distinct lower-limb poses. Render deployment `dep-dc8ur69pa3es73fafuvg` is LIVE; 195 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual browser-based visual review remains outstanding. Overall game remains in development.
+
+## Latest hostile animation verification — 2026-12-03
+The creature has articulated knee/ankle motion, gait driven by actual collision-resolved movement, and visible chest breathing. Breathing remains subtle at rest and tightens during attack windup. Render deployment `dep-dc8us949v7es73b97kq0` is LIVE; 198 automated tests passed, 0 failed; TypeScript and Vite production build passed. Manual browser-based visual review remains outstanding. Overall game remains in development.
