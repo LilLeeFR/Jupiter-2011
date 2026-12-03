@@ -28,6 +28,7 @@
 
 ## Browser and device
 - [ ] Menu loads without console errors.
+- [ ] Inventory can be opened and closed with the inventory key/gamepad button while gameplay is active.
 - [ ] Begin/continue, terminal, power panel, evidence pickup and inventory work.
 - [ ] Reload preserves save flags and opened doors.
 - [ ] Physical iPad landscape/portrait touch test.

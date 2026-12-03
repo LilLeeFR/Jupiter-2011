@@ -32,3 +32,8 @@
 - Source review only; runtime acceptance remains pending.
 
 - GitHub commit `fae28f76fa8308961ea929582b37b5bbf8a79c80` was pushed to `main`; Render deployment `dep-dc8qq8tbedkc73c2n2fg` reached LIVE. Render build completed successfully; the existing 517 kB minified bundle warning remains.
+
+## 2026-12-03 — Fresh-session UI reset and bundle splitting
+- Fresh-session start now resets the auxiliary-bus readout, life-support status and initial objective, preventing stale UI from a previous save.
+- Split the Three.js dependency into a dedicated cached vendor chunk to address the oversized single-entry bundle advisory. This changes chunk organization, not the total Three.js payload; measure loading on target devices before calling it an optimization win.
+- Render build/deployment verification pending for this revision.

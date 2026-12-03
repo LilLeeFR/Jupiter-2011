@@ -21,6 +21,8 @@ Early playable Three.js first-person spacecraft slice. This is not the finished 
 - Flashlight, pressure doors, terminal, auxiliary power, evidence pickup and local save flags.
 
 ## Current QA hardening
+- Fresh-session start resets stale power/status/objective readouts.
+- Vite separates Three.js into a dedicated vendor chunk; total payload and device performance still require measurement.
 - Key rebinding consumes the captured key before gameplay sees it.
 - Touch and gamepad look axes are independent; gamepad camera input is time-scaled separately.
 - Persisted key bindings are validated and duplicate/unsupported reserved keys are discarded.

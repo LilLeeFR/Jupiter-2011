@@ -21,6 +21,7 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Fresh-session start now resets visible auxiliary-bus, life-support and objective readouts alongside save flags.
 - Captured keyboard rebinding events are stopped before gameplay input.
 - Touch look deltas and gamepad right-stick input are independent; gamepad look is time-scaled.
 - Persisted key bindings are now sanitized against invalid types, duplicates, Escape, function keys and OS modifier keys.
