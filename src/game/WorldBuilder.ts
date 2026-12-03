@@ -46,7 +46,7 @@ export function buildSpacecraft(){
   else if(kind==='medical'){for(const dz of [-3.5,2.5]){box(2.4,.35,4.1,side*8.2,-.92,z+dz,mat(0x8b9995,.15,.82),true);box(.12,.8,.12,side*7.1,-.45,z+dz,trim);box(.12,.8,.12,side*9.3,-.45,z+dz,trim);}box(1.2,1.4,.6,side*13.4,-.65,z,panel,true);}
   else if(kind==='engineering'){for(let i=0;i<4;i++){box(1.3,2.2,.55,side*13.6,-.45,z-4.5+i*3,trim,true);box(1.05,.85,.08,side*13.55,.05,z-4.8+i*3,panel);for(let j=0;j<3;j++)box(.12,.08,.035,side*(13.15+j*.32),-.65,z-4.82+i*3,warn);}box(2.6,.9,1.2,side*8.5,-1.05,z,warn,true);}
   else if(kind==='nav'||kind==='lab'){for(let i=0;i<3;i++){box(2.4,1.05,.55,side*13.2,-.65,z-3.5+i*3.5,trim,true);box(2.2,.72,.06,side*13.15,-.25,z-3.8+i*3.5,panel);}box(2.6,.25,1.5,side*8.5,-.95,z,trim,true);}
-  else for(let i=0;i<4;i++)box(1.7,2.5,1.2,side*8.4,-.35,z-4.5+i*3,warn,true);
+  else{for(let i=0;i<4;i++)box(1.7,2.5,1.2,side*8.4,-.35,z-4.5+i*3,warn,true);box(1.4,1.8,.55,side*13.4,-.65,z,wall,true);interactables.push({mesh:createInteractionHitbox(scene,side*13.4,.3,z,1.6,1.9,1.2),action:'hide',name:'Storage locker',detail:'Hide inside the locker and break hostile sight.',hideSpot:{x:side*13.4,z}});}
   for(const x of [side*6.2,side*14])box(.12,.16,11.5,x,2.9,z,pipe);
   // Detailed room dressing, deliberately procedural and non-canonical until source research is complete.
   box(2.1,.12,1.25,cx,3.62,z,trim);box(1.9,.045,1.05,cx,3.7,z,panel);
