@@ -17,3 +17,10 @@
 - Added a source-qualified mission chronology panel from planning through recorder recovery, with disputed details explicitly labeled.
 - Split First Contact, Ambush and Survival into separate entries while leaving unsupported timestamps unknown.
 - Production build passes 66 automated tests.
+
+
+## 2026-12-03 — Environmental sound investigation
+- Added short-lived, intensity- and distance-limited environmental noise events for door cycles, terminal use, engineering repairs/circuit activation and evidence/transmission recovery.
+- Hostile AI can investigate sound sources without receiving the player's live position; active visual pursuit remains higher priority.
+- Added automated coverage for event lifecycle and AI investigation behavior.
+- Render deployment is LIVE; 129 automated tests pass.
