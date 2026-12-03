@@ -135,3 +135,6 @@
 - Added movement-noise input to hostile perception: ordinary walking produces a quieter investigation cue, sprinting remains much louder, and crouching suppresses footstep noise.
 - Hearing range scales with sound intensity. Noise updates the hostile's last-known player position and builds suspicion into a search investigation; hidden/crouched movement remains suppressed.
 - Automated tests cover walking detection, crouch suppression and quiet movement outside hearing range. Deployment verification pending.
+
+## Verification follow-up — 2026-12-03
+The graded footstep perception change initially exposed one legacy sprint-noise regression in the existing test suite. The compatibility path was corrected so a sprint flag still implies full noise when no explicit noise sample is provided. Final Render build for commit `c3c7fbe66c56f06da095e17f649b2a17f8033770` is **LIVE**: 114/114 tests pass, 0 fail; Vite production build passes. This does not replace browser/device playtesting.
