@@ -331,3 +331,6 @@ Added coverage for walking-generated investigation, crouched footstep suppressio
 - Vite production build: passed.
 - Render deployment `dep-dc8t1fg9kt9s73fbitng`: **LIVE** for commit `c3c7fbe66c56f06da095e17f649b2a17f8033770`.
 - Browser visual, gameplay feel, and device testing remain outstanding.
+
+## 2026-12-03 — Hostile search inspection tests
+Added coverage for the initial last-known-position inspection pause, eight-point perimeter cycle, and slower radius expansion. Render build verification pending.
