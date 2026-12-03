@@ -14,4 +14,5 @@
 ## 0.3.0 — Hostile systems, hiding and crew dialogue
 - Added geometry-aware hostile perception, multi-room door waypoints, crouch/sprint stealth, locker hiding, telegraphed attacks and AI persistence.
 - Added six original text-only crew dialogue beats with save schema v9 seen-state.
+- Added a source-qualified mission chronology panel from planning through recorder recovery, with disputed details explicitly labeled.
 - Production build passes 66 automated tests.
