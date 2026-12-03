@@ -20,7 +20,8 @@
 - Unrepaired engineering coolant bypass causes a localized exposure hazard: 12 damage every 1.5 seconds within a 2.15 m radius; restoring coolant disables it. Fatal exposure opens an operator-loss screen and allows a safe-point restart.
 - Hostile pursuit prototype activates after relay restoration, uses flashlight-sensitive detection and geometry-raycast line of sight (including closed door panels), searches the last known position when sight is blocked, and applies 18 contact damage on a 1.4-second cooldown only while the player remains visible.
 - Hostile search uses distance-scaled time and waypoint routing: it aligns with pressure doors, waits at closed doors, crosses open doors, exits its current room before routing to another room, and pursues directly within the same room.
-- The enemy perception implementation is covered by seven enemy-system tests within the 43-test production suite; manual browser encounter testing remains outstanding.
+- Crouching reduces enemy visual detection range; sprinting can be heard within 12 m unless the player is crouched. Geometry line-of-sight raycasts are throttled to 10 Hz.
+- Enemy perception/navigation is covered by nine enemy-state tests and seven navigation tests within the 55-test production suite; manual browser encounter testing remains outstanding.
 
 ## Not yet implemented
 - Full gamepad remapping and comprehensive per-controller layouts.
