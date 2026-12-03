@@ -177,3 +177,6 @@ During pursuit, the hostile now follows the navigation waypoint supplied by the 
 
 ## Door selection and hull-safe embedded targets — verified 2026-12-03
 Room navigation now chooses the nearest pressure door on the hostile's current side when multiple doors fall within its doorway search radius, avoiding dependence on the order of the door array. When a generated destination lies inside an obstacle, candidate escape corners are also filtered against the playable hull bounds before selection. Regression tests cover competing nearby doors and embedded targets near the forward/aft hull. Render deployment `dep-dc8ufieba5cc739g26lg` is LIVE for commit `8fb08dc2bc5a0cd67b3c03efd9476c831710202e`; **167 tests passed, 0 failed**; TypeScript and Vite production build passed. Manual in-game doorway traversal remains outstanding.
+
+## Vent navigation integration note — 2026-12-03
+The hostile's duct-navigation behavior continues to use the spine vent route, while player vent traversal now uses route-relative movement and exits. This keeps the route geometry contract consistent if additional ducts are added. Current route is still the single `SPINE_VENT`; no new vent branches or manual enemy-in-vent gameplay validation are claimed. Latest verified Render deployment `dep-dc8ugj67696c739fng80` includes 171 passing tests and successful TypeScript/Vite builds.
