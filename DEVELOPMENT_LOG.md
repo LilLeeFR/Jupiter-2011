@@ -65,3 +65,10 @@
 - Terminal-to-engineering progression commit 72f44dedcd14541b410aa4d41c25bcde4a6a441c reached LIVE on Render as dep-dc8r0rm8bjmc73ccs070; TypeScript and Vite production build completed.
 - Saved-door hinge restoration commit 44b66611afaba05560cb07325294149382191027 reached LIVE as dep-dc8r0ujdhnjs73btu7vg; TypeScript and Vite production build completed.
 - Browser gameplay, collision traversal and save/reload acceptance tests remain NOT RUN.
+
+
+## 2026-12-03 — Automated input binding regression tests
+- Extracted the key-binding sanitizer and its constants into a pure TypeScript module so the logic can be tested without browser globals.
+- Added Node's built-in test runner with coverage for default fallback, malformed data, duplicate assignments, valid key swaps, custom/default collisions and reserved keys.
+- Changed the production build script to run the regression suite before TypeScript and Vite builds.
+- Test execution is pending the next Render build; this environment has Node 22.16, while Render currently builds with Node 24.22.1.

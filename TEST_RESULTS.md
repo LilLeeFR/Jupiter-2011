@@ -47,3 +47,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Commit 72f44dedcd14541b410aa4d41c25bcde4a6a441c: Render TypeScript/Vite build completed; deployment dep-dc8r0rm8bjmc73ccs070 reached LIVE.
 - Commit 44b66611afaba05560cb07325294149382191027: Render TypeScript/Vite build completed; deployment dep-dc8r0ujdhnjs73btu7vg reached LIVE.
 - Doorway clearance, terminal puzzle flow, and save/reload behavior: NOT manually tested.
+
+
+## 2026-12-03 — Automated input binding regression tests
+- Added five Node built-in tests for sanitizer behavior; production build now runs `npm test` before `tsc -b && vite build`.
+- Test suite execution: pending next Render build.
+- Browser/device acceptance tests: NOT RUN.

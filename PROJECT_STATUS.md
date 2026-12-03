@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest gameplay QA source revision:** 44b66611afaba05560cb07325294149382191027  
-**Latest verified production deployment:** dep-dc8r0ujdhnjs73btu7vg — LIVE (commit 44b66611afaba05560cb07325294149382191027)
+**Latest gameplay QA source revision:** 25ef6d56ba47febedd520f176ddbd2d2665be85f  
+**Latest verified production deployment:** dep-dc8r0ujdhnjs73btu7vg — LIVE (gameplay commit 44b66611afaba05560cb07325294149382191027; docs-only follow-up pending)
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -21,6 +21,7 @@
 | 5–14 | Not started | See MASTER_ROADMAP.md |
 
 ## Latest QA source review
+- Extracted key-binding validation into a pure module and added Node's built-in test runner to the production build gate; focused tests cover defaults, duplicate keys, custom swaps, fallback collisions and reserved keys.
 - Pressure doors now use edge hinges and direction-aware swings, clearing the threshold when open; the live build has not been manually playtested.
 - Terminal diagnostics now gate engineering power restoration; reading the terminal is persisted and updates the objective, while the terminal UI no longer offers a shortcut power button.
 - Player restart now resets the spawn position, velocity, yaw, pitch, crouch camera height and flashlight state.
@@ -48,7 +49,7 @@
 - Stage 3/4 acceptance gates remain open until real gameplay/device tests and source research are complete.
 
 ## Next work
-1. Verify fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload in a live browser session.
+1. Verify the automated key-binding tests run in Render's production build, then manually test fresh-session reset, hinged-door traversal, terminal-to-engineering progression and saved-door reload.
 2. Perform interactive browser tests for menu, controls, doors, terminals, power, evidence, save/reload and traversal.
 3. Test touch controls on a physical iPad and gamepad on supported hardware.
 4. Profile scene performance and refine environment collisions.
