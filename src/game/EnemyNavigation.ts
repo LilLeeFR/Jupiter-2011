@@ -115,7 +115,7 @@ export function enemyPathWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoi
   const candidates=containing.flatMap(o=>[
    {x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},
    {x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}
-  ]).filter(p=>!relevant.some(q=>p.x>=q.minX-pad*.5&&p.x<=q.maxX+pad*.5&&p.z>=q.minZ-pad*.5&&p.z<=q.maxZ+pad*.5));
+  ]).filter(p=>p.x>=-13.7&&p.x<=13.7&&p.z>=-80.8&&p.z<=8.9&&!relevant.some(q=>p.x>=q.minX-pad*.5&&p.x<=q.maxX+pad*.5&&p.z>=q.minZ-pad*.5&&p.z<=q.maxZ+pad*.5));
   candidates.sort((a,b)=>Math.hypot(a.x-target.x,a.z-target.z)-Math.hypot(b.x-target.x,b.z-target.z));
   if(candidates.length)destination=candidates[0];
  }
