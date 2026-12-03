@@ -165,3 +165,9 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - Manual browser/device tests: NOT RUN.
 
 - A source review identified and corrected a close-range occlusion edge case before acceptance: blocked sight now forces search even when the player is within contact distance. Corrective commit 907dbb2bfbcbb94ee91a1dd1aaeef9d5621f6adf; rerun passed all 43 tests with zero failures.
+
+## 2026-12-03 — Door-aware enemy navigation production verification
+- Added seven navigation tests covering corridor routing, closed-door stopping, alignment, open-door crossing, same-room pursuit and exiting a room before pursuing into another.
+- Expanded enemy-system coverage for room perception and distance-scaled search persistence.
+- Commit 81fa28a814fa551ed773399c5ee0e08dfb81ea62: PASS 53/53 Node tests, TypeScript PASS, Vite production build PASS; Render deployment dep-dc8rs9l11dhc73et88eg reached LIVE.
+- Manual browser validation of actual door geometry, multi-room traversal, hostile collision and encounter pacing: NOT RUN.
