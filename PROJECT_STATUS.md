@@ -96,4 +96,9 @@
 - The hostile treats a player inside the duct as concealed, records the vent hatch/nearby crawl position as its last heard location, routes to the nearest connected hatch and can continue along the duct to that search point. It does not track the player's live position through the duct; browser encounter validation remains outstanding.
 - Added `src/game/VentSystem.ts` and six automated tests. Expected suite count: 92. Source commits: d17248dd6c4d04c56f9cf18fb17d26c769095eb, 6486c55d1033239022da923c3d752a8fabe57465, 5c0b1a2e7dc1a6dec5b65baa9e1e9a4c5ea0147b, 6e27c644e91dc194087ecf94ff7aa2735a30557a, 0be15dac23d13258891ce11f3cdf60073d1c2bf2.
 - Render verification, browser traversal, collision feel and visual acceptance pending.
-- Render deployment `dep-dc8spg4tif2c73cfvt70` is LIVE at source commit `997af61e1bba6f4dd78fc35a9038b6cfee7fcde2`. Render logs confirm 92/92 Node tests PASS, zero failures, TypeScript build gate PASS (no diagnostics), and Vite production build PASS (23 modules transformed). Browser traversal, collision feel and visual acceptance remain NOT RUN.
+- Player vent and basic hostile vent routing are now included. Latest source/test commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b` is LIVE as `dep-dc8sqcc84ncc73altuq0`; Render logs confirm 96/96 tests PASS, TypeScript build gate PASS and Vite production build PASS (23 modules transformed). Browser traversal and hostile vent encounter acceptance remain NOT RUN.
+
+
+## Hostile vent routing update — production verified
+- `enemyVentWaypoint` routes the hostile to the nearest connected service hatch, retains pressure-door approach logic from side rooms, then permits movement along the duct to the last heard point. It does not track the player's live concealed position.
+- Latest source/test commit `a1b62c65bbba78ec99b1d3ef4901eef7bc96368b`; Render deployment `dep-dc8sqcc84ncc73altuq0` — LIVE. Full suite 96/96 PASS; TypeScript and Vite production build PASS. Manual gameplay and encounter validation NOT RUN.
