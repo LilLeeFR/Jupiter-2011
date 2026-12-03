@@ -460,3 +460,6 @@ Added three regression tests verifying that a closed pressure door blocks the ho
 
 ## Hostile doorway alignment regression suite — verified 2026-12-03
 Added three tests for room-side alignment before crossing an open leaf, corridor-side alignment before entering a room, and remaining blocked at a closed threshold. Reduced the alignment tolerance from 1 m to 0.35 m to improve clearance around the hinge-side leaf and frame. Render deployment `dep-dc8ulukh2j6c73atts2g` is LIVE for commit `4cb01b64256c7de2702b33424b30f8fee87c8d9e`; **182 tests passed, 0 failed**, TypeScript compilation passed, and the Vite production build completed.
+
+## Mirrored doorway and authored-gap tests — verified 2026-12-03
+Added two regression tests: left-side doorway alignment/crossing symmetry and a direct route through the authored bulkhead opening with the open leaf represented as an obstacle. Latest Render deployment `dep-dc8umnppa3es73fad320` is LIVE for commit `de28b7a9e1a37da07ea2fd898ed487f17af00d65`; **184 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed.
