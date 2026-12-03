@@ -371,3 +371,12 @@ Added coverage ensuring hostile perimeter searches are deterministically oriente
 - Added hostile-AI tests for investigating environmental sound without line of sight, ignoring sounds outside hearing range, and preserving active visual pursuit.
 - Render build and full-suite result pending.
 - Manual browser/audio/AI validation remains outstanding.
+
+
+## Environmental noise investigation — 2026-12-03 verified
+- Noise-system tests cover finite-coordinate sanitation, bounded queue, weak-event rejection, decay/expiry, strongest audible selection and distance-limited hearing.
+- Enemy tests confirm investigation without line of sight, rejection outside hearing range and preservation of active visual pursuit.
+- Full automated suite: **129 passed, 0 failed**.
+- TypeScript build and Vite production build completed successfully in Render.
+- Render deployment `dep-dc8t8nobhdps73do4gkg`: **LIVE** for commit `5cb8900a640ca7d8facb2a1835e37af712148feb`.
+- Manual browser, audio, AI encounter and device validation remains outstanding.
