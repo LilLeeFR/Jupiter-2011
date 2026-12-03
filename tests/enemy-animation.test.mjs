@@ -28,3 +28,19 @@ test('non-finite animation time cannot poison the pose',()=>{
  const pose=enemyPose(true,Number.NaN,true,false);
  assert.ok(Object.values(pose).every(Number.isFinite));
 });
+
+test('hostile bends elbows during a vent crawl',()=>{
+ const pose=enemyPose(true,.5,true,false);
+ assert.ok(pose.elbowBend>.2);
+ assert.equal(pose.shoulderRoll,.12);
+});
+test('hostile uses a stronger shoulder and torso telegraph for attacks',()=>{
+ const pose=enemyPose(false,1,true,true);
+ assert.equal(pose.shoulderRoll,.22);
+ assert.equal(pose.bodyLean,.12);
+ assert.equal(pose.elbowBend,.82);
+});
+test('search mode adds deliberate head scanning',()=>{
+ const a=enemyPose(false,.4,false,false,true),b=enemyPose(false,1.2,false,false,true);
+ assert.notEqual(a.headYaw,b.headYaw);
+});
