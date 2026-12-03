@@ -188,3 +188,7 @@ Environmental noise now carries a source-specific hearing radius. Heavy machiner
 
 ## Hostile search pacing refinement — 2026-12-03
 The eight-point search perimeter now holds each waypoint for 6.5 seconds rather than switching every 2.4 seconds. This gives the hostile time to physically travel to an offset and inspect it before choosing the next direction. The radius expands after four inspection legs (26 seconds), reaching its existing maximum gradually. Regression tests cover stable waypoint dwell, waypoint transitions, eight-point cycling and expansion. Render verification is pending.
+
+
+## Acoustic bulkhead attenuation — 2026-12-03 (verification pending)
+`NoiseSystem.ts` now estimates sound transmission across the side-room bulkhead boundaries. Open doorways transmit 0.88, closed doorways 0.22, and crossings outside a doorway 0.10; paths that do not cross a bulkhead remain unchanged. The hostile's strongest-audible-noise query receives current door states, so closed room doors can muffle an event without changing visual pursuit. Four regression tests added. Render build verification and deployment pending; manual in-game sound testing remains outstanding.
