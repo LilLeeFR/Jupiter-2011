@@ -80,3 +80,7 @@ Hiding spaces now expose their physical location to the AI only as a place to in
 
 ## Hostile search variation — 2026-12-03
 The creature's eight-point search sweep is now rotated into one of four deterministic orientations based on the location where it last detected the player. Different encounters therefore produce different search approach angles, while repeated searches from the same location remain predictable and reproducible.
+
+
+## Environmental noise
+`NoiseSystem` stores at most ten transient events and expires them after 3.2 seconds. Door cycles, terminal access, successful engineering repairs/circuit activation and evidence/transmission recovery emit sound at the player's current position. The hostile evaluates the strongest audible event using intensity, age and distance, then searches its recorded source location. Environmental noise does not expose the live player position and cannot override active visual pursuit.
