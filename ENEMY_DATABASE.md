@@ -106,3 +106,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 ## Procedural anatomy and personality pass
 - The hostile now has a distinct skeletal silhouette with head/jaw, neck, segmented torso details, pelvis, shoulder joints, articulated upper/lower arms, hands/claws, thighs, knees, shins, feet and talons.
 - Search mode adds head scanning; attacks add shoulder/elbow/torso telegraphs; vent mode uses a horizontal crawl with flexed elbows. This is procedural geometry and animation, not final creature art. Browser review and collision clearance tests remain open.
+
+## Hostile animation — 2026-12-03
+The procedural rig now supports distinct slash and lunge attack signatures. Slash winds the upper body and twists through the torso with a lateral arm sweep; lunge compresses then drives the torso forward with a different shoulder/elbow and wrist profile. The jaw opens during attack effort, and idle/vent states have subtle breathing motion. This is still procedural prototype geometry and needs visual review and eventual replacement/augmentation with production-quality creature art.
