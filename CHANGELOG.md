@@ -44,3 +44,7 @@
 
 ## 2026-12-03
 - Slowed hostile search perimeter changes to 6.5 seconds per waypoint so the creature can reach and inspect each location; radius expands every four legs.
+
+
+## Acoustic bulkhead attenuation — 2026-12-03 (verification pending)
+`NoiseSystem.ts` now estimates sound transmission across the side-room bulkhead boundaries. Open doorways transmit 0.88, closed doorways 0.22, and crossings outside a doorway 0.10; paths that do not cross a bulkhead remain unchanged. The hostile's strongest-audible-noise query receives current door states, so closed room doors can muffle an event without changing visual pursuit. Four regression tests added. Render build verification and deployment pending; manual in-game sound testing remains outstanding.
