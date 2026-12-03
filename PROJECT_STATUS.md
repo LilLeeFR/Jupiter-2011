@@ -176,3 +176,7 @@ The coolant alarm implementation is deployed. Render deployment `dep-dc8takune75
 
 ## Coolant leak visual feedback — 2026-12-03
 Added a subtle, animated vapor plume at the coolant bypass. The particles rise and drift locally while coolant flow remains unrepaired, then disappear immediately after repair. This is an additional visual cue alongside the warning beacon and alarm. Build/deployment verification pending; manual visual inspection remains outstanding.
+
+
+## Coolant vapor build verification — 2026-12-03
+The vapor plume source build is verified: Render deployment `dep-dc8tb7bn47kc73c21l2g` reached LIVE for commit `1b87ad532a6561620ad599b9e20615b93797e467`; Render build logs report **134 tests passed, 0 failed** and successful Vite asset generation. The subsequent documentation commit `0771711f1dcf070d58995933018b9b15fc869c71` also reached LIVE. Visual appearance still needs manual in-game inspection.
