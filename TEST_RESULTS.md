@@ -285,3 +285,4 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 - New navigation tests: multi-obstacle sequence, clear direct route and empty obstacle list.
 - An intermediate build failed because the old navigation helper import became unused after integration; removed the import and verified the subsequent full build.
 - Manual browser movement and performance acceptance: NOT RUN.
+\n\n## 2026-12-03 — Hostile navigation graph filtering (verification pending)\n- Added validation/filtering for malformed and distant obstacle rectangles before visibility-graph construction, plus finite-coordinate fallback behavior.\n- Added three regression tests; expected production suite: 86 tests.\n- TypeScript, production build, Render deployment and runtime performance verification pending.\n
