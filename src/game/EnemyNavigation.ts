@@ -114,3 +114,18 @@ export function enemyPathWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoi
  let step=1,guard=0;while(prev[step]!==0&&prev[step]!==-1&&guard++<nodes.length)step=prev[step];
  return prev[1]===-1?target:nodes[step];
 }
+
+
+export type EnemyVentRoute={start:EnemyWaypoint;end:EnemyWaypoint};
+/** Routes a hostile to the nearest real vent hatch before allowing movement inside the duct. */
+export function enemyVentWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoint,vent:EnemyVentRoute,doors:EnemyDoor[]):EnemyWaypoint{
+ const inVent=(x:number,z:number)=>Math.abs(x-vent.start.x)<=.72&&z<=Math.max(vent.start.z,vent.end.z)&&z>=Math.min(vent.start.z,vent.end.z);
+ const targetInVent=inVent(target.x,target.z);
+ if(!targetInVent)return enemyRouteTarget(enemyX,enemyZ,target.x,target.z,doors);
+ if(inVent(enemyX,enemyZ))return target;
+ const startDistance=Math.hypot(enemyX-vent.start.x,enemyZ-vent.start.z);
+ const endDistance=Math.hypot(enemyX-vent.end.x,enemyZ-vent.end.z);
+ const hatch=startDistance<=endDistance?vent.start:vent.end;
+ if(Math.hypot(enemyX-hatch.x,enemyZ-hatch.z)<.9)return target;
+ return enemyRouteTarget(enemyX,enemyZ,hatch.x,hatch.z,doors);
+}
