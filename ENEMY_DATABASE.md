@@ -115,3 +115,6 @@ The enemy state now stores `attackRecovery`. A successful slash holds a 0.32-sec
 
 ## Movement sound perception
 `advanceEnemy` accepts an optional normalized `noiseLevel` in addition to sprint/crouch state. Ordinary movement sends 0.45, sprinting sends 1.0, and crouching/stationary/hidden movement sends 0. The hearing radius scales from 6 to 16 metres with sound intensity; sprinting has a loud-footstep radius of 14 metres. Hearing requires unobstructed awareness state but can investigate sound without visual line of sight. Crouch suppresses the noise channel. These are gameplay tuning values, not final audio-mix measurements.
+
+## Search behavior update
+When visual contact is lost, the hostile now inspects the exact last-known position for 1.2 seconds before starting its perimeter sweep. It then advances through eight search points at 2.4-second intervals; the radius expands in 1.4m increments every 9.6 seconds up to the existing 6m cap. This creates a readable investigation pause without giving the AI knowledge of the player's hidden location.
