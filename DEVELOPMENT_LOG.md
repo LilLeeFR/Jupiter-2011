@@ -255,3 +255,10 @@
 - All dialogue is explicitly original game adaptation text, not source quotations or voice imitation. Dialogue-seen IDs are validated and saved in schema v9; older saves safely default to no dialogue seen.
 - Added three dialogue-system tests. Commit 2f4aac2d1423c92481e881fca583db27602247e0 passed 66/66 tests, TypeScript and Vite build; Render deployment dep-dc8s6eu8bjmc73e9jnf0 is LIVE.
 - Physical crew NPCs, behavior, relationships and animation remain outstanding.
+
+## 2026-12-03 — Source-qualified mission chronology UI
+- Added a mission timeline panel accessible from the main menu and crew dossier.
+- The timeline covers planning, crew announcement, launch, Jupiter orbit, the Callisto incident recording, final satellite image, rescue attempt and 2016 recorder recovery.
+- Entries carry explicit dossier/version-dependent certainty labels; disputed Mateo and Joseph outcomes are not resolved. The UI clearly identifies the source as a fan-created continuity, not official canon.
+- Added three tests for chronology ordering, source attribution and uncertainty labels. Commit 980c5b8ae6d367cde76b02f61344010dccdab925 passed 69/69 tests, TypeScript and Vite build; Render deployment dep-dc8s7i3026pc73a2m1r0 is LIVE.
+- Browser layout and timeline reading on mobile remain NOT RUN.
