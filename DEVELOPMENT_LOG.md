@@ -147,3 +147,12 @@
 - Bumped save schema to v5 while migrating older completed saves (legacy power=true) as fully restored.
 - Commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a passed 25/25 tests, TypeScript and Vite; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
 - Browser interaction and save/reload playthrough remain NOT RUN.
+
+
+## 2026-12-03 — Engineering fault-isolation expansion
+- Added physical interaction targets for the failed auxiliary fuse rack and coolant bypass valve in the engineering compartment, plus matching engineering-panel controls and status readouts.
+- Added a two-fault repair sequence before circuit restoration: replace the auxiliary fuse, restore the auxiliary distribution bus, then open the coolant bypass before stabilizing life support and energizing the relay.
+- Added pure repair transition validation, disabled-state feedback and an additional regression test for the coolant/auxiliary interlock.
+- Save schema advanced to v6. Existing saves with auxiliary distribution or life support already restored migrate the corresponding repair flags so prior progress is not stranded.
+- Source commit dc869e45aa7e0ed36d21e11769e25d1ed7b1b143 contains the complete fault-isolation patch; Render build/deployment verification pending at log entry time.
+- Manual browser puzzle traversal and save/reload acceptance remain NOT RUN.
