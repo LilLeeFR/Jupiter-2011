@@ -137,3 +137,13 @@
 - Added two Node tests for safe non-browser fallback and enable/disable behavior.
 - Commit a643e2862f14886768d6c116b9516cce0e0b2357 passed 20/20 tests, TypeScript and Vite production build; Render deployment dep-dc8r8o2ths7c73e78gfg LIVE.
 - Actual device playback, volume balance, headphone/spatialization and accessibility checks remain NOT RUN.
+
+ 
+## 2026-12-03 — Sequenced engineering restoration
+- Replaced the single-click auxiliary power shortcut with three ordered circuits: auxiliary distribution, life-support regulator and communications relay.
+- Reading the communications diagnostics remains the initial interlock; life support cannot be stabilized before auxiliary distribution, and the relay cannot energize before life support.
+- Added EngineeringSystem.ts with pure transition, save-sanitization, legacy migration and objective helpers; five automated tests cover interlocks, ordering, completion and migration.
+- Added an in-game engineering panel with circuit states, disabled controls until prerequisites are met, and objective updates after each step.
+- Bumped save schema to v5 while migrating older completed saves (legacy power=true) as fully restored.
+- Commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a passed 25/25 tests, TypeScript and Vite; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
+- Browser interaction and save/reload playthrough remain NOT RUN.
