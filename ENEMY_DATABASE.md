@@ -109,3 +109,6 @@ Enemy AI must remain a clearly labelled prototype until a source continuity is s
 
 ## Hostile animation — 2026-12-03
 The procedural rig now supports distinct slash and lunge attack signatures. Slash winds the upper body and twists through the torso with a lateral arm sweep; lunge compresses then drives the torso forward with a different shoulder/elbow and wrist profile. The jaw opens during attack effort, and idle/vent states have subtle breathing motion. This is still procedural prototype geometry and needs visual review and eventual replacement/augmentation with production-quality creature art.
+
+## Attack recovery state — 2026-12-03
+The enemy state now stores `attackRecovery`. A successful slash holds a 0.32-second follow-through; a lunge holds 0.55 seconds. The tick reports `attacking=true` throughout recovery while damage remains zero after the initial impact. Leaving contact range or leaving pursuit cancels the recovery. Older saves without the field restore safely to zero.
