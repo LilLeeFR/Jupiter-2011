@@ -14,8 +14,8 @@ test('flashlight increases detection range and alert accumulates before pursuit'
 });
 test('enemy pursues a visible player and records last known position',()=>{
  let state={...createEnemyState(),mode:'pursuit',alert:2};
- const tick=advanceEnemy(state,0,-30,.1,true,true);
- assert.ok(tick.state.z>state.z);assert.equal(tick.state.lastKnownZ,-30);
+ const tick=advanceEnemy(state,0,-50,.1,true,true);
+ assert.ok(tick.state.z>state.z);assert.equal(tick.state.lastKnownZ,-50);
 });
 test('enemy searches last known location when player leaves corridor sight',()=>{
  const state={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-35,lastKnownX:0,lastKnownZ:-35};
