@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 4141da7bfd344cd08e2ac8ab7c4244e8be235842 (room-specific harmonic ambience; 797/797 tests verified).  
-**Latest verified deployment:** dep-dc9g7vqhfp6c73fjq3sg — LIVE (documentation commit a7618da9331b981aad76205973fca73081bf4601; includes room-harmonic implementation and 797/797 passing tests).
+**Latest verified gameplay/source revision:** 67a0e81ea884e31b5d8edbbcb3295556946087db (radio-linked character voice delivery; 802/802 tests verified).  
+**Latest verified deployment:** dep-dc9gaf4cpn9c73beld40 — LIVE (gameplay/test commit 67a0e81ea884e31b5d8edbbcb3295556946087db; includes radio voice changes and 802/802 passing tests).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -745,4 +745,4 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 ## Latest audio work — radio-linked character voice delivery (verification pending)
 - Joseph and Nicholas now use radio-linked delivery profiles with a short static lead-in, lower voice gain and longer interline pauses; direct onboard crew use no pre-roll.
 - Pending speech timers are cancelled on stop/dispose and stale callbacks are token-guarded. Empty recordings return before enabling dialogue ducking.
-- Five new regression tests; expected suite total 802. Render production verification pending. Manual browser/headphone/iPad listening QA remains NOT RUN. SpeechSynthesis voice output is not truly radio-EQ filtered and varies by device.
+- Five new regression tests; Render confirms **802/802 tests passed, 0 failed**, TypeScript passed and Vite built in **1.44s**. Gameplay/test deployment `dep-dc9gaf4cpn9c73beld40` is LIVE at commit `67a0e81ea884e31b5d8edbbcb3295556946087db`. Manual browser/headphone/iPad listening QA remains NOT RUN. SpeechSynthesis voice output is not truly radio-EQ filtered and varies by device.
