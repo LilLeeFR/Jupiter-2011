@@ -1,4 +1,4 @@
-import * as T from 'three';import {MaterialCache} from './MaterialCacheSystem';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';
+import * as T from 'three';import {MaterialCache} from './MaterialCacheSystem';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';import {staticBoxCastsShadow} from './StaticShadowBudgetSystem';
 export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory';
 export type Collider={box:T.Box3;active:boolean};
 export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId};
@@ -7,10 +7,10 @@ export function buildSpacecraft(){
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
  const materialCache=new MaterialCache<T.Material>();const cachedMaterial=<M extends T.Material>(key:string,create:()=>M)=>materialCache.get(key,create);const mat=(c:number,m=.5,r=.65,e=0)=>cachedMaterial('standard:'+c+':'+m+':'+r+':'+e,()=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:e,emissiveIntensity:.8}));
  const wall=mat(0x303a3e,.72),floor=mat(0x252e32,.65),trim=mat(0x111a1e,.82),panel=mat(0x153039,.5,.45,0x08212a),warn=mat(0x633323,.35,.7,0x260c05),tile=mat(0x394448,.58,.72),pipe=mat(0x667276,.82,.35);
- const colliders:Collider[]=[],interactables:Target[]=[],boxMeshes:T.Mesh[]=[],corridorLights:T.PointLight[]=[],protectedBoxMeshes=new Set<T.Mesh>(),boxGeometryCache=new Map<string,T.BoxGeometry>();
+ const colliders:Collider[]=[],interactables:Target[]=[],boxMeshes:T.Mesh[]=[],corridorLights:T.PointLight[]=[],protectedBoxMeshes=new Set<T.Mesh>(),boxGeometryCache=new Map<string,T.BoxGeometry>();let staticShadowCasters=0,staticShadowExcluded=0;
  function box(w:number,h:number,d:number,x:number,y:number,z:number,m:T.Material,solid=false,parent:T.Object3D=scene){
   const key=w+','+h+','+d;let geometry=boxGeometryCache.get(key);if(!geometry){geometry=new T.BoxGeometry(w,h,d);boxGeometryCache.set(key,geometry);}
-  const o=new T.Mesh(geometry,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);boxMeshes.push(o);
+  const o=new T.Mesh(geometry,m);o.position.set(x,y,z);o.castShadow=staticBoxCastsShadow(w,h,d);if(o.castShadow)staticShadowCasters++;else staticShadowExcluded++;o.receiveShadow=true;parent.add(o);boxMeshes.push(o);
   if(solid)colliders.push({box:new T.Box3().setFromObject(o).expandByScalar(-.035),active:true});return o;
  }
  function sign(text:string,x:number,y:number,z:number,rot=0){
@@ -158,5 +158,5 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
   }
  }
  const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
- return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
