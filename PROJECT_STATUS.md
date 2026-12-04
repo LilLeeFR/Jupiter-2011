@@ -531,5 +531,7 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added `CrewBehaviorSystem.ts`: deterministic six-character gesture profiles, player-facing orientation, bounded approach motion, breathing/bobbing, reveal/fade timing and finite-input guards.
 - Replaced capsule-only crew echoes with articulated torso/head/arm/leg pivot rigs in `WorldBuilder.ts`; `main.ts` applies the per-character pose while the encounter is active.
 - Six gestures: Case acknowledgement, Forrest pointing, Mateo inspection, Darren bracing, Nicholas radio gesture, Joseph signal.
-- Automated production suite: 451/451 PASS, 0 failures. TypeScript/Vite production build passed; Render deployment `dep-dc9dk095efls73apur80` is LIVE for commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae`.
+- Automated production suite: 452/452 PASS, 0 failures. TypeScript/Vite production build passed; Render deployment `dep-dc9dk095efls73apur80` is LIVE for commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae`.
 - Browser visual review, proximity timing, voice/gesture synchronization, desktop/iPad performance and manual gameplay acceptance remain NOT RUN. Apparition models are procedural prototypes, not final character assets.
+
+- Continuity safeguard: Nicholas Stewart is kept as a remote radio/mission-control presence, not a physical apparition aboard the spacecraft; the other five onboard crew remain visual echoes. An additional regression test enforces this distinction. Updated production suite: 452/452 PASS, 0 failed. Latest code commit `405a9a5648bb20341e02fb3ea69a658c84857eae`; deployment verification pending.
