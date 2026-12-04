@@ -339,3 +339,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Expand optional archive progress and completion to four discoveries.
 - [x] Add automated tests for sequence, reset, persistence normalization and completion.
 - [ ] Manually test console interaction, switch visuals, lighting transition and signal-cache unlock in a full postgame playthrough.
+
+
+## Postgame persistence and archive integrity
+- [x] Restore saved observation-array power from its dedicated storage key at startup.
+- [x] Synchronize physical switch levers with restored progress immediately on initialization.
+- [x] Replace the postgame preserve-button hard-coded allowlist with catalog-backed identifier validation.
+- [x] Allow all four known archive discoveries to use the same preserve path.
+- [x] Enforce debrief gating in a shared fragment-availability rule.
+- [x] Enforce the additional array-power gate for the return-pulse fragment in domain logic, not only the UI.
+- [x] Keep archive progress display tied to the catalog's actual fragment count.
+- [x] Reset debrief, archive and array progress for a new recovery while preserving them for Continue Recording.
+- [x] Add regression tests for identifier validation, power gating and recovery bypass prevention.
+- [ ] Manually verify reload persistence, new-session reset and the full four-fragment gallery route.
