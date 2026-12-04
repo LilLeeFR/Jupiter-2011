@@ -598,3 +598,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Gameplay commit: `f0a4be5a4c633e2f9b27b60bf8f374f6e7d0bfdb`.
 - Render deployment `dep-dc92kbgm7kps73fee8gg`: **LIVE**.
 - The Three.js 500 kB chunk warning remains non-fatal. Manual desktop/iPad interaction acceptance remains open.
+
+
+## 2026-12-04 — Pressure-door transition integrity
+- Added `src/game/DoorInteraction.ts` with a validated, side-effect-free door toggle plan.
+- Integrated the plan into `main.ts`: closing volumes are checked against both the player and hostile before the final state is committed; blocked closes restore the original rotation and leave the collider unchanged.
+- Added 11 targeted door-transition tests for closed/open classification, positive and negative rotations, malformed states/angles, opening/closing plans, occupancy, and collider-state consistency.
+- Final Render verification: **292 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Gameplay integration commit: `6fcbbe044ab26b00441c4d11bbb66e6e9fb91fa9`.
+- Render deployment `dep-dc9c1eu9d1ac73e2q7og`: **LIVE**.
+- Existing non-fatal Three.js chunk-size warning remains. Manual in-browser door operation and hostile crossing checks remain outstanding.
