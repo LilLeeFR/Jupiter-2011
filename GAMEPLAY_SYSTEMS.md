@@ -404,3 +404,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - `advanceCrewEvasion` smooths movement at a bounded rate and eases the echo back to its authored position when threat recedes. Maximum displacement is 0.72m.
 - Retreat contributes to head/body orientation, gait, forearm movement and procedural footsteps. It does not grant the echoes independent navigation or physical collision with the hostile.
 - Crew warning/distress cue state is stored in `jupiter2011-crew-cues-v1`; reload preserves delivered cues, while New Recovery clears the key.
+
+
+## Crew alarm response
+- `CrewAlarmSystem.ts` converts coolant-leak and active-hostile conditions into a shared warning/distress level. A coolant leak triggers warning; hostile pursuit takes priority and escalates to distress.
+- Each onboard echo receives role-specific pose offsets for head, torso, arms and legs. The commander signals, pilot checks the route, mission specialist braces, engineer uses a stronger brace, and science officer attends to the signal station.
+- Emergency intensity is interpolated with bounded onset/recovery. Five unique warning and five unique distress lines use the existing character voice profiles.
+- Main loop gates speech until the echo has been encountered and reuses the persisted crew cue state. Hidden echoes remain silent; delivered warning/distress cues do not replay on Continue Recording.
+- These are reconstructed echo reactions, not evidence that the crew survived or physically coordinated during the incident.
