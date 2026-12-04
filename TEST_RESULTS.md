@@ -517,3 +517,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render test run: **214 passed, 0 failed**.
 - TypeScript/Vite production build completed successfully; deployment `dep-dc91jpdb47ls73fq7tk0` is LIVE for commit `5d76fed35b18a5d1011b952ba94a2269f3551673`.
 - The procedural placement is not full world-space foot locking; manual visual review and floor-contact tuning remain outstanding.
+
+
+## 2026-12-03 — Attack impact and recovery recoil
+- Added three regression tests for recovery recoil decay, stronger heavy-lunge counter-recoil, and invalid recovery timing.
+- Verified Render run: **217 passed, 0 failed**.
+- TypeScript/Vite production build succeeded; deployment `dep-dc91krut2fps73fqdmmg` is LIVE for commit `b479621834b96a139b4cd1893e65abc464b0034a`.
+- An intermediate test run caught missing recoil initialization and signed-zero assertions; both were corrected and the final deployment passed all tests. No failed build is being represented as a successful release.
+- Manual in-game attack/impact visual validation remains outstanding.
