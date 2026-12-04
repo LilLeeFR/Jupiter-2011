@@ -327,3 +327,7 @@ The four-part incident debrief is LIVE in Render deployment dep-dc9cql6g51as73aq
 
 ## Latest continuation point — post-incident exploration gallery
 PostgameSystem.ts adds a debrief-gated optional archive with three fragments: window-log, flight-recorder and crew-memorial. WorldBuilder adds a connected forward observation gallery behind a real pressure-door collider; main.ts enforces debrief completion, persists fragments independently, renders the archive panel and tracks progress. Ten automated tests were added. Production verification pending. Next: verify the latest Render build, then expand postgame exploration with further interactive environmental storytelling. Manual traversal, touch and save/reload QA remain outstanding.
+
+
+## Post-incident exploration gallery — production verification
+The gated forward observation gallery is LIVE in Render deployment `dep-dc9cu5rrjlhs73ftkh0g` (source commit `5e1cbb4db47ec6e6252ccda31ce39e4c322179b9`). Render confirms 372/372 tests pass, TypeScript compilation passes and Vite production build passes. The gallery has a sealed pressure bulkhead, physically solid observation window and three optional archive discoveries with independent persistence. Ten postgame tests are included. Manual traversal, touch, door occupancy and save/reload QA remain outstanding. Next: expand optional environmental storytelling and conduct hands-on traversal testing.
