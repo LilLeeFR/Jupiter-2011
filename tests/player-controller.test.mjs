@@ -62,7 +62,7 @@ test('invalid frame axes and frame deltas cannot corrupt player or camera transf
  assert.ok(camera.position.toArray().every(Number.isFinite));
  assert.ok([camera.rotation.x,camera.rotation.y,camera.rotation.z].every(Number.isFinite));
  player.rotate(Infinity,NaN);player.update(.016,frame(),[]);
- assert.ok(camera.rotation.toArray().every(Number.isFinite));
+ assert.ok([camera.rotation.x,camera.rotation.y,camera.rotation.z].every(Number.isFinite));
 });
 test('negative and infinite frame deltas do not advance player motion',()=>{
  for(const dt of [-1,Infinity,-Infinity]){
