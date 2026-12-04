@@ -243,3 +243,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added distance-based attenuation and provisional wall/obstacle muffling using low-pass filtering.
 - Added nine scheduler regression tests; Render verified 309 passing tests, TypeScript and Vite production build.
 - Procedural effects are prototypes; manual mix QA and final recorded creature Foley remain outstanding.
+
+
+## 2026-12-04 — Room-specific ambient soundscapes
+- Added nine original procedural ambience profiles for individual spacecraft compartments and maintenance vents.
+- Added smoothed tone/noise transitions, room-aware selection and danger-reactive intensity.
+- Added ten regression tests; final production build and deployment verification pending.
