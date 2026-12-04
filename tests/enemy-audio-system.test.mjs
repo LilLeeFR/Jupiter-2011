@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceEnemyAudio,initialEnemyAudioState} from '../src/game/EnemyAudioSystem.ts';
+import {advanceEnemyAudio,initialEnemyAudioState,resolveEnemyAudioPan} from '../src/game/EnemyAudioSystem.ts';
 const input=(overrides={})=>({dt:.1,mode:'dormant',moving:false,speed:0,insideVent:false,attacking:false,attackType:null,attackWindup:0,attackRecovery:0,distance:0,occluded:false,...overrides});
 test('hostile audio announces a pursuit transition once',()=>{const r=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit'}));assert.deepEqual(r.events.map(e=>e.cue),['pursuit','breath']);});
 test('hostile audio distinguishes entering a search state',()=>{const r=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'search'}));assert.deepEqual(r.events.map(e=>e.cue),['search']);});
@@ -13,7 +13,6 @@ test('hostile sound gain falls with distance and stays bounded for invalid input
 
 test('opaque geometry muffles hostile cues without muting them completely',()=>{const clear=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:8}));const blocked=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:8,occluded:true}));assert.ok(blocked.events[0].gain<clear.events[0].gain);assert.ok(blocked.events[0].gain>0);assert.equal(blocked.events[0].occluded,true);});
 
-import {resolveEnemyAudioPan} from '../src/game/EnemyAudioSystem.ts';
 test('hostile audio pans right when the hostile is to the player's right',()=>{
  assert.ok(resolveEnemyAudioPan(0,0,4,0,0)>0.9);
 });
