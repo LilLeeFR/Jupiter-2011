@@ -41,3 +41,23 @@ test('recording transcripts never turn stage directions or adaptation disclaimer
   assert.ok(lines.every(line=>!line.text.includes('ORIGINAL ADAPTATION')));
  }
 });
+
+import {voiceDelivery} from '../src/game/VoiceSystem.ts';
+test('radio-linked characters receive a restrained radio delivery profile',()=>{
+ assert.equal(voiceDelivery('nicholas').radio,true);
+ assert.equal(voiceDelivery('joseph').radio,true);
+ assert.ok(voiceDelivery('nicholas').volume<voiceDelivery('case').volume);
+});
+test('direct onboard crew dialogue does not receive radio lead-in',()=>{
+ for(const id of ['case','forrest','mateo','darren']){const d=voiceDelivery(id);assert.equal(d.radio,false);assert.equal(d.preRollMs,0);}
+});
+test('radio dialogue uses a longer interline pause than direct crew dialogue',()=>{
+ assert.ok(voiceDelivery('nicholas').interlinePauseMs>voiceDelivery('case').interlinePauseMs);
+});
+test('every voice delivery has bounded timing and gain',()=>{
+ for(const id of Object.keys(voiceProfiles)){const d=voiceDelivery(id);assert.ok(d.preRollMs>=0&&d.preRollMs<=500);assert.ok(d.interlinePauseMs>=150&&d.interlinePauseMs<=600);assert.ok(d.volume>0&&d.volume<=1);}
+});
+test('voice delivery resolution is stable and independent of call order',()=>{
+ assert.deepEqual(voiceDelivery('joseph'),voiceDelivery('joseph'));
+ assert.notDeepEqual(voiceDelivery('joseph'),voiceDelivery('mateo'));
+});
