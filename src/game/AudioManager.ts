@@ -98,7 +98,7 @@ export class AudioManager{
      this.speechTimer=setTimeout(()=>{this.speechTimer=null;speakAt(index+1);},delivery.interlinePauseMs);
     };
     utterance.onend=advance;utterance.onerror=advance;
-    this.speechTimer=setTimeout(advance,speechWatchdogMs(text,profile.rate));
+    this.speechTimer=setTimeout(()=>{if(token!==this.speechToken||advanced)return;try{synth.cancel();}catch{}advance();},speechWatchdogMs(text,profile.rate));
     try{synth.speak(utterance);}catch{advance();}
    };
    if(delivery.preRollMs>0)this.speechTimer=setTimeout(begin,delivery.preRollMs);else begin();
