@@ -409,3 +409,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Hidden room meshes are excluded from interaction raycasts and hostile sight blockers; collision remains intact.
 - Active raycast lists rebuild only when chunk visibility changes.
 - Added world-chunk regression tests. Production verification: 703/703 tests passed; TypeScript/Vite passed; Render LIVE.
+
+
+## 2026-12-04 — Static box GPU instancing
+- Reused identical box geometries by dimension.
+- Batched compatible opaque static box meshes into `InstancedMesh` objects per render chunk, preserving transforms and shadows.
+- Kept interactive controls, transparent objects, unsupported shapes and singletons unbatched; collision and interaction data remain independent.
+- Added 10 regression tests. Production verification: 713/713 tests passed; TypeScript/Vite passed; Render LIVE.
