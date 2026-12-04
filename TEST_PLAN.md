@@ -417,3 +417,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Reject non-finite and degenerate dimensions safely.
 - [x] Report eligible/excluded static box counts in F3 diagnostics.
 - [ ] Visually inspect corridor, room and door shadows on desktop and iPad with shadow maps enabled.
+
+
+## Room harmonic ambience regression
+- [x] Validate finite, positive harmonic frequencies and gains for all nine rooms.
+- [x] Verify key rooms have distinct harmonic signatures and engineering has a stronger mechanical layer than crew quarters.
+- [x] Verify danger modulation and malformed danger input handling.
+- [x] Verify room coordinate and vent override mapping.
+- [ ] Listen-test for audible room distinction without masking dialogue, enemy cues or footsteps on desktop and iPad.
