@@ -481,3 +481,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## Unreleased — Environmental warning feedback
+- Added staged proximity warnings for the engineering coolant leak, including escalation, boundary hysteresis and clear-on-repair/exit behavior.
+- Added tiered flashlight battery warnings with recharge hysteresis and transition-only messaging.
