@@ -730,3 +730,9 @@ Implemented `src/game/PerformanceDiagnostics.ts`: a fixed-capacity 240-frame rol
 
 ## 2026-12-04 — Local corridor light budget
 Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by player distance. Ceiling and alarm fixtures remain authored in place; only lights outside the 24 m active radius are hidden, and already-active lights use a 27 m exit threshold for 3 m hysteresis. Updates share the existing 0.12 s chunk-visibility cadence. F3 overlay now includes active corridor light count. Added 14 lighting budget tests and 4 diagnostics tests. Corrected a malformed diagnostics-module edit discovered by Render's build; the repaired build passes 741/741 tests, TypeScript and Vite in 1.65s. Render deploy dep-dc9fn2mpb8vc739mp6h0 LIVE. Manual lighting/FPS QA remains outstanding.
+
+## 2026-12-04 — Distance-tiered rig animation budget
+- Added a pure animation scheduler with near (every frame), mid (30 Hz), far (15 Hz) and culled tiers. Hysteresis prevents rapid tier changes; re-entering range triggers an immediate pose refresh.
+- Crew apparition visual/behavior work is skipped between scheduled updates, with accumulated delta passed to routines, behavior, alarm/evasion smoothing and footsteps. Encounter age still advances on skipped frames.
+- Creature pose/rig writes are distance-budgeted independently from the full-rate enemy simulation. Enemy AI, route refresh, collision, attacks/damage and audio remain active regardless of visual tier.
+- Added 12 automated tests. Render verification pending; manual visual and device profiling remains outstanding.
