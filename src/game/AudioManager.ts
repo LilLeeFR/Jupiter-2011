@@ -1,6 +1,6 @@
 import {createAudioNodeCleanup} from './AudioNodeCleanupSystem.ts';
 import type {VoiceLine,VoiceProfile} from './VoiceSystem.ts';
-import {voiceDelivery} from './VoiceSystem.ts';
+import {voiceDelivery,cleanSpokenText,expandVoiceLines,selectSpeechVoice,speechWatchdogMs} from './VoiceSystem.ts';
 import {ambientProfile,type AmbientRoom} from './RoomAudioSystem.ts';
 import {resolveAudioMix} from './AudioMixSystem.ts';
 export class AudioManager{
@@ -78,21 +78,27 @@ export class AudioManager{
  stopSpeech(){this.speechToken++;if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}if(typeof window!=='undefined'&&'speechSynthesis'in window){try{window.speechSynthesis.cancel();}catch{}}this.setDialogueDucking(false);}
  speakLines(lines:readonly VoiceLine[],profileFor:(id:VoiceLine['speaker'])=>VoiceProfile):boolean{
   if(!lines.length||!this.enabled||typeof window==='undefined'||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined')return false;
-  this.stopSpeech();const token=this.speechToken,synth=window.speechSynthesis;this.setDialogueDucking(true);
+  this.stopSpeech();const token=this.speechToken,synth=window.speechSynthesis,queue=expandVoiceLines(lines);this.setDialogueDucking(true);
   const speakAt=(index:number)=>{
    if(token!==this.speechToken||!this.enabled)return;
-   if(index>=lines.length){this.speechTimer=null;this.setDialogueDucking(false);return;}
-   const line=lines[index],text=line.text.replace(/\\s+/g,' ').trim();
+   if(index>=queue.length){this.speechTimer=null;this.setDialogueDucking(false);return;}
+   const line=queue[index],text=cleanSpokenText(line.text);
    if(!text){speakAt(index+1);return;}
    const profile=profileFor(line.speaker),delivery=voiceDelivery(line.speaker);
    const begin=()=>{
     this.speechTimer=null;if(token!==this.speechToken||!this.enabled)return;
     if(delivery.radio)this.staticBurst();
-    const utterance=new SpeechSynthesisUtterance(text),voices=synth.getVoices(),english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang));
-    const preferred=english.find(v=>profile.preferredVoice.some(name=>v.name.toLowerCase().includes(name)));
-    utterance.voice=preferred??english[0]??null;utterance.lang=preferred?.lang??'en-US';utterance.pitch=profile.pitch;utterance.rate=profile.rate;utterance.volume=delivery.volume;
-    const advance=()=>{if(token!==this.speechToken)return;this.speechTimer=setTimeout(()=>{this.speechTimer=null;speakAt(index+1);},delivery.interlinePauseMs);};
+    const utterance=new SpeechSynthesisUtterance(text),voice=selectSpeechVoice(profile,synth.getVoices());
+    utterance.voice=voice as SpeechSynthesisVoice|null;utterance.lang=voice?.lang??'en-US';
+    utterance.pitch=profile.pitch;utterance.rate=profile.rate;utterance.volume=delivery.volume;
+    let advanced=false;
+    const advance=()=>{
+     if(advanced||token!==this.speechToken)return;advanced=true;
+     if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}
+     this.speechTimer=setTimeout(()=>{this.speechTimer=null;speakAt(index+1);},delivery.interlinePauseMs);
+    };
     utterance.onend=advance;utterance.onerror=advance;
+    this.speechTimer=setTimeout(advance,speechWatchdogMs(text,profile.rate));
     try{synth.speak(utterance);}catch{advance();}
    };
    if(delivery.preRollMs>0)this.speechTimer=setTimeout(begin,delivery.preRollMs);else begin();
