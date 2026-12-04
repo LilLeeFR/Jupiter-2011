@@ -808,3 +808,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Verified code commit: `ac5926d9d25c4914623442a9b573a7a83754b8e0`.
 - A crew-facing yaw test expectation was corrected after an earlier failing run; the final complete suite passed.
 - Manual browser, enemy encounter, spatial audio and device acceptance: NOT RUN.
+
+
+## 2026-12-04 — Crew alarm response (verification pending)
+- Added 26 tests covering coolant warning, hostile distress escalation, role-specific poses and dialogue, onset/recovery interpolation, bounded values, malformed inputs and neutral state.
+- Previous verified baseline: 530/530 tests. Expected current total: 556. Awaiting Render's complete test/typecheck/Vite build logs before recording a pass result.
+- Manual browser and audio mix QA: NOT RUN.
