@@ -488,3 +488,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Preserve task events until the appropriate echo is discovered.
 - [x] Persist completed task and delivered-response histories; add regression tests and integrate voice playback.
 - [ ] Manually test each response in the browser, including delayed discovery and reload.
+
+
+## Adaptive crew behavior batch — implementation checklist
+- [x] Add deterministic, role-specific adaptive behavior profiles for the five onboard echoes.
+- [x] Interrupt workstation tasks during the coolant emergency with character-specific emergency work.
+- [x] Change later-discovered crew routines after auxiliary, life-support and relay restoration.
+- [x] Keep Nicholas Stewart radio-only; do not add him to onboard behavior profiles.
+- [x] Blend adaptive offsets, posture, work intensity, footsteps and role-specific arm motion into the procedural echo rigs.
+- [x] Treat hostile pursuit as a separate urgency input rather than fabricating a coolant fault.
+- [x] Add regression tests for task transitions, malformed state, deterministic output and bounded values.
+- [ ] Verify full suite, TypeScript, Vite and Render deployment.
+- [ ] Manually verify emergency and post-restoration behavior in browser on desktop and touch devices.
