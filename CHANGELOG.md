@@ -222,3 +222,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-04 — Interaction hitbox integrity
 - Added validation for hitbox positions and dimensions, explicit invisible material flags, debugging metadata, precomputed bounds and safe disposal.
 - Added 12 interaction hitbox regression tests. Final verification: 281 passed, 0 failed; TypeScript/Vite build passed.
+
+
+## 2026-12-04 — Pressure-door interaction reliability
+- Centralized pressure-door transition validation and integrated occupancy-aware close rollback for both player and hostile bodies.
+- Preserved signed door opening directions and synchronized collider activation with committed door state.
+- Added 11 tests; final verification 292 passed, 0 failed, TypeScript/Vite build passed.
