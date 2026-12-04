@@ -453,3 +453,13 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify oscillator-only cues disconnect their graph after `ended`.
 - Verify transient cues wait for both oscillator and noise source before disconnecting shared nodes.
 - Verify duplicate end callbacks and individual disconnect errors cannot double-clean or interrupt remaining cleanup.
+
+### Character voice playback resilience
+- Verify punctuation/spacing variants in crew speaker aliases.
+- Verify control characters and bracketed stage cues are removed without merging words.
+- Verify long dialogue and oversized tokens are split into bounded utterances.
+- Verify speaker identity is preserved for every chunk.
+- Verify preferred English voice selection, language fallback and no-English-voice behavior.
+- Verify watchdog duration scales with text length and is bounded for malformed rates.
+- Integration: verify end/error/watchdog callbacks advance at most once; stop/replay invalidates pending timers and stale utterance callbacks.
+- Manual pending: compare all six voices, radio static, long recordings and cancellation across supported browsers/devices.
