@@ -437,3 +437,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added an interactive in-game evidence board with locked/recovered file cards, transcript shortcuts, theory selection, review progress and a chronology link unlocked after all five files are recovered.
 - The selected theory persists separately in local browser storage. The evidence board is accessible from the main menu and field inventory.
 - Added ten automated tests. Build/deployment verification pending.
+
+
+## Post-incident investigation board — verified 2026-12-04
+- Render deployment dep-dc9col6g51as73aq7n30 is LIVE for code commit 66069af23a2027bb3c434a0a41903749e3dcbe7f.
+- Render confirms 351 tests passed, 0 failed; TypeScript compilation passed and Vite production build completed.
+- The first build found an HTMLElement typing issue on the chronology button; it was corrected to HTMLButtonElement and the subsequent production build passed.
+- Manual browser testing of localStorage persistence, evidence links and the full five-file unlock remains outstanding.
