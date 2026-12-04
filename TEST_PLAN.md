@@ -42,3 +42,17 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify a second attack becomes available after cooldown expiry.
 - [x] Verify attack sequence alternates from slash to lunge and applies the lunge's distinct damage value.
 - [ ] Verify the full encounter in a real browser, including player movement, collision, hit feedback and difficulty balance.
+
+
+## Survival/accessibility batch regression checks
+- [x] Invalid/negative survival frame deltas are ignored.
+- [x] Corrupt survival state is normalized before updates, damage and inventory changes.
+- [x] Medical kits cannot revive zero-health states.
+- [x] Health bands are stable/injured/critical at the documented thresholds.
+- [x] Non-finite hazard coordinates cannot trigger coolant exposure.
+- [x] Invalid hazard timing and cooldown values are normalized.
+- [x] Damage feedback decay is consistent across frame rates.
+- [x] Reduced-flashing opacity scaling is bounded and tested.
+- [ ] Verify reduced-flashing preference persistence and HUD warning visually in browser.
+- [ ] Verify screen-reader announcements and visual contrast with assistive technology.
+- [ ] Test full death/restart/medkit/coolant encounter loop in a real browser.
