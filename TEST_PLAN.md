@@ -202,3 +202,20 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Manually inspect each silhouette for occlusion, placement, scale and lighting.
 - [ ] Listen to all six voice triggers and verify speech does not collide with other dialogue.
 - [ ] Verify encounter persistence after reload and New Recovery reset on desktop and touch browsers.
+
+
+## Crew apparition behavior regression checks
+- [x] Behavior lifetime and fade are bounded.
+- [x] Approach offset remains within its authored limit.
+- [x] Apparitions orient toward finite player coordinates.
+- [x] Invalid player coordinates and age fail closed.
+- [x] Frame delta validation rejects malformed/negative timing.
+- [x] Each of six crew members has a distinct gesture profile.
+- [x] Gait settles after the approach phase.
+- [x] Gesture releases during the fade phase.
+- [x] Identical inputs produce deterministic poses.
+- [ ] Inspect all six character rigs in a live browser at near/far distances.
+- [ ] Verify gestures do not clip through room props or bulkheads.
+- [ ] Verify voice playback, gesture timing and encounter fade remain synchronized.
+- [ ] Test on desktop and iPad; profile frame cost with all six rigs present.
+
