@@ -21,3 +21,8 @@ test('malformed saved values do not throw',()=>assert.doesNotThrow(()=>resolveCr
 test('all task responses use unique event identifiers',()=>assert.equal(new Set(crewTaskResponses.map(x=>x.event)).size,crewTaskResponses.length));
 test('event response is independent of encounter ordering',()=>{const r=resolveCrewTaskResponses(['mateo-echo','case-echo'],[],[],'life-support-online');assert.equal(r.responses[0]?.crew,'mateo');});
 test('task response text uses remote channel language rather than physical blocking',()=>{for(const x of crewTaskResponses)assert.ok(!/walks over|stands beside|comes running/i.test(x.text));});
+
+test('all pending responses unlock in stable catalog order',()=>{const a=resolveCrewTaskResponses([],[],[],'relay-online');const b=resolveCrewTaskResponses([],a.events,a.played,'fuse-restored');const c=resolveCrewTaskResponses(['darren-echo','joseph-echo'],b.events,[]);assert.deepEqual(c.responses.map(x=>x.event),['fuse-restored','relay-online']);});
+test('played response history survives a later task completion',()=>{const a=resolveCrewTaskResponses(['darren-echo'],[],[],'fuse-restored');const b=resolveCrewTaskResponses(['darren-echo','joseph-echo'],a.events,a.played,'relay-online');assert.deepEqual(b.played,['fuse-restored','relay-online']);});
+test('unknown discovered echo IDs cannot unlock responses',()=>{const a=resolveCrewTaskResponses(['invented-echo'],[],[],'fuse-restored');assert.equal(a.responses.length,0);assert.deepEqual(a.events,['fuse-restored']);});
+test('restoring task history is deterministic across duplicate and malformed entries',()=>assert.deepEqual(restoreCrewTaskResponses(['life-support-online','life-support-online',null,'relay-online']),['life-support-online','relay-online']));
