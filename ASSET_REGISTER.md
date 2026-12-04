@@ -19,3 +19,9 @@ Track source, license, attribution, file size, resolution, compression and in-ga
 - Added runtime-generated enemy footfall, maintenance-vent scrape, attack windup, slash/lunge impact, search-call and pursuit-breathing/growl cues.
 - The cues are scheduled from AI/movement/attack state, attenuated by distance, and provisionally muffled by sight-ray occlusion.
 - These sounds are synthesized Web Audio prototypes; no recorded creature performances or licensed Foley assets are bundled. Full acoustic propagation, positional audio, mix mastering and manual device listening remain outstanding.
+
+
+## Room ambience prototypes — 2026-12-04
+- Added nine procedural soundscape profiles generated at runtime: transit spine, crew quarters, navigation, medical bay, engineering, storage, signal lab, command deck and maintenance vent.
+- Room changes smooth tone frequency, filter and layer gains instead of cutting abruptly. Coolant emergency and hostile pursuit raise ambience intensity.
+- These are generated synthesis layers, not recorded room-tone/Foley assets. No external audio files or licenses were introduced. Manual listening and final sound design remain required.
