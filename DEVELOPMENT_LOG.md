@@ -486,3 +486,7 @@ Added gait-phase-driven lateral weight shifts and torso counter-rotation to upri
 
 ## 2026-12-03 — hostile combat cooldown fix
 A code review of the active hostile AI found that `attackCooldown` was initialized from saved state and set after damage, but was never decremented. This meant the creature could successfully attack once and then remain unable to attack again. The timer now decreases by the clamped simulation step. Added regression coverage for countdown and the subsequent slash-to-lunge sequence. Render verified deployment `dep-dc8v42d69vvs73c6lck0` is LIVE; 207/207 tests passed, TypeScript and Vite production build passed. Real gameplay tuning/visual validation remains open.
+
+
+## 2026-12-03 — Damped secondary neck motion
+Implemented `blendEnemyNeckPose` and wired its persistent smoothed state into the hostile render rig. The neck now trails head turns with frame-rate-aware exponential damping and bounded target angles. Added tests for immediate lag, stable convergence, and invalid-delta protection. GitHub commits: `be9cad7bb53f6ed4f993eec28c6e086296e38b0f` (animation helper), `dac3d59ffc97c305b7c2b78a6341f646e5401eca` (tests), `847f23e449c13f51fc2c710fdac3e49bcd28c4ab` (main integration). Render deploy `dep-dc91hsc3s6es73ad0de0` is LIVE; 209 tests passed, zero failed; production build succeeded. No manual visual playtest was performed.
