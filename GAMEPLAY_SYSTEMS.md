@@ -429,3 +429,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Main gameplay integration joins these lines to existing character dialogue or echo-discovery lines in a single speech queue to prevent AudioManager cancellation from interrupting the first sequence.
 - State keys: `jupiter2011-crew-task-events-v1` and `jupiter2011-crew-task-responses-v1`. New Recovery clears them; Continue Recording restores them.
 - The dialogue is reconstructed archival material and does not imply the crew are physically present or communicating live.
+
+
+## Adaptive crew behavior
+- `CrewAdaptiveBehaviorSystem.ts` derives each onboard echo's workstation task from current mission facts: coolant stability, auxiliary bus, life-support regulator, communications relay and hostile pursuit.
+- During coolant instability, five characters interrupt their baseline tasks with role-specific actions: Case secures records, Forrest verifies the route, Mateo checks life-support readings, Darren contains the coolant fault, and Joseph preserves the raw signal.
+- After restoration, later-discovered echoes adopt changed monitoring/audit tasks: Case audits maintenance and Darren monitors coolant load after auxiliary restoration; Mateo monitors life support after regulator restoration; Forrest monitors the return trace and Joseph monitors the relay after communications restoration.
+- Main-loop integration adjusts apparition offsets, work intensity, posture, task-specific arm motion and footsteps. Hostile pursuit increases urgency independently of coolant state.
+- Adaptive choices are derived from persistent mission facts, so Continue Recording naturally retains the correct task; New Recovery resets the underlying mission state. The system does not respawn already-faded one-shot echoes.
