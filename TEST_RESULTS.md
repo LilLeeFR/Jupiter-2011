@@ -576,3 +576,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Latest integration commit: `0712b3936942e59070a6965970bfddaf964ff308`.
 - Render deployment `dep-dc92h93rjlhs73fgam20`: **LIVE**.
 - Existing Three.js chunk-size warning remains; it does not fail the build. Physical controller/touch/browser testing remains outstanding.
+
+
+## 2026-12-04 — Ten-stage interaction line-of-sight batch
+- Added a pure interaction visibility policy and integrated it with the main reticle raycast.
+- Opaque scene meshes in front of an interactable now prevent use through walls/bulkheads; blockers behind the target do not interfere.
+- Added a small surface-distance tolerance and fail-safe handling for invalid target/tolerance values.
+- Added 10 regression tests covering clear paths, near/far blockers, multiple blockers, target-surface coincidence, tolerance edges and malformed ray distances.
+- Final Render verification: **271 passed, 0 failed**; TypeScript `tsc -b` and Vite production build passed.
+- Gameplay commit: `18ebcfac819ea4fc6895ddd5f2bfb1e766c460ea`.
+- Render deployment `dep-dc92iia1rhus73dajd6g`: **LIVE**.
+- Existing Three.js chunk-size warning remains non-fatal. Manual desktop/iPad interaction acceptance remains open.
