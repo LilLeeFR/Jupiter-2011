@@ -462,3 +462,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ### Improved — 2026-12-04
 - One-shot hostile audio graphs now disconnect their oscillators, filters, gains, transient source, and shared panner after playback ends, preventing completed nodes from lingering in the audio graph.
+
+### Improved — 2026-12-04
+- Character voice playback now sanitizes transcript text, resolves speaker aliases more robustly, chunks long utterances, selects preferred English system voices with fallbacks, and recovers from stalled SpeechSynthesis utterances through a guarded watchdog. Automated verification pending.
