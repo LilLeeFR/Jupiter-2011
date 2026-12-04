@@ -561,3 +561,7 @@ Created InvestigationBoardSystem.ts to catalog the maintenance case and four cre
 
 ## 2026-12-04 — Four-part post-incident debrief
 Added DebriefSystem.ts with a four-step review state machine, defensive state restoration, progress calculation and theory-specific report text. Integrated an archive-completion gate so the final review cannot begin before all five evidence records are recovered. The interactive panel covers evidence preservation, chronology reconstruction, selected hypothesis assessment and an unresolved closing statement with counter-indicators. Progress persists independently in local browser storage. Added eleven automated tests. Production verification pending.
+
+
+## 2026-12-04 — Post-incident exploration gallery
+Added PostgameSystem with an explicit debrief-completion unlock requirement, three validated optional discoveries, defensive restoration, progress and completion checks. Extended the spacecraft beyond the command deck with a gated pressure bulkhead, observation gallery, exterior starfield window, journal terminal, flight-recorder cache and crew memorial. Added separate localStorage persistence and an in-game archive reading/preservation panel. Ten automated state tests cover unlocking, fragment gating, duplicate recovery, catalog validation, restoration and completion. Production verification pending; manual traversal and mobile QA remain outstanding.
