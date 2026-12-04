@@ -70,3 +70,20 @@ export function blendEnemyNeckPose(previous:EnemyNeckPose|null,headYaw:number,he
  const blend=1-Math.exp(-Math.min(dt,.1)*response);
  return {yaw:previous.yaw+(target.yaw-previous.yaw)*blend,pitch:previous.pitch+(target.pitch-previous.pitch)*blend};
 }
+
+
+export type EnemyFootPlacement={lift:number;anklePitch:number};
+
+/** Alternates swing clearance while counter-rotating each foot to keep its sole level. */
+export function enemyFootPlacements(gaitPhase:number,legSwing:number,kneeBend:number,speed:number):[EnemyFootPlacement,EnemyFootPlacement]{
+ const phase=Number.isFinite(gaitPhase)?gaitPhase:0;
+ const swing=Number.isFinite(legSwing)?legSwing:0;
+ const knee=Number.isFinite(kneeBend)?kneeBend:0;
+ const pace=Number.isFinite(speed)?Math.max(0,Math.min(1,speed)):0;
+ return [0,1].map(index=>{
+  const side=index===0?1:-1;
+  const footPhase=phase+(index===0?0:Math.PI);
+  const lift=Math.max(0,Math.sin(footPhase))*.11*pace;
+  return {lift,anklePitch:-(swing+knee)*side};
+ }) as [EnemyFootPlacement,EnemyFootPlacement];
+}
