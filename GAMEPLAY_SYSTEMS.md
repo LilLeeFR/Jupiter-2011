@@ -537,3 +537,8 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## Environmental warning feedback
+- The engineering coolant leak now has approach, danger and immediate-exposure warning tiers. Thresholds include exit hysteresis; warnings escalate only when severity rises and clear on leaving the area or repairing the bypass.
+- Flashlight charge now produces low and critical warnings before the existing zero-charge shutdown. Alerts do not repeat every frame; recharge thresholds avoid rapid toggling.
+- Warning state is transient and intentionally not persisted; the underlying engineering repair, battery charge and pickup states remain governed by their existing save systems.
