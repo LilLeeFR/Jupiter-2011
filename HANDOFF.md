@@ -587,3 +587,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## Latest gameplay additions — environmental warnings
+- Coolant leak proximity feedback is implemented in `src/game/HazardWarningSystem.ts` and integrated in `src/main.ts`.
+- Flashlight battery thresholds are implemented in `src/game/BatteryWarningSystem.ts` and integrated in `src/main.ts`.
+- Their dedicated tests are `tests/hazard-warning-system.test.mjs` and `tests/battery-warning-system.test.mjs`.
+- Both systems are transient; persistent hazard repair and battery pickup state remain in existing save systems.
+- Final Render build status and commit should be checked before treating this batch as deployed. Manual gameplay/device QA is still required.
