@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {collectedEvidence,theoryAssessment,investigationComplete,evidenceProgress,investigationEvidence,investigationTheories} from '../src/game/InvestigationBoardSystem.ts';
+const empty=()=>({maintenanceCase:false,recordings:[]});
+test('empty archive exposes no evidence',()=>assert.deepEqual(collectedEvidence(empty()),[]));
+test('maintenance case is independently recoverable',()=>assert.deepEqual(collectedEvidence({maintenanceCase:true,recordings:[]}),['maintenance-case']));
+test('recordings appear only after recovery',()=>assert.deepEqual(collectedEvidence({maintenanceCase:false,recordings:['signal-01','quarters-01']}),['quarters-01','signal-01']));
+test('archive preserves canonical evidence ordering',()=>assert.deepEqual(collectedEvidence({maintenanceCase:true,recordings:['signal-01','medical-01','navigation-01','quarters-01']}),investigationEvidence.map(item=>item.id)));
+test('duplicate recording ids do not duplicate evidence',()=>assert.equal(collectedEvidence({maintenanceCase:false,recordings:['signal-01','signal-01']}).length,1));
+test('theory assessment reports missing evidence',()=>assert.deepEqual(theoryAssessment('signal',empty()),{support:0,counter:0,missing:3,available:0,complete:false,confidence:'NO EVIDENCE'}));
+test('signal theory becomes supported when its linked evidence is recovered',()=>{const a=theoryAssessment('signal',{maintenanceCase:false,recordings:['quarters-01','navigation-01','signal-01']});assert.equal(a.support,3);assert.equal(a.complete,true);assert.equal(a.confidence,'SUPPORTED BY RECOVERED FILES');});
+test('contradictory evidence marks a theory contested',()=>{const a=theoryAssessment('instrumentation',{maintenanceCase:true,recordings:['quarters-01','navigation-01','medical-01','signal-01']});assert.equal(a.counter,1);assert.equal(a.confidence,'CONTESTED');});
+test('investigation completion requires every evidence item',()=>{assert.equal(investigationComplete({maintenanceCase:true,recordings:['quarters-01','navigation-01','medical-01']}),false);assert.equal(investigationComplete({maintenanceCase:true,recordings:['quarters-01','navigation-01','medical-01','signal-01']}),true);});
+test('evidence progress remains between zero and one',()=>{assert.equal(evidenceProgress(empty()),0);assert.equal(evidenceProgress({maintenanceCase:true,recordings:['quarters-01','navigation-01','medical-01','signal-01']}),1);});
+test('theory catalog contains distinct non-authoritative readings',()=>{assert.equal(investigationTheories.length,3);assert.equal(new Set(investigationTheories.map(x=>x.id)).size,3);});
