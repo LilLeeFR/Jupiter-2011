@@ -30,3 +30,12 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Active raycast/occlusion arrays rebuild only when chunk visibility changes.
 - Production verification: 703/703 tests passed; TypeScript passed; Vite built in 1.42s; Render deployment dep-dc9f47j70vvc73bbo5i0 LIVE.
 - No measured FPS claim: doorway first-open hitch, GPU memory, draw calls and iPad/desktop frame-time still require manual profiling. The Three.js vendor bundle remains about 503 kB minified (about 128 kB gzip) and still triggers Vite's size advisory.
+
+
+## 2026-12-04 — Static geometry instancing
+- `WorldBuilder.ts` now shares `BoxGeometry` instances by exact width/height/depth, reducing duplicate geometry allocation.
+- `StaticInstancing.ts` batches opaque static boxes only when parent render chunk, geometry and material all match. Batches never cross room/corridor chunk boundaries.
+- Parent-relative matrices preserve transforms; instanced bounds and shadow settings are retained. Dynamic observation switches are protected; transparent and unsupported meshes remain individual. Collision and interaction data are independent.
+- Added 10 regression tests. Production verification: 713/713 tests pass, TypeScript passes, Vite builds in 1.40s, Render deploy dep-dc9fa89srm7s73b594o0 LIVE.
+- Current build: app chunk 159.56 kB minified (54.96 kB gzip), Three.js chunk 506.50 kB (128.30 kB gzip). Three.js remains just above Vite's 500 kB warning threshold.
+- Not yet measured: number of instances created in the full scene, before/after draw calls, GPU time, frame-time percentiles, VRAM, long-session performance or physical iPad/desktop results. Do not infer FPS from the passing tests or bundle build.
