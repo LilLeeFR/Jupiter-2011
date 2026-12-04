@@ -314,3 +314,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment `dep-dc91stqfj3vc73b6jvi0` is **LIVE**.
 - Automated verification: **228 passed, 0 failed**; TypeScript and Vite production build passed.
 - Manual gameplay, screen-reader and reduced-flashing visual checks remain outstanding; the full game remains in development.
+
+
+## Latest completed batch — ten input/movement stages
+- Completed ten focused input and movement improvements: robust analog deadzones, finite-safe camera/player updates, exponential movement response, frame-rate consistency checks, page-focus cleanup and reliable touch pointer lifecycle handling.
+- Latest source commit: `f999f11b4eda77009f6f3af653bea499a6edca41`.
+- Render deployment `dep-dc92csu7bikc738gritg` is **LIVE**.
+- Automated verification: **235 passed, 0 failed**; TypeScript and Vite production build passed.
+- Manual gamepad, touch-device and browser gameplay acceptance remains outstanding; full game remains in development.
