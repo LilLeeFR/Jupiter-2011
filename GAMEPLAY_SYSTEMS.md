@@ -336,3 +336,7 @@ Character voice playback now reduces the current room's tonal and filtered-noise
 
 ## Mission progression and incident investigation
 MissionProgressionSystem derives the current objective from terminal diagnostics, maintenance evidence, engineering faults/circuits and recovered recordings. The mandatory sequence is diagnostics → maintenance case → fuse → auxiliary bus → coolant bypass → life-support regulator → communications relay → recover all available crew transmissions. Objective updates are driven by the same persistent facts saved by the session. The final stage directs players to review the crew archive and incident timeline. A branching debrief/post-game investigation mode is still outstanding.
+
+
+## Post-incident investigation board
+InvestigationBoardSystem derives recovered evidence from the saved maintenance-case flag and recovered recording IDs. The board displays five records, keeps unrecovered files sealed, and offers three non-exclusive interpretations: cascading instrumentation failure, physical compartment breach and anomalous return signal. Each interpretation reports supporting files, counter-indicators and missing supporting files; no theory is declared proven. The selected theory persists in a separate localStorage key. Full chronology review unlocks when all five evidence files are recovered. The board is reachable from the main menu and field inventory.
