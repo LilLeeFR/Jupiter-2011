@@ -499,3 +499,7 @@ Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test
 - Ten new regression tests. Latest verified deploy `dep-dc9fa89srm7s73b594o0` LIVE, commit `03a183a994dcba0cf43bc736e69fcbf3f54c5902`, 713/713 tests, TypeScript pass, Vite build 1.40s.
 - Current output: app 159.56 kB (54.96 kB gzip), Three.js 506.50 kB (128.30 kB gzip). Actual draw-call reduction, FPS/GPU profiling and manual desktop/iPad visual QA are still outstanding.
 - Next: instrument actual renderer draw calls and frame-time percentiles in an opt-in diagnostic mode, profile real gameplay, then address the Three.js chunk warning and remaining repeated cylinder/light geometry.
+
+
+## Latest handoff — 2026-12-04
+Performance diagnostics are available with F3 during gameplay. The overlay is hidden by default and reports a rolling 240-frame sample window, p50/p95/p99/max frame times, estimated FPS, Three.js draw calls/triangles, geometry/texture counts, visible chunks and door-aware chunk transition timings. Diagnostics only sample while enabled. New module: `src/game/PerformanceDiagnostics.ts`; tests: `tests/performance-diagnostics.test.mjs` (10 tests). Latest verified deployment: `dep-dc9fdblf04nc73bs84h0` LIVE, commit `c819a07fe89674ccb2f115b224946cea8205e5e3`; 723/723 tests, TypeScript and Vite pass. Manual browser/iPad measurements are still required before tuning based on actual device performance.
