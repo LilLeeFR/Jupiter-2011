@@ -472,3 +472,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Watchdog duration scales with text length and remains bounded.
 - [ ] Verify actual speech output, voice selection and interruption on supported desktop browsers.
 - [ ] Verify audio output on iPad and external speakers/headphones.
+
+
+## Emergency battery-cell regression coverage
+- Verify a single recovered cell restores 50 charge points without exceeding 100%.
+- Verify repeated recovery is rejected and the pickup flag persists across save/load.
+- Verify New Recovery resets the pickup flag.
+- Verify malformed charge values normalize safely and the input object is not mutated.
+- Manual storage-room pickup and reload acceptance remains required.
