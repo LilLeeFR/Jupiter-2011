@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId} from '../src/game/PostgameSystem.ts';
+import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId,isPostgameFragmentAvailable} from '../src/game/PostgameSystem.ts';
 test('postgame starts locked with no recovered fragments',()=>assert.deepEqual(initialPostgame(),{unlocked:false,recovered:[]}));
 test('cannot unlock the gallery before the debrief is sealed',()=>assert.deepEqual(unlockPostgame(initialPostgame(),false),initialPostgame()));
 test('sealed debrief unlocks the gallery',()=>assert.equal(unlockPostgame(initialPostgame(),true).unlocked,true));
@@ -16,4 +16,9 @@ test('return-pulse fragment is present as a fourth optional discovery',()=>asser
 
 test('every catalog fragment passes the same identifier guard used by the recovery UI',()=>{for(const fragment of postgameFragments)assert.equal(isPostgameFragmentId(fragment.id),true);});
 test('recovery UI identifier guard rejects malformed and unknown values',()=>{for(const value of [null,undefined,4,{},'signal','signal-echo ','unknown'])assert.equal(isPostgameFragmentId(value),false);});
-test('the fourth return-pulse discovery can be preserved through the shared recovery path',()=>{const unlocked=unlockPostgame(initialPostgame(),true);const recovered=recoverPostgameFragment(unlocked,'signal-echo',true);assert.deepEqual(recovered.recovered,['signal-echo']);});
+test('the fourth return-pulse discovery can be preserved through the shared recovery path',()=>{const unlocked=unlockPostgame(initialPostgame(),true);const recovered=recoverPostgameFragment(unlocked,'signal-echo',true,true);assert.deepEqual(recovered.recovered,['signal-echo']);});
+
+test('ordinary archive discoveries unlock after the sealed debrief',()=>{for(const fragment of postgameFragments.filter(f=>f.id!=='signal-echo'))assert.equal(isPostgameFragmentAvailable(fragment.id,true,false),true);});
+test('return pulse remains locked until the observation array is powered',()=>{assert.equal(isPostgameFragmentAvailable('signal-echo',true,false),false);assert.equal(isPostgameFragmentAvailable('signal-echo',true,true),true);});
+test('domain recovery rejects a return pulse without restored array power',()=>{const unlocked=unlockPostgame(initialPostgame(),true);assert.equal(recoverPostgameFragment(unlocked,'signal-echo',true),unlocked);assert.deepEqual(recoverPostgameFragment(unlocked,'signal-echo',true,true).recovered,['signal-echo']);});
+test('no archive fragment is available before the debrief is sealed',()=>{for(const fragment of postgameFragments)assert.equal(isPostgameFragmentAvailable(fragment.id,false,true),false);});
