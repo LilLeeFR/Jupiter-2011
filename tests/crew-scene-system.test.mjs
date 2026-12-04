@@ -18,10 +18,10 @@ test('malformed state is sanitized',()=>{assert.deepEqual(restoreCrewSceneState(
 test('malformed state restores empty',()=>assert.deepEqual(restoreCrewSceneState(null),initialCrewSceneState()));
 test('unknown event cannot be persisted',()=>{const r=resolveCrewScenes(['case-echo','darren-echo'],initialCrewSceneState(),'invented');assert.deepEqual(r.state.events,[]);assert.equal(r.scenes.length,0);});
 test('unknown crew cannot satisfy scene requirements',()=>{const r=resolveCrewScenes(['case-echo','unknown'],initialCrewSceneState(),'fuse-restored');assert.equal(r.scenes.length,0);});
-test('progress remains bounded and catalog-backed',()=>{assert.equal(crewSceneProgress(crewSceneCatalog.map(x=>x.id).concat('fake')),1);});
+test('progress remains bounded and catalog-backed',()=>{assert.equal(crewSceneProgress({events:[],played:crewSceneCatalog.map(x=>x.id).concat('fake')}),1);});
 test('scene lines are substantive original archival dialogue',()=>{for(const s of crewSceneCatalog)for(const line of s.lines)assert.ok(line.text.length>35);});
 test('duplicate event observations do not alter order',()=>{let r=resolveCrewScenes([],initialCrewSceneState(),'auxiliary-online');r=resolveCrewScenes([],r.state,'coolant-restored');r=resolveCrewScenes([],r.state,'auxiliary-online');assert.deepEqual(r.state.events,['auxiliary-online','coolant-restored']);});
 test('scene unlock requires event and both exact members',()=>{const r=resolveCrewScenes(['case-echo','mateo-echo'],initialCrewSceneState(),'auxiliary-online');assert.equal(r.scenes.length,0);});
 test('all scene IDs are unique',()=>assert.equal(new Set(crewSceneCatalog.map(x=>x.id)).size,crewSceneCatalog.length));
 test('scene state round-trips deterministically',()=>{const a=resolveCrewScenes(['case-echo','darren-echo'],initialCrewSceneState(),'fuse-restored');const b=resolveCrewScenes(['case-echo','darren-echo'],JSON.parse(JSON.stringify(a.state)));assert.deepEqual(b.scenes,[]);assert.deepEqual(b.state,a.state);});
-test('progress counts only actually delivered scenes',()=>{assert.equal(crewSceneProgress({events:['fuse-restored'],played:[]}),0);assert.equal(crewSceneProgress(crewSceneCatalog.map(x=>x.id)),1);});
+test('progress counts only actually delivered scenes',()=>{assert.equal(crewSceneProgress({events:['fuse-restored'],played:[]}),0);assert.equal(crewSceneProgress({events:[],played:crewSceneCatalog.map(x=>x.id)}),1);});
