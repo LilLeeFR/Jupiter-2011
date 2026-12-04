@@ -29,3 +29,11 @@ test('damage vignette decay is consistent across different frame rates',()=>{
  const fast=advanceDamageFeedback({intensity:1},.1);
  assert.ok(Math.abs(slow.intensity-fast.intensity)<1e-12);
 });
+
+test('reduced-flashing preference lowers damage vignette intensity',async()=>{
+ const {damageFeedbackOpacity}=await import('../src/game/DamageFeedback.ts');
+ const state={intensity:.8};
+ assert.equal(damageFeedbackOpacity(state,false),.576);
+ assert.equal(damageFeedbackOpacity(state,true),.144);
+ assert.equal(damageFeedbackOpacity({intensity:NaN},true),0);
+});
