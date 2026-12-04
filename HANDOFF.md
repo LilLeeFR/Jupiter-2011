@@ -335,3 +335,7 @@ The gated forward observation gallery is LIVE in Render deployment `dep-dc9cu5rr
 
 ## Latest continuation point — observation-array restoration puzzle
 GalleryPowerSystem.ts adds the ordered isolate → route → stabilize procedure, reset handling, defensive localStorage restoration and progress calculation. The forward gallery has a physical console and animated switch levers; successful restoration changes the gallery lighting and unlocks a fourth archive fragment, the cached return pulse. Postgame progress now tracks four fragments. Nine puzzle tests plus archive tests were added. Production verification pending. Manual full-gallery console, lighting, cache-unlock and reload QA remain outstanding. Next: verify deployment, then improve postgame environmental storytelling and perform a complete walkthrough.
+
+
+## Observation-array restoration — production verification
+The three-stage observation-array puzzle and fourth power-gated return-pulse discovery are LIVE in Render deployment `dep-dc9d0ru8hq8s73dfl17g` (commit `b3a120ad2feae5b50e6c580d91a1e6e4715b3bed`). Render confirms 382/382 tests pass, TypeScript compilation passes and Vite production build passes. The physical switch levers reflect saved progress; successful restoration changes gallery lighting and unlocks the return trace. Power and fragment progress persist separately. Manual console, lighting, unlock and reload QA remain outstanding. Next: improve the gallery's environmental storytelling and complete a hands-on postgame walkthrough.
