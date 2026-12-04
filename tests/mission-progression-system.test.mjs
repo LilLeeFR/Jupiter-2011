@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {missionStage,missionProgress} from '../src/game/MissionProgressionSystem.ts';
+import {emptyEngineering,emptyFaults} from '../src/game/EngineeringSystem.ts';
+const base=()=>({terminalRead:false,evidenceRecovered:false,recordingsRecovered:0,recordingsRequired:4,engineering:emptyEngineering(),faults:emptyFaults()});
+test('diagnostics are the first mandatory mission stage',()=>assert.equal(missionStage(base()).id,'diagnostics'));
+test('fuse repair gates auxiliary distribution',()=>{const f=base();f.terminalRead=true;assert.equal(missionStage(f).id,'fuse');});
+test('auxiliary bus must be restored after fuse installation',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;assert.equal(missionStage(f).id,'auxiliary');});
+test('coolant bypass follows auxiliary power',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;assert.equal(missionStage(f).id,'coolant');});
+test('life support regulator follows coolant restoration',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;assert.equal(missionStage(f).id,'life-support');});
+test('communications relay follows life support',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;assert.equal(missionStage(f).id,'relay');});
+test('all transmissions become the final investigation objective',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;assert.equal(missionStage(f).id,'transmissions');});
+test('recovery is complete only when all transmissions are found',()=>{const f=base();Object.assign(f,{terminalRead:true});f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;assert.equal(missionStage(f).id,'complete');});
+test('recording progress is clamped to required count',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=99;assert.equal(missionStage(f).progress,4);});
+test('mission progress remains finite and bounded',()=>{assert.equal(missionProgress(base()),0);const f=base();f.recordingsRecovered=Infinity;assert.equal(missionProgress(f),0);});
