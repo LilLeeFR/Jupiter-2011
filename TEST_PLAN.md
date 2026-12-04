@@ -298,3 +298,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Malformed and unknown saved event IDs are discarded.
 - [x] Task response playback is combined with existing dialogue/discovery speech.
 - [ ] Browser-test all six gameplay event triggers and reload persistence.
+
+
+## Adaptive crew behavior
+- [x] Verify distinct baseline tasks for all five onboard crew.
+- [x] Verify coolant emergency interrupts each role with its own task.
+- [x] Verify auxiliary restoration changes Case and Darren tasks.
+- [x] Verify life-support restoration changes Mateo's task.
+- [x] Verify relay restoration changes Forrest and Joseph tasks.
+- [x] Verify hostile pursuit raises urgency without setting coolant instability.
+- [x] Verify unknown crew, malformed facts and invalid age fail closed.
+- [x] Verify finite, bounded, deterministic outputs.
+- [ ] Run the complete repository test suite and production build.
+- [ ] Manually inspect task-specific animation transitions and footstep cadence in browser.
