@@ -371,3 +371,11 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - New files: `src/game/CrewRoutineSystem.ts`, `src/game/CrewFootstepSystem.ts`, `tests/crew-routine-system.test.mjs`, `tests/crew-footstep-system.test.mjs`.
 - Verified: 479/479 tests, 0 failures; TypeScript/Vite pass. Code commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c`, Render `dep-dc9do53sb24c73e49m70` LIVE.
 - Manual browser/device, route clearance, voice/gesture timing and spatial-audio acceptance are not yet performed. Do not describe these prototypes as finished living NPCs or final assets.
+
+
+## Latest verified milestone — context-aware crew reactions
+- Added `src/game/CrewReactionSystem.ts` and `src/game/CrewReactionCueSystem.ts`.
+- Crew echoes react to approach distance, crouching, flashlight, sprinting, injury and hostile proximity. Distinct original character warning lines are one-shot, with one possible escalation to distress.
+- Integrated defensive pose/opacity and voice cues into `main.ts`.
+- Verified: 506/506 tests passed, 0 failed; TypeScript and Vite passed. Code commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`; Render `dep-dc9dr33rjlhs73fv9g00` LIVE.
+- Manual browser and audio acceptance remain NOT RUN.
