@@ -786,3 +786,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added six tests for single/multi-source completion, duplicate callbacks, disconnect exceptions, malformed counts, and fractional counts.
 - Render verification: 814/814 tests passed, TypeScript build passed, Vite production build passed (1.58s). Deploy `dep-dc9gvnu5uj3c739kigsg` LIVE.
 - Manual audio-device profiling not performed.
+
+## 2026-12-04 — Character voice playback resilience
+- Hardened transcript speaker alias normalization against punctuation and spacing variants.
+- Added spoken-text sanitization and bounded chunking for long utterances and oversized tokens.
+- Added deterministic preferred-English voice selection and fallback behavior.
+- Added a duration-scaled watchdog; stalled speech is cancelled before queue advancement, while a per-utterance guard prevents duplicate advancement.
+- Added ten focused regression tests. Build/deployment verification is pending; no manual listening QA is claimed.
