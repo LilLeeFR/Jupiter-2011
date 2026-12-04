@@ -792,4 +792,4 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added spoken-text sanitization and bounded chunking for long utterances and oversized tokens.
 - Added deterministic preferred-English voice selection and fallback behavior.
 - Added a duration-scaled watchdog; stalled speech is cancelled before queue advancement, while a per-utterance guard prevents duplicate advancement.
-- Added ten focused regression tests. Build/deployment verification is pending; no manual listening QA is claimed.
+- Added ten focused regression tests. Render verification: **824/824 tests passed**, TypeScript passed, Vite production build passed in 1.50s; deploy `dep-dc9h4qihfp6c73fkdleg` LIVE. No manual listening QA is claimed.
