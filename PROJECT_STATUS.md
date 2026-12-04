@@ -466,3 +466,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - The gallery is physically sealed behind a pressure bulkhead. The bulkhead cannot be opened until all four debrief sections have been completed and the report sealed; the gate uses the normal collider/door safety path.
 - Added a separate postgame archive state with three optional fragments, defensive restoration, progress and completion tracking. Fragment recovery requires both the sealed debrief and an unlocked archive.
 - Added a responsive fragment-reading panel and persistent fragment preservation. Production verification pending; manual route/collision and save/reload QA remain outstanding.
+
+
+## Post-incident exploration gallery — production verified
+- Latest source commit `5e1cbb4db47ec6e6252ccda31ce39e4c322179b9` is LIVE as Render deployment `dep-dc9cu5rrjlhs73ftkh0g`.
+- Render build logs confirm **372/372 tests PASS**, TypeScript compilation PASS and Vite production build PASS.
+- The forward observation gallery is connected beyond the command deck and sealed behind a pressure bulkhead that requires a fully sealed four-part debrief. The observation window is physically solid and cannot be walked through.
+- Three optional discoveries have separate persistent recovery state. Manual traversal, door occupancy, mobile touch and save/reload acceptance remain NOT RUN.
