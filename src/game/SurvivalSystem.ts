@@ -8,9 +8,10 @@ export function restoreSurvival(value:unknown):SurvivalState{
 }
 export function advanceSurvival(state:SurvivalState,dt:number,sprinting:boolean,flashlightOn:boolean):SurvivalState{
  const step=Number.isFinite(dt)?Math.max(0,Math.min(dt,.1)):0;
- const stamina=sprinting?Math.max(0,state.stamina-22*step):Math.min(100,state.stamina+15*step);
- const battery=flashlightOn?Math.max(0,state.battery-1.35*step):state.battery;
- return {...state,stamina,battery};
+ const safe=restoreSurvival(state);
+ const stamina=sprinting?Math.max(0,safe.stamina-22*step):Math.min(100,safe.stamina+15*step);
+ const battery=flashlightOn?Math.max(0,safe.battery-1.35*step):safe.battery;
+ return {...safe,stamina,battery};
 }
 export function applyDamage(state:SurvivalState,amount:number):SurvivalState{
  const damage=Number.isFinite(amount)?Math.max(0,amount):0;
