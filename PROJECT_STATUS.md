@@ -625,3 +625,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Integrated adaptive task offsets, reduced work/footstep motion during interruptions, and role-mapped arm animation into `main.ts`. Hostile pursuit raises urgency without falsely asserting a coolant fault.
 - Added 20 focused regression tests. The prior verified baseline was 606 tests; expected suite total is 626. The focused module suite passes 20/20 locally. Full suite, TypeScript, Vite and Render verification are pending.
 - This affects the task performed by an echo when first encountered after a milestone; already-faded one-shot apparitions are not respawned. Manual browser animation, task timing, persistence and device QA remain NOT RUN.
+
+
+### Adaptive crew behavior — production verification closeout
+- Render deployment `dep-dc9e8pu9d1ac73e4bvh0` is **LIVE** at commit `631e5b2875d36f5f1dc24d2a8c36a04842fad976`.
+- Production test run: **626/626 passed, 0 failed**. TypeScript compilation and Vite production build passed (`built in 1.50s`); Render log confirms `Your site is live`.
+- The existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser/device QA remains NOT RUN. Specifically inspect role-specific interruptions, post-restoration tasks, pose/prop alignment, and Continue Recording/New Recovery behavior.
