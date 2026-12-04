@@ -384,3 +384,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify chunk transition count, duration and visible chunk count update only on visibility changes.
 - Verify disabled diagnostics do not sample frame/render telemetry and the overlay updates no more than twice per second.
 - Manually profile desktop and physical iPad; compare corridor traversal, first room reveal and hostile pursuit. Automated tests do not establish device FPS.
+
+
+## Corridor lighting budget checks
+- Verify lights inside 24 m activate and distant lights remain disabled.
+- Verify enabled lights remain active until they exceed the 27 m exit radius; inactive lights must not activate before entering 24 m.
+- Verify the 19 ceiling and 14 alarm lights are included in the budget.
+- Verify the F3 overlay reports the active corridor-light count and remains hidden by default.
+- Manually compare doorway, warning-light and corridor illumination at several positions on desktop and iPad; check for visible light popping and frame-time changes.
