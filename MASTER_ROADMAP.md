@@ -186,3 +186,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Ignore invalid blocker-distance samples safely.
 - [x] Fail closed for invalid target distances or tolerance values; integrate into the live reticle interaction ray. Render: 271/271 tests, TypeScript and Vite build PASS.
 - [ ] Manually verify door, terminal, evidence, recorder, vent and locker interactions from desktop and touch viewpoints.
+
+
+## Interaction hitbox hardening — ten-point implementation batch (2026-12-04)
+- [x] Reject non-finite authored hitbox positions.
+- [x] Reject non-finite dimensions.
+- [x] Reject zero-sized dimensions.
+- [x] Reject negative dimensions instead of silently creating flipped volumes.
+- [x] Mark hitbox meshes with a stable name and `userData.interactionHitbox` tag.
+- [x] Make invisibility explicit with zero opacity and `colorWrite=false`.
+- [x] Prevent invisible hitboxes from writing depth while retaining double-sided geometry.
+- [x] Preserve raycast availability and disable frustum culling for gameplay targets.
+- [x] Precompute geometry bounds for predictable raycast/tooling behavior.
+- [x] Add deterministic cleanup that detaches and disposes geometry/material resources. Automated verification: 281/281 tests pass; TypeScript and Vite build pass. Manual desktop/iPad checks remain outstanding.
