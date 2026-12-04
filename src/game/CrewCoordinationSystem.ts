@@ -1,4 +1,6 @@
-import {isCrewPresenceId,type CrewPresenceId} from './CrewPresenceSystem.ts';
+type CrewPresenceId='case-echo'|'forrest-echo'|'mateo-echo'|'darren-echo'|'nicholas-echo'|'joseph-echo';
+const validPresenceIds=new Set<CrewPresenceId>(['case-echo','forrest-echo','mateo-echo','darren-echo','nicholas-echo','joseph-echo']);
+const isCrewPresenceId=(value:unknown):value is CrewPresenceId=>typeof value==='string'&&validPresenceIds.has(value as CrewPresenceId);
 export type CrewExchangeLine={speaker:'case'|'forrest'|'mateo'|'darren'|'joseph'|'nicholas';text:string};
 export type CrewExchange={id:string;members:readonly [CrewPresenceId,CrewPresenceId];lines:readonly [CrewExchangeLine,CrewExchangeLine]};
 export const crewExchanges:readonly CrewExchange[]=[
