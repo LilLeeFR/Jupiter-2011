@@ -91,3 +91,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 ## 2026-12-04 — Directional hostile cue processing
 - Stereo panner nodes are created only when an enemy cue is emitted, not during every frame update. Each cue routes its tonal and noise components through the same panner; mono fallback remains available.
 - No measured CPU/audio performance benchmark or manual stereo listening test has been performed.
+
+
+### Directional hostile audio
+- Uses one short-lived StereoPannerNode per emitted hostile cue; oscillator and transient noise share it rather than allocating separate panners.
+- Panner is not created in the per-frame update loop; cues are emitted by the existing cadence-limited audio scheduler.
+- No measured FPS/GPU or audio-latency improvement is claimed. Manual device profiling remains pending.
