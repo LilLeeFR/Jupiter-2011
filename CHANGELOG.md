@@ -216,7 +216,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-04 — Interaction visibility
 - Interactions now require a clear line of sight; opaque world geometry blocks reticle activation through walls and closed bulkheads.
 - Added a surface tolerance and safe handling for malformed ray distances.
-- Added ten regression tests; Render build verified 271 passing tests and successful TypeScript/Vite compilation.
+- Added eleven regression tests; Render build verified 271 passing tests and successful TypeScript/Vite compilation.
 
 
 ## 2026-12-04 — Interaction hitbox integrity
@@ -248,12 +248,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-04 — Room-specific ambient soundscapes
 - Added nine original procedural ambience profiles for individual spacecraft compartments and maintenance vents.
 - Added smoothed tone/noise transitions, room-aware selection and danger-reactive intensity.
-- Added ten regression tests; final production build and deployment verification pending.
+- Added eleven regression tests; final production build and deployment verification pending.
 
 
 ## 2026-12-04 — Dialogue intelligibility mix
 - Added dialogue-aware room ambience ducking and smooth restoration after speech stops or finishes.
-- Added bounded audio mix gain policy and ten regression tests.
+- Added bounded audio mix gain policy and eleven regression tests.
 - Corrected whitespace normalization in the browser speech playback path.
 
 
