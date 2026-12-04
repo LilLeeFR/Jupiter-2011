@@ -623,3 +623,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Guard empty recordings before enabling dialogue ducking.
 - [x] Add regression coverage for radio/direct delivery timing, gain bounds and profile stability.
 - [ ] Test actual browser voice selection, static timing, speech intelligibility and stop/restart behavior on desktop/iPad; native SpeechSynthesis remains unfiltered and varies by device.
+
+
+## Stage 15 — Directional hostile audio
+- [x] Resolve hostile cue direction relative to the player's view yaw with finite-safe, clamped stereo pan.
+- [x] Route hostile oscillator and transient noise through a shared StereoPannerNode when supported, with a mono-compatible fallback.
+- [x] Connect live player/camera and hostile positions to the audio cue path.
+- [x] Cover left/right/front/back, player rotation, coincident positions and malformed coordinates with regression tests.
+- [ ] Listen-test stereo positioning and obstruction behavior on speakers/headphones and mono devices.
