@@ -459,3 +459,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render confirms **362 tests passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
 - The debrief remains gated until the maintenance case and all four crew transmissions are recovered. Four ordered sections must be reviewed before the report can be sealed.
 - Manual desktop/touch playthrough and browser-storage reload QA remain outstanding; the final sequence is a text-based dossier debrief, not a bespoke cinematic or recorded voice-over.
+
+
+## Optional post-incident exploration gallery — verification pending
+- Added a new forward observation gallery beyond the command deck, with an exterior starfield window, observation journal terminal, forward flight-recorder cache and unsent crew memorial.
+- The gallery is physically sealed behind a pressure bulkhead. The bulkhead cannot be opened until all four debrief sections have been completed and the report sealed; the gate uses the normal collider/door safety path.
+- Added a separate postgame archive state with three optional fragments, defensive restoration, progress and completion tracking. Fragment recovery requires both the sealed debrief and an unlocked archive.
+- Added a responsive fragment-reading panel and persistent fragment preservation. Production verification pending; manual route/collision and save/reload QA remain outstanding.
