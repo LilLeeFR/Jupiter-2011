@@ -24,3 +24,8 @@ test('no line is emitted for neutral level',()=>assert.equal(crewAlarmLine('case
 test('unknown crew safely falls back to commander wording',()=>assert.equal(crewAlarmLine('unknown','warning'),crewAlarmLine('case','warning')));
 test('no alarm means no voice cue even at late age',()=>assert.equal(crewAlarmResponse({...base,coolantLeak:false,hostilePursuit:false,age:9}).voiceCue,'none'));
 test('simultaneous coolant and hostile alarm uses distress priority',()=>assert.equal(crewAlarmResponse({...base,hostilePursuit:true}).voiceCue,'distress'));
+
+test('crew alarm dialogue differs by role',()=>{const lines=['case','forrest','mateo','darren','joseph'].map(crew=>crewAlarmLine(crew,'warning'));assert.equal(new Set(lines).size,5);});
+test('crew distress dialogue differs by role',()=>{const lines=['case','forrest','mateo','darren','joseph'].map(crew=>crewAlarmLine(crew,'distress'));assert.equal(new Set(lines).size,5);});
+test('alarm interpolation never overshoots its target',()=>{let n=.9;for(let i=0;i<60;i++){const next=advanceCrewAlarm(n,.25,1/60);assert.ok(next<=n&&next>=.25);n=next;}assert.equal(n,.25);});
+test('alarm interpolation remains bounded after malformed large values',()=>assert.equal(advanceCrewAlarm(9,9,.01),1));
