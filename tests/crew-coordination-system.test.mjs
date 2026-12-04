@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {crewExchanges,restoreCrewExchanges,resolveCrewExchanges,crewExchangeProgress} from '../src/game/CrewCoordinationSystem.ts';
-const pair=(id)=>crewExchanges.find(x=>x.id===id);
 test('coordination exchanges contain two distinct character voices',()=>{for(const item of crewExchanges){assert.equal(item.lines.length,2);assert.notEqual(item.lines[0].speaker,item.lines[1].speaker);}});
 test('exchange remains locked until both participants are encountered',()=>{const r=resolveCrewExchanges(['case-echo'],[],'case-echo');assert.equal(r.exchanges.length,0);});
 test('second participant encounter unlocks a matching exchange',()=>{const r=resolveCrewExchanges(['case-echo','darren-echo'],[],'darren-echo');assert.equal(r.exchanges[0]?.id,'case-darren-checkback');});
