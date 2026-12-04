@@ -14,7 +14,7 @@ export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number
  if(!chunk.doorName)return false;
  const doorOpen=doors.some(door=>door.name===chunk.doorName&&door.open);
  if(doorOpen)return true;
- if(Number.isFinite(chunk.preloadX)&&Number.isFinite(chunk.preloadZ)){const distance=Math.hypot(playerX-chunk.preloadX!,playerZ-chunk.preloadZ!);if(distance<=Math.max(0,chunk.preloadDistance??5.5))return true;}
+ if(Number.isFinite(chunk.preloadX)&&Number.isFinite(chunk.preloadZ)){const dx=playerX-chunk.preloadX!,dz=playerZ-chunk.preloadZ!,radius=Math.max(0,chunk.preloadDistance??5.5);if(dx*dx+dz*dz<=radius*radius)return true;}
  return false;
 }
 
