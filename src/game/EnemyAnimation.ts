@@ -16,7 +16,7 @@ export function enemyMotionFromDelta(previous:{x:number;z:number},current:{x:num
  const speed=Math.min(1,Math.hypot(current.x-previous.x,current.z-previous.z)/dt/maxSpeed);
  return {moving:speed>.05,speed};
 }
-export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:boolean,searching=false,attackType:EnemyAttackPose=null,windupRemaining=0,movementSpeed=1):EnemyPose{
+export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:boolean,searching=false,attackType:EnemyAttackPose=null,windupRemaining=0,movementSpeed=1,attackRecoveryRemaining=0):EnemyPose{
  const phase=Number.isFinite(time)?time:0,speed=Number.isFinite(movementSpeed)?Math.max(0,Math.min(1,movementSpeed)):0;
  if(inVent){
   const cycle=phase*5.2*(.55+speed*.45),crawl=moving?Math.sin(cycle)*.34*speed:0;
@@ -37,10 +37,10 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
   elbowBend:attacking?(slash?.38+.62*windup:.82+.24*windup):Math.max(0,gait)*.12,
   shoulderRoll:attacking?(slash?.18+.42*windup:.12+.18*windup):0,
   headYaw:attacking?(slash?.16:0):searching?Math.sin(phase*3.1)*.12:Math.sin(phase*1.7)*.055,
-  bodyLean:attacking?(slash?-.04-.22*windup:.08+.24*windup):moving?Math.sin(gaitPhase*2)*.022*speed:0,
+  bodyLean:attacking?(slash?-.04-.22*windup+.16*recoil:.08+.24*windup-.2*recoil):moving?Math.sin(gaitPhase*2)*.022*speed:0,
   jawOpen:attacking?.16+.22*windup:searching?.035:.012+Math.max(0,Math.sin(phase*2.3))*.018,
-  torsoTwist:attacking?(slash?.5*windup:.12*windup):moving?-Math.sin(gaitPhase)*.04*speed:Math.sin(phase*1.1)*.012,
-  wristSnap:attacking?strike*(slash?-.75:.25):0,
+  torsoTwist:attacking?(slash?.5*windup-.2*recoil:.12*windup-.12*recoil):moving?-Math.sin(gaitPhase)*.04*speed:Math.sin(phase*1.1)*.012,
+  wristSnap:attacking?strike*(slash?-.75:.25)*(recovery>0?.35+.65*recoil:1):0,
   kneeBend:attacking?(slash?.18:.38+.12*windup):moving?Math.max(0,Math.sin(gaitPhase))*.5*speed:0,
   anklePitch:attacking?-.12:moving?-Math.max(0,Math.sin(gaitPhase+Math.PI*.5))*.22*speed:0,
   breath:attacking?.03+windup*.025:.008+(Math.sin(phase*1.35)*.5+.5)*.018
