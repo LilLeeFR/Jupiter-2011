@@ -249,3 +249,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added nine original procedural ambience profiles for individual spacecraft compartments and maintenance vents.
 - Added smoothed tone/noise transitions, room-aware selection and danger-reactive intensity.
 - Added ten regression tests; final production build and deployment verification pending.
+
+
+## 2026-12-04 — Dialogue intelligibility mix
+- Added dialogue-aware room ambience ducking and smooth restoration after speech stops or finishes.
+- Added bounded audio mix gain policy and ten regression tests.
+- Corrected whitespace normalization in the browser speech playback path.
