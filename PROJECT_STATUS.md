@@ -377,3 +377,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - GitHub main commit: `d8fed5dc344cb1f84ba92c3d41b4aa1e30a20e01`.
 - Render deployment `dep-dc9c8vgm7kps73fql320`: **LIVE**.
 - Important audio limitation: character voices currently use browser/device speech synthesis with per-character pitch/rate profiles. They are not fixed recorded actor performances, and actual voice selection/quality varies by browser/device. Full Foley, enemy movement/attack layers, room-specific ambience and professional character recordings remain future work. Manual audio QA on desktop, mobile Safari and headphones remains open. Full game remains in development.
+
+
+## Latest verified update — hostile movement and attack audio
+- Added a stateful hostile audio scheduler connected to actual movement, vent traversal, attack windups/impacts and AI mode changes.
+- Added cadence-limited creature footfalls, vent scrapes, search calls and pursuit breathing/growl; slash and lunge have distinct telegraph/impact sounds.
+- Added distance attenuation and provisional occlusion muffling using low-pass filtering behind opaque sight blockers.
+- Automated verification: **309 passed, 0 failed**; TypeScript and Vite production build passed.
+- Latest main commit: `6b4c695eb95ef3e7f99144921459526a95260ab1`.
+- Render deployment `dep-dc9cg760tbcc73dg33og`: **LIVE**.
+- Effects are procedural prototypes. Full acoustic propagation, recorded character performances/creature Foley, room-specific ambience and manual desktop/iPad/headphone QA remain outstanding. Full game remains in development.
