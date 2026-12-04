@@ -366,3 +366,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add automated tests for catalog integrity, idempotence, progress and malformed saves.
 - [x] Render production build: 404/404 automated tests pass; TypeScript and Vite build pass; deployment LIVE.
 - [ ] Manually traverse all zones and verify save/reload and fresh-session behavior.
+
+
+## In-world crew memory stations
+- [x] Author six optional character-specific memory records.
+- [x] Place a physical interaction station in six different ship compartments.
+- [x] Gate each record behind physical interaction with its station.
+- [x] Add safe, independent persistence and New Recovery reset behavior.
+- [x] Add progress tracking and catalog-backed record validation.
+- [x] Add a dedicated diegetic record panel and speaker-specific voice playback controls.
+- [x] Add audio stop/close lifecycle handling.
+- [x] Add 15 automated tests for catalog, recovery, persistence, progress and voice routing.
+- [ ] Verify all six stations, voice playback and save/reload manually in desktop and touch browsers.
