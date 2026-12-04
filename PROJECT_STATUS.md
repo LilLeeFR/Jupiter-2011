@@ -422,3 +422,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added an explicit eight-beat recovery/investigation progression: diagnostics, maintenance evidence, fuse replacement, auxiliary distribution, coolant restoration, life-support stabilization, communications relay and complete crew-transmission recovery.
 - HUD objective text now derives from persistent mission facts rather than scattered hard-coded messages. Recovering a crew recording updates the final investigation objective and its progress state.
 - Added eleven progression regression tests for ordering, prerequisites, completion and bounded progress. Build and deployment verification pending.
+
+
+## Mission progression — verified 2026-12-04
+- Fixed two remaining legacy objective references found by the first TypeScript build; all HUD objective paths now use MissionProgressionSystem.
+- Render deployment dep-dc9cml68bjmc738pfoag is LIVE for commit eb0dd2582f3ce19ce98b1fa98cc10f9ee5aba229.
+- Render confirms **340 tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed.
+- Manual fresh-session playthrough and save/load objective synchronization remain outstanding; the complete post-game debrief/investigation mode is not yet implemented.
