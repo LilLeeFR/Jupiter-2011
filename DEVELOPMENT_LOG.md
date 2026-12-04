@@ -757,3 +757,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added one persistent triangle oscillator and low-pass filter, retuned smoothly with the existing room profile; no new oscillator is created on each room transition.
 - Danger subtly shifts harmonic pitch/level. Dialogue ducking also attenuates the added layer, and disposal clears its references.
 - Added 10 regression tests for profile validity, room differentiation, danger clamping and room/vent resolution. Render verification pending.
+
+
+## 2026-12-04 — Radio-linked character voice delivery
+- Marked Joseph and Nicholas as radio-linked delivery profiles while keeping Case, Forrest, Mateo and Darren direct/onboard.
+- Added a short static pre-roll, reduced speech gain and longer interline spacing for radio-linked lines; direct voices keep a shorter pause and no radio pre-roll.
+- Speech queue timers are now tracked and cancelled by stop/dispose, with token checks before delayed lines can resume. Empty recordings now return before dialogue ducking is enabled.
+- Added five focused regression tests. Production build/deployment verification pending; browser speech playback has not been manually listened to.
