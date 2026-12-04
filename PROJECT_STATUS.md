@@ -516,3 +516,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added an independent, catalog-validated persistence key; New Recovery clears the cache and Continue Recording restores it.
 - Added a dedicated memory panel, six-record progress, speaker-specific browser voice playback, and stop/close audio handling.
 - Added 15 automated regression tests. Source commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0 is LIVE as Render deployment dep-dc9dfru0tbcc73dhqs60. Render confirms 419/419 tests passed, 0 failed, and Vite production build completed. Hands-on station/voice/save acceptance remains NOT RUN.
+
+
+## Crew presence echoes — production verified
+- Added six non-colliding translucent crew echo silhouettes, positioned in the crew quarters, navigation, medical, engineering, storage and signal-lab compartments.
+- Echoes fade in within proximity, use subtle vertical drift/flicker and fade out after encounter; they do not block movement or interfere with the hostile creature.
+- Entering an echo's bounded trigger radius plays its original character-specific spoken line and records the encounter once.
+- Encounter IDs are catalog validated, deduplicated, restored safely and persisted separately in jupiter2011-crew-presence-v1. New Recovery resets the archive; Continue Recording preserves it.
+- Added a six-echo archive progress readout and 15 automated regression tests.
+- Source commit f382c876aba4a76061fe16766b11b834a926a0fa is LIVE as Render deployment dep-dc9dhpa1rhus73dhtjh0. Render confirms 434/434 tests passed, zero failures, Vite production build completed and site live. Manual visual/voice traversal remains NOT RUN.
