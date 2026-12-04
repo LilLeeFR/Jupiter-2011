@@ -34,5 +34,5 @@ export class PerformanceDiagnostics{
 }
 export function formatPerformanceSnapshot(s:PerformanceSnapshot):string{
  if(!s.samples)return 'PERFORMANCE DIAGNOSTICS // WAITING FOR SAMPLES';
- return ['PERFORMANCE DIAGNOSTICS // F3 CLOSE',`FRAME MS  AVG ${s.averageMs.toFixed(1)}  P50 ${s.p50Ms.toFixed(1)}  P95 ${s.p95Ms.toFixed(1)}  P99 ${s.p99Ms.toFixed(1)}  MAX ${s.maxMs.toFixed(1)}`,`EST. FPS ${s.estimatedFps.toFixed(1)}  DRAW CALLS ${s.drawCalls}  TRIANGLES ${Math.round(s.triangles).toLocaleString()}`,`GPU RESOURCES  GEO ${s.geometries}  TEX ${s.textures}  VISIBLE CHUNKS ${s.visibleChunks}`,`CHUNK TRANSITIONS ${s.chunkTransitions}  LAST ${s.lastChunkTransitionMs.toFixed(2)} MS`,\`ACTIVE CORRIDOR POINT LIGHTS  ${s.activeCorridorLights}\`].join('\\n');
+ return ['PERFORMANCE DIAGNOSTICS // F3 CLOSE',`FRAME MS  AVG ${s.averageMs.toFixed(1)}  P50 ${s.p50Ms.toFixed(1)}  P95 ${s.p95Ms.toFixed(1)}  P99 ${s.p99Ms.toFixed(1)}  MAX ${s.maxMs.toFixed(1)}`,`EST. FPS ${s.estimatedFps.toFixed(1)}  DRAW CALLS ${s.drawCalls}  TRIANGLES ${Math.round(s.triangles).toLocaleString()}`,`GPU RESOURCES  GEO ${s.geometries}  TEX ${s.textures}  VISIBLE CHUNKS ${s.visibleChunks}`,`CHUNK TRANSITIONS ${s.chunkTransitions}  LAST ${s.lastChunkTransitionMs.toFixed(2)} MS`,`ACTIVE CORRIDOR POINT LIGHTS  ${s.activeCorridorLights}`].join('\n');
 }
