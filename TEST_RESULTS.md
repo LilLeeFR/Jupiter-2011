@@ -608,3 +608,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Gameplay integration commit: `6fcbbe044ab26b00441c4d11bbb66e6e9fb91fa9`.
 - Render deployment `dep-dc9c1eu9d1ac73e2q7og`: **LIVE**.
 - Existing non-fatal Three.js chunk-size warning remains. Manual in-browser door operation and hostile crossing checks remain outstanding.
+
+## 2026-12-04 — Character voice and gameplay audio integration
+- Added six original voice profiles, transcript speaker parsing and a sequential browser speech queue.
+- Verified all four currently authored recoverable recordings produce spoken segments and that recorder cues/adaptation notes are excluded from speech.
+- Added eight voice-system regression tests.
+- Added recording replay/stop controls, crew archive radio playback, and automatic playback when a recovered log is opened.
+- Added procedural footsteps, vent crawl, pickup, repair, injury, hostile vocal and fault-linked coolant hiss effects.
+- Final Render verification: **300 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Final integration commit: `d8fed5dc344cb1f84ba92c3d41b4aa1e30a20e01` (short `d8fed5d`); Render deployment `dep-dc9c8vgm7kps73fql320` LIVE.
+- A first build exposed a malformed regex in a test; it was replaced with a simpler `startsWith` assertion. A later typecheck identified an unused state property, which was removed. The final build is clean.
+- This verifies code and transcript parsing, not real playback quality. Browser voice availability/pronunciation varies by device. No professional voice recordings or complete sound asset library have been added yet. Manual audio QA remains open.
