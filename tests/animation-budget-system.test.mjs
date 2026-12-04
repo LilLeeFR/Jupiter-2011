@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {advanceAnimationBudget} from '../src/game/AnimationBudgetSystem.ts';
 
 test('near rigs update every frame',()=>{const a=advanceAnimationBudget(undefined,5,1/60);assert.equal(a.tier,'near');assert.equal(a.update,true);});
-test('mid tier waits for its 30 Hz interval',()=>{let a=advanceAnimationBudget(undefined,20,1/120);assert.equal(a.update,false);a=advanceAnimationBudget(a.state,20,1/120);assert.equal(a.update,true);assert.ok(a.elapsed>=1/60);});
-test('far tier uses a slower 15 Hz interval',()=>{let a=advanceAnimationBudget(undefined,35,1/120);for(let i=0;i<6;i++)a=advanceAnimationBudget(a.state,35,1/120);assert.equal(a.update,true);assert.ok(a.elapsed>=1/15);});
+test('mid tier waits for its 30 Hz interval',()=>{let a=advanceAnimationBudget(undefined,20,1/120);assert.equal(a.update,false);for(let i=0;i<3;i++)a=advanceAnimationBudget(a.state,20,1/120);assert.equal(a.update,true);assert.ok(a.elapsed>=1/30);});
+test('far tier uses a slower 15 Hz interval',()=>{let a=advanceAnimationBudget(undefined,35,1/120);for(let i=0;i<7;i++)a=advanceAnimationBudget(a.state,35,1/120);assert.equal(a.update,true);assert.ok(a.elapsed>=1/15);});
 test('distant rigs are culled without requesting visual updates',()=>{const a=advanceAnimationBudget(undefined,60,1/60);assert.equal(a.tier,'culled');assert.equal(a.update,false);});
 test('invalid distances fail closed',()=>{for(const d of [NaN,Infinity,-1]){const a=advanceAnimationBudget(undefined,d,1/60);assert.equal(a.tier,'culled');assert.equal(a.update,false);}});
 test('invalid and negative delta never creates negative elapsed time',()=>{for(const dt of [NaN,Infinity,-1,0]){const a=advanceAnimationBudget(undefined,20,dt);assert.ok(a.state.elapsed>=0);}});
