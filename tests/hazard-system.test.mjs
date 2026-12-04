@@ -31,3 +31,14 @@ test('outside the leak radius the cooldown decreases without damage',()=>{
  const away=advanceHazards(first.state,first.survival,0,0,.1,false);
  assert.equal(away.active,false);assert.equal(away.damaged,false);assert.equal(away.state.damageCooldown,1.4);
 });
+
+test('invalid hazard coordinates and frame deltas cannot create exposure',()=>{
+ const base=initialSurvival();
+ for(const [x,z] of [[NaN,-37.5],[12.1,Infinity],[Infinity,NaN]]){
+  const tick=advanceHazards(initialHazards(),base,x,z,.05,false);
+  assert.equal(tick.active,false);assert.equal(tick.damaged,false);assert.equal(tick.survival.health,100);
+ }
+ const invalidDt=advanceHazards(initialHazards(),base,12.1,-37.5,NaN,false);
+ assert.equal(invalidDt.active,true);assert.equal(invalidDt.damaged,true);
+ assert.equal(invalidDt.survival.health,88);
+});
