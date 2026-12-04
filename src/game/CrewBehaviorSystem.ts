@@ -7,7 +7,7 @@ const gestureByCrew:Record<string,CrewBehaviorPose['gesture']>={case:'acknowledg
 export function crewBehavior(input:CrewBehaviorInput):CrewBehaviorPose{
  const age=Number.isFinite(input.age)?Math.max(0,input.age):DURATION;
  const delta=Number.isFinite(input.delta)?clamp(input.delta,0,.1):0;
- const valid=[input.playerX,input.playerZ,input.originX,input.originZ,input.phase].every(Number.isFinite);
+ const valid=[input.playerX,input.playerZ,input.originX,input.originZ,input.phase].every(Number.isFinite)&&Number.isFinite(delta)&&input.delta>=0;
  const active=valid&&age<DURATION;
  const dx=input.playerX-input.originX,dz=input.playerZ-input.originZ;
  const distance=Math.hypot(dx,dz);
