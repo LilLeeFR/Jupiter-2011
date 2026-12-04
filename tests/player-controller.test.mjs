@@ -70,3 +70,9 @@ test('negative and infinite frame deltas do not advance player motion',()=>{
   assert.deepEqual(player.position.toArray(),[0,.45,8]);
  }
 });
+
+test('movement acceleration remains consistent at 30 and 60 updates per second',()=>{
+ const run=(steps)=>{const camera=new THREE.PerspectiveCamera(72,1,.08,120),player=new PlayerController(camera);for(let i=0;i<steps;i++)player.update(1/steps,frame({moveY:1}),[]);return player.position.z;};
+ const at30=run(30),at60=run(60);
+ assert.ok(Math.abs(at30-at60)<.035, '30Hz and 60Hz travel should remain close');
+});
