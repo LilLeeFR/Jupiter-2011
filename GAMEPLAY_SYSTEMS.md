@@ -460,3 +460,12 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Interaction raycasts reuse target/hit arrays and a precomputed mesh lookup; line-of-sight checks inspect reusable hit results without allocating mapped blocker-distance arrays.
 - Enemy door targets are cached; dynamic door collider records and the combined collision obstacle output are reused. Enemy movement no longer filters a fresh valid-obstacle array per collision query.
 - These safeguards reduce avoidable work but do not substitute for device profiling. No measured FPS guarantee is claimed.
+
+
+## Door-aware world render chunks
+- `WorldBuilder.ts` groups the six side compartments, command deck and forward observation gallery into eight independent render groups. The 80-metre transit spine is divided into seven 12-metre corridor chunks.
+- `WorldChunkSystem.ts` activates a room if the player occupies its bounds, its matching pressure door is open, or the player is approaching that door within its prewarm radius. The prewarm radius lets Three.js upload the room's geometry while an opaque closed door still blocks the player's view.
+- Corridor chunks activate within 12 metres of their segment. Large continuous floor, ceiling, duct and pipe runs remain shared rather than being cut into visibly discontinuous pieces.
+- Hidden chunks are excluded from active interaction hitboxes and enemy sight blockers. Physical colliders, door blockers, mission state and save state are deliberately separate from render visibility.
+- Main-loop visibility checks run every 0.12 seconds. Raycast arrays are rebuilt only when a chunk actually changes visibility, avoiding repeated allocations/scans on steady frames.
+- Streaming does not yet imply asynchronous asset download or geometry construction: procedural meshes are created during world setup, but hidden groups are skipped by rendering until prewarmed/activated. Desktop/iPad performance still needs real profiling.
