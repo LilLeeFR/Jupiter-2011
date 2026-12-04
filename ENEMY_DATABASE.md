@@ -231,3 +231,7 @@ The hostile's ground-plane collision check now computes closest-point distance t
 
 ## Locomotion update — foot placement (2026-12-03)
 The hostile now alternates swing-foot clearance instead of moving both feet at a fixed height. Each foot receives independent lift based on gait phase, while ankle rotation counteracts its parent leg and shin rotation to keep the sole closer to level. Lift is disabled during vent crawl and attack bracing. Automated tests validate the alternating phases and bounded outputs; true world-space foot locking and visual floor-contact review remain future work.
+
+
+## Attack follow-through update — 2026-12-03
+Attack impact now drives a timed recoil rather than holding the strike pose unchanged throughout recovery. The torso and head counter-move, torso twist unwinds, and the striking arm/wrist ease back toward neutral. The lunge recovery is deliberately heavier than the quick slash. Automated pose tests cover the decay envelope and invalid timing; visual tuning remains pending.
