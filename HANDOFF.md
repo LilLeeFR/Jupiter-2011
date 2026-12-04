@@ -503,3 +503,7 @@ Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test
 
 ## Latest handoff — 2026-12-04
 Performance diagnostics are available with F3 during gameplay. The overlay is hidden by default and reports a rolling 240-frame sample window, p50/p95/p99/max frame times, estimated FPS, Three.js draw calls/triangles, geometry/texture counts, visible chunks and door-aware chunk transition timings. Diagnostics only sample while enabled. New module: `src/game/PerformanceDiagnostics.ts`; tests: `tests/performance-diagnostics.test.mjs` (10 tests). Latest verified deployment: `dep-dc9fdblf04nc73bs84h0` LIVE, commit `c819a07fe89674ccb2f115b224946cea8205e5e3`; 723/723 tests, TypeScript and Vite pass. Manual browser/iPad measurements are still required before tuning based on actual device performance.
+
+
+## Latest handoff — 2026-12-04
+The corridor now budgets 33 point lights (19 ceiling, 14 alarm) using `src/game/LightingBudgetSystem.ts`: activate within 24 m, disable beyond 27 m, update on the 0.12 s world refresh. F3 diagnostics reports active corridor lights. Tests: `tests/lighting-budget.test.mjs` (14 tests) plus 4 additional diagnostics checks. Latest verified Render deployment: `dep-dc9fn2mpb8vc739mp6h0` LIVE, commit `825eab36b1ebfef59223ed8c387dc65baf6ad2e3`, 741/741 tests, TypeScript and Vite pass. Visual lighting and physical-device performance profiling are still required.
