@@ -377,4 +377,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add a dedicated diegetic record panel and speaker-specific voice playback controls.
 - [x] Add audio stop/close lifecycle handling.
 - [x] Add 15 automated tests for catalog, recovery, persistence, progress and voice routing.
+- [x] Render production gate: 419/419 automated tests pass, TypeScript and Vite production build pass, deployment LIVE.
 - [ ] Verify all six stations, voice playback and save/reload manually in desktop and touch browsers.
