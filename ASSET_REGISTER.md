@@ -33,3 +33,7 @@ No new external assets. Browser-generated voice dialogue now ducks the procedura
 
 ## Mission progression UI data — 2026-12-04
 No external assets added. Mission stage names, objective text and progress are generated from deterministic state data in MissionProgressionSystem.ts. Final debrief presentation and evidence visualization assets remain unbuilt.
+
+
+## Investigation board UI — 2026-12-04
+No external art assets added. Evidence cards, locked states, hypothesis panels and review status are rendered from typed investigation data. Final debrief cinematic, archival imagery and custom evidence photographs remain outstanding.
