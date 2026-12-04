@@ -606,5 +606,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Responses are delivered only when the corresponding crew echo has been encountered. Completed tasks are retained as pending events and can be acknowledged later when that echo is discovered.
 - Responses use the responsible crew member's existing voice profile and are appended to an existing dialogue/discovery sequence to avoid speech queue cancellation.
 - Task event history and delivered-response history persist independently and reset on New Recovery.
-- Added 24 automated tests. Previous verified baseline 582; expected current total 606. Render verification pending.
+- Added 24 automated tests. Previous verified baseline 582; 606. Render verification pending.
 - Manual browser testing of deferred playback, task milestones and reload persistence remains NOT RUN.
+
+
+### Production verification — 2026-12-04
+- Render test run: **606 tests, 606 passed, 0 failed**.
+- TypeScript compilation passed with no reported errors.
+- Vite production build passed (`built in 1.33s`).
+- Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
+- Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
