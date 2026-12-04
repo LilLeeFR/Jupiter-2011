@@ -791,3 +791,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS (existing Three.js chunk-size advisory remains non-fatal).
 - Render deployment `dep-dc9dr33rjlhs73fv9g00`, commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`: LIVE.
 - Manual browser, enemy encounter and audio-mix acceptance: NOT RUN.
+
+
+## 2026-12-04 — Crew emergency evasion
+- Added 22 tests for threat direction, bounds, fear scaling, deterministic output, malformed inputs, smoothed acceleration/recovery and frame-rate limits.
+- Added 2 tests for saved warning/distress cue continuity across reload.
+- Previous verified baseline was 506/506. Current expected total is 530; Render production output must confirm final count and build status before this milestone is considered verified.
+- Manual hostile encounter, visual path clearance and audio QA: NOT RUN.
