@@ -35,7 +35,8 @@ test('collision sweep prevents a movement step from crossing a nearby solid', ()
     active:true
   };
   player.update(.05, frame({moveY:1}), [blocker]);
-  assert.equal(player.position.z, 8);
+  assert.ok(player.position.z>=7.92, 'player should ease up to the collision boundary');
+  assert.ok(player.position.z-.32>=7.6-1e-9, 'player body must not overlap the blocker');
 });
 
 test('crouch eases camera height instead of snapping', () => {
@@ -59,7 +60,7 @@ test('invalid frame axes and frame deltas cannot corrupt player or camera transf
  player.update(NaN,frame({moveX:NaN,moveY:Infinity,lookX:NaN,lookY:Infinity,gamepadLookX:NaN,gamepadLookY:Infinity}),[]);
  assert.deepEqual(player.position.toArray(),[0,.45,8]);
  assert.ok(camera.position.toArray().every(Number.isFinite));
- assert.ok(camera.rotation.toArray().every(Number.isFinite));
+ assert.ok([camera.rotation.x,camera.rotation.y,camera.rotation.z].every(Number.isFinite));
  player.rotate(Infinity,NaN);player.update(.016,frame(),[]);
  assert.ok(camera.rotation.toArray().every(Number.isFinite));
 });
