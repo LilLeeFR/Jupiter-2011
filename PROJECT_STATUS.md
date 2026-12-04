@@ -409,3 +409,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Danger ambience reserves additional mix headroom; all mix inputs are clamped to safe normalized gains.
 - Corrected voice-line whitespace normalization so spoken dialogue collapses repeated whitespace correctly.
 - Ten focused audio-mix regression tests added. Render verification pending; no new release status is claimed until deployment completes.
+
+
+## Dialogue-aware mix — verified 2026-12-04
+- Corrected the initial regression fixture's expected normalized gain; the implementation's clamped output was correct.
+- Final Render deployment dep-dc9ckq3rjlhs73ft4qpg is LIVE for commit 635c043a896bf077b8d41e8e9d16c8a36607fbe1.
+- Render confirms 329 tests passed, 0 failed; TypeScript compilation and Vite production build passed.
+- Earlier intermediate documentation commits had failed builds solely because of the incorrect expected-value assertion; the corrected final commit passes. Manual listening remains outstanding.
