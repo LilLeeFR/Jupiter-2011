@@ -444,3 +444,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render confirms 351 tests passed, 0 failed; TypeScript compilation passed and Vite production build completed.
 - The first build found an HTMLElement typing issue on the chronology button; it was corrected to HTMLButtonElement and the subsequent production build passed.
 - Manual browser testing of localStorage persistence, evidence links and the full five-file unlock remains outstanding.
+
+
+## Four-part post-incident debrief — verification pending
+- Added a gated final debrief available only after all five evidence records have been recovered.
+- The debrief moves through evidence preservation, cautious chronology reconstruction, selected-theory assessment and a closing statement.
+- Each of the three investigator hypotheses receives distinct findings and explicit counter-indicators; all conclusions remain unresolved rather than inventing definitive canon or crew outcomes.
+- Debrief progress is restored from a separate local browser-storage record, independent of the gameplay save.
+- Added ten automated tests for gating, stage order, sealing, restoration, progress and report variants. Production verification pending.
