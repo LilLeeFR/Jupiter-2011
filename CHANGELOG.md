@@ -421,3 +421,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-04 — Performance diagnostics
 - Added F3-only developer telemetry for frame-time distribution, estimated FPS, renderer draw calls/triangles, geometry/texture counts and world-chunk transitions.
 - Diagnostics are opt-in and bounded; no persistent HUD or continuous diagnostics sampling in ordinary play.
+
+
+## 2026-12-04 — Corridor lighting budget
+- Added distance-based visibility budgeting for the 33 authored corridor point lights, with a 3 m hysteresis margin.
+- Added active corridor-light count to the F3 performance overlay and regression coverage for the budget.
