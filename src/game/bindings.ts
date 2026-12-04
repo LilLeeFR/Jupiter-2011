@@ -1,8 +1,15 @@
 export type Action='forward'|'back'|'left'|'right'|'sprint'|'crouch'|'interact'|'flashlight'|'inventory';
 export const defaults:Record<Action,string>={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',crouch:'ControlLeft',interact:'KeyE',flashlight:'KeyF',inventory:'Tab'};
 export const actions=Object.keys(defaults) as Action[];
-export const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
-export const dead=(v:number,d=.17)=>Math.abs(v)<d?0:Math.sign(v)*((Math.abs(v)-d)/(1-d));
+export const clamp=(v:number)=>Number.isFinite(v)?Math.max(-1,Math.min(1,v)):0;
+export const dead=(v:number,d=.17)=>{if(!Number.isFinite(v)||!Number.isFinite(d))return 0;const threshold=Math.max(0,Math.min(.95,d)),value=clamp(v);return Math.abs(value)<=threshold?0:Math.sign(value)*((Math.abs(value)-threshold)/(1-threshold));};
+export function radialDeadzone(x:number,y:number,d=.17):{x:number;y:number}{
+ if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(d))return {x:0,y:0};
+ const magnitude=Math.hypot(x,y),threshold=Math.max(0,Math.min(.95,d));
+ if(magnitude<=threshold||magnitude===0)return {x:0,y:0};
+ const scaled=(Math.min(1,magnitude)-threshold)/(1-threshold),factor=scaled/magnitude;
+ return {x:x*factor,y:y*factor};
+}
 export const bindable=(code:string)=>!!code&&code!=='Escape'&&!/^F(?:[1-9]|1[0-2])$/.test(code)&&!/^Meta/.test(code)&&!/^Alt/.test(code);
 export function sanitizeBindings(value:unknown):Record<Action,string>{
  const result={} as Record<Action,string>;
