@@ -416,3 +416,9 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Final Render deployment dep-dc9ckq3rjlhs73ft4qpg is LIVE for commit 635c043a896bf077b8d41e8e9d16c8a36607fbe1.
 - Render confirms 329 tests passed, 0 failed; TypeScript compilation and Vite production build passed.
 - Earlier intermediate documentation commits had failed builds solely because of the incorrect expected-value assertion; the corrected final commit passes. Manual listening remains outstanding.
+
+
+## Mission progression implementation — verification pending
+- Added an explicit eight-beat recovery/investigation progression: diagnostics, maintenance evidence, fuse replacement, auxiliary distribution, coolant restoration, life-support stabilization, communications relay and complete crew-transmission recovery.
+- HUD objective text now derives from persistent mission facts rather than scattered hard-coded messages. Recovering a crew recording updates the final investigation objective and its progress state.
+- Added eleven progression regression tests for ordering, prerequisites, completion and bounded progress. Build and deployment verification pending.
