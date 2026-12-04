@@ -459,3 +459,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ### Added — 2026-12-04
 - Directional hostile audio: player-relative left/right stereo positioning follows camera yaw. Tonal and impact/footstep/vent transient layers share the same panner; mono fallback retained.
 - Added six regression tests for direction, orientation, invalid inputs, extreme values, and coincident positions.
+
+### Improved — 2026-12-04
+- One-shot hostile audio graphs now disconnect their oscillators, filters, gains, transient source, and shared panner after playback ends, preventing completed nodes from lingering in the audio graph.
