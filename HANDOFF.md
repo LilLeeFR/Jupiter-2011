@@ -315,3 +315,7 @@ InvestigationBoardSystem.ts catalogs five files (maintenance case plus four crew
 
 ## Investigation board — production verification
 The investigation board is LIVE in Render deployment dep-dc9col6g51as73aq7n30 (code commit 66069af23a2027bb3c434a0a41903749e3dcbe7f). Render confirms 351/351 tests pass, TypeScript compilation and Vite build pass. The first TypeScript issue on the chronology button was corrected. Manual browser checks for localStorage persistence, transcript links and full archive unlock remain outstanding. Next priority: richer final debrief and post-game exploration state.
+
+
+## Latest continuation point — final incident debrief
+DebriefSystem.ts implements evidence → chronology → assessment → closing. It is gated behind all five recovered evidence records, produces theory-specific findings/counter-indicators with unresolved conclusions, and persists review progress separately from the gameplay save. Ten tests cover the state machine and report logic. Production verification pending. Next: verify deployment, then build a distinct post-game exploration state. Manual save/reload and desktop/touch walkthroughs remain required.
