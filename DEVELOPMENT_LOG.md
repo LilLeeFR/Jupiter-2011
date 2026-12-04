@@ -597,3 +597,12 @@ A code-path review uncovered three connected issues in the newly added observati
 - Main loop detects proximity, persists the encounter in jupiter2011-crew-presence-v1, plays the character-specific original line with radio static and keeps a brief apparition fade-out. New Recovery clears the archive; Continue Recording preserves it.
 - Added an archive progress readout and 15 tests.
 - Render deployment dep-dc9dhpa1rhus73dhtjh0 is LIVE for commit f382c876aba4a76061fe16766b11b834a926a0fa. 434/434 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual/voice traversal is outstanding.
+
+
+## 2026-12-04 — Reactive crew apparition behavior
+- Added `src/game/CrewBehaviorSystem.ts` with deterministic time-based pose output, six unique gesture profiles, bounded approach motion, player-facing yaw, head tracking, breathing/bob, gait settling, fade and malformed-input rejection.
+- Added 17 tests in `tests/crew-behavior-system.test.mjs`.
+- Rebuilt each crew echo as a procedural articulated rig with torso, head, independent arms and legs; integrated its pose into the main animation loop.
+- First Render build caught an unused frame-delta variable; corrected the validation path and redeployed.
+- Final commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae` is LIVE as `dep-dc9dk095efls73apur80`; 451/451 tests passed, 0 failed, TypeScript and Vite production build passed.
+- No interactive browser/device visual test was performed. Gestures, silhouette quality, clipping, and voice timing remain to be manually reviewed.
