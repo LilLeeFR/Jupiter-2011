@@ -650,3 +650,10 @@ A code-path review uncovered three connected issues in the newly added observati
 - Authored unique warning and distress dialogue per onboard crew member. Main loop only plays these cues after the relevant echo is encountered; it reuses persisted cue gating and won't repeatedly speak the same warning or distress line.
 - Integrated head, torso, arm and leg pose offsets; reset transient response state on New Recovery.
 - Added 26 tests. Render verification pending.
+
+
+### Final verification — crew alarm response
+- Render production build passed **556/556 tests, 0 failed**.
+- TypeScript passed; Vite production build passed (`built in 1.51s`).
+- Deployment `dep-dc9e01f3fafs73bp5hbg` status **LIVE**, deployed documentation commit `379b88b00c0eb169594ea0812f2747a68dfe09cf` with the complete source changes.
+- Manual browser/audio acceptance remains open.
