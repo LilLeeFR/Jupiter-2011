@@ -412,3 +412,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Emergency intensity is interpolated with bounded onset/recovery. Five unique warning and five unique distress lines use the existing character voice profiles.
 - Main loop gates speech until the echo has been encountered and reuses the persisted crew cue state. Hidden echoes remain silent; delivered warning/distress cues do not replay on Continue Recording.
 - These are reconstructed echo reactions, not evidence that the crew survived or physically coordinated during the incident.
+
+
+## Crew coordination and archival cross-talk
+- `CrewCoordinationSystem.ts` contains four authored two-person exchanges: commander/engineering, pilot/science, medical/commander, and remote CAPCOM/pilot.
+- A pair becomes available only after both associated crew echoes have been encountered. The newly encountered echo must be one of the pair members. The resolver returns every newly eligible pair, in stable catalog order, so overlapping pairs are not silently skipped.
+- Discovery dialogue and all unlocked exchanges are passed to a single sequential `AudioManager.speakLines` call; separate calls would cancel earlier speech.
+- Delivered pair IDs persist under `jupiter2011-crew-exchanges-v1`, are catalog-sanitized on restore, and reset on New Recovery.
+- These are non-canonical reconstructed echo conversations for atmosphere and gameplay feedback. They do not establish new incident chronology, survival outcomes, or canonical character relationships.
