@@ -573,3 +573,11 @@ Added GalleryPowerSystem with a three-step isolate → route → stabilize seque
 
 ## 2026-12-04 — Postgame archive integrity and persistence
 A code-path review uncovered three connected issues in the newly added observation gallery: array power was initialized from the default in-memory value rather than its saved localStorage value; the archive preserve-button handler still used an outdated three-fragment allowlist, so the fourth return-pulse item could be opened but not preserved; and the power requirement was enforced only in the interaction handler rather than the archive domain function. Fixed startup restoration and initial switch synchronization, introduced catalog-backed fragment ID validation and a shared debrief/power availability rule, enforced the power gate in recoverPostgameFragment, made the progress denominator catalog-driven, and made New Recovery reset debrief/archive/array state while Continue Recording retains it. Regression coverage now verifies all catalog IDs and the power gate. Render confirms 389/389 tests, TypeScript and Vite production build pass; browser reload and full walkthrough remain outstanding.
+
+
+## 2026-12-04 — Persistent spacecraft environmental survey
+- Added src/game/ExplorationSystem.ts with a nine-zone survey catalog, catalog-backed ID validation, safe restoration, idempotent discovery, normalized progress and completion checks.
+- Added original environmental notes for the transit spine, crew quarters, navigation, medical bay, engineering, storage, signal lab, command deck and forward observation gallery. The notes distinguish observation from inference and do not declare a canonical incident cause.
+- Integrated zone discovery into the live player update, added a HUD survey counter and an inventory-accessible archive. Unvisited room notes remain concealed until the player enters the zone.
+- Survey data is stored under its own local-storage key; New Recovery resets it and Continue Recording retains it.
+- Added 15 Node regression tests. Render production verification is pending; physical room traversal, reload and reset acceptance remain NOT RUN.
