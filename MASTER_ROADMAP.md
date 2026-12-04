@@ -352,3 +352,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Reset debrief, archive and array progress for a new recovery while preserving them for Continue Recording.
 - [x] Add regression tests for identifier validation, power gating and recovery bypass prevention.
 - [ ] Manually verify reload persistence, new-session reset and the full four-fragment gallery route.
+
+
+## Environmental exploration survey
+- [x] Define a catalog for all nine currently playable ship zones.
+- [x] Author distinct environmental observations that avoid unsupported canon claims.
+- [x] Record discoveries when the player physically enters a zone.
+- [x] Persist survey discoveries independently from the primary save.
+- [x] Display live survey completion in the HUD.
+- [x] Add a responsive survey archive to the inventory flow.
+- [x] Show locked/unvisited entries without leaking their observation text.
+- [x] Reset survey data for New Recovery while retaining it for Continue Recording.
+- [x] Add automated tests for catalog integrity, idempotence, progress and malformed saves.
+- [ ] Manually traverse all zones and verify save/reload and fresh-session behavior.
