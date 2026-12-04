@@ -19,8 +19,8 @@ export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number
 }
 
 /** Applies visibility only when a chunk's state changes, avoiding per-frame scene churn. */
-export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChunkDescriptor;group:{visible:boolean}}[],playerX:number,playerZ:number,doors:readonly WorldDoorState[]):string[]{
- const active:string[]=[];
- for(const chunk of chunks){const visible=shouldRenderWorldChunk(chunk.descriptor,playerX,playerZ,doors);if(chunk.group.visible!==visible)chunk.group.visible=visible;if(visible)active.push(chunk.descriptor.id);}
- return active;
+export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChunkDescriptor;group:{visible:boolean}}[],playerX:number,playerZ:number,doors:readonly WorldDoorState[]):boolean{
+ let changed=false;
+ for(const chunk of chunks){const visible=shouldRenderWorldChunk(chunk.descriptor,playerX,playerZ,doors);if(chunk.group.visible!==visible){chunk.group.visible=visible;changed=true;}}
+ return changed;
 }
