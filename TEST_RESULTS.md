@@ -880,3 +880,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dc9ebabv73ms7382vh5g` is **LIVE** at commit `c9804d2674a61b3b929f8bc5e877120e766e91cc`; build logs confirm `Your site is live`.
 - Existing Three.js chunk-size advisory is non-fatal.
 - Manual browser/device acceptance remains NOT RUN.
+
+
+## Mission-aware paired crew scenes — production verification
+- **670/670 automated tests passed, 0 failed**.
+- TypeScript compilation passed; Vite production build passed (`built in 1.48s`).
+- Render deployment `dep-dc9eo1uc6qcc73fdtorg` is **LIVE** at commit `1efaaf3de0f992203ae9838c753cde7036699ec2`; logs confirm `Your site is live`.
+- The initial run had two test-fixture failures in progress assertions. Fixtures were corrected; the final full run passed.
+- Existing Three.js chunk-size warning is non-fatal.
+- Manual browser, voice, touch-device and save/reset acceptance remains NOT RUN.
