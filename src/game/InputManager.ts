@@ -1,4 +1,4 @@
-import {actions,defaults,clamp,radialDeadzone,bindable,sanitizeBindings,type Action} from './bindings';
+import {actions,defaults,clamp,radialDeadzone,bindable,sanitizeBindings,type Action} from './bindings.ts';
 export type {Action} from './bindings';
 export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;gamepadLookX:number;gamepadLookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean;gamepad:boolean};
 export class InputManager{
