@@ -313,3 +313,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add responsive in-game debrief interface and progress indicator.
 - [x] Add ten automated debrief state and report tests.
 - [ ] Build a distinct post-game exploration state with new interactive spaces and narrative content.
+
+
+## Post-incident exploration
+- [x] Build a physically connected forward observation gallery beyond the command deck.
+- [x] Add a sealed pressure bulkhead that requires a fully completed debrief.
+- [x] Add a visible observation window and exterior starfield detail.
+- [x] Add three distinct optional discoveries: observation journal, flight-recorder buffer and unsent crew memorial.
+- [x] Add a postgame state machine with validated fragment IDs and unlock gating.
+- [x] Persist postgame unlock and recovered fragment state separately from the main save.
+- [x] Add an in-world fragment-reading and preservation interface.
+- [x] Add archive progress and completion feedback.
+- [x] Add ten automated state and recovery tests.
+- [ ] Manually verify bulkhead collision, gallery traversal, all three interactions and reload persistence on desktop/touch devices.
