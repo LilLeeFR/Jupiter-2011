@@ -724,3 +724,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added nine GalleryPowerSystem regression tests covering initial state, order enforcement, successful completion, reset behavior, immutability after completion, defensive restoration and progress bounds.
 - Added a fourth archive discovery and expanded archive tests to validate unique IDs/source attribution.
 - Production verification pending. Manual console, lighting and signal-cache walkthrough remains outstanding.
+
+
+## 2026-12-04 — Observation-array production verification
+- Render deployment `dep-dc9d0ru8hq8s73dfl17g` is LIVE for commit `b3a120ad2feae5b50e6c580d91a1e6e4715b3bed`.
+- Render confirms **382 passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
+- Nine GalleryPowerSystem tests and expanded postgame archive tests cover sequence ordering, resets, completed-state integrity, defensive restoration, progress and the fourth discovery.
+- Manual console interaction, lighting observation, cache unlock and browser-storage reload acceptance remain outstanding.
