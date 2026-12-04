@@ -177,3 +177,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## 2026-12-03
 - Added alternating hostile swing-foot lift and ankle counter-rotation to improve apparent floor clearance and reduce foot rotation during the gait.
+
+
+## 2026-12-03
+- Added attack impact counter-recoil and timed recovery follow-through, with a heavier response for the lunge than the slash.
