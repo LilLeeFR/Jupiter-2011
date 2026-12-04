@@ -564,3 +564,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `src/game/AudioNodeCleanupSystem.ts` manages idempotent cleanup of one-shot audio graphs. `AudioManager.enemyCue` releases oscillator/filter/gain/panner and optional transient noise graph after all sources end.
 - Tests: `tests/audio-node-cleanup.test.mjs` (six tests). Render verified 814/814 tests, TypeScript and Vite production build passed.
 - Latest verified live deploy: `dep-dc9gvnu5uj3c739kigsg` (commit `9ed0f287f11da568b3aee1ab817616ebb16dd37e`). Manual audio QA remains pending.
+
+### Character voice playback resilience — latest implementation (verification pending)
+- `VoiceSystem.ts` now normalizes speaker aliases, sanitizes text, chunks long lines, selects preferred English voices with fallbacks and calculates bounded watchdog durations.
+- `AudioManager.speakLines` uses guarded queue advancement and cancels stalled utterances. Ten new tests were added.
+- Render verification for the current revision is pending. The last verified live deployment remains `dep-dc9gvnu5uj3c739kigsg` (814/814 tests, TypeScript and Vite passed before this increment).
+- Manual voice listening, radio playback and cross-browser/device QA remain outstanding.
