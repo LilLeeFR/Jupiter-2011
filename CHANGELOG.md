@@ -262,3 +262,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Made the maintenance case a required evidence beat and crew transmissions the final investigation objective.
 - Connected HUD objective updates to persistent mission facts and recording collection.
 - Added eleven mission progression regression tests.
+
+
+## 2026-12-04 — Incident investigation board
+- Added a post-incident evidence board covering the maintenance case and four crew transmissions.
+- Added three competing investigator interpretations with supporting and counter-evidence indicators.
+- Added persistent theory selection, recovered transcript links and a complete-archive chronology unlock.
+- Added ten investigation-system regression tests.
