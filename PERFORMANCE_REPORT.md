@@ -97,3 +97,7 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Uses one short-lived StereoPannerNode per emitted hostile cue; oscillator and transient noise share it rather than allocating separate panners.
 - Panner is not created in the per-frame update loop; cues are emitted by the existing cadence-limited audio scheduler.
 - No measured FPS/GPU or audio-latency improvement is claimed. Manual device profiling remains pending.
+
+### Audio graph lifecycle cleanup
+- Short-lived hostile cue nodes now disconnect on source completion; transient cues wait for both scheduled sources before releasing shared graph nodes.
+- Cleanup is event-driven via source `ended` callbacks, not polling or per-frame work. This reduces lingering graph connections; no measured memory or performance gain is claimed.
