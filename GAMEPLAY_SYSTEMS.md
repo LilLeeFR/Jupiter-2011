@@ -340,3 +340,7 @@ MissionProgressionSystem derives the current objective from terminal diagnostics
 
 ## Post-incident investigation board
 InvestigationBoardSystem derives recovered evidence from the saved maintenance-case flag and recovered recording IDs. The board displays five records, keeps unrecovered files sealed, and offers three non-exclusive interpretations: cascading instrumentation failure, physical compartment breach and anomalous return signal. Each interpretation reports supporting files, counter-indicators and missing supporting files; no theory is declared proven. The selected theory persists in a separate localStorage key. Full chronology review unlocks when all five evidence files are recovered. The board is reachable from the main menu and field inventory.
+
+
+## Four-part post-incident debrief
+DebriefSystem defines the evidence → chronology → assessment → closing sequence. The UI remains locked until the maintenance case and all four crew transmissions are recovered. The selected investigator hypothesis determines the assessment and closing report, but every version explicitly records counter-indicators and an unresolved case status. Each section must be visited in order before the report can be sealed. Debrief progress is stored separately from the main gameplay save under a dedicated localStorage key. This is a fan-created interpretation, not a canonical ending or verified account of crew fates.
