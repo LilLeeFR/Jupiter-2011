@@ -968,5 +968,5 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 ## 2026-12-04 — Room-specific harmonic ambience (verification pending)
 - Added a persistent harmonic oscillator/filter layer with distinct profiles for all nine spaces.
 - Existing room tone/noise remain intact; the new layer is smoothly retuned, danger-responsive and ducked during dialogue.
-- Added 10 regression tests. Previous verified baseline: 787 tests; expected current total: 797.
-- Production TypeScript/build/test/deployment verification pending. Manual audio playback and device listening remain NOT RUN.
+- Added 10 regression tests. Production verification confirms **797 tests passed, 0 failed**.
+- Render build confirms **797/797 tests passed, 0 failed**; TypeScript passed; Vite production build completed in **1.98s**. Render deployment `dep-dc9g7vqhfp6c73fjq3sg` was LIVE for the documentation revision at that time. Manual audio playback and device listening remain NOT RUN.
