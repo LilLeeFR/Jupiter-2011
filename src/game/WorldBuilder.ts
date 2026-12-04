@@ -1,4 +1,4 @@
-import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';
+import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';
 export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory';
 export type Collider={box:T.Box3;active:boolean};
 export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId};
@@ -157,5 +157,6 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
  }
- return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,boxMeshes,protectedBoxMeshes,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
+ return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,protectedBoxMeshes,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
