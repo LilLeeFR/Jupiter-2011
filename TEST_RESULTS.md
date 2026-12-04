@@ -930,3 +930,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Production verification: 741 tests, 741 passed, 0 failed; TypeScript passed; Vite built in 1.65s.
 - Render deployment `dep-dc9fn2mpb8vc739mp6h0` LIVE at `825eab36b1ebfef59223ed8c387dc65baf6ad2e3`.
 - Visual and hardware profiling remain outstanding.
+
+## 2026-12-04 — Distance-tiered rig animation budget
+- Added 12 scheduler regression tests covering update intervals, distance tiers, hysteresis, invalid inputs, accumulated time and immediate reactivation.
+- Full production suite, TypeScript, Vite and Render deployment verification pending.
+- Manual browser/device animation and performance acceptance remains NOT RUN.
