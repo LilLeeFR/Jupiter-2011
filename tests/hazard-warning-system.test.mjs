@@ -13,3 +13,5 @@ test('leak repair clears the warning immediately',()=>{const a=tick(initialHazar
 test('malformed coordinates fail safely and clear active warnings',()=>{const a=tick(initialHazardWarning(),12.1,-37.5);const b=tick(a.state,NaN,Infinity);assert.equal(b.level,'clear');assert.equal(b.exited,true);});
 test('frame deltas are clamped and cannot create unbounded exposure time',()=>{const r=tick(initialHazardWarning(),12.1,-37.5,true,100);assert.equal(r.state.insideSince,.25);});
 test('negative and non-finite frame deltas do not advance exposure time',()=>{const a=tick(initialHazardWarning(),12.1,-37.5,true,NaN);const b=tick(initialHazardWarning(),12.1,-37.5,true,-5);assert.equal(a.state.insideSince,0);assert.equal(b.state.insideSince,0);});
+
+test('severity escalation from caution to danger emits a new warning',()=>{const a=tick(initialHazardWarning(),19,-37.5);const b=tick(a.state,16.5,-37.5);assert.equal(b.level,'danger');assert.match(b.message,/COOLANT LEAK DETECTED/);});
