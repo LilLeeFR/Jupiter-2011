@@ -746,3 +746,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added 15 Node tests covering catalog completeness, authored notes, ID validation, idempotent discovery, progress/completion, safe restoration and uncertainty wording.
 - Added the inventory survey archive and live HUD progress counter.
 - Render deployment dep-dc9dcfmmhmes738caae0 is LIVE for source commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3. Build logs confirm 404/404 tests passed, TypeScript compilation completed and Vite transformed 39 modules and built successfully. Browser traversal, reload and New Recovery checks are NOT RUN.
+
+
+## In-world crew memory stations — source/test implementation
+- Added six authored crew memory records and six in-world station targets.
+- Added independent persistence, progress UI, speaker-specific browser voice playback and audio lifecycle handling.
+- Added 15 Node tests covering catalog uniqueness, record content, identifier validation, idempotent recovery, save sanitization, progress/completion and voice routing.
+- Render production verification is pending; hands-on traversal and device audio tests are NOT RUN.
