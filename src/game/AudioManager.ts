@@ -1,9 +1,11 @@
+import type {VoiceLine,VoiceProfile} from './VoiceSystem.ts';
 export class AudioManager{
  private context:AudioContext|null=null;
  private master:GainNode|null=null;
  private noise:AudioBuffer|null=null;
  private active:(AudioScheduledSourceNode)[]=[];
  private enabled=true;
+ private speechToken=0;
  start():boolean{
   if(!this.enabled||typeof window==='undefined'||typeof window.AudioContext==='undefined')return false;
   try{
@@ -18,10 +20,24 @@ export class AudioManager{
    void this.context.resume();return true;
   }catch{return false;}
  }
- setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
+ setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){this.stopSpeech();if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
+ stopSpeech(){this.speechToken++;if(typeof window!=='undefined'&&'speechSynthesis'in window){try{window.speechSynthesis.cancel();}catch{}}}
+ speakLines(lines:readonly VoiceLine[],profileFor:(id:VoiceLine['speaker'])=>VoiceProfile):boolean{
+  if(!this.enabled||typeof window==='undefined'||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined')return false;
+  this.stopSpeech();const token=this.speechToken,synth=window.speechSynthesis;
+  const speakAt=(index:number)=>{if(token!==this.speechToken||!this.enabled||index>=lines.length)return;const line=lines[index];const text=line.text.replace(/\\s+/g,' ').trim();if(!text){speakAt(index+1);return;}
+   const profile=profileFor(line.speaker),utterance=new SpeechSynthesisUtterance(text),voices=synth.getVoices();
+   const english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang));
+   const preferred=english.find(v=>profile.preferredVoice.some(name=>v.name.toLowerCase().includes(name)));
+   utterance.voice=preferred??english[0]??null;utterance.lang=preferred?.lang??'en-US';utterance.pitch=profile.pitch;utterance.rate=profile.rate;utterance.volume=.92;
+   utterance.onend=()=>speakAt(index+1);utterance.onerror=()=>speakAt(index+1);
+   try{synth.speak(utterance);}catch{speakAt(index+1);}
+  };
+  if(lines.length===0)return false;speakAt(0);return true;
+ }
  staticBurst(){const c=this.context;if(!c||!this.master||!this.noise||!this.enabled)return;const source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=this.noise;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.7;gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.055,c.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.32);source.connect(filter).connect(gain).connect(this.master);source.start();source.stop(c.currentTime+.34);}
  door(opening:boolean){const c=this.context;if(!c||!this.master||!this.enabled)return;const osc=c.createOscillator(),gain=c.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(opening?92:68,c.currentTime);osc.frequency.exponentialRampToValueAtTime(opening?38:31,c.currentTime+.42);gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.045,c.currentTime+.035);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.46);osc.connect(gain).connect(this.master);osc.start();osc.stop(c.currentTime+.48);}
  alarmPulse(){const c=this.context;if(!c||!this.master||!this.enabled)return;const now=c.currentTime;for(const [frequency,offset] of [[740,0],[560,.22]] as const){const osc=c.createOscillator(),gain=c.createGain();osc.type='square';osc.frequency.setValueAtTime(frequency,now+offset);gain.gain.setValueAtTime(.0001,now+offset);gain.gain.exponentialRampToValueAtTime(.018,now+offset+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.16);osc.connect(gain).connect(this.master);osc.start(now+offset);osc.stop(now+offset+.18);}}
  confirm(){const c=this.context;if(!c||!this.master||!this.enabled)return;const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(520,c.currentTime);osc.frequency.exponentialRampToValueAtTime(780,c.currentTime+.12);gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.025,c.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.2);osc.connect(gain).connect(this.master);osc.start();osc.stop(c.currentTime+.22);}
- dispose(){for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;}
+ dispose(){this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;}
 }
