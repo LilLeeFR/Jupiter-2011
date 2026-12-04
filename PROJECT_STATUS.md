@@ -508,3 +508,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - New Recovery resets survey progress; Continue Recording restores it from its independent local-storage key.
 - Added 15 automated tests for catalog coverage, identifier validation, discovery idempotence, progress, completion, malformed-save recovery and uncertainty wording.
 - Source commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 is LIVE on Render as dep-dc9dcfmmhmes738caae0. Render confirms 404/404 tests passed, TypeScript compilation and Vite production build succeeded. Manual traversal and persistence checks remain NOT RUN.
+
+
+## In-world crew memory stations — production verification pending
+- Added six optional crew-memory stations across crew quarters, navigation, medical, engineering, storage and signal-lab compartments.
+- Each station unlocks an original personal record for one of the six dossier characters, with room-specific authored context and uncertainty-aware wording.
+- Added an independent, catalog-validated persistence key; New Recovery clears the cache and Continue Recording restores it.
+- Added a dedicated memory panel, six-record progress, speaker-specific browser voice playback, and stop/close audio handling.
+- Added 15 automated regression tests. Render verification and hands-on station/voice/save acceptance are pending.
