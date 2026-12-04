@@ -7,7 +7,7 @@ export function restoreSurvival(value:unknown):SurvivalState{
  return {health:number(raw.health,100,0,100),stamina:number(raw.stamina,100,0,100),battery:number(raw.battery,100,0,100),medkits:number(raw.medkits,0,0,2)};
 }
 export function advanceSurvival(state:SurvivalState,dt:number,sprinting:boolean,flashlightOn:boolean):SurvivalState{
- const step=Math.max(0,Math.min(dt,.1));
+ const step=Number.isFinite(dt)?Math.max(0,Math.min(dt,.1)):0;
  const stamina=sprinting?Math.max(0,state.stamina-22*step):Math.min(100,state.stamina+15*step);
  const battery=flashlightOn?Math.max(0,state.battery-1.35*step):state.battery;
  return {...state,stamina,battery};
