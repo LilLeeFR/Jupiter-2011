@@ -113,3 +113,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Queue advancement uses one bounded watchdog timer per active utterance; timer cleanup remains integrated with speech cancellation.
 - Voice selection filters available system voices without creating persistent audio nodes or per-frame work.
 - No measurable FPS or memory change is claimed; listening and device profiling remain outstanding.
+
+
+## 2026-12-04 — Battery supply addition
+- Added one low-complexity pickup mesh, one emissive surface and one low-intensity point light in storage. No per-frame update loop or new animation system was added.
+- The pickup uses the existing interaction-target/raycast path and is constructed once with the world. No performance gain is claimed; target-device profiling remains outstanding.
