@@ -498,3 +498,7 @@ Replaced expanded-AABB corner collision with closest-point circle-vs-rectangle d
 
 ## 2026-12-03 — Alternating foot clearance and ankle compensation
 Added `enemyFootPlacements` to calculate independent swing-foot lift and ankle counter-rotation. Integrated per-foot transforms into the hostile rig; vent crawl and attack bracing suppress the ground-walking lift. Added regression tests for phase alternation, level-foot compensation, and invalid inputs. GitHub commits: `61a600aaaf3215dab8aad869b21ad6a8d04d2452` (placement helper), `1b052cf0eadeeab1eb76b460cb2a575bcf5905e0` (tests), `5d76fed35b18a5d1011b952ba94a2269f3551673` (main integration). Render deployment `dep-dc91jpdb47ls73fq7tk0` is LIVE; 214 tests passed, zero failed; production build succeeded. Manual visual testing remains required.
+
+
+## 2026-12-03 — Weighted attack impact follow-through
+Added recovery-timer-driven recoil to `enemyPose` and passed the live `attackRecovery` state from the main loop. The torso/head counter-recoil, torso twist unwinds, and striking arm/wrist relax over the recovery window; lunge recoil is stronger than slash recoil. Tests initially caught an omitted recoil initialization and signed-zero edge case; both were fixed before release. Final GitHub integration: `cb1097cae43ed9b19e35174771e520f9b01429a1`, followed by fixes `a8bdb28a17461ecac8e21721a36369e61c276923` and `b479621834b96a139b4cd1893e65abc464b0034a`. Final Render deployment `dep-dc91krut2fps73fqdmmg` is LIVE with 217 tests passing and a successful Vite build. Manual visual review remains required.
