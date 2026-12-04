@@ -455,3 +455,10 @@ New `src/game/CrewAdaptiveBehaviorSystem.ts` and `tests/crew-adaptive-behavior-s
 
 ## Latest continuation point — persistent crew echo continuity (verification pending)
 Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test.mjs` (20 tests). First encounter records the current task baseline. Active echoes adapt in place when mission facts change; a faded echo can reappear once for each previously unseen task, with static and a task label. Per-character task history is bounded and persisted at `jupiter2011-crew-echo-replay-v1`; New Recovery clears it, Continue Recording restores it. Nicholas remains radio-only. Previous full-suite baseline 626; expected total 646. Full suite, TypeScript, Vite and Render verification pending. Manual browser/device QA remains not run.
+
+
+### Production verification — persistent crew echo continuity
+- Render deployment `dep-dc9ebabv73ms7382vh5g` is LIVE at commit `c9804d2674a61b3b929f8bc5e877120e766e91cc`.
+- **646/646 tests passed**, 0 failed; TypeScript compilation and Vite production build passed (`1.76s`). Render confirms `Your site is live`.
+- Existing Three.js chunk-size warning is non-fatal.
+- Manual browser/device acceptance remains NOT RUN. Next, inspect a faded crew echo reappearing after each relevant restoration, verify it adapts in place if restoration occurs mid-appearance, and check persistence across Continue Recording and reset on New Recovery.
