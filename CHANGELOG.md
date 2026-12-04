@@ -306,3 +306,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added a live HUD survey counter and a responsive archive accessible from inventory.
 - New Recovery resets survey progress; Continue Recording preserves it.
 - Added 15 automated exploration-system tests; Render verified 404/404 total tests, TypeScript and Vite build, deployment LIVE.
+
+
+## 2026-12-04 — In-world crew memory discoveries
+- Added six physical crew memory stations across six ship compartments.
+- Added six optional original personal records with distinct character identities and voice playback.
+- Added independent save/reset behavior, progress tracking and a dedicated memory playback panel.
+- Added 15 automated crew-memory regression tests.
