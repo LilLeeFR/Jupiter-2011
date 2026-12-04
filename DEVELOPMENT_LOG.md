@@ -628,3 +628,10 @@ A code-path review uncovered three connected issues in the newly added observati
 - Added 16 reaction tests and 11 cue-state tests. Render verified **506 tests passed, 0 failed**, TypeScript passed and Vite built successfully.
 - Code commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`, deployment `dep-dc9dr33rjlhs73fv9g00` LIVE.
 - Manual visual and audio QA remains outstanding.
+
+
+## 2026-12-04 — Crew emergency evasion
+- Implemented bounded retreat vectors in `CrewEvasionSystem.ts`; echoes turn away and move from active threats. Retreat distance is capped at 0.72m and smoothed at a bounded rate, then eases back to the authored station when danger leaves range.
+- Corrected threat input so a dormant hostile at its spawn position cannot create false fear. Only active search/pursuit coordinates influence the crew response.
+- Integrated evasion into the procedural gait, forearms and footsteps. Existing one-shot warning/distress voice cues now persist across reloads in a dedicated localStorage key; New Recovery clears that state.
+- Added 22 evasion tests and 2 cue continuity tests. Deployment and final test/build results to be recorded after Render completes.
