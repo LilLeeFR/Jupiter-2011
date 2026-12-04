@@ -163,3 +163,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Optional archive completion requires all four valid discoveries.
 - [ ] Browser reload restores array state and physical lever appearance.
 - [ ] New Recovery resets postgame state; Continue Recording preserves it.
+
+
+## Environmental exploration survey
+- [x] Catalog contains nine unique playable zones.
+- [x] Each zone has an authored observation and source label.
+- [x] Valid zone IDs are catalog-backed; unknown IDs are rejected.
+- [x] Repeated discoveries are idempotent and do not create duplicate records.
+- [x] Progress is normalized to the catalog and completion requires all zones.
+- [x] Malformed, duplicate and unknown saved IDs are safely sanitized.
+- [x] Archive lookup exposes only catalog-backed records.
+- [ ] Browser traversal unlocks the correct zone for each compartment.
+- [ ] Survey progress survives Continue Recording and reload.
+- [ ] New Recovery clears survey progress and the HUD counter.
