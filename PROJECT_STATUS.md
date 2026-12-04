@@ -657,3 +657,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment `dep-dc9eo1uc6qcc73fdtorg` is LIVE at test-fix commit `1efaaf3de0f992203ae9838c753cde7036699ec2`. **670/670 tests passed**, TypeScript compilation passed, Vite production build passed (`1.48s`), and Render confirms `Your site is live`.
 - A first build exposed two incorrect test fixtures for the progress helper; the fixtures were corrected and the final build passed. The existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser acceptance remains NOT RUN: verify actual paired scene timing, voice queue ordering, repair-order branches, delayed echo discovery and save/reset behavior.
+
+
+### Performance guardrails — adaptive quality and frame-loop allocation reduction
+- Added src/game/PerformanceSystem.ts: hardware-aware low/balanced/high render profiles, bounded pixel-ratio presets, shadow/antialias choices and a hysteretic frame-time governor. Sustained slow frames step quality down; prolonged stable frames permit gradual recovery.
+- Initial quality uses hardware concurrency, device-memory hint, coarse-pointer status and viewport size. Conservative fallbacks apply when device telemetry is unavailable.
+- Reused Three.js interaction-raycast result arrays and precomputed interaction mesh/target lookup structures; blocker visibility is evaluated directly from reusable hit buffers.
+- Precomputed enemy door references and reused dynamic obstacle/output buffers. Removed repeated collision obstacle filtering allocations from the hostile movement hot path.
+- Final code deployment dep-dc9etlj70vvc73bbj6u0 is LIVE at 82df008f81d4a97586ab2e86eed957da84b32f3b: 691/691 tests passed, TypeScript passed, Vite production build passed (1.77s), and Render confirms the site is live.
+- This is a defensive performance improvement, not a claim of measured lag-free operation. Desktop/iPad FPS, GPU memory, draw-call and long-session profiling have not yet been run. Existing Vite chunk-size advisory remains.
