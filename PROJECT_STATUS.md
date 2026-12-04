@@ -299,3 +299,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Final verified gameplay commit: `b479621834b96a139b4cd1893e65abc464b0034a`.
 - Render deployment `dep-dc91krut2fps73fqdmmg`: **LIVE**.
 - Attack motion has not yet been visually validated in a live play session. The full game remains in development.
+
+
+## Latest gameplay addition — 2026-12-03
+- Added screen-space damage feedback for hostile contact and coolant exposure. Impact intensity accumulates safely and fades over time; the HUD remains above the effect.
+- Automated verification: **220 passed, 0 failed**; TypeScript/Vite production build succeeded.
+- Integration commit: `f3bb66f98257b3136b637630cf0466208c64acdf`; Render deployment `dep-dc91lql76cfc738l7f40` is being finalized.
+- Manual visual/comfort/accessibility review remains outstanding. The game is still in development.
