@@ -1,4 +1,4 @@
-import type {SurvivalState} from './SurvivalSystem';
+import {applyDamage,restoreSurvival,type SurvivalState} from './SurvivalSystem';
 export type HazardState={damageCooldown:number};
 export const initialHazards=():HazardState=>({damageCooldown:0});
 export type HazardTick={state:HazardState;survival:SurvivalState;damaged:boolean;active:boolean;fatal:boolean};
@@ -8,6 +8,6 @@ export function advanceHazards(state:HazardState,survival:SurvivalState,x:number
  const cooldown=Math.max(0,state.damageCooldown-step);
  if(!active||survival.health<=0)return {state:{damageCooldown:cooldown},survival,damaged:false,active,fatal:survival.health<=0};
  if(cooldown>0)return {state:{damageCooldown:cooldown},survival,damaged:false,active,fatal:false};
- const next={...survival,health:Math.max(0,survival.health-12)};
+ const next=applyDamage(safeSurvival,12);
  return {state:{damageCooldown:1.5},survival:next,damaged:true,active,fatal:next.health<=0};
 }
