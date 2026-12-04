@@ -400,3 +400,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify crew echo ages continue while distant rigs are culled; returning to range does not restart or extend an apparition's lifetime.
 - Verify enemy AI, pathing, collision, attack damage and audio continue while its visual rig is culled or throttled.
 - Manually inspect pose continuity, attack telegraphs, vent crawl, fade timing and desktop/iPad frame-time using F3. Automated tests do not establish a real FPS improvement.
+
+## Shared material cache and preload performance
+- Verify identical material descriptors reuse the same object and distinct keys remain isolated.
+- Verify cache factories run only on misses and thrown factories can be retried safely.
+- Verify material-cache hit and unique counts are stable and appear in F3.
+- Verify animated crew apparition materials remain independent and per-character opacity does not bleed.
+- Verify static instancing totals are reported accurately and unchanged by diagnostic resets.
+- Verify room preload exact-radius, diagonal-boundary and just-outside points match the prior circular behavior.
+- Profile actual material count, draw calls, GPU time and frame-time on desktop and physical iPad before claiming measurable gains.
