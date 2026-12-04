@@ -347,7 +347,7 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 ## Latest verified update — ten-stage interaction visibility batch
 - Reticle interactions now check opaque world geometry between the player and the target, preventing activation through walls and bulkheads.
 - Targets remain interactable when the line is clear; objects behind the target do not occlude it. A small surface tolerance handles coincident raycast surfaces.
-- Added ten regression tests. Automated verification: **271 passed, 0 failed**; TypeScript and Vite production build passed.
+- Added eleven regression tests. Automated verification: **271 passed, 0 failed**; TypeScript and Vite production build passed.
 - GitHub main commit: `18ebcfac819ea4fc6895ddd5f2bfb1e766c460ea`.
 - Render deployment `dep-dc92iia1rhus73dajd6g`: **LIVE**.
 - Manual checks of individual interactions on desktop and iPad remain outstanding. Full game remains in development.
@@ -436,7 +436,7 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added three competing investigator hypotheses: cascading instrumentation failure, physical compartment breach and anomalous return signal. Each displays recovered supporting evidence, counter-indicators and missing records; none is presented as canonically proven.
 - Added an interactive in-game evidence board with locked/recovered file cards, transcript shortcuts, theory selection, review progress and a chronology link unlocked after all five files are recovered.
 - The selected theory persists separately in local browser storage. The evidence board is accessible from the main menu and field inventory.
-- Added ten automated tests. Build/deployment verification pending.
+- Added eleven automated tests. Build/deployment verification pending.
 
 
 ## Post-incident investigation board — verified 2026-12-04
@@ -451,7 +451,7 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - The debrief moves through evidence preservation, cautious chronology reconstruction, selected-theory assessment and a closing statement.
 - Each of the three investigator hypotheses receives distinct findings and explicit counter-indicators; all conclusions remain unresolved rather than inventing definitive canon or crew outcomes.
 - Debrief progress is restored from a separate local browser-storage record, independent of the gameplay save.
-- Added ten automated tests for gating, stage order, sealing, restoration, progress and report variants. Production verification pending.
+- Added eleven automated tests for gating, stage order, sealing, restoration, progress and report variants. Production verification pending.
 
 
 ## Final debrief — verified 2026-12-04
