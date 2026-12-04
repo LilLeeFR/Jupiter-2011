@@ -365,3 +365,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added six discovery-gated crew responses to completed shipboard tasks.
 - Task events completed before a crew echo is discovered are held and acknowledged when that echo is later encountered.
 - Crew responses join existing dialogue playback without starting competing speech queues.
+
+
+## 2026-12-04 — Adaptive crew routines
+- Added role-specific emergency task interruptions for all five onboard memory echoes.
+- Added persistent mission-fact-driven post-restoration tasks for maintenance, coolant, life support and communications monitoring.
+- Integrated adaptive task states with existing procedural body posture, arm motion, offsets and footstep cadence.
+- Added 20 automated regression tests. Full build/deployment verification pending.
