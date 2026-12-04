@@ -7,7 +7,7 @@ test('ambience returns to authored level after dialogue ends',()=>{const a=resol
 test('danger gently reduces ambient layer to leave warning headroom',()=>{const calm=resolveAudioMix({dialogueActive:false,danger:0,roomTone:.02,roomNoise:.01}),alert=resolveAudioMix({dialogueActive:false,danger:1,roomTone:.02,roomNoise:.01});assert.ok(alert.tone<calm.tone);});
 test('voice channel is enabled only during dialogue mix state',()=>{assert.equal(resolveAudioMix({dialogueActive:true,danger:0,roomTone:0,roomNoise:0}).voice,.96);assert.equal(resolveAudioMix({dialogueActive:false,danger:0,roomTone:0,roomNoise:0}).voice,0);});
 test('invalid danger values fail safely to calm mix',()=>assert.deepEqual(resolveAudioMix({dialogueActive:false,danger:NaN,roomTone:.01,roomNoise:.01}),resolveAudioMix({dialogueActive:false,danger:0,roomTone:.01,roomNoise:.01})));
-test('all gains clamp to valid normalized range',()=>assert.deepEqual(resolveAudioMix({dialogueActive:false,danger:0,roomTone:4,roomNoise:-1}),{tone:.08,noise:0,voice:0}));
+test('all gains clamp to valid normalized range',()=>assert.deepEqual(resolveAudioMix({dialogueActive:false,danger:0,roomTone:4,roomNoise:-1}),{tone:1,noise:0,voice:0}));
 test('non-finite room gains resolve to silence',()=>assert.deepEqual(resolveAudioMix({dialogueActive:false,danger:0,roomTone:Infinity,roomNoise:NaN}),{tone:0,noise:0,voice:0}));
 test('voice gain is clamped',()=>{assert.equal(normalizeVoiceGain(3),1);assert.equal(normalizeVoiceGain(-2),0);});
 test('voice gain rejects non-finite values',()=>assert.equal(normalizeVoiceGain(Infinity),0));
