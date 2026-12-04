@@ -15,7 +15,8 @@ export class PerformanceDiagnostics{
  private textures=0;
  private visibleChunks=0;
  private chunkTransitions=0;
- private lastChunkTransitionMs=0;\n private activeCorridorLights=0;
+ private lastChunkTransitionMs=0;
+ private activeCorridorLights=0;
  constructor(capacity=240){this.frames=new Float64Array(Math.max(30,Math.min(1800,Math.floor(Number.isFinite(capacity)?capacity:240))));}
  recordFrame(frameMs:number,render:{drawCalls:number;triangles:number;geometries:number;textures:number}):void{
   if(!Number.isFinite(frameMs)||frameMs<=0)return;
@@ -23,7 +24,8 @@ export class PerformanceDiagnostics{
   this.drawCalls=finiteNonNegative(render.drawCalls);this.triangles=finiteNonNegative(render.triangles);this.geometries=finiteNonNegative(render.geometries);this.textures=finiteNonNegative(render.textures);
  }
  recordChunkTransition(durationMs:number,visibleChunks:number):void{this.chunkTransitions++;this.lastChunkTransitionMs=finiteNonNegative(durationMs);this.visibleChunks=Math.floor(finiteNonNegative(visibleChunks));}
- recordLightingState(activeCount:number):void{this.activeCorridorLights=Math.floor(finiteNonNegative(activeCount));}\n snapshot():PerformanceSnapshot{
+ recordLightingState(activeCount:number):void{this.activeCorridorLights=Math.floor(finiteNonNegative(activeCount));}
+ snapshot():PerformanceSnapshot{
   const sorted=Array.from(this.frames.subarray(0,this.count)).sort((a,b)=>a-b);
   let total=0,maxMs=0;for(let i=0;i<this.count;i++){const value=this.frames[i];total+=value;if(value>maxMs)maxMs=value;}
   const averageMs=this.count?total/this.count:0;
