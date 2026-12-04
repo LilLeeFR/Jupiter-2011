@@ -158,3 +158,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Verify crouch passage under low machinery while standing remains blocked.
 - [x] Verify diagonal speed normalization, frame-spike limiting, wall approach and collision stability; Render: 249/249 tests, TypeScript and Vite build PASS.
 - [ ] Manually review doorway traversal, tight corners and crouch clearance in desktop and iPad browsers.
+
+
+## Input reliability — ten-stage batch (2026-12-03/04)
+- [x] Ignore gameplay keyboard input while the user is typing in editable fields or composing IME text.
+- [x] Suppress browser defaults only for keys currently assigned to gameplay actions.
+- [x] Sanitize non-finite touch joystick axes and keep them within normalized bounds.
+- [x] Normalize touch sprint/crouch action state and ensure reset releases held touch actions.
+- [x] Reject non-finite pointer-look deltas and cap accumulated deltas before consumption.
+- [x] Guard gamepad polling against missing APIs and browser polling exceptions.
+- [x] Treat malformed gamepad axes and button values as neutral input.
+- [x] Support analog gamepad button thresholds while preserving one-shot action edges.
+- [x] Recover when a selected gamepad slot disappears or reports disconnected, falling back to another connected pad.
+- [x] Clear stale held/edge input on rebinding and restoring defaults; add dedicated regression suite. Render: 261/261 tests, TypeScript and Vite build PASS.
+- [ ] Manually validate keyboard capture, IME/editable fields, Xbox controller reconnects and iPad touch behavior in real browsers.
