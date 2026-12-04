@@ -417,3 +417,10 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Exchanges are non-canonical reconstructions and should not be presented as newly verified incident events.
 - Previous verified baseline was 556 tests; expected current total 581. Verify Render tests, TypeScript, Vite and LIVE status before claiming deployment complete.
 - Manual browser speech playback and persistence QA remain outstanding.
+
+
+### Verification closeout — 2026-12-04
+- Production suite: **582/582 tests passed, 0 failed**.
+- TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
+- Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
+- Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
