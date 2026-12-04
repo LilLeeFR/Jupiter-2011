@@ -580,4 +580,4 @@ A code-path review uncovered three connected issues in the newly added observati
 - Added original environmental notes for the transit spine, crew quarters, navigation, medical bay, engineering, storage, signal lab, command deck and forward observation gallery. The notes distinguish observation from inference and do not declare a canonical incident cause.
 - Integrated zone discovery into the live player update, added a HUD survey counter and an inventory-accessible archive. Unvisited room notes remain concealed until the player enters the zone.
 - Survey data is stored under its own local-storage key; New Recovery resets it and Continue Recording retains it.
-- Added 15 Node regression tests. Render production verification is pending; physical room traversal, reload and reset acceptance remain NOT RUN.
+- Added 15 Node regression tests. Commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 reached LIVE as Render deployment dep-dc9dcfmmhmes738caae0. Render confirms 404/404 tests passed, TypeScript compilation and Vite production build succeeded. Physical room traversal, reload and reset acceptance remain NOT RUN.
