@@ -489,3 +489,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render build confirms **382 tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed.
 - The observation array has a three-stage puzzle, visible physical switch levers, persistent state and a lighting transition. The fourth archive discovery remains locked until the array is stabilized.
 - Manual in-world console interaction, visual inspection, save/reload and full postgame walkthrough remain NOT RUN.
+
+
+## Archive persistence and unlock-integrity correction — production verified 2026-12-04
+- Fixed startup restoration of observation-array power: saved progress is now read from `jupiter2011-gallery-power-v1` instead of accidentally restoring the initial in-memory state. Restored switch positions are synchronized when the application initializes.
+- The postgame archive's preserve button now validates every catalogued fragment through one authoritative identifier guard, including the fourth `signal-echo` fragment. The previous hard-coded three-ID UI allowlist silently prevented preserving that fourth discovery.
+- Added a shared availability rule: ordinary gallery fragments require a sealed debrief; the return-pulse fragment additionally requires completed observation-array restoration. The same gate is enforced both when opening a fragment and in the domain recovery function.
+- New Recovery resets debrief, postgame archive and observation-array progress, clears their independent storage keys, and returns the physical console to its initial state. Continue Recording retains the saved progress.
+- Archive progress display derives its fragment count from the catalog rather than a hard-coded number.
+- Render deployment `dep-dc9d5qrv73ms73824r10` is LIVE for commit `c763cae849959530b6fbd731f5b082d09e349f01`. Render confirms **389 tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed.
+- Manual browser reload, fresh-session reset, switch visuals and end-to-end archive walkthrough remain NOT RUN.
