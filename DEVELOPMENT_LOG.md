@@ -145,7 +145,7 @@
 - Added EngineeringSystem.ts with pure transition, save-sanitization, legacy migration and objective helpers; five automated tests cover interlocks, ordering, completion and migration.
 - Added an in-game engineering panel with circuit states, disabled controls until prerequisites are met, and objective updates after each step.
 - Bumped save schema to v5 while migrating older completed saves (legacy power=true) as fully restored.
-- Commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a passed 25/25 tests, TypeScript and Vite; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
+- Commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a passed 25/26 tests, TypeScript and Vite; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
 - Browser interaction and save/reload playthrough remain NOT RUN.
 
 
@@ -665,4 +665,11 @@ A code-path review uncovered three connected issues in the newly added observati
 - Integrated exchange playback with the discovery line in one `AudioManager.speakLines` call. This matters because AudioManager intentionally cancels any currently playing speech when a new speech sequence begins.
 - Saved delivered exchange IDs under `jupiter2011-crew-exchanges-v1`, restored with catalog validation, preserved on Continue Recording, and cleared on New Recovery.
 - The conversations are authored archival reconstructions, not newly asserted canonical incident dialogue or evidence of additional character relationships.
-- Added 25 tests. Deployment verification pending.
+- Added 26 tests. Deployment verification pending.
+
+
+### Verification closeout — 2026-12-04
+- Production suite: **582/582 tests passed, 0 failed**.
+- TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
+- Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
+- Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
