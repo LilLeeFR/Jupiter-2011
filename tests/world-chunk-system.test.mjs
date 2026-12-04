@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {shouldRenderWorldChunk,updateWorldChunkVisibility} from '../src/game/WorldChunkSystem.ts';
+const room={id:'engineering',kind:'room',minX:5.2,maxX:15.5,minZ:-41,maxZ:-27,doorName:'ENGINEERING'};
+const corridor={id:'corridor-04',kind:'corridor',minX:-5.2,maxX:5.2,minZ:-34,maxZ:-22,renderDistance:12};
+const deck={id:'command-deck',kind:'deck',minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70,doorName:'COMMAND DECK BULKHEAD'};
+test('closed room stays hidden while player is outside its pressure door',()=>assert.equal(shouldRenderWorldChunk(room,0,-34,[{name:'ENGINEERING',open:false}]),false));
+test('opening a room pressure door reveals only its matching room chunk',()=>{assert.equal(shouldRenderWorldChunk(room,0,-34,[{name:'ENGINEERING',open:true}]),true);assert.equal(shouldRenderWorldChunk(room,0,-34,[{name:'MEDICAL BAY',open:true}]),false);});
+test('room remains rendered when player enters even after door closes',()=>assert.equal(shouldRenderWorldChunk(room,10,-34,[{name:'ENGINEERING',open:false}]),true));
+test('room chunk is hidden again after player leaves and door closes',()=>assert.equal(shouldRenderWorldChunk(room,0,-34,[{name:'ENGINEERING',open:false}]),false));
+test('corridor activates only within its configured near-field distance',()=>{assert.equal(shouldRenderWorldChunk(corridor,0,-12,[]),true);assert.equal(shouldRenderWorldChunk(corridor,0,-8,[]),false);assert.equal(shouldRenderWorldChunk(corridor,0,-45,[]),true);});
+test('command deck is gated by its own bulkhead or player occupancy',()=>{assert.equal(shouldRenderWorldChunk(deck,0,-76,[{name:'COMMAND DECK BULKHEAD',open:false}]),true);assert.equal(shouldRenderWorldChunk(deck,0,-60,[{name:'COMMAND DECK BULKHEAD',open:false}]),false);assert.equal(shouldRenderWorldChunk(deck,0,-60,[{name:'COMMAND DECK BULKHEAD',open:true}]),true);});
+test('invalid player coordinates fail closed',()=>{assert.equal(shouldRenderWorldChunk(room,Number.NaN,-34,[{name:'ENGINEERING',open:true}]),false);});
+test('visibility updater changes group state and returns active chunk IDs',()=>{const chunks=[{descriptor:room,group:{visible:true}},{descriptor:corridor,group:{visible:false}}];const active=updateWorldChunkVisibility(chunks,0,-34,[{name:'ENGINEERING',open:false}]);assert.deepEqual(active,['corridor-04']);assert.equal(chunks[0].group.visible,false);assert.equal(chunks[1].group.visible,true);});
+test('visibility updater preserves state when a chunk is already active',()=>{const group={visible:true};const chunks=[{descriptor:room,group}];assert.deepEqual(updateWorldChunkVisibility(chunks,10,-34,[]),['engineering']);assert.equal(group.visible,true);});
