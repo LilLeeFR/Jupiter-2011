@@ -223,3 +223,7 @@ Fixed a hostile combat state bug: attack cooldown now counts down in simulation 
 
 ## Animation update — secondary neck response (2026-12-03)
 The hostile's neck now has independent damped follow-through. Head scans and pitch changes lead; the neck follows at a restrained response rate (default 10) and converges smoothly. The helper bounds head-derived targets and preserves its previous pose on invalid frame timing. This improves separation between head and torso motion without changing enemy perception, pathing, attacks, or canonical story behavior. Visual review and final tuning remain outstanding.
+
+
+## Navigation collision update — rounded corner clearance (2026-12-03)
+The hostile's ground-plane collision check now computes closest-point distance to obstacle rectangles, producing a circular clearance around corners instead of an over-conservative square expansion. This should reduce snagging near equipment and doorway-adjacent props while retaining the .38 m collision radius. Automated regression tests cover safe and blocked diagonal approaches. Browser playtesting is still needed to assess actual path smoothness around authored scenery.
