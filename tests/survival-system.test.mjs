@@ -39,3 +39,12 @@ test('damage and medical inventory normalize malformed state safely',()=>{
  assert.equal(used.ok,true);
  assert.deepEqual(used.state,{health:85,stamina:100,battery:0,medkits:1});
 });
+
+test('medical kits cannot revive an operator after fatal damage',()=>{
+ const dead={...initialSurvival(),health:0,medkits:2};
+ const result=useMedkit(dead);
+ assert.equal(result.ok,false);
+ assert.equal(result.state.health,0);
+ assert.equal(result.state.medkits,2);
+ assert.match(result.reason,/OPERATOR IS LOST/);
+});
