@@ -39,3 +39,11 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Added 10 regression tests. Production verification: 713/713 tests pass, TypeScript passes, Vite builds in 1.40s, Render deploy dep-dc9fa89srm7s73b594o0 LIVE.
 - Current build: app chunk 159.56 kB minified (54.96 kB gzip), Three.js chunk 506.50 kB (128.30 kB gzip). Three.js remains just above Vite's 500 kB warning threshold.
 - Not yet measured: number of instances created in the full scene, before/after draw calls, GPU time, frame-time percentiles, VRAM, long-session performance or physical iPad/desktop results. Do not infer FPS from the passing tests or bundle build.
+
+
+## 2026-12-04 — Opt-in runtime diagnostics
+- Added `PerformanceDiagnostics.ts` with a fixed-capacity 240-frame ring buffer. Recording is O(1); sorting and snapshot allocation occur only during the throttled overlay refresh.
+- F3 overlay reports frame-time average/p50/p95/p99/max and estimated FPS, plus Three.js renderer calls, triangles, geometries and textures.
+- Door-aware chunk visibility changes record transition duration and visible chunk count. Diagnostics are disabled by default; sampling starts only when F3 is enabled and UI text refreshes at 2 Hz.
+- Ten regression tests; production build verified 723/723 tests, TypeScript and Vite (1.78s). Render deploy dep-dc9fdblf04nc73bs84h0 LIVE.
+- These are instrumentation capabilities, not collected performance results. No FPS, GPU time or VRAM claim is made until measured in a real browser/device session. Three.js vendor chunk remains 506.50 kB minified (128.30 kB gzip), above Vite's advisory threshold.
