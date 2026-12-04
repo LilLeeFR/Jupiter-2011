@@ -201,3 +201,18 @@ The hostile's attack pose now reads the remaining recovery timer. A successful s
 
 ## 2026-12-03 — Damage feedback vignette
 Added a separate screen-space damage vignette for hostile hits and coolant exposure. The feedback uses a bounded intensity state: each impact raises the current intensity without weakening a stronger active flash, and the overlay fades smoothly over time. Hostile hit severity is scaled by damage amount; coolant exposure has its own pulse strength. The overlay is non-interactive and sits below the HUD. Three tests cover fade behavior, repeated hit accumulation, and invalid timing/severity. Visual comfort and color-accessibility review remain outstanding.
+
+
+## Survival polish — ten-stage implementation batch (2026-12-03)
+1. Survival simulation now ignores non-finite and negative frame deltas.
+2. Survival state is normalized before each simulation update.
+3. Damage application and medical inventory operations sanitize malformed health, stamina, battery and kit counts.
+4. Medical kits cannot revive an operator whose health has reached zero; restart remains the explicit recovery path.
+5. Added stable/injured/critical health bands at >50, 26–50 and 0–25 health.
+6. Coolant hazard timing and player coordinates are validated; invalid positions cannot activate the leak.
+7. Hazard cooldowns are normalized and coolant damage now shares the central damage-clamping path.
+8. Damage vignette decay uses exponential time-based fading to remain consistent across frame rates.
+9. Added a saved Reduce Flashing Effects preference that lowers vignette intensity to 25%.
+10. Added an accessible HUD health status with injured/critical styling and change-only live-region updates.
+
+All changes include regression coverage. The preference is stored with existing local settings; save schema was not changed.
