@@ -746,3 +746,8 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Joseph and Nicholas now use radio-linked delivery profiles with a short static lead-in, lower voice gain and longer interline pauses; direct onboard crew use no pre-roll.
 - Pending speech timers are cancelled on stop/dispose and stale callbacks are token-guarded. Empty recordings return before enabling dialogue ducking.
 - Five new regression tests; Render confirms **802/802 tests passed, 0 failed**, TypeScript passed and Vite built in **1.44s**. Gameplay/test deployment `dep-dc9gaf4cpn9c73beld40` is LIVE at commit `67a0e81ea884e31b5d8edbbcb3295556946087db`. Manual browser/headphone/iPad listening QA remains NOT RUN. SpeechSynthesis voice output is not truly radio-EQ filtered and varies by device.
+
+
+## Latest audio work — directional hostile cues (verification pending)
+- Added relative stereo positioning for hostile footsteps, vent movement, search/pursuit, breathing and attack cues, with mono fallback.
+- Six regression tests; expected suite total 808. Render build/deployment verification pending. Manual listening tests on headphones, speakers and mono devices remain NOT RUN.
