@@ -186,6 +186,7 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Recovery is idempotent and state restoration sanitizes unknown/duplicate IDs.
 - [x] Progress is normalized and completion requires all six records.
 - [x] Each recovered record routes to its matching character voice profile.
+- [x] Render production build: 419/419 automated tests pass, TypeScript and Vite build pass.
 - [ ] Manually interact with all six stations and verify the correct room placement.
 - [ ] Test playback, stop, close and repeated playback on desktop and touch devices.
 - [ ] Verify Continue Recording/reload persistence and New Recovery reset.
