@@ -481,3 +481,7 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 
 ## Developer performance diagnostics
 Press F3 to show/hide the developer-only performance overlay. It reports sampled frame time (average and p50/p95/p99/max), estimated FPS, Three.js draw calls and triangles, geometry/texture counts, visible world chunks and chunk transition count/last transition duration. The overlay is hidden by default and telemetry is sampled only while enabled. The feature is diagnostic, not a guarantee of performance; frame-time results depend on the browser and hardware.
+
+
+## Corridor point-light budget
+The transit spine's 19 ceiling lights and 14 warning/alarm lights are tracked together. Lights activate within 24 m of the player; an active light remains enabled until it is more than 27 m away, preventing rapid toggling at the boundary. The budget updates with the existing 0.12-second world chunk refresh. The F3 diagnostics overlay shows the active corridor-light count. This changes light visibility, not light positions or authored intensity/range.
