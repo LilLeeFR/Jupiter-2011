@@ -942,3 +942,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dc9ftjsipgvc739ni5ug` is LIVE at code commit `a12c8668a97b744f9592e369c55b09a7950d11aa`.
 - Twelve new tests cover scheduler cadence, tier transitions, hysteresis, invalid inputs, bounded accumulated time and immediate reactivation.
 - Manual desktop/iPad animation continuity and frame-time profiling remain NOT RUN.
+
+## 2026-12-04 — Shared spacecraft material cache
+- Added 10 material cache tests, four material diagnostics tests, three squared-distance preload tests and two static-instancing diagnostics tests.
+- Expected suite size: 772 tests, based on the prior 753-test production baseline plus 19 new tests.
+- Production suite, TypeScript, Vite and Render verification pending.
+- No device profiling or visual material-isolation acceptance performed yet.
