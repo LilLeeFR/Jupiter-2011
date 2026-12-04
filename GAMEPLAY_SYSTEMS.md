@@ -509,3 +509,7 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 - `EnemyAudioPanSystem.mjs` calculates bounded stereo pan from player X/Z, hostile X/Z, and camera yaw. It returns center for invalid or coincident coordinates.
 - `AudioManager.enemyCue` applies the pan to a shared panner connected to master output; oscillator and transient noise layers both route through it. Unsupported browsers fall back to mono.
 - Existing distance attenuation and obstruction low-pass/gain behavior remain in place.
+
+### One-shot hostile audio cleanup
+- `AudioNodeCleanupSystem.ts` returns an idempotent end callback that disconnects every node in a one-shot graph after the configured number of scheduled sources finish.
+- `AudioManager.enemyCue` attaches the callback to the oscillator and, when present, transient noise source. Shared panner and filter/gain nodes remain connected until both sources finish.
