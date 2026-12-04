@@ -143,15 +143,17 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD');
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
+ scene.updateMatrixWorld(true);
  for(const child of [...scene.children]){
   if(child===deckGroup||child===galleryGroup||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
-  const x=child.position.x,z=child.position.z,room=roomGroups.find(item=>Math.abs(x)>5.2&&Math.abs(x)<15.6&&Math.abs(z-item.z)<=7.25);
+  let x=child.position.x,z=child.position.z,depth=0;
+  if(child instanceof T.Mesh||child instanceof T.Group){const bounds=new T.Box3().setFromObject(child);if(!bounds.isEmpty()){const center=bounds.getCenter(new T.Vector3());x=center.x;z=center.z;depth=bounds.getSize(new T.Vector3()).z;}}
+  const room=roomGroups.find(item=>Math.abs(x)>5.2&&Math.abs(x)<15.6&&Math.abs(z-item.z)<=7.25);
   if(room){scene.remove(child);room.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-81.5&&z<=-70){scene.remove(child);deckGroup.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-104&&z< -81.5){scene.remove(child);galleryGroup.add(child);continue;}
-  if(Math.abs(x)<=5.2&&z>=-70&&z<=10){
-   let depth=0;if(child instanceof T.Mesh){child.geometry.computeBoundingBox();depth=child.geometry.boundingBox?.getSize(new T.Vector3()).z??0;}
-   if(depth<=18){const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}}
+  if(Math.abs(x)<=5.2&&z>=-70&&z<=10&&depth<=18){
+   const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
  }
  return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
