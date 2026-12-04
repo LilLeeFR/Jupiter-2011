@@ -283,3 +283,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added an exterior window and three optional archive discoveries.
 - Added persistent postgame archive progression and fragment preservation.
 - Added ten automated postgame state tests.
+
+
+## 2026-12-04 — Observation-array restoration
+- Added a three-stage observation-array restoration puzzle with persistent state.
+- Added physical switch feedback and a gallery lighting transition.
+- Added a power-gated fourth archive discovery containing the cached return pulse.
+- Expanded archive progress to four optional fragments and added regression tests.
