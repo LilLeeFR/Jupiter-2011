@@ -1,4 +1,3 @@
-import type {CrewId} from './CrewSystem';
 export const crewPresenceCatalog=[
 {id:'case-echo',crew:'case',name:'Case D. Baker',x:-11.8,z:-9.2,triggerRadius:4.2,line:'Roll call is not complete. I can still hear the others answering from somewhere beyond the bulkhead. I am going to check the roster again.'},
 {id:'forrest-echo',crew:'forrest',name:'Forrest Waldron',x:11.7,z:-15.2,triggerRadius:4.2,line:'The heading keeps shifting after I clear the correction. If you are seeing this, compare the raw navigation trace. Do not trust the clean display.'},
