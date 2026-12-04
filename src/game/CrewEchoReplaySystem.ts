@@ -3,7 +3,7 @@ export type CrewEchoReplayId=typeof crewEchoReplayIds[number];
 export type CrewEchoReplayState={lastTask:Partial<Record<CrewEchoReplayId,string>>;seenTasks:Partial<Record<CrewEchoReplayId,string[]>>};
 export type CrewEchoReplayResult={state:CrewEchoReplayState;replay:boolean;changed:boolean};
 const ids=new Set<string>(crewEchoReplayIds);
-const validTask=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=48&&/^[a-z-]+$/.test(v);
+const validTask=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=48&&/^[a-z0-9-]+$/.test(v);
 export const initialCrewEchoReplay=():CrewEchoReplayState=>({lastTask:{},seenTasks:{}});
 export function restoreCrewEchoReplay(value:unknown):CrewEchoReplayState{
  if(!value||typeof value!=='object')return initialCrewEchoReplay();
