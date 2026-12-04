@@ -249,3 +249,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Browser-test reactions against the actual enemy AI and lighting.
 - [ ] Verify voice playback does not overlap key story dialogue or logs.
 - [ ] Test audio cue audibility on desktop speakers, headphones and iPad.
+
+
+## Crew emergency evasion and continuity
+- [x] Active threat produces retreat away from hostile.
+- [x] Retreat vector remains within 0.72m bound.
+- [x] Fear scales retreat and distant threats do not cause evasion.
+- [x] Retreat movement is smoothed and frame-delta bounded.
+- [x] Evasion recovers to zero after threat passes.
+- [x] Invalid coordinates, fear and delta fail closed.
+- [x] Persisted distress cue does not replay after reload.
+- [x] Persisted warning can escalate once to distress.
+- [ ] Browser-test search/pursuit transitions and retreat path against real room geometry.
+- [ ] Confirm echo footsteps and warning voices remain balanced with ambient audio.
