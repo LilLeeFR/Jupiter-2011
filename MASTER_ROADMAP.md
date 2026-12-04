@@ -562,3 +562,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add 10 regression tests for grouping, transforms, parent isolation, protected meshes, transparency, geometry separation and shadows.
 - [x] Production build: 713/713 tests pass; TypeScript/Vite pass; Render LIVE.
 - [ ] Profile actual draw-call reduction, GPU time, FPS and memory on desktop/iPad; inspect all room/chunk transitions.
+
+
+## Performance diagnostics milestone — 2026-12-04
+- [x] Add bounded frame-time telemetry and percentile summaries.
+- [x] Expose draw calls, triangles, geometry/texture counts and chunk visibility/transition timings in an opt-in F3 overlay.
+- [x] Keep diagnostics disabled by default and throttle overlay DOM updates.
+- [x] Add regression coverage and verify the production build.
+- [ ] Collect real desktop and iPad frame-time/GPU-memory measurements; compare doorway transitions and hostile encounters.
+- [ ] Use measured bottlenecks to prioritize further mesh batching, asset streaming and vendor chunk splitting.
