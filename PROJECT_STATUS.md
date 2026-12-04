@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** d514e5885ddfe4075459e17ae59ce3eb79ba8f77 (character voice playback resilience; 824/824 tests verified).  
-**Latest verified deployment:** dep-dc9h4qihfp6c73fkdleg — LIVE (gameplay/test commit d514e5885ddfe4075459e17ae59ce3eb79ba8f77; 824/824 passing tests, TypeScript and Vite build passed).
+**Latest verified gameplay/source revision:** 96c353d7e21a20843e5b448591f9c8d2af2e7b08 (emergency flashlight battery supply; 828/828 tests verified).  
+**Latest verified deployment:** dep-dc9hcmmc6qcc73fiq7s0 — LIVE (gameplay/test commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08; 828/828 passing tests, TypeScript and Vite build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -779,3 +779,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added preferred-English voice selection with safe fallback for incomplete or unavailable browser voice metadata.
 - Long dialogue is split into bounded utterances while preserving speaker identity; a bounded watchdog advances playback if a browser speech event never arrives.
 - Automated voice-specific regression coverage added. Recorded voices and device-level listening remain outstanding; SpeechSynthesis output is still browser/system generated.
+
+
+## 2026-12-04 — Emergency flashlight battery supply
+- Added a dedicated, defensive battery-cell recovery system: one cell restores 50 charge points, clamps at 100%, and rejects repeat recovery.
+- Placed one interactable emergency cell in the storage compartment with a compact emissive indicator and low-intensity locator light.
+- Added the `battery-cell` pickup target type and interaction handling; successful collection plays the existing pickup cue and displays a clear confirmation.
+- Persisted `batteryCellFound` in save schema v10; old saves without the field safely treat the cell as uncollected. New Recovery resets the flag.
+- Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
+- Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
+- Manual in-browser pickup, save/reload and device QA remain outstanding.
