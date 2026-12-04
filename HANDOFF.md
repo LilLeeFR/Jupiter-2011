@@ -490,3 +490,12 @@ Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test
 - Production: Render `dep-dc9f47j70vvc73bbo5i0` LIVE, 703/703 tests pass, TypeScript passes, Vite build 1.42s.
 - This is render-visibility streaming, not asynchronous asset downloads: procedural mesh objects are still created at world setup. Actual desktop/iPad FPS, GPU memory, doorway clipping and first-open hitch need manual verification.
 - Next: run browser visual acceptance for every door and corridor transition; then instance repeated corridor geometry and reduce the Three.js vendor chunk.
+
+
+## Latest continuation — static geometry instancing
+- Added `src/game/StaticInstancing.ts`; `WorldBuilder.ts` caches repeated `BoxGeometry` dimensions, tracks static boxes, protects the gallery switches, and instances compatible opaque static boxes after render chunk assignment.
+- Instancing is scoped by exact parent, geometry and material, so batches never cross room/corridor chunk boundaries. Parent-local instance matrices preserve transforms; bounds and shadow flags are preserved.
+- Transparent meshes, unsupported geometry, detached objects and singletons stay individual. Collision boxes and interactive hitboxes are separate from render meshes.
+- Ten new regression tests. Latest verified deploy `dep-dc9fa89srm7s73b594o0` LIVE, commit `03a183a994dcba0cf43bc736e69fcbf3f54c5902`, 713/713 tests, TypeScript pass, Vite build 1.40s.
+- Current output: app 159.56 kB (54.96 kB gzip), Three.js 506.50 kB (128.30 kB gzip). Actual draw-call reduction, FPS/GPU profiling and manual desktop/iPad visual QA are still outstanding.
+- Next: instrument actual renderer draw calls and frame-time percentiles in an opt-in diagnostic mode, profile real gameplay, then address the Three.js chunk warning and remaining repeated cylinder/light geometry.
