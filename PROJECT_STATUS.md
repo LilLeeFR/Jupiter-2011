@@ -616,3 +616,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Vite production build passed (`built in 1.33s`).
 - Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
 - Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
+
+
+## Latest implementation — adaptive crew behavior (verification pending)
+- Added `src/game/CrewAdaptiveBehaviorSystem.ts` with five role-specific adaptive profiles driven by actual coolant, auxiliary, life-support and relay facts.
+- Coolant emergencies interrupt normal workstation motions: Case secures records, Forrest verifies the route, Mateo checks life-support readings, Darren contains the coolant fault, and Joseph preserves the raw signal.
+- Restored systems change later-discovered echoes' work: Case audits maintenance, Darren monitors coolant load, Mateo monitors life support, and Forrest/Joseph monitor the return/relay.
+- Integrated adaptive task offsets, reduced work/footstep motion during interruptions, and role-mapped arm animation into `main.ts`. Hostile pursuit raises urgency without falsely asserting a coolant fault.
+- Added 20 focused regression tests. The prior verified baseline was 606 tests; expected suite total is 626. The focused module suite passes 20/20 locally. Full suite, TypeScript, Vite and Render verification are pending.
+- This affects the task performed by an echo when first encountered after a milestone; already-faded one-shot apparitions are not respawned. Manual browser animation, task timing, persistence and device QA remain NOT RUN.
