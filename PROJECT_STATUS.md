@@ -499,3 +499,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Archive progress display derives its fragment count from the catalog rather than a hard-coded number.
 - Render deployment `dep-dc9d5qrv73ms73824r10` is LIVE for commit `c763cae849959530b6fbd731f5b082d09e349f01`. Render confirms **389 tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed.
 - Manual browser reload, fresh-session reset, switch visuals and end-to-end archive walkthrough remain NOT RUN.
+
+
+## Environmental exploration survey — implementation pending production verification
+- Added a persistent nine-zone environmental survey covering the transit spine, six side compartments, command deck and forward observation gallery.
+- Entering a zone records it once; the HUD displays survey progress and the inventory opens a responsive survey archive with authored room-specific observations.
+- Survey notes are original adaptation observations and preserve uncertainty rather than asserting a disputed incident explanation.
+- New Recovery resets survey progress; Continue Recording restores it from its independent local-storage key.
+- Added 15 automated tests for catalog coverage, identifier validation, discovery idempotence, progress, completion, malformed-save recovery and uncertainty wording.
+- Source changes are committed to main; Render test/build/deployment verification is pending. Manual traversal and persistence checks remain NOT RUN.
