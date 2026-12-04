@@ -172,3 +172,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Recover when a selected gamepad slot disappears or reports disconnected, falling back to another connected pad.
 - [x] Clear stale held/edge input on rebinding and restoring defaults; add dedicated regression suite. Render: 261/261 tests, TypeScript and Vite build PASS.
 - [ ] Manually validate keyboard capture, IME/editable fields, Xbox controller reconnects and iPad touch behavior in real browsers.
+
+
+## Interaction line-of-sight — ten-stage batch (2026-12-04)
+- [x] Add a pure, testable interaction visibility policy based on target and blocker distances.
+- [x] Keep clear, unobstructed targets interactable.
+- [x] Block interactions when an opaque world mesh is closer than the target.
+- [x] Allow blockers behind the target without hiding it.
+- [x] Evaluate the nearest of multiple world blockers.
+- [x] Exclude the target mesh itself from its own occlusion check.
+- [x] Add a small configurable tolerance for coincident target/blocker surface distances.
+- [x] Verify blockers just inside and outside the tolerance boundary.
+- [x] Ignore invalid blocker-distance samples safely.
+- [x] Fail closed for invalid target distances or tolerance values; integrate into the live reticle interaction ray. Render: 271/271 tests, TypeScript and Vite build PASS.
+- [ ] Manually verify door, terminal, evidence, recorder, vent and locker interactions from desktop and touch viewpoints.
