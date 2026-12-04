@@ -60,3 +60,13 @@ export function blendEnemyPose(previous:EnemyPose|null,next:EnemyPose,dt:number,
  }
  return result;
 }
+
+
+/** Adds damped secondary neck motion so the neck trails head turns instead of tracking instantly. */
+export function blendEnemyNeckPose(previous:EnemyNeckPose|null,headYaw:number,headPitch:number,dt:number,response=10):EnemyNeckPose{
+ const target=enemyNeckPose(headYaw,headPitch);
+ if(!previous)return target;
+ if(!Number.isFinite(dt)||dt<=0||!Number.isFinite(response)||response<=0)return {...previous};
+ const blend=1-Math.exp(-Math.min(dt,.1)*response);
+ return {yaw:previous.yaw+(target.yaw-previous.yaw)*blend,pitch:previous.pitch+(target.pitch-previous.pitch)*blend};
+}
