@@ -583,3 +583,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - TypeScript compilation passed and Vite production build passed (`built in 1.51s`).
 - Deployment `dep-dc9e01f3fafs73bp5hbg` is **LIVE** for documentation commit `379b88b00c0eb169594ea0812f2747a68dfe09cf`; the build contains the crew alarm implementation and tests.
 - Manual browser testing of the coolant alarm, pursuit escalation, crew-specific poses and voice mix remains NOT RUN.
+
+
+## 2026-12-04 — Crew-to-crew archival cross-talk (verification pending)
+- Added `CrewCoordinationSystem.ts` with four role-based paired exchanges: Case/Darren, Forrest/Joseph, Mateo/Case, and remote Nicholas/Forrest.
+- Exchanges unlock only after both participating crew echoes have been encountered. Multiple newly eligible exchanges are returned in stable catalog order and played in one sequential SpeechSynthesis queue, avoiding cancellation between speakers.
+- Delivered exchange IDs are sanitized and saved independently under `jupiter2011-crew-exchanges-v1`; Continue Recording preserves them and New Recovery clears them.
+- Dialogue is explicitly reconstructed, non-canonical archival cross-talk; it does not establish new incident events or character relationships.
+- Added 25 tests. Previous verified baseline 556; expected current total 581. Render verification pending.
+- Manual browser and speech queue QA remains NOT RUN.
