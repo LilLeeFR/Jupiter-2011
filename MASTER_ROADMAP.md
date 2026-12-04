@@ -571,3 +571,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add regression coverage and verify the production build.
 - [ ] Collect real desktop and iPad frame-time/GPU-memory measurements; compare doorway transitions and hostile encounters.
 - [ ] Use measured bottlenecks to prioritize further mesh batching, asset streaming and vendor chunk splitting.
+
+
+## Corridor lighting optimization — 2026-12-04
+- [x] Track the 19 transit-spine ceiling lights and 14 corridor alarm lights as one budgeted set.
+- [x] Enable lights only within 24 m of the player, with 3 m hysteresis before disabling to avoid popping at the boundary.
+- [x] Update light visibility alongside the existing 0.12 s chunk refresh, without adding per-frame traversal.
+- [x] Expose active corridor-light count in the F3 diagnostics overlay.
+- [x] Add regression tests and verify production deployment.
+- [ ] Compare lighting appearance and frame-time distributions on desktop and physical iPad; adjust the radius only from observed results.
