@@ -782,3 +782,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript compilation: PASS. Vite production build: PASS (existing chunk-size advisory remains non-fatal).
 - Render deployment `dep-dc9do53sb24c73e49m70`, commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c`: LIVE.
 - Manual browser visual, audio, spatialization and device QA: NOT RUN.
+
+
+## 2026-12-04 — Context-aware crew reactions
+- Added 16 `CrewReactionSystem` tests and 11 `CrewReactionCueSystem` tests covering proximity, crouch, flashlight, sprint, hostile threat, injury, unique dialogue, invalid input, one-shot cue behavior, escalation and saved-state sanitization.
+- Render production suite: **506/506 passed, 0 failed**.
+- TypeScript compilation: PASS.
+- Vite production build: PASS (existing Three.js chunk-size advisory remains non-fatal).
+- Render deployment `dep-dc9dr33rjlhs73fv9g00`, commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`: LIVE.
+- Manual browser, enemy encounter and audio-mix acceptance: NOT RUN.
