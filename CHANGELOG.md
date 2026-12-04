@@ -320,3 +320,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added deterministic hologram silhouettes, distance fade, subtle motion and non-blocking collision behavior.
 - Added one-time encounter persistence, New Recovery reset, and archive progress.
 - Added 15 regression tests; Render verified 434/434 total tests, zero failures, TypeScript and Vite build, deployment LIVE.
+
+
+## 2026-12-04 — Crew apparition behavior
+- Replaced static crew echo silhouettes with articulated procedural rigs and six distinct character gestures.
+- Added bounded approach, player-facing orientation, head tracking, subtle breathing/gait and timed fade.
+- Added 17 behavior tests; production suite 451/451 passed. TypeScript/Vite build passed. Render deployment `dep-dc9dk095efls73apur80` LIVE.
