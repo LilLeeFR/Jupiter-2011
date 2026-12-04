@@ -48,3 +48,12 @@ test('medical kits cannot revive an operator after fatal damage',()=>{
  assert.equal(result.state.medkits,2);
  assert.match(result.reason,/OPERATOR IS LOST/);
 });
+
+test('health band transitions at clear warning thresholds',()=>{
+ const {survivalHealthBand}=await import('../src/game/SurvivalSystem.ts');
+ assert.equal(survivalHealthBand(100),'stable');
+ assert.equal(survivalHealthBand(50),'injured');
+ assert.equal(survivalHealthBand(25),'critical');
+ assert.equal(survivalHealthBand(-1),'critical');
+ assert.equal(survivalHealthBand(Number.NaN),'critical');
+});
