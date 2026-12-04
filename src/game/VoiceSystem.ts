@@ -17,13 +17,15 @@ const speakerAliases:Record<string,CrewVoiceId>={
  'CASE D. BAKER':'case','BAKER':'case',
  'NICHOLAS STEWART':'nicholas','STEWART':'nicholas'
 };
+function normalizeSpeakerLabel(label:string):string{return label.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+const normalizedSpeakerAliases:Record<string,CrewVoiceId>=Object.fromEntries(Object.entries(speakerAliases).map(([label,id])=>[normalizeSpeakerLabel(label),id]));
 export function parseVoiceLog(transcript:string,fallback:CrewVoiceId):VoiceLine[]{
  if(typeof transcript!=='string')return [];
  const lines:VoiceLine[]=[];
  for(const raw of transcript.split(/\r?\n/)){
   const match=raw.trim().match(/^([A-Z][A-Z .'-]{1,48}):\s*(.+)$/);
   if(!match)continue;
-  const speaker=speakerAliases[match[1].trim()]??fallback;
+  const speaker=normalizedSpeakerAliases[normalizeSpeakerLabel(match[1])]??fallback;
   const text=match[2].trim();
   if(text)lines.push({speaker,text});
  }
@@ -31,7 +33,39 @@ export function parseVoiceLog(transcript:string,fallback:CrewVoiceId):VoiceLine[
 }
 export function voiceProfile(id:CrewVoiceId):VoiceProfile{return voiceProfiles[id]??voiceProfiles.case;}
 export function cleanSpokenText(value:string):string{
- return value.replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();
+ if(typeof value!=='string')return '';
+ return value.replace(/\[[^\]]*\]/g,' ').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim();
+}
+export type SpeechVoiceCandidate={name:string;lang:string;};
+export function selectSpeechVoice(profile:VoiceProfile,voices:readonly SpeechVoiceCandidate[]):SpeechVoiceCandidate|null{
+ const english=voices.filter(v=>typeof v?.lang==='string'&&/^en([_-]|$)/i.test(v.lang));
+ return english.find(v=>profile.preferredVoice.some(name=>v.name.toLowerCase().includes(name)))??english[0]??null;
+}
+export function splitSpeechText(value:string,maxChars=220):string[]{
+ const text=cleanSpokenText(value);if(!text)return [];
+ const limit=Number.isFinite(maxChars)?Math.max(80,Math.min(400,Math.floor(maxChars))):220;
+ const words=text.split(' '),chunks:string[]=[];let current='';
+ for(const word of words){
+  if(word.length>limit){
+   if(current){chunks.push(current);current='';}
+   for(let i=0;i<word.length;i+=limit)chunks.push(word.slice(i,i+limit));
+   continue;
+  }
+  const next=current?current+' '+word:word;
+  if(next.length>limit){chunks.push(current);current=word;}else current=next;
+ }
+ if(current)chunks.push(current);
+ return chunks;
+}
+export function expandVoiceLines(lines:readonly VoiceLine[],maxChars=220):VoiceLine[]{
+ const expanded:VoiceLine[]=[];
+ for(const line of lines){for(const text of splitSpeechText(line.text,maxChars))expanded.push({speaker:line.speaker,text});}
+ return expanded;
+}
+export function speechWatchdogMs(text:string,rate:number):number{
+ const safeRate=Number.isFinite(rate)?Math.max(.5,Math.min(2,rate)):1;
+ const estimate=7000+cleanSpokenText(text).length*115/safeRate;
+ return Math.max(7000,Math.min(90000,Math.ceil(estimate)));
 }
 
 export type VoiceDelivery={radio:boolean;preRollMs:number;interlinePauseMs:number;volume:number;};
