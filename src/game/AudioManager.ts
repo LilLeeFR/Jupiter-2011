@@ -6,6 +6,9 @@ export class AudioManager{
  private active:(AudioScheduledSourceNode)[]=[];
  private enabled=true;
  private speechToken=0;
+ private coolantActive=false;
+ private coolantSource:AudioBufferSourceNode|null=null;
+ private coolantGain:GainNode|null=null;
  start():boolean{
   if(!this.enabled||typeof window==='undefined'||typeof window.AudioContext==='undefined')return false;
   try{
@@ -20,7 +23,8 @@ export class AudioManager{
    void this.context.resume();return true;
   }catch{return false;}
  }
- setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){this.stopSpeech();if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
+ setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){this.stopSpeech();this.setCoolantLeak(false);if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
+ setCoolantLeak(active:boolean){this.coolantActive=active;const c=this.context;if(!c||!this.master||!this.noise||!this.enabled)return;if(active&&!this.coolantSource){const source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=this.noise;source.loop=true;filter.type='bandpass';filter.frequency.value=620;filter.Q.value=.42;gain.gain.value=.0001;source.connect(filter).connect(gain).connect(this.master);source.start();gain.gain.setTargetAtTime(.026,c.currentTime,.18);this.coolantSource=source;this.coolantGain=gain;}else if(!active&&this.coolantSource){this.coolantGain?.gain.setTargetAtTime(.0001,c.currentTime,.08);try{this.coolantSource.stop(c.currentTime+.4);}catch{}this.coolantSource=null;this.coolantGain=null;}}
  stopSpeech(){this.speechToken++;if(typeof window!=='undefined'&&'speechSynthesis'in window){try{window.speechSynthesis.cancel();}catch{}}}
  speakLines(lines:readonly VoiceLine[],profileFor:(id:VoiceLine['speaker'])=>VoiceProfile):boolean{
   if(!this.enabled||typeof window==='undefined'||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined')return false;
@@ -45,5 +49,5 @@ export class AudioManager{
  enemyVocal(intensity=1){const c=this.context;if(!c||!this.master||!this.enabled)return;const now=c.currentTime,osc=c.createOscillator(),filter=c.createBiquadFilter(),gain=c.createGain(),lfo=c.createOscillator(),mod=c.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(54,now);osc.frequency.exponentialRampToValueAtTime(31,now+.52);filter.type='lowpass';filter.frequency.setValueAtTime(260,now);filter.frequency.exponentialRampToValueAtTime(115,now+.5);lfo.frequency.value=8;mod.gain.value=9;lfo.connect(mod).connect(osc.frequency);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045*Math.max(.2,Math.min(1,intensity)),now+.07);gain.gain.exponentialRampToValueAtTime(.0001,now+.56);osc.connect(filter).connect(gain).connect(this.master);osc.start(now);lfo.start(now);osc.stop(now+.58);lfo.stop(now+.58);}
  alarmPulse(){const c=this.context;if(!c||!this.master||!this.enabled)return;const now=c.currentTime;for(const [frequency,offset] of [[740,0],[560,.22]] as const){const osc=c.createOscillator(),gain=c.createGain();osc.type='square';osc.frequency.setValueAtTime(frequency,now+offset);gain.gain.setValueAtTime(.0001,now+offset);gain.gain.exponentialRampToValueAtTime(.018,now+offset+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.16);osc.connect(gain).connect(this.master);osc.start(now+offset);osc.stop(now+offset+.18);}}
  confirm(){const c=this.context;if(!c||!this.master||!this.enabled)return;const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(520,c.currentTime);osc.frequency.exponentialRampToValueAtTime(780,c.currentTime+.12);gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.025,c.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.2);osc.connect(gain).connect(this.master);osc.start();osc.stop(c.currentTime+.22);}
- dispose(){this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;}
+ dispose(){this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;this.coolantSource=null;this.coolantGain=null;}
 }
