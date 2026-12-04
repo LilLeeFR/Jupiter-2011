@@ -363,3 +363,11 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Manual visual review, prop clipping, voice/gesture timing, desktop/iPad and performance tests remain NOT RUN. Procedural apparitions are not final character assets.
 
 - Continuity safeguard: Nicholas Stewart is ground-based CAPCOM and remains radio-only; only the five onboard crew are represented by physical apparition rigs. A dedicated automated test protects this rule.
+
+
+## Latest verified milestone — crew routines
+- Crew echoes now run a 10.8-second reveal/walk/work/react/fade sequence. Five onboard profiles perform distinct task motions and turn toward the player; Nicholas remains radio-only.
+- Procedural rigs now include separate forearm joints; legs animate a gait and crew movement produces bounded procedural footsteps.
+- New files: `src/game/CrewRoutineSystem.ts`, `src/game/CrewFootstepSystem.ts`, `tests/crew-routine-system.test.mjs`, `tests/crew-footstep-system.test.mjs`.
+- Verified: 479/479 tests, 0 failures; TypeScript/Vite pass. Code commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c`, Render `dep-dc9do53sb24c73e49m70` LIVE.
+- Manual browser/device, route clearance, voice/gesture timing and spatial-audio acceptance are not yet performed. Do not describe these prototypes as finished living NPCs or final assets.
