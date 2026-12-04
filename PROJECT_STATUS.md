@@ -632,3 +632,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Production test run: **626/626 passed, 0 failed**. TypeScript compilation and Vite production build passed (`built in 1.50s`); Render log confirms `Your site is live`.
 - The existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser/device QA remains NOT RUN. Specifically inspect role-specific interruptions, post-restoration tasks, pose/prop alignment, and Continue Recording/New Recovery behavior.
+
+
+## Latest implementation — persistent crew echo continuity (verification pending)
+- Added `CrewEchoReplaySystem.ts` with bounded, catalog-validated per-character task history and one-shot replay eligibility.
+- First discovery records the character's current adaptive task as baseline. A task change while the echo is visible updates the routine in place; a new task discovered after the apparition has faded schedules one renewed apparition.
+- Replays are restricted to the five onboard visual echoes. Nicholas Stewart remains radio-only.
+- Replay task history persists under `jupiter2011-crew-echo-replay-v1`; Continue Recording restores it and New Recovery resets it.
+- Added 20 regression tests. Previous verified suite: 626; expected total: 646. Full test, TypeScript, Vite and Render verification pending.
+- Replays are one-shot per distinct task per character and are silent visual memory recurrences; no new canonical dialogue or physical crew survival is implied. Manual browser QA pending.
