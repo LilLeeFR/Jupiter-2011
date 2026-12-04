@@ -1,7 +1,7 @@
-import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console';
+import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -71,7 +71,14 @@ export function buildSpacecraft(){
  box(.35,5.7,10,-5.12,1.15,-76,wall,true);box(.35,5.7,10,5.12,1.15,-76,wall,true);sign('COMMAND / FLIGHT DECK',0,3.35,-80.7);
  const bridgeLight=new T.PointLight(0x9bc3c0,16,18,2);bridgeLight.position.set(0,3.2,-76);scene.add(bridgeLight);
  for(const x of [-3.5,-1.2,1.2,3.5]){box(1.1,1.2,1,x,-.65,-78.5,trim,true);box(.9,.7,.06,x,-.35,-79.05,panel);}
- function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name:string,x:number,z:number){box(.62,.28,.42,x,-.52,z,trim);box(.32,.035,.2,x,-.36,z-.02,new T.MeshStandardMaterial({color:0x85b7a8,emissive:0x427d6d,emissiveIntensity:1.1}));const led=new T.PointLight(0x68bba1,.55,1.4);led.position.set(x,-.2,z);scene.add(led);interactables.push({mesh:createInteractionHitbox(scene,x,-.2,z,.9,1.6,.9),action:'recording',name,detail:'Recover and review a crew transmission.',recordingId:id});}
+ function crewMemoryStation(id:CrewMemoryId,name:string,x:number,z:number){box(.72,.46,.52,x,-.62,z,trim,true);box(.48,.035,.32,x,-.36,z-.02,new T.MeshStandardMaterial({color:0x83bca9,emissive:0x3e806c,emissiveIntensity:1.4}));const led=new T.PointLight(0x75c8a6,.75,2.1);led.position.set(x,-.12,z-.1);scene.add(led);interactables.push({mesh:createInteractionHitbox(scene,x,-.12,z,.95,1.65,1.05),action:'crew-memory',name,detail:'Recover a personal crew memory and listen to its original voice account.',crewMemoryId:id});}
+crewMemoryStation('case-memory','Commander personal memory',-12.7,-12);
+crewMemoryStation('forrest-memory','Pilot navigation memo',12.7,-12);
+crewMemoryStation('mateo-memory','Medical research note',-12.7,-34);
+crewMemoryStation('darren-memory','Engineer maintenance memo',8.1,-39.1);
+crewMemoryStation('nicholas-memory','CAPCOM queued message',-12.7,-56);
+crewMemoryStation('joseph-memory','Science signal memo',12.7,-56);
+function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name:string,x:number,z:number){box(.62,.28,.42,x,-.52,z,trim);box(.32,.035,.2,x,-.36,z-.02,new T.MeshStandardMaterial({color:0x85b7a8,emissive:0x427d6d,emissiveIntensity:1.1}));const led=new T.PointLight(0x68bba1,.55,1.4);led.position.set(x,-.2,z);scene.add(led);interactables.push({mesh:createInteractionHitbox(scene,x,-.2,z,.9,1.6,.9),action:'recording',name,detail:'Recover and review a crew transmission.',recordingId:id});}
  box(.42,.26,.62,-12.2,-1.05,-33.5,warn);box(.28,.06,.34,-12.2,-.89,-33.5,panel);interactables.push({mesh:createInteractionHitbox(scene,-12.2,-.05,-33.5,1.2,1.7,1.1),action:'pickup',name:'Emergency medical kit',detail:'Recover a single-use field medical kit.',pickupId:'medkit'});
  recorder('quarters-01','Crew quarters voice note',-8,-9);recorder('navigation-01','Navigation maintenance note',8,-9);recorder('medical-01','Medical bay incident report',-8,-31);recorder('signal-01','Unsent engineering transmission',8,-53);
  box(1.15,1.6,.48,-3.9,-.55,-3,trim,true);box(.98,.86,.06,-3.9,-.34,-3.28,panel);
