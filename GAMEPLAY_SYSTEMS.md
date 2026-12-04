@@ -189,3 +189,7 @@ The hostile neck now uses a damped secondary pose rather than directly mirroring
 
 ## 2026-12-03 — Rounded hostile obstacle clearance
 Hostile movement collision now uses the exact closest-point distance from the actor center to each axis-aligned obstacle rectangle. The previous expanded-square test treated the rectangle's corners as square expansions, unnecessarily blocking diagonal paths that were outside the true circular clearance radius. The revised test preserves the hostile's circular radius around flat faces and rounded corners, while keeping the existing swept, axis-separated substeps and hull bounds. Regression tests cover both safe diagonal corner clearance and a diagonal path that must still collide.
+
+
+## 2026-12-03 — Alternating hostile foot placement
+Added per-foot swing clearance and ankle counter-rotation. `enemyFootPlacements` computes alternating lift from the gait phase and speed, and offsets each ankle by the combined leg-swing/knee rotation so the foot stays more level as the leg articulates. The main rig applies each foot's independent lift and counter-rotation; lift is suppressed during vent crawling and attack bracing. Regression tests cover alternating swing feet, counter-rotation, and invalid input. This is a procedural approximation of foot planting; visual contact with the floor still needs manual review.
