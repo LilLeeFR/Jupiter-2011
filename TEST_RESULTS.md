@@ -496,3 +496,10 @@ Added two tests covering reduced neck response during head scans and clamping/no
 
 ## Hostile attack cooldown — verified 2026-12-03
 Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a76db86c94d069d1a4de0a04276119a4` (gameplay source fix `ed1bf4b94928996d85aa6b72ce8184fdfe49267d`). Build logs confirm **207/207 automated tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed. New tests verify cooldown countdown and a second alternating lunge attack after the first slash. Vite still reports the existing Three.js bundle-size advisory. Manual browser combat and balance testing remains outstanding.
+
+
+## 2026-12-03 — Damped neck follow-through
+- Added automated coverage for neck lag after a sudden head turn, convergence toward the target, and preservation of the previous pose when frame timing/response is invalid.
+- Render test run: **209 passed, 0 failed**.
+- TypeScript/Vite production build completed successfully; Render deployment `dep-dc91hsc3s6es73ad0de0` is LIVE for commit `847f23e449c13f51fc2c710fdac3e49bcd28c4ab`.
+- The test suite validates the pose math and integration build, not visual quality in a manually controlled browser session. Manual creature-animation review remains required.
