@@ -8,3 +8,5 @@ export function recoverPostgameFragment(state:PostgameState,id:PostgameFragmentI
 export function postgameProgress(state:PostgameState):number{return state.recovered.length/postgameFragments.length;}
 export function postgameComplete(state:PostgameState):boolean{return state.unlocked&&postgameFragments.every(f=>state.recovered.includes(f.id));}
 export function getPostgameFragment(id:PostgameFragmentId){return postgameFragments.find(f=>f.id===id)!;}
+
+export function isPostgameFragmentId(value:unknown):value is PostgameFragmentId{return typeof value==='string'&&postgameFragments.some(fragment=>fragment.id===value);}
