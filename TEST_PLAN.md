@@ -463,3 +463,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify watchdog duration scales with text length and is bounded for malformed rates.
 - [ ] Integration: verify end/error/watchdog callbacks advance at most once; stop/replay invalidates pending timers and stale utterance callbacks (source-level implementation; browser runtime QA pending).
 - Automated helper tests: **10/10 passed** within the 824-test suite; TypeScript and Vite passed. Manual pending: compare all six voices, radio static, long recordings and cancellation across supported browsers/devices.
+
+## Character voice playback resilience
+- [x] Speaker aliases tolerate punctuation and spacing variations.
+- [x] Spoken text strips control characters and stage cues.
+- [x] Preferred English voice selection and fallback behavior are covered.
+- [x] Long dialogue is split into bounded utterances while retaining speaker identity.
+- [x] Watchdog duration scales with text length and remains bounded.
+- [ ] Verify actual speech output, voice selection and interruption on supported desktop browsers.
+- [ ] Verify audio output on iPad and external speakers/headphones.
