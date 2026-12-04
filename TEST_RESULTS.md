@@ -753,3 +753,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added independent persistence, progress UI, speaker-specific browser voice playback and audio lifecycle handling.
 - Added 15 Node tests covering catalog uniqueness, record content, identifier validation, idempotent recovery, save sanitization, progress/completion and voice routing.
 - Render deployment dep-dc9dfru0tbcc73dhqs60 is LIVE for source commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0. Build logs confirm 419/419 tests passed, 0 failed, and Vite production build succeeded. Hands-on traversal and device audio tests are NOT RUN.
+
+
+## Crew presence echoes — production verified
+- Added 15 tests covering crew catalog uniqueness, original line quality, identifier validation, safe restoration, idempotent encounter, proximity bounds, progress and uncertainty framing.
+- Render deployment dep-dc9dhpa1rhus73dhtjh0 is LIVE for commit f382c876aba4a76061fe16766b11b834a926a0fa.
+- Render build reports 434 tests passed, 0 failed, TypeScript compilation completed and Vite production build succeeded (built in 1.31s). Site-live confirmation received.
+- Manual visual, audio, persistence and device acceptance remains NOT RUN.
