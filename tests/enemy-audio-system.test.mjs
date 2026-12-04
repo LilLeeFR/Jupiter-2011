@@ -12,3 +12,27 @@ test('search and pursuit breathing calls are cadence-limited',()=>{let r=advance
 test('hostile sound gain falls with distance and stays bounded for invalid inputs',()=>{const near=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:0}));const far=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:30}));assert.ok(near.events[0].gain>far.events[0].gain);const bad=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',dt:NaN,distance:NaN,speed:Infinity}));assert.ok(bad.events.every(e=>Number.isFinite(e.gain)&&e.gain>=0&&e.gain<=1));});
 
 test('opaque geometry muffles hostile cues without muting them completely',()=>{const clear=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:8}));const blocked=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:8,occluded:true}));assert.ok(blocked.events[0].gain<clear.events[0].gain);assert.ok(blocked.events[0].gain>0);assert.equal(blocked.events[0].occluded,true);});
+
+import {resolveEnemyAudioPan} from '../src/game/EnemyAudioSystem.ts';
+test('hostile audio pans right when the hostile is to the player's right',()=>{
+ assert.ok(resolveEnemyAudioPan(0,0,4,0,0)>0.9);
+});
+test('hostile audio pans left when the hostile is to the player's left',()=>{
+ assert.ok(resolveEnemyAudioPan(0,0,-4,0,0)<-.9);
+});
+test('hostile audio centers when the hostile is directly ahead or behind',()=>{
+ assert.ok(Math.abs(resolveEnemyAudioPan(0,0,0,-4,0))<1e-9);
+ assert.ok(Math.abs(resolveEnemyAudioPan(0,0,0,4,0))<1e-9);
+});
+test('hostile audio pan follows player view yaw',()=>{
+ assert.ok(Math.abs(resolveEnemyAudioPan(0,0,4,0,Math.PI/2))<1e-9);
+ assert.ok(resolveEnemyAudioPan(0,0,0,-4,Math.PI/2)>0.9);
+});
+test('hostile audio pan is finite and clamped for malformed and extreme inputs',()=>{
+ assert.equal(resolveEnemyAudioPan(NaN,0,1,1,0),0);
+ assert.equal(resolveEnemyAudioPan(0,0,Infinity,1,0),0);
+ const p=resolveEnemyAudioPan(0,0,1e150,-1e150,1e120);assert.ok(Number.isFinite(p)&&p>=-1&&p<=1);
+});
+test('coincident hostile and player positions produce centered audio',()=>{
+ assert.equal(resolveEnemyAudioPan(2,3,2,3,1.2),0);
+});
