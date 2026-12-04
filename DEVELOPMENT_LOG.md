@@ -530,3 +530,7 @@ Implemented a world-occlusion check for reticle interactions. The new pure `inte
 
 ## 2026-12-04 — Interaction hitbox hardening
 Hardened the interaction hitbox factory: invalid positions and non-positive/non-finite dimensions are rejected before geometry allocation; hitboxes now carry stable debug metadata, are explicitly invisible without depth writes, remain raycastable, precompute bounds and can be cleanly detached/disposed. Added 12 targeted tests. The first test run found an incorrect exact-hit-count assumption for double-sided geometry; corrected the test to assert that raycasting still works. Final Render verification: 281/281 tests, TypeScript and Vite passed. Gameplay commit `f0a4be5a4c633e2f9b27b60bf8f374f6e7d0bfdb`; deployment `dep-dc92kbgm7kps73fee8gg` LIVE.
+
+
+## 2026-12-04 — Pressure-door transition integrity
+Added a pure `DoorInteraction` transition planner and wired the live door interaction through it. Invalid transforms/angles now fail closed; signed open angles are preserved; a closing attempt checks the proposed door volume against player and hostile bodies and rolls back cleanly if occupied. Collider activation is derived from the committed transition. Added 11 focused tests. Render verification: 292/292 tests passed, TypeScript and Vite build passed. Integration commit `6fcbbe044ab26b00441c4d11bbb66e6e9fb91fa9`; deployment `dep-dc9c1eu9d1ac73e2q7og` LIVE. Physical browser QA remains outstanding.
