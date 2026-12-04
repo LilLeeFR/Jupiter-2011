@@ -588,4 +588,4 @@ A code-path review uncovered three connected issues in the newly added observati
 - Added six physical stations to crew quarters, navigation, medical, engineering, storage and signal lab. Each station is a raycastable in-world interaction target.
 - Integrated independent persistence in jupiter2011-crew-memory-v1. New Recovery clears it; Continue Recording retains it.
 - Added a dedicated responsive memory panel, original character dialogue playback through the existing browser speech system, and explicit stop/close handling.
-- Added 15 automated regression tests. Render build/deployment verification and physical traversal/voice acceptance remain pending.
+- Added 15 automated regression tests. Source commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0 reached LIVE as Render deployment dep-dc9dfru0tbcc73dhqs60. Render confirms 419/419 tests passed, TypeScript compilation and Vite production build succeeded. Physical traversal/voice acceptance remains NOT RUN.
