@@ -490,3 +490,7 @@ A code review of the active hostile AI found that `attackCooldown` was initializ
 
 ## 2026-12-03 — Damped secondary neck motion
 Implemented `blendEnemyNeckPose` and wired its persistent smoothed state into the hostile render rig. The neck now trails head turns with frame-rate-aware exponential damping and bounded target angles. Added tests for immediate lag, stable convergence, and invalid-delta protection. GitHub commits: `be9cad7bb53f6ed4f993eec28c6e086296e38b0f` (animation helper), `dac3d59ffc97c305b7c2b78a6341f646e5401eca` (tests), `847f23e449c13f51fc2c710fdac3e49bcd28c4ab` (main integration). Render deploy `dep-dc91hsc3s6es73ad0de0` is LIVE; 209 tests passed, zero failed; production build succeeded. No manual visual playtest was performed.
+
+
+## 2026-12-03 — Rounded hostile collision clearance
+Replaced expanded-AABB corner collision with closest-point circle-vs-rectangle distance in `resolveEnemyPosition`. The swept axis-separated movement solver and .38 m radius remain; diagonal clearance is now rounded rather than square, reducing false corner blocks. Added safe-clearance and must-block regression tests. GitHub commits: `7ce234998b1af00623b3f0cc73d742045ed7a125` (solver), `aadc0fb70fa943a23121503db789b5b620bf67ff` (tests). Render deployment `dep-dc91j32fj3vc73b6e0fg` is LIVE; 211 tests passed, zero failed; production build succeeded. Manual in-game pathing validation remains outstanding.
