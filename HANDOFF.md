@@ -311,3 +311,7 @@ The mission progression batch is LIVE in Render deployment dep-dc9cml68bjmc738pf
 
 ## Latest continuation point — post-incident investigation board
 InvestigationBoardSystem.ts catalogs five files (maintenance case plus four crew transmissions) and three competing, non-canonical hypotheses. The board is accessible from the menu and field inventory; it displays locked/recovered evidence, assessment counts, transcript shortcuts, persists selected theory and unlocks chronology after all five files are found. Ten tests cover evidence and theory logic. Build verification pending. Next: resolve build issues, verify deployment, then develop a richer final debrief and post-game exploration state. Manual fresh-session and browser-storage testing remain required.
+
+
+## Investigation board — production verification
+The investigation board is LIVE in Render deployment dep-dc9col6g51as73aq7n30 (code commit 66069af23a2027bb3c434a0a41903749e3dcbe7f). Render confirms 351/351 tests pass, TypeScript compilation and Vite build pass. The first TypeScript issue on the chronology button was corrected. Manual browser checks for localStorage persistence, transcript links and full archive unlock remain outstanding. Next priority: richer final debrief and post-game exploration state.
