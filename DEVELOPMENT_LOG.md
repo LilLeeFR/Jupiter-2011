@@ -771,3 +771,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Enemy oscillator and impact/step/vent noise now share a StereoPannerNode when available. Browsers without it retain mono playback.
 - Main loop supplies player position, hostile position and camera yaw. Added six regression tests covering left/right, front/back, rotation, malformed input and coincident positions.
 - Production build and Render deployment verification pending; stereo listening QA not performed.
+
+
+## 2026-12-04 — Directional hostile audio verification
+- Split spatial pan resolution into `EnemyAudioPanSystem.mjs` and added six focused tests in `tests/enemy-audio-pan.test.mjs`.
+- Removed orphaned assertions left during test separation; corrected accidental routing edits so only hostile cue generation uses the panner.
+- Hostile oscillator and transient-noise paths now share a connected stereo panner; browsers without `createStereoPanner` use the existing mono route.
+- Verified Render build: 808 tests passed, zero failed; `tsc -b` succeeded; Vite production build succeeded (1.45s). Deployment `dep-dc9gudjrjlhs73e5nnmg` LIVE.
+- No manual listening or device QA claimed.
