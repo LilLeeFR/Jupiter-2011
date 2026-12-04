@@ -437,3 +437,10 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - After restoration, later-discovered echoes adopt changed monitoring/audit tasks: Case audits maintenance and Darren monitors coolant load after auxiliary restoration; Mateo monitors life support after regulator restoration; Forrest monitors the return trace and Joseph monitors the relay after communications restoration.
 - Main-loop integration adjusts apparition offsets, work intensity, posture, task-specific arm motion and footsteps. Hostile pursuit increases urgency independently of coolant state.
 - Adaptive choices are derived from persistent mission facts, so Continue Recording naturally retains the correct task; New Recovery resets the underlying mission state. The system does not respawn already-faded one-shot echoes.
+
+
+## Persistent crew echo continuity
+- `CrewEchoReplaySystem.ts` stores the last adaptive task and distinct seen tasks for each of the five onboard visual memory echoes.
+- First discovery sets a baseline. Mission-driven task changes during an active appearance update its current routine without restarting it. A new task encountered after the previous apparition has faded triggers one new visual memory recurrence.
+- Each character can replay a distinct task at most once. State is defensively restored and stored in `jupiter2011-crew-echo-replay-v1`; Continue Recording preserves it and New Recovery clears it.
+- Replay cues are brief static plus a task label, not newly authored canon dialogue. Nicholas Stewart remains remote/radio-only and cannot be replayed as an onboard apparition.
