@@ -276,3 +276,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added hypothesis-specific findings, counter-indicators and unresolved closing statements.
 - Added independently persisted debrief progress and a responsive review interface.
 - Added ten debrief regression tests.
+
+
+## 2026-12-04 — Post-incident exploration
+- Added a debrief-gated observation gallery beyond the command deck.
+- Added an exterior window and three optional archive discoveries.
+- Added persistent postgame archive progression and fragment preservation.
+- Added ten automated postgame state tests.
