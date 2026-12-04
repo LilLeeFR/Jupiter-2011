@@ -906,3 +906,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dc9f47j70vvc73bbo5i0` is **LIVE** at commit `ce81185df00d7f41cc1812d657b48466c8b64cce`; build logs confirm `Your site is live`.
 - New regression coverage validates room-door gates, occupancy persistence, corridor activation distance, command-deck gating, invalid coordinates, door-approach prewarming and no-op visibility updates.
 - These are automated domain tests, not real browser rendering/FPS measurements. Manual doorway visibility and iPad/desktop profiling remain outstanding.
+
+
+## Static geometry instancing — production verification
+- **713/713 automated tests passed, 0 failed.**
+- TypeScript compilation passed; Vite production build passed (`built in 1.40s`).
+- Render deployment `dep-dc9fa89srm7s73b594o0` is **LIVE** at commit `03a183a994dcba0cf43bc736e69fcbf3f54c5902`.
+- Ten new tests cover instance grouping, world transform preservation, render-parent isolation, protected switches, transparent exclusions, geometry separation, singleton preservation, shadows and detached candidates.
+- Bundle output: app 159.56 kB minified (54.96 kB gzip); Three.js 506.50 kB (128.30 kB gzip), still over Vite's 500 kB advisory threshold.
+- Automated tests do not measure actual browser frame rate, GPU draw calls or device memory. Manual desktop/iPad QA remains outstanding.
