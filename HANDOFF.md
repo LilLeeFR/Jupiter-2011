@@ -523,3 +523,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - F3 now includes world material count/cache hits and static instancing batch/source-mesh totals.
 - Room chunk preloading uses squared-distance checks with unchanged circular boundary semantics.
 - New tests: 10 material cache, four diagnostics, three preload and two instancing diagnostics. Verify production results and manually inspect materials for unintended shared-state changes. Measure F3 draw calls/frame times on desktop/iPad before claiming performance gains.
+
+### Shared material cache — verification closeout
+- Code commit: `9f88d425b6ca20afc6d6db6a4e6876ac1882087d`.
+- Render: `dep-dc9g180clc5c73ej5nug` LIVE.
+- Production: 772/772 tests passed, TypeScript passed, Vite built in 1.38s.
+- F3 includes world material count/cache hits and static instancing batches/source mesh totals. Manual desktop/iPad inspection and actual GPU/FPS measurements remain outstanding.
