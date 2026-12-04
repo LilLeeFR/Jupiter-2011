@@ -743,3 +743,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added static-world material/cache and instancing totals to F3 diagnostics.
 - Changed room chunk prewarm radius checks to squared-distance math without changing the inclusive radius boundary.
 - Added 19 regression tests across material caching, diagnostics and chunk preload boundaries. Production verification pending.
+
+
+## 2026-12-04 — Static shadow-caster budget
+- Inspected current main-branch world construction, static instancing and diagnostics before changing the render path.
+- Added a pure, finite-safe classifier that retains shadow casting for substantial structural geometry and excludes thin/decorative static boxes.
+- Integrated the classifier in `WorldBuilder.ts`; the world now exposes eligible/excluded caster totals. Added F3 reporting without traversing the scene every frame.
+- Added 12 classifier tests and three diagnostics tests. Render production verification pending.
