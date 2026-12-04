@@ -313,3 +313,18 @@ Automated verification: 300 tests passed, zero failed; TypeScript compilation an
 10. Added nine focused scheduler tests for transitions, cadence, attack timing, distance attenuation, occlusion and finite-safe gains; layered procedural Web Audio is routed through `AudioManager.enemyCue`.
 
 Render verification: **309 passed, 0 failed**; TypeScript and Vite production build passed. Deployment `dep-dc9cg760tbcc73dg33og` is LIVE. The effects are original procedural prototypes, not recorded creature Foley. Manual in-game mix, directional positioning, headphones and device playback checks remain outstanding.
+
+
+## Room-specific ambient audio — ten-stage batch (2026-12-04)
+1. Added a pure room-audio profile system for deterministic, testable ambience selection.
+2. Authored a distinct low-frequency transit-spine soundscape.
+3. Added a subdued crew-quarters profile.
+4. Added a brighter, equipment-focused navigation profile.
+5. Added a clean, filtered medical-bay profile.
+6. Added a heavier mechanical engineering profile and a quieter storage profile.
+7. Added a higher-frequency signal-lab profile and a restrained command-deck profile.
+8. Added a close, metallic maintenance-vent profile that overrides room selection while crawling.
+9. Integrated a continuously generated tone/noise bed with smoothed transitions and increased intensity for coolant danger/hostile pursuit.
+10. Added ten automated tests covering room mapping, profile distinction, vent override, invalid coordinates and danger-level clamping.
+
+Final build, Render test count and deployment state pending. These remain procedural ambience prototypes; they are not final recorded location soundscapes. Manual mix and device listening remain outstanding.
