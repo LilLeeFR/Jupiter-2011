@@ -299,3 +299,7 @@ AudioMixSystem.ts provides a pure normalized gain policy. AudioManager ducks the
 
 ## Dialogue-aware mix — final verification
 The dialogue-aware mix batch is verified and LIVE in Render deployment dep-dc9ckq3rjlhs73ft4qpg (commit 635c043a896bf077b8d41e8e9d16c8a36607fbe1). Render reports 329/329 tests passing, TypeScript passing and Vite production build passing. The initial incorrect gain expectation in a test fixture was corrected without changing the implementation. Continue by addressing further core gameplay systems and audio propagation; manual audio listening and final voice performances remain outstanding.
+
+
+## Latest continuation point — mission progression
+MissionProgressionSystem.ts defines the mandatory progression: diagnostics, sealed maintenance case, fuse, auxiliary bus, coolant bypass, life-support regulator, communications relay and recovery of all four available crew transmissions. main.ts now derives HUD objectives from terminal/evidence/engineering/recording state and refreshes the objective when evidence or recordings are collected. Eleven tests in mission-progression-system.test.mjs cover stage order, gates and completion. Render verification pending. Continue by checking build logs, correcting any failures, then add more gameplay content; manual full-session playthrough and save/load checks remain necessary.
