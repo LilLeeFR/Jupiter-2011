@@ -309,5 +309,5 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify hostile pursuit raises urgency without setting coolant instability.
 - [x] Verify unknown crew, malformed facts and invalid age fail closed.
 - [x] Verify finite, bounded, deterministic outputs.
-- [ ] Run the complete repository test suite and production build.
+- [x] Run the complete repository test suite and production build: 626/626 tests pass; TypeScript and Vite pass.
 - [ ] Manually inspect task-specific animation transitions and footstep cadence in browser.
