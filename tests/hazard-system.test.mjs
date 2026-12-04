@@ -42,3 +42,12 @@ test('invalid hazard coordinates and frame deltas cannot create exposure',()=>{
  assert.equal(invalidDt.active,true);assert.equal(invalidDt.damaged,true);
  assert.equal(invalidDt.survival.health,88);
 });
+
+test('corrupt hazard cooldown is normalized before damage scheduling',()=>{
+ const result=advanceHazards({damageCooldown:NaN},initialSurvival(),12.1,-37.5,.05,false);
+ assert.equal(result.damaged,true);
+ assert.equal(result.state.damageCooldown,1.5);
+ assert.equal(result.survival.health,88);
+ const waiting=advanceHazards({damageCooldown:Infinity},initialSurvival(),12.1,-37.5,.05,false);
+ assert.equal(waiting.damaged,true);
+});
