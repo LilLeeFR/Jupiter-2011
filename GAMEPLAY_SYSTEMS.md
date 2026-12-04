@@ -261,3 +261,18 @@ The ten-stage batch is automated-test verified. Manual browser/device review of 
 10. Stale/disconnected selected controller slots are discarded, another connected controller can be selected, and rebinding/default restoration clears stale key/edge state.
 
 A dedicated InputManager regression suite covers these paths. Render verification: 261 tests passed, zero failed; TypeScript and Vite production build passed. Physical controller, touch-screen and browser accessibility acceptance remains outstanding.
+
+
+## Interaction visibility — ten-stage batch (2026-12-04)
+1. Added `InteractionVisibility.ts`, a pure policy that decides visibility from target distance and world-blocker distances.
+2. Clear sightlines continue to permit interactions.
+3. Opaque world meshes in front of a target block interaction, preventing use through walls and bulkheads.
+4. Geometry behind the target does not incorrectly block it.
+5. Multiple blockers are evaluated so the nearest relevant obstruction determines visibility.
+6. The target mesh is excluded from its own blocker set in the main reticle raycast.
+7. A configurable 0.08 m tolerance handles coincident surfaces and floating-point raycast differences.
+8. Tests cover the tolerance boundary on both sides.
+9. Invalid blocker distances are ignored as malformed ray results.
+10. Invalid target distances or invalid tolerance values fail closed. The policy is integrated into the per-frame reticle interaction check.
+
+Automated verification: 271 tests passed, zero failed; TypeScript and Vite production build passed. Manual interaction checks through real doorways and from iPad touch view remain outstanding.
