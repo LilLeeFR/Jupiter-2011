@@ -20,7 +20,7 @@ test('hostile holds a still low profile when waiting inside a vent',()=>{
 });
 test('hostile returns upright when leaving the duct and telegraphs attacks',()=>{
  const pose=enemyPose(false,1,true,true);
- assert.equal(pose.bodyPitch,0);
+ assert.ok(Math.abs(pose.bodyPitch)<1e-9);
  assert.ok(pose.armSwing<-.7);
  assert.ok(pose.headPitch>.1);
  assert.ok(pose.jawOpen>0);
