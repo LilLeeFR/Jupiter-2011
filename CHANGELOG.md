@@ -211,3 +211,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Hardened touch axes/actions and pointer-look accumulation against invalid values and stale state.
 - Made gamepad polling resilient to missing APIs, malformed input, analog button values and controller disconnect/reconnect.
 - Added 12 InputManager regression tests; Render build passes with 261 tests.
+
+
+## 2026-12-04 — Interaction visibility
+- Interactions now require a clear line of sight; opaque world geometry blocks reticle activation through walls and closed bulkheads.
+- Added a surface tolerance and safe handling for malformed ray distances.
+- Added ten regression tests; Render build verified 271 passing tests and successful TypeScript/Vite compilation.
