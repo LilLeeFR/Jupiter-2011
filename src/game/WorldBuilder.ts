@@ -21,7 +21,7 @@ export function buildSpacecraft(){
  }
  // Repeated structural ribs, service trays and safety markings establish the transit spine.
  for(let z=9;z>=-69;z-=8){box(.22,5.35,.22,-4.72,1.12,z,trim);box(.22,5.35,.22,4.72,1.12,z,trim);box(9.45,.18,.22,0,3.82,z,trim);for(const side of [-1,1]){box(.34,.035,1.5,side*4.45,-1.425,z+1.1,warn);box(.34,.035,1.5,side*4.45,-1.425,z-1.1,warn);}}
- for(const side of [-1,1]){box(.12,.16,78,side*4.52,3.58,-30,pipe);box(.09,.1,78,side*4.38,3.4,-30,trim);for(let z=6;z>=-66;z-=12){box(.035,.62,1.8,side*4.94,2.15,z,trim);for(let i=0;i<5;i++)box(.04,.035,1.55,side*4.91,1.92+i*.105,z,pipe);const alarm=new T.PointLight(0xb35b42,1.2,3,2);alarm.position.set(side*4.65,2.65,z+2.1);scene.add(alarm);box(.12,.16,.12,side*4.78,2.65,z+2.1,warn);}}
+ for(const side of [-1,1]){box(.12,.16,78,side*4.52,3.58,-30,pipe);box(.09,.1,78,side*4.38,3.4,-30,trim);for(let z=6;z>=-66;z-=12){box(.035,.62,1.8,side*4.94,2.15,z,trim);for(let i=0;i<5;i++)box(.04,.035,1.55,side*4.91,1.92+i*.105,z,pipe);const alarm=new T.PointLight(0xb35b42,1.2,3,2);alarm.position.set(side*4.65,2.65,z+2.1);scene.add(alarm);corridorLights.push(alarm);box(.12,.16,.12,side*4.78,2.65,z+2.1,warn);}}
  // Eighty metres of transit spine with individual floor plates.
  box(10.3,.35,82,0,-1.65,-30,floor,true);box(10.3,.35,82,0,4.05,-30,trim);
  for(let z=10;z>=-70;z-=2)for(let x=-4;x<=4;x+=2){box(1.92,.035,1.92,x,-1.455,z,tile);box(.035,.04,1.9,x+.98,-1.43,z,trim);}
