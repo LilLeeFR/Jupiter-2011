@@ -217,3 +217,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Interactions now require a clear line of sight; opaque world geometry blocks reticle activation through walls and closed bulkheads.
 - Added a surface tolerance and safe handling for malformed ray distances.
 - Added ten regression tests; Render build verified 271 passing tests and successful TypeScript/Vite compilation.
+
+
+## 2026-12-04 — Interaction hitbox integrity
+- Added validation for hitbox positions and dimensions, explicit invisible material flags, debugging metadata, precomputed bounds and safe disposal.
+- Added 12 interaction hitbox regression tests. Final verification: 281 passed, 0 failed; TypeScript/Vite build passed.
