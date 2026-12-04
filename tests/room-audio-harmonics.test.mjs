@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ambientProfile,resolveAmbientRoom} from '../src/game/RoomAudioSystem.ts';
+const rooms=['transit-spine','crew-quarters','navigation','medical-bay','engineering','storage','signal-lab','command-deck','maintenance-vent'];
+test('all nine room profiles expose finite harmonic layers',()=>{for(const room of rooms){const p=ambientProfile(room);assert.ok(Number.isFinite(p.harmonicHz)&&p.harmonicHz>0);assert.ok(Number.isFinite(p.harmonicGain)&&p.harmonicGain>0);}});
+test('room harmonic frequencies distinguish major mechanical spaces',()=>{assert.notEqual(ambientProfile('engineering').harmonicHz,ambientProfile('medical-bay').harmonicHz);assert.notEqual(ambientProfile('signal-lab').harmonicHz,ambientProfile('storage').harmonicHz);});
+test('engineering carries a stronger mechanical harmonic than crew quarters',()=>assert.ok(ambientProfile('engineering').harmonicGain>ambientProfile('crew-quarters').harmonicGain));
+test('harmonic pitch rises modestly with danger',()=>assert.ok(ambientProfile('engineering',1).harmonicHz>ambientProfile('engineering',0).harmonicHz));
+test('harmonic gain responds to danger without exceeding finite bounds',()=>{const p=ambientProfile('maintenance-vent',1);assert.ok(p.harmonicGain>ambientProfile('maintenance-vent',0).harmonicGain);assert.ok(Number.isFinite(p.harmonicGain));});
+test('danger input is clamped to the supported interval',()=>assert.deepEqual(ambientProfile('engineering',8),ambientProfile('engineering',1)));
+test('negative and malformed danger values fail safely',()=>{assert.deepEqual(ambientProfile('engineering',-5),ambientProfile('engineering',0));assert.deepEqual(ambientProfile('engineering',NaN),ambientProfile('engineering',0));});
+test('transit spine resolves to its own acoustic profile',()=>assert.equal(resolveAmbientRoom(0,-30),'transit-spine'));
+test('engineering side resolves to engineering acoustic profile',()=>assert.equal(resolveAmbientRoom(10,-30),'engineering'));
+test('vent acoustics override room coordinates',()=>assert.equal(resolveAmbientRoom(0,-30,true),'maintenance-vent'));
