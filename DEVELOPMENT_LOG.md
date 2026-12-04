@@ -801,3 +801,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Split long dialogue into bounded chunks without changing the speaker profile.
 - Added a bounded per-utterance watchdog so a missing SpeechSynthesis completion/error callback cannot permanently stall the recording queue.
 - Added regression tests for parsing, cleanup, chunking, voice choice, malformed voice metadata and watchdog bounds. Browser/device listening remains unperformed.
+
+
+## 2026-12-04 — Emergency flashlight battery supply
+- Added a dedicated, defensive battery-cell recovery system: one cell restores 50 charge points, clamps at 100%, and rejects repeat recovery.
+- Placed one interactable emergency cell in the storage compartment with a compact emissive indicator and low-intensity locator light.
+- Added the `battery-cell` pickup target type and interaction handling; successful collection plays the existing pickup cue and displays a clear confirmation.
+- Persisted `batteryCellFound` in save schema v10; old saves without the field safely treat the cell as uncollected. New Recovery resets the flag.
+- Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
+- Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
+- Manual in-browser pickup, save/reload and device QA remain outstanding.
