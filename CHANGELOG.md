@@ -347,3 +347,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Dormant enemy spawn position no longer triggers false crew fear.
 - Crew warning/distress cue state persists across reloads and resets on New Recovery.
 - Added evasion and persistence regression tests.
+
+
+## 2026-12-04 — Crew emergency teamwork
+- Crew echoes now respond to coolant alarms with role-specific warning poses and to active hostile pursuit with stronger distress poses.
+- Added unique character emergency warnings and distress lines, gated to encountered echoes and saved cue history.
+- Emergency movement blends smoothly into and out of the crew's existing workstation gestures.
