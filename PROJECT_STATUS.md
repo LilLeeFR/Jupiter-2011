@@ -599,3 +599,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
 - Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
 - Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
+
+
+## 2026-12-04 — Discovery-gated crew task acknowledgements (verification pending)
+- Added `CrewTaskResponseSystem.ts` with six response events tied to actual player milestones: fuse replacement, coolant restoration, auxiliary bus, life support, outbound relay, and signal-recording recovery.
+- Responses are delivered only when the corresponding crew echo has been encountered. Completed tasks are retained as pending events and can be acknowledged later when that echo is discovered.
+- Responses use the responsible crew member's existing voice profile and are appended to an existing dialogue/discovery sequence to avoid speech queue cancellation.
+- Task event history and delivered-response history persist independently and reset on New Recovery.
+- Added 24 automated tests. Previous verified baseline 582; expected current total 606. Render verification pending.
+- Manual browser testing of deferred playback, task milestones and reload persistence remains NOT RUN.
