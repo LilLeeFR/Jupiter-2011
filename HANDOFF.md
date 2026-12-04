@@ -252,3 +252,7 @@ Latest gameplay addition: screen-space damage vignette. `src/game/DamageFeedback
 
 ## Latest continuation point — ten-stage survival/accessibility batch
 Ten focused stages are complete. Survival timing/state and medical inventory are now finite-safe; medical kits cannot revive zero-health states; health is classified stable/injured/critical; coolant hazard coordinates/timing/cooldown are guarded and use the central damage helper; vignette fading is exponential and frame-rate independent; a persisted Reduce Flashing Effects setting scales the vignette to 25%; the HUD announces health changes and applies injured/critical styling without rewriting its live region every frame. New tests bring the Render suite to 228 passing, 0 failing. Latest source commit `c89ce6f5f58da983cc8f7fdcdfccde8fc535a214`; deployment `dep-dc91stqfj3vc73b6jvi0` LIVE. Manual browser and accessibility checks remain required.
+
+
+## Latest continuation point — ten-stage input/movement batch
+Ten stages complete: analog clamp/deadzone helpers reject invalid values; gamepad sticks use radial deadzones; PlayerController sanitizes axes, look values, sensitivity and dt; movement uses exponential response; 30/60 Hz consistency is tested; InputManager resets on blur/hidden page; page-hidden UI resets touch state; joystick, look, sprint and crouch clean up pointer capture loss/cancel. Final commit `f999f11b4eda77009f6f3af653bea499a6edca41`; Render deployment `dep-dc92csu7bikc738gritg` LIVE; 235 tests passed, zero failed; TypeScript/Vite passed. Manual device tests remain required.
