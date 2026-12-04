@@ -7,9 +7,10 @@ export function buildSpacecraft(){
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
  const mat=(c:number,m=.5,r=.65,e=0)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:e,emissiveIntensity:.8});
  const wall=mat(0x303a3e,.72),floor=mat(0x252e32,.65),trim=mat(0x111a1e,.82),panel=mat(0x153039,.5,.45,0x08212a),warn=mat(0x633323,.35,.7,0x260c05),tile=mat(0x394448,.58,.72),pipe=mat(0x667276,.82,.35);
- const colliders:Collider[]=[],interactables:Target[]=[];
+ const colliders:Collider[]=[],interactables:Target[]=[],boxMeshes:T.Mesh[]=[],protectedBoxMeshes=new Set<T.Mesh>(),boxGeometryCache=new Map<string,T.BoxGeometry>();
  function box(w:number,h:number,d:number,x:number,y:number,z:number,m:T.Material,solid=false,parent:T.Object3D=scene){
-  const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);
+  const key=w+','+h+','+d;let geometry=boxGeometryCache.get(key);if(!geometry){geometry=new T.BoxGeometry(w,h,d);boxGeometryCache.set(key,geometry);}
+  const o=new T.Mesh(geometry,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);boxMeshes.push(o);
   if(solid)colliders.push({box:new T.Box3().setFromObject(o).expandByScalar(-.035),active:true});return o;
  }
  function sign(text:string,x:number,y:number,z:number,rot=0){
@@ -124,7 +125,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  // Auxiliary observation-array console: its three physical controls are operated through a dedicated panel.
  box(1.7,1.2,.82,-3.25,-.95,-97,trim,true);box(1.48,.72,.06,-3.25,-.52,-97.43,panel);
  const gallerySwitches:T.Mesh[]=[];
- for(let i=0;i<3;i++){const sw=box(.2,.32,.16,-3.75+i*.5,-.1,-97.5,i===0?warn:pipe);gallerySwitches.push(sw);const lamp=new T.PointLight(0x9ac9ad,.08,1.5,2);lamp.position.set(-3.75+i*.5,.25,-97.55);scene.add(lamp);}
+ for(let i=0;i<3;i++){const sw=box(.2,.32,.16,-3.75+i*.5,-.1,-97.5,i===0?warn:pipe);gallerySwitches.push(sw);protectedBoxMeshes.add(sw);const lamp=new T.PointLight(0x9ac9ad,.08,1.5,2);lamp.position.set(-3.75+i*.5,.25,-97.55);scene.add(lamp);}
  sign('ARRAY POWER / MANUAL RESTORE',-3.2,1.25,-97,0);
  interactables.push({mesh:createInteractionHitbox(scene,-3.25,-.05,-97,2.2,2,1.5),action:'postgame-console',name:'Observation array power console',detail:'Isolate, route and stabilize the auxiliary observation array.'});
  interactables.push({mesh:createInteractionHitbox(scene,3.25,-.05,-99,1.7,1.8,1.2),action:'postgame',name:'Cached return-pulse trace',detail:'Recover the signal trace after restoring gallery array power.',postgameId:'signal-echo'});
@@ -156,5 +157,5 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
  }
- return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,boxMeshes,protectedBoxMeshes,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
