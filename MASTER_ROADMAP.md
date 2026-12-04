@@ -512,3 +512,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add malformed-save, deduplication, per-character isolation and one-shot replay tests.
 - [x] Verify full test suite, TypeScript, Vite and Render deployment: 646/646 tests passed; TypeScript and Vite passed; deployment LIVE.
 - [ ] Manually verify replay timing, audio/static transition, task poses and save/reset behavior in browser.
+
+
+### Mission-aware paired crew scenes
+- [x] Author six two-person scenes for the existing onboard echo pairs.
+- [x] Gate each scene on its matching repair/recording event and both participants' discovery.
+- [x] Preserve mission-event order and author contextual coolant/auxiliary and life-support/relay variants.
+- [x] Release previously pending scenes when the second echo is discovered.
+- [x] Join paired lines to the existing per-character speech queue.
+- [x] Persist event order and delivered scene IDs across Continue Recording; clear on New Recovery.
+- [x] Keep Nicholas Stewart remote/radio-only.
+- [x] Add 24 regression tests covering gates, branches, malformed state, one-shot delivery and persistence.
+- [x] Verify production: 670/670 tests passed; TypeScript and Vite passed; Render deployment LIVE.
+- [ ] Manually verify voice timing, scene triggers, order variants and save/reset in browser and on touch devices.
