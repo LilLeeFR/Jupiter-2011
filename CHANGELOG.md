@@ -313,3 +313,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added six optional original personal records with distinct character identities and voice playback.
 - Added independent save/reset behavior, progress tracking and a dedicated memory playback panel.
 - Added 15 automated crew-memory regression tests; Render verified 419/419 total tests, zero failures, TypeScript and Vite build, deployment LIVE.
+
+
+## 2026-12-04 — Crew presence echoes
+- Added six original proximity-triggered crew apparitions with individual voice lines.
+- Added deterministic hologram silhouettes, distance fade, subtle motion and non-blocking collision behavior.
+- Added one-time encounter persistence, New Recovery reset, and archive progress.
+- Added 15 regression tests; Render verified 434/434 total tests, zero failures, TypeScript and Vite build, deployment LIVE.
