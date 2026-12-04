@@ -12,3 +12,6 @@ test('invalid stored state restores empty',()=>assert.deepEqual(restoreCrewCueSt
 test('malformed cue levels are discarded',()=>assert.deepEqual(restoreCrewCueState({case:'panic',mateo:'warning'}),{mateo:'warning'}));
 test('array storage is rejected',()=>assert.deepEqual(restoreCrewCueState(['warning']),{}));
 test('oversized ids are discarded',()=>assert.deepEqual(restoreCrewCueState(Object.fromEntries([['x'.repeat(90),'warning']])),{}));
+
+test('restored distress cue does not replay after reload',()=>{const first=requestCrewCue({},'case','distress');const restored=restoreCrewCueState(JSON.parse(JSON.stringify(first.state)));assert.equal(requestCrewCue(restored,'case','distress').play,false);});
+test('restored warning can escalate once to distress',()=>{const first=requestCrewCue({},'mateo','warning');const restored=restoreCrewCueState(JSON.parse(JSON.stringify(first.state)));const next=requestCrewCue(restored,'mateo','distress');assert.equal(next.play,true);});
