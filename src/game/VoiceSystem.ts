@@ -34,12 +34,12 @@ export function parseVoiceLog(transcript:string,fallback:CrewVoiceId):VoiceLine[
 export function voiceProfile(id:CrewVoiceId):VoiceProfile{return voiceProfiles[id]??voiceProfiles.case;}
 export function cleanSpokenText(value:string):string{
  if(typeof value!=='string')return '';
- return value.replace(/\[[^\]]*\]/g,' ').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim();
+ return value.replace(/\[[^\]]*\]/g,' ').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,' ').replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
 }
 export type SpeechVoiceCandidate={name:string;lang:string;};
 export function selectSpeechVoice(profile:VoiceProfile,voices:readonly SpeechVoiceCandidate[]):SpeechVoiceCandidate|null{
  const english=voices.filter(v=>typeof v?.lang==='string'&&/^en([_-]|$)/i.test(v.lang));
- return english.find(v=>profile.preferredVoice.some(name=>v.name.toLowerCase().includes(name)))??english[0]??null;
+ return profile.preferredVoice.map(name=>english.find(v=>v.name.toLowerCase().includes(name))).find((voice):voice is SpeechVoiceCandidate=>Boolean(voice))??english[0]??null;
 }
 export function splitSpeechText(value:string,maxChars=220):string[]{
  const text=cleanSpokenText(value);if(!text)return [];
