@@ -197,3 +197,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added circular deadzones and finite-safe analog input handling.
 - Smoothed movement with frame-rate-consistent exponential acceleration/deceleration.
 - Added focus/visibility resets and pointer-capture cleanup for touch movement, look, sprint and crouch.
+
+
+## 2026-12-03 — Player collision fidelity
+- Replaced square-footprint collision with circular obstacle clearance and vertical body-overlap checks.
+- Improved swept wall approach precision, hull-edge clearance, crouch passage and wall sliding.
+- Added regression coverage for invalid colliders, diagonal corners, wall endpoints and movement stability.
+- Verified on Render with 249 passing tests and a successful TypeScript/Vite production build.
