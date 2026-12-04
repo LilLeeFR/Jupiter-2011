@@ -850,3 +850,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build passed (`built in 1.33s`).
 - Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
 - Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
+
+
+## Adaptive crew behavior — focused verification
+- New focused suite: **20/20 tests passed locally**, 0 failed.
+- Tests cover five role baselines, emergency task interruptions, auxiliary/life-support/relay task changes, pursuit urgency, invalid input handling and deterministic bounded output.
+- Previous verified repository baseline: 606 tests; expected new total: 626.
+- Full repository suite, TypeScript compilation, Vite production build and Render deployment are **PENDING**. No manual browser/device QA has been performed.
