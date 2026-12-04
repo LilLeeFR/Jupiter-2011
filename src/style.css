@@ -25,3 +25,5 @@
 
 .hud footer #health-readout.injured{color:#d5a36f}
 .hud footer #health-readout.critical{color:#ef786e;text-shadow:0 0 10px rgba(180,35,28,.42)}
+
+.voice-controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.voice-controls button{flex:1;min-width:150px;margin:0;padding:9px 10px;font-size:8px}.recording-panel .voice-controls button,.crew-panel .voice-controls button{background:rgba(34,65,60,.58);border-color:#54766c;color:#d4e2dc}
