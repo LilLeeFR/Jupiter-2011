@@ -235,3 +235,8 @@ The hostile now alternates swing-foot clearance instead of moving both feet at a
 
 ## Attack follow-through update — 2026-12-03
 Attack impact now drives a timed recoil rather than holding the strike pose unchanged throughout recovery. The torso and head counter-move, torso twist unwinds, and the striking arm/wrist ease back toward neutral. The lunge recovery is deliberately heavier than the quick slash. Automated pose tests cover the decay envelope and invalid timing; visual tuning remains pending.
+
+
+## Crew awareness interaction
+- Active hostile search/pursuit coordinates can trigger nearby crew echo fear and a bounded retreat response. Dormant hostile coordinates are intentionally excluded so an inactive spawn does not frighten the crew.
+- Crew retreat is visual/procedural only; it does not alter hostile AI targeting, attack state, or collision. Browser validation of mixed hostile/crew encounters remains outstanding.
