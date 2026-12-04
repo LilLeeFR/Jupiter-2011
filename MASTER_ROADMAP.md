@@ -510,5 +510,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Persist task/replay history across Continue Recording and clear it on New Recovery.
 - [x] Keep Nicholas Stewart radio-only and exclude him from physical replay logic.
 - [x] Add malformed-save, deduplication, per-character isolation and one-shot replay tests.
-- [ ] Verify full test suite, TypeScript, Vite and Render deployment.
+- [x] Verify full test suite, TypeScript, Vite and Render deployment: 646/646 tests passed; TypeScript and Vite passed; deployment LIVE.
 - [ ] Manually verify replay timing, audio/static transition, task poses and save/reset behavior in browser.
