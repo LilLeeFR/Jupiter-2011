@@ -590,5 +590,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Exchanges unlock only after both participating crew echoes have been encountered. Multiple newly eligible exchanges are returned in stable catalog order and played in one sequential SpeechSynthesis queue, avoiding cancellation between speakers.
 - Delivered exchange IDs are sanitized and saved independently under `jupiter2011-crew-exchanges-v1`; Continue Recording preserves them and New Recovery clears them.
 - Dialogue is explicitly reconstructed, non-canonical archival cross-talk; it does not establish new incident events or character relationships.
-- Added 25 tests. Previous verified baseline 556; expected current total 581. Render verification pending.
+- Added 26 tests. Previous verified baseline 556; expected current total 581. Render verification pending.
 - Manual browser and speech queue QA remains NOT RUN.
+
+
+### Verification closeout — 2026-12-04
+- Production suite: **582/582 tests passed, 0 failed**.
+- TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
+- Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
+- Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
