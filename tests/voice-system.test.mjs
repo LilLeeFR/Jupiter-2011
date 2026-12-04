@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cleanSpokenText,parseVoiceLog,voiceProfile,voiceProfiles} from '../src/game/VoiceSystem.ts';
+import {recordings} from '../src/game/RecordingSystem.ts';
 test('voice profiles give every crew member a distinct original delivery profile',()=>{
  const profiles=Object.values(voiceProfiles);
  assert.equal(profiles.length,6);
@@ -23,4 +24,20 @@ test('non-dialogue transcript and adaptation notes are not spoken',()=>{
 });
 test('spoken text removes bracketed stage cues and normalizes whitespace',()=>{
  assert.equal(cleanSpokenText('[STATIC BURST]  Hello\n  crew.  '),'Hello crew.');
+});
+
+test('every currently authored recoverable recording contains spoken dialogue segments',()=>{
+ const owners=['forrest','mateo','joseph','darren'];
+ for(let i=0;i<recordings.length;i++){
+  const lines=parseVoiceLog(recordings[i].transcript,owners[i]);
+  assert.ok(lines.length>=2,recordings[i].id+' should contain at least two spoken lines');
+  assert.ok(lines.every(line=>line.text.length>0));
+ }
+});
+test('recording transcripts never turn stage directions or adaptation disclaimers into spoken lines',()=>{
+ for(const recording of recordings){
+  const lines=parseVoiceLog(recording.transcript,'case');
+  assert.ok(lines.every(line=>!/^\\[/.test(line.text)));
+  assert.ok(lines.every(line=>!line.text.includes('ORIGINAL ADAPTATION')));
+ }
 });
