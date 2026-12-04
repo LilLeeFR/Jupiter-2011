@@ -653,3 +653,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Corrected speech transcript whitespace normalization.
 - Render test/build verification pending; no pass count is claimed for this change yet.
 - Manual listening and mobile audio checks remain outstanding.
+
+
+## 2026-12-04 — Dialogue-aware audio mix production verification
+- Added ten focused tests for dialogue ambience ducking, preserved low-level ambience, mix restoration, danger headroom and normalized gain handling.
+- The first build exposed an incorrect test expectation for clamping a room gain above 1. The test fixture was corrected to expect 1; implementation was unchanged.
+- Final deployment dep-dc9ckq3rjlhs73ft4qpg is LIVE at commit 635c043a896bf077b8d41e8e9d16c8a36607fbe1.
+- Render confirms **329 passed, 0 failed**; TypeScript compilation passed; Vite production build passed.
+- Manual listening, voice intelligibility, mobile playback and actual recorded voice assets remain outstanding.
