@@ -32,7 +32,7 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
  const recovery=attacking&&Number.isFinite(attackRecoveryRemaining)?Math.max(0,Math.min(1,attackRecoveryRemaining/recoveryDuration)):0;
  const recoil=recovery*(1-recovery*.12);
  return {
-  bodyPitch:attacking?-(slash?.12:.2)*recoil:0,
+  bodyPitch:recoil>0?-(slash?.12:.2)*recoil:0,
   legSwing:attacking?gait*.35:gait,
   armSwing:attacking?(slash?-1.15- .85*windup-.45*strike:-.72- .5*windup)*(recovery>0?.28+.72*recoil:1):moving?-gait*.68:0,
   headPitch:attacking?.12+.2*windup+.14*recoil:searching?Math.sin(phase*1.4)*.035:0,
