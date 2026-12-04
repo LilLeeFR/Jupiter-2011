@@ -4,7 +4,6 @@ export function requestCrewCue(state:CrewCueState,crewId:string,level:CrewCueLev
  if(typeof crewId!=='string'||!crewId.trim())return {state,play:false};
  const previous=state[crewId];
  if(previous==='distress'||previous===level)return {state,play:false};
- if(previous==='warning'&&level==='warning')return {state,play:false};
  return {state:{...state,[crewId]:level},play:true};
 }
 export function restoreCrewCueState(value:unknown):CrewCueState{
