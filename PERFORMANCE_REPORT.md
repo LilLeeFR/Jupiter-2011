@@ -118,3 +118,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 ## 2026-12-04 — Battery supply addition
 - Added one low-complexity pickup mesh, one emissive surface and one low-intensity point light in storage. No per-frame update loop or new animation system was added.
 - The pickup uses the existing interaction-target/raycast path and is constructed once with the world. No performance gain is claimed; target-device profiling remains outstanding.
+
+## 2026-12-04 — Environmental warning feedback
+- Added two small pure state machines evaluated in the existing gameplay update loop. Coolant distance checks use squared distance; no extra raycasts, scene objects, animation loops, timers or audio graph nodes were introduced.
+- Warning messages are emitted only on severity transitions, limiting DOM updates and toast churn.
+- No FPS or memory improvement is claimed; target-device profiling remains outstanding.
