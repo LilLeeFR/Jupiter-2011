@@ -287,3 +287,14 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Multiple eligible exchanges involving one newly encountered crew member are returned in stable order.
 - [x] Discovery and exchange dialogue are sent through one sequential speech queue.
 - [ ] Browser-test actual speech queue ordering, interruption, disabled audio and reload behavior.
+
+
+## Crew task response coverage
+- [x] Six known task events map to authored crew response lines.
+- [x] No response plays before its responsible echo is discovered.
+- [x] Completed task events remain pending until the matching echo is discovered.
+- [x] Multiple pending events unlock in deterministic order.
+- [x] Duplicate task events and delivered responses are idempotent.
+- [x] Malformed and unknown saved event IDs are discarded.
+- [x] Task response playback is combined with existing dialogue/discovery speech.
+- [ ] Browser-test all six gameplay event triggers and reload persistence.
