@@ -30,3 +30,12 @@ test('survival simulation ignores invalid or negative frame deltas',()=>{
  assert.deepEqual(advanceSurvival(base,Number.POSITIVE_INFINITY,true,true),base);
  assert.deepEqual(advanceSurvival(base,-1,true,true),base);
 });
+
+test('damage and medical inventory normalize malformed state safely',()=>{
+ const malformed={health:NaN,stamina:Infinity,battery:-5,medkits:99};
+ assert.deepEqual(applyDamage(malformed,10),{health:90,stamina:100,battery:0,medkits:2});
+ assert.deepEqual(addMedkit(malformed),{health:100,stamina:100,battery:0,medkits:2});
+ const used=useMedkit({...malformed,health:40});
+ assert.equal(used.ok,true);
+ assert.deepEqual(used.state,{health:85,stamina:100,battery:0,medkits:1});
+});
