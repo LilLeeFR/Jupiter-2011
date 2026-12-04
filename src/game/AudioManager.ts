@@ -1,4 +1,5 @@
 import type {VoiceLine,VoiceProfile} from './VoiceSystem.ts';
+import {ambientProfile,type AmbientRoom} from './RoomAudioSystem.ts';
 export class AudioManager{
  private context:AudioContext|null=null;
  private master:GainNode|null=null;
@@ -8,6 +9,13 @@ export class AudioManager{
  private speechToken=0;
  private coolantSource:AudioBufferSourceNode|null=null;
  private coolantGain:GainNode|null=null;
+ private roomTone:OscillatorNode|null=null;
+ private roomToneGain:GainNode|null=null;
+ private roomNoiseGain:GainNode|null=null;
+ private roomNoiseFilter:BiquadFilterNode|null=null;
+ private roomToneFilter:BiquadFilterNode|null=null;
+ private activeRoom:AmbientRoom|null=null;
+ private activeRoomDanger=-1;
  start():boolean{
   if(!this.enabled||typeof window==='undefined'||typeof window.AudioContext==='undefined')return false;
   try{
@@ -23,6 +31,30 @@ export class AudioManager{
   }catch{return false;}
  }
  setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){this.stopSpeech();this.setCoolantLeak(false);if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
+ setRoomAmbience(room:AmbientRoom,danger=0){
+  if(!this.enabled)return;
+  if(!this.context&&!this.start())return;
+  const c=this.context;if(!c||!this.master||!this.noise)return;
+  const level=Number.isFinite(danger)?Math.max(0,Math.min(1,danger)):0;
+  if(this.activeRoom===room&&Math.abs(this.activeRoomDanger-level)<.08)return;
+  const profile=ambientProfile(room,level),now=c.currentTime;
+  if(!this.roomTone){
+   const tone=c.createOscillator(),toneFilter=c.createBiquadFilter(),toneGain=c.createGain();
+   tone.type='sine';tone.frequency.value=profile.toneHz;toneFilter.type='lowpass';toneFilter.frequency.value=profile.lowpassHz;
+   toneGain.gain.value=.0001;tone.connect(toneFilter).connect(toneGain).connect(this.master);tone.start();
+   const source=c.createBufferSource(),noiseFilter=c.createBiquadFilter(),noiseGain=c.createGain();
+   source.buffer=this.noise;source.loop=true;noiseFilter.type='bandpass';noiseFilter.Q.value=.55;noiseFilter.frequency.value=profile.noiseHz;
+   noiseGain.gain.value=.0001;source.connect(noiseFilter).connect(noiseGain).connect(this.master);source.start();
+   this.roomTone=tone;this.roomToneFilter=toneFilter;this.roomToneGain=toneGain;this.roomNoiseFilter=noiseFilter;this.roomNoiseGain=noiseGain;
+   this.active.push(tone,source);
+  }
+  this.roomTone!.frequency.setTargetAtTime(profile.toneHz,now,.65);
+  this.roomToneFilter!.frequency.setTargetAtTime(profile.lowpassHz,now,.65);
+  this.roomToneGain!.gain.setTargetAtTime(profile.toneGain,now,1.1);
+  this.roomNoiseFilter!.frequency.setTargetAtTime(profile.noiseHz,now,.65);
+  this.roomNoiseGain!.gain.setTargetAtTime(profile.noiseGain,now,1.1);
+  this.activeRoom=room;this.activeRoomDanger=level;
+ }
  setCoolantLeak(active:boolean){const c=this.context;if(!c||!this.master||!this.noise)return;if(!active&&this.coolantSource){this.coolantGain?.gain.setTargetAtTime(.0001,c.currentTime,.08);try{this.coolantSource.stop(c.currentTime+.4);}catch{}this.coolantSource=null;this.coolantGain=null;return;}if(active&&this.enabled&&!this.coolantSource){const source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=this.noise;source.loop=true;filter.type='bandpass';filter.frequency.value=620;filter.Q.value=.42;gain.gain.value=.0001;source.connect(filter).connect(gain).connect(this.master);source.start();gain.gain.setTargetAtTime(.026,c.currentTime,.18);this.coolantSource=source;this.coolantGain=gain;}}
  stopSpeech(){this.speechToken++;if(typeof window!=='undefined'&&'speechSynthesis'in window){try{window.speechSynthesis.cancel();}catch{}}}
  speakLines(lines:readonly VoiceLine[],profileFor:(id:VoiceLine['speaker'])=>VoiceProfile):boolean{
@@ -49,5 +81,5 @@ export class AudioManager{
  enemyCue(cue:'step'|'vent'|'search'|'pursuit'|'windup'|'impact'|'breath',volume=1,attackType:'slash'|'lunge'|null=null,occluded=false){const c=this.context;if(!c||!this.master||!this.enabled)return;const now=c.currentTime,gain=c.createGain(),filter=c.createBiquadFilter(),osc=c.createOscillator(),noise=c.createBufferSource();gain.gain.setValueAtTime(.0001,now);const level=Math.max(0,Math.min(1,Number.isFinite(volume)?volume:0));let duration=.28;filter.type='lowpass';filter.frequency.value=(cue==='vent'?850:cue==='step'?260:cue==='impact'?420:cue==='windup'?1800:cue==='search'?520:cue==='pursuit'?680:360)*(occluded?.38:1);osc.type=cue==='windup'?'sawtooth':cue==='search'?'triangle':'sine';const frequencies:Record<typeof cue,number>={step:68,vent:145,search:72,pursuit:48,windup:attackType==='lunge'?185:125,impact:attackType==='lunge'?42:64,breath:38};osc.frequency.setValueAtTime(frequencies[cue],now);if(cue==='windup')osc.frequency.exponentialRampToValueAtTime(attackType==='lunge'?520:270,now+.24);else if(cue==='impact')osc.frequency.exponentialRampToValueAtTime(attackType==='lunge'?24:36,now+.16);else if(cue==='pursuit')osc.frequency.exponentialRampToValueAtTime(29,now+.42);else if(cue==='search')osc.frequency.exponentialRampToValueAtTime(46,now+.36);else osc.frequency.exponentialRampToValueAtTime(Math.max(18,frequencies[cue]*.55),now+.12);duration=cue==='windup'?.28:cue==='impact'?.2:cue==='pursuit'?.46:cue==='search'?.4:cue==='breath'?.55:cue==='vent'?.2:.14;const peak=(cue==='impact'?.09:cue==='windup'?.035:cue==='step'?.055:cue==='vent'?.025:cue==='breath'?.018:.032)*level;gain.gain.exponentialRampToValueAtTime(Math.max(.0001,peak),now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(filter).connect(gain).connect(this.master);osc.start(now);osc.stop(now+duration+.02);if((cue==='step'||cue==='vent'||cue==='impact')&&this.noise){noise.buffer=this.noise;noise.playbackRate.value=cue==='vent'?.7:cue==='impact'?.48:.62;const ng=c.createGain(),nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=cue==='vent'?1250:cue==='impact'?190:240;ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*.52),now+.008);ng.gain.exponentialRampToValueAtTime(.0001,now+duration*.72);noise.connect(nf).connect(ng).connect(this.master);noise.start(now);noise.stop(now+duration);}}
  alarmPulse(){const c=this.context;if(!c||!this.master||!this.enabled)return;const now=c.currentTime;for(const [frequency,offset] of [[740,0],[560,.22]] as const){const osc=c.createOscillator(),gain=c.createGain();osc.type='square';osc.frequency.setValueAtTime(frequency,now+offset);gain.gain.setValueAtTime(.0001,now+offset);gain.gain.exponentialRampToValueAtTime(.018,now+offset+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.16);osc.connect(gain).connect(this.master);osc.start(now+offset);osc.stop(now+offset+.18);}}
  confirm(){const c=this.context;if(!c||!this.master||!this.enabled)return;const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(520,c.currentTime);osc.frequency.exponentialRampToValueAtTime(780,c.currentTime+.12);gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.025,c.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.2);osc.connect(gain).connect(this.master);osc.start();osc.stop(c.currentTime+.22);}
- dispose(){this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;this.coolantSource=null;this.coolantGain=null;}
+ dispose(){this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;this.coolantSource=null;this.coolantGain=null;this.roomTone=null;this.roomToneGain=null;this.roomNoiseGain=null;this.roomNoiseFilter=null;this.roomToneFilter=null;this.activeRoom=null;this.activeRoomDanger=-1;}
 }
