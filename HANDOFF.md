@@ -430,5 +430,13 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Added `src/game/CrewTaskResponseSystem.ts` and 24 regression tests.
 - Six gameplay milestones can unlock character-specific acknowledgements. Responses require discovery of the speaker's echo; earlier completed tasks are held pending until that discovery.
 - Responses join existing voice sequences rather than interrupting them. Completed events and delivered responses persist separately and reset on New Recovery.
-- Previous verified baseline: 582 tests; expected current total: 606. Verify Render tests, TypeScript, Vite and LIVE status before claiming deployment complete.
+- Previous verified baseline: 582 tests; 606. Verify Render tests, TypeScript, Vite and LIVE status before claiming deployment complete.
 - Manual browser testing of all event triggers, delayed playback and persistence remains outstanding.
+
+
+### Production verification — 2026-12-04
+- Render test run: **606 tests, 606 passed, 0 failed**.
+- TypeScript compilation passed with no reported errors.
+- Vite production build passed (`built in 1.33s`).
+- Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
+- Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
