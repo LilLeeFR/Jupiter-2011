@@ -751,3 +751,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 ## Latest audio work — directional hostile cues (verification pending)
 - Added relative stereo positioning for hostile footsteps, vent movement, search/pursuit, breathing and attack cues, with mono fallback.
 - Six regression tests; expected suite total 808. Render build/deployment verification pending. Manual listening tests on headphones, speakers and mono devices remain NOT RUN.
+
+
+### Directional hostile audio (2026-12-04)
+- Added player-relative stereo panning using player/hostile positions and camera yaw; malformed/coincident inputs center safely.
+- Routed both tonal and transient hostile cue layers through one shared StereoPannerNode, with mono fallback when unsupported. Unrelated footsteps, repair sounds, and enemy vocal methods retain their original routing.
+- Six isolated pan regression tests added. Latest verified suite: **808/808 passing**; TypeScript and Vite production build passed. Render deploy `dep-dc9gudjrjlhs73e5nnmg` is LIVE.
+- Manual headphone/speaker and browser-specific stereo QA remain outstanding.
