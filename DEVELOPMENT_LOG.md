@@ -764,3 +764,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added a short static pre-roll, reduced speech gain and longer interline spacing for radio-linked lines; direct voices keep a shorter pause and no radio pre-roll.
 - Speech queue timers are now tracked and cancelled by stop/dispose, with token checks before delayed lines can resume. Empty recordings now return before dialogue ducking is enabled.
 - Added five focused regression tests. Production build/deployment verification pending; browser speech playback has not been manually listened to.
+
+
+## 2026-12-04 — Directional hostile audio
+- Added a pure relative-bearing resolver for hostile audio pan using the player's view yaw; pan is finite-safe and bounded to [-1, 1].
+- Enemy oscillator and impact/step/vent noise now share a StereoPannerNode when available. Browsers without it retain mono playback.
+- Main loop supplies player position, hostile position and camera yaw. Added six regression tests covering left/right, front/back, rotation, malformed input and coincident positions.
+- Production build and Render deployment verification pending; stereo listening QA not performed.
