@@ -706,3 +706,7 @@ Added `CrewEchoReplaySystem.ts` and 20 tests. First discovery records the curren
 
 ### Persistent crew echo continuity — production verification closeout
 Render deployment `dep-dc9ebabv73ms7382vh5g` is LIVE at commit `c9804d2674a61b3b929f8bc5e877120e766e91cc`. Production suite: **646/646 passed, 0 failed**. TypeScript passed; Vite production build passed (`1.76s`); Render confirms `Your site is live`. Existing Three.js chunk-size advisory is non-fatal. Manual browser/device QA remains NOT RUN.
+
+
+### Mission-aware paired crew scenes — 2026-12-04
+Implemented `CrewSceneSystem.ts` and 24 regression tests. Six original paired archival scenes unlock only after the matching task milestone and discovery of both participants. Scene variants preserve the observed order of auxiliary/coolant and life-support/relay events. A task completed before an echo is found remains eligible and releases when the second member is discovered. Paired lines are appended to the existing voice sequence; event order and played IDs persist separately in `jupiter2011-crew-scenes-v1`. New Recovery clears the scene record. Nicholas is not included as a physical apparition participant. First production run exposed two test fixture mistakes in progress assertions; corrected them. Final Render deploy `dep-dc9eo1uc6qcc73fdtorg` is LIVE: 670/670 tests passed, TypeScript passed, Vite built in 1.48s, and `Your site is live`. Manual browser/audio/device QA remains outstanding.
