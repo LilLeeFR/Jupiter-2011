@@ -526,3 +526,7 @@ Completed ten focused input hardening stages: editable-field filtering, IME filt
 
 ## 2026-12-04 — Ten-stage interaction line-of-sight batch
 Implemented a world-occlusion check for reticle interactions. The new pure `interactionVisible` policy blocks targets behind nearer world geometry, ignores geometry behind the target, excludes the target's own mesh, and uses a small surface tolerance. Invalid target/tolerance values fail closed; malformed blocker samples are ignored. Added ten regression cases and wired the policy into `main.ts`. Render verified 271/271 tests, TypeScript compilation and Vite production build. Gameplay commit `18ebcfac819ea4fc6895ddd5f2bfb1e766c460ea`; deployment `dep-dc92iia1rhus73dajd6g` LIVE. Manual desktop and touch acceptance remains open.
+
+
+## 2026-12-04 — Interaction hitbox hardening
+Hardened the interaction hitbox factory: invalid positions and non-positive/non-finite dimensions are rejected before geometry allocation; hitboxes now carry stable debug metadata, are explicitly invisible without depth writes, remain raycastable, precompute bounds and can be cleanly detached/disposed. Added 12 targeted tests. The first test run found an incorrect exact-hit-count assumption for double-sided geometry; corrected the test to assert that raycasting still works. Final Render verification: 281/281 tests, TypeScript and Vite passed. Gameplay commit `f0a4be5a4c633e2f9b27b60bf8f374f6e7d0bfdb`; deployment `dep-dc92kbgm7kps73fee8gg` LIVE.
