@@ -474,3 +474,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Queue discovery dialogue and all newly unlocked exchanges in a single sequential voice playback call.
 - [x] Add regression coverage for unlock order, duplicate delivery, invalid saves and multi-pair unlocks.
 - [ ] Manually validate speech queue behavior and save/reload in browser.
+
+
+## 2026-12-04 — Crew task acknowledgements
+- [x] Add a catalog of six player-action response events.
+- [x] Add an engineering fuse acknowledgement.
+- [x] Add a coolant restoration acknowledgement.
+- [x] Add an auxiliary bus acknowledgement.
+- [x] Add a life-support acknowledgement.
+- [x] Add an outbound relay acknowledgement.
+- [x] Add a signal-recording acknowledgement.
+- [x] Gate each response on discovery of its speaker's crew echo.
+- [x] Preserve task events until the appropriate echo is discovered.
+- [x] Persist completed task and delivered-response histories; add regression tests and integrate voice playback.
+- [ ] Manually test each response in the browser, including delayed discovery and reload.
