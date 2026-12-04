@@ -559,3 +559,8 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Tests: `tests/enemy-audio-pan.test.mjs`; verified Render suite 808/808, TypeScript build and Vite production build passed.
 - Live deploy: `dep-dc9gudjrjlhs73e5nnmg`; gameplay commit `1f1fc02e5ab120f0714d99acfa48d0688502c111`.
 - Manual stereo listening QA is still required.
+
+### Latest audio lifecycle change
+- `src/game/AudioNodeCleanupSystem.ts` manages idempotent cleanup of one-shot audio graphs. `AudioManager.enemyCue` releases oscillator/filter/gain/panner and optional transient noise graph after all sources end.
+- Tests: `tests/audio-node-cleanup.test.mjs` (six tests). Render verified 814/814 tests, TypeScript and Vite production build passed.
+- Latest verified live deploy: `dep-dc9gvnu5uj3c739kigsg` (commit `9ed0f287f11da568b3aee1ab817616ebb16dd37e`). Manual audio QA remains pending.
