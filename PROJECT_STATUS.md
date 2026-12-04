@@ -740,3 +740,9 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added 10 regression tests for profile bounds, room differentiation, danger handling and room/vent resolution. Render confirms **797/797 tests passed, 0 failed**, TypeScript passed, and Vite built in **1.98s**.
 - Render deployment `dep-dc9g7vqhfp6c73fjq3sg` was LIVE for documentation revision `a7618da9331b981aad76205973fca73081bf4601`. Further documentation-only commits are being auto-deployed separately.
 - Manual headphone, desktop and iPad listening QA remains NOT RUN. The harmonic ambience is procedural and does not replace the planned recorded machinery Foley or professional character performances.
+
+
+## Latest audio work — radio-linked character voice delivery (verification pending)
+- Joseph and Nicholas now use radio-linked delivery profiles with a short static lead-in, lower voice gain and longer interline pauses; direct onboard crew use no pre-roll.
+- Pending speech timers are cancelled on stop/dispose and stale callbacks are token-guarded. Empty recordings return before enabling dialogue ducking.
+- Five new regression tests; expected suite total 802. Render production verification pending. Manual browser/headphone/iPad listening QA remains NOT RUN. SpeechSynthesis voice output is not truly radio-EQ filtered and varies by device.
