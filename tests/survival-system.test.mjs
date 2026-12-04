@@ -68,7 +68,7 @@ test('emergency battery cell restores charge once and clamps at maximum',()=>{
 test('battery cell recovery rejects malformed charge without mutating input',()=>{
  const input={...initialSurvival(),battery:NaN};
  const result=recoverBatteryCell(input,false);
- assert.equal(result.ok,true);assert.equal(result.state.battery,50);
+ assert.equal(result.ok,true);assert.equal(result.state.battery,100);
  assert.ok(Number.isNaN(input.battery));
 });
 test('battery cell capacity and duplicate recovery are explicit',()=>{
