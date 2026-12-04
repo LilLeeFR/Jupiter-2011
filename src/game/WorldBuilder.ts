@@ -103,7 +103,7 @@ export function buildSpacecraft(){
  box(.35,5.7,22,-5.12,1.15,-92,wall,true);box(.35,5.7,22,5.12,1.15,-92,wall,true);
  box(2.2,5.7,.35,-4.05,1.15,-103,wall,true);box(2.2,5.7,.35,4.05,1.15,-103,wall,true);
  box(2.2,1.45,.35,0,3.27,-103,wall,true);box(2.2,1.45,.35,0,-.97,-103,wall,true);
- const observationGlass=new T.Mesh(new T.PlaneGeometry(5.7,2.8),new T.MeshPhysicalMaterial({color:0x8eb5bd,metalness:.18,roughness:.12,transparent:true,opacity:.22,transmission:.45,thickness:.12,emissive:0x10252c,emissiveIntensity:.28}));observationGlass.position.set(0,1.35,-102.78);scene.add(observationGlass);
+ const observationGlass=new T.Mesh(new T.BoxGeometry(5.7,2.8,.12),new T.MeshPhysicalMaterial({color:0x8eb5bd,metalness:.18,roughness:.12,transparent:true,opacity:.22,transmission:.45,thickness:.12,emissive:0x10252c,emissiveIntensity:.28}));observationGlass.position.set(0,1.35,-102.78);scene.add(observationGlass);colliders.push({box:new T.Box3().setFromObject(observationGlass).expandByScalar(-.025),active:true});
  for(let i=0;i<42;i++){const x=((i*37)%97)/97*10-5,y=((i*19)%53)/53*4.8-.7;const star=new T.Mesh(new T.SphereGeometry(i%7===0?.035:.018,6,5),new T.MeshBasicMaterial({color:i%5===0?0x9bc8d2:0xd4dedc}));star.position.set(x,y,-104.2);scene.add(star);}
  const galleryLight=new T.PointLight(0x8eafb8,9,16,2);galleryLight.position.set(0,3.15,-91);scene.add(galleryLight);
  sign('FORWARD OBSERVATION / ARCHIVE',0,3.35,-86);
