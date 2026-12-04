@@ -41,3 +41,7 @@ No external art assets added. Evidence cards, locked states, hypothesis panels a
 
 ## Final debrief interface — 2026-12-04
 No external assets added. The debrief uses responsive HTML/CSS panels and typed report content. A bespoke ending cinematic, recorded narrator performance, archival imagery and final environment art remain outstanding.
+
+
+## Post-incident observation gallery — 2026-12-04
+No external assets added. The new gallery, observation glass, starfield points, journal terminal, recorder cache and memorial plinth are procedural Three.js geometry/materials. The room is a functional prototype; bespoke exterior vista art, authored environmental audio and detailed cinematic assets remain outstanding.
