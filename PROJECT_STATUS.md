@@ -394,3 +394,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added smooth gain/filter/frequency transitions and danger-reactive intensity for the active engineering coolant emergency and hostile pursuit.
 - Integrated ambience selection with the player's live spacecraft location and vent state; invalid coordinates safely fall back to corridor ambience.
 - Added ten room-audio regression tests. Final verification and deployment are pending; do not treat this batch as released until Render build logs confirm it.
+
+
+## Room-specific ambient audio — verified 2026-12-04
+- Nine distinct procedural profiles are selected by the player's current room/vent location; profile transitions use smoothed AudioParam changes.
+- Coolant emergency and hostile pursuit raise ambience intensity without rebuilding the audio graph per frame.
+- Render deployment dep-dc9ciunrj1gc73bkgv9g is LIVE for documentation commit e1432e636aeda1d082e3b539b97490353f1acb38.
+- Render build confirms **319 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed. The existing Three.js chunk-size advisory remains non-fatal.
+- Manual playback/mix checks, dialogue intelligibility, audio-toggle transition checks and mobile/headphone QA remain outstanding. Ambience is procedural prototype audio, not final recorded room tone.
