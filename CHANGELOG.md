@@ -465,3 +465,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ### Improved — 2026-12-04
 - Character voice playback now sanitizes transcript text, resolves speaker aliases more robustly, chunks long utterances, selects preferred English system voices with fallbacks, and recovers from stalled SpeechSynthesis utterances through a guarded watchdog. Automated verification: **824/824 tests passed**, TypeScript passed, Vite production build passed in 1.50s; Render deploy `dep-dc9h4qihfp6c73fkdleg` LIVE.
+
+## 0.4.2 — Voice playback resilience
+- Hardened speaker alias normalization and transcript sanitization.
+- Added character-preferred English system voice selection with safe fallback.
+- Long dialogue now plays in bounded utterances with speaker identity preserved.
+- Added watchdog recovery for missing browser speech completion/error events.
