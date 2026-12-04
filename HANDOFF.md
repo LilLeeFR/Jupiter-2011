@@ -440,3 +440,7 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Vite production build passed (`built in 1.33s`).
 - Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
 - Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
+
+
+## Latest continuation point — adaptive crew behavior (verification pending)
+New `src/game/CrewAdaptiveBehaviorSystem.ts` and `tests/crew-adaptive-behavior-system.test.mjs` add 20 tests. `main.ts` now derives crew echo task choices from coolant/auxiliary/life-support/relay mission facts and maps them into the existing procedural animation. Emergency interruptions are role-specific; later-discovered echoes change to monitoring/audit tasks after system restoration. Nicholas remains radio-only. Focused suite: 20/20 passed locally. Previous full-suite baseline: 606; expected total: 626. Full suite, TypeScript, Vite and Render deployment are pending. Manual browser/device QA remains not run. Already-faded one-shot echoes are not respawned; new task choices apply when an echo is first encountered using current mission facts.
