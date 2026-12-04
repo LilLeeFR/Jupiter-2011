@@ -452,3 +452,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Each of the three investigator hypotheses receives distinct findings and explicit counter-indicators; all conclusions remain unresolved rather than inventing definitive canon or crew outcomes.
 - Debrief progress is restored from a separate local browser-storage record, independent of the gameplay save.
 - Added ten automated tests for gating, stage order, sealing, restoration, progress and report variants. Production verification pending.
+
+
+## Final debrief — verified 2026-12-04
+- Render deployment dep-dc9cql6g51as73aq95b0 is LIVE for commit e04c4f0154e540f6d8058882c95b2c606fa75fe9.
+- Render confirms **362 tests passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
+- The debrief remains gated until the maintenance case and all four crew transmissions are recovered. Four ordered sections must be reviewed before the report can be sealed.
+- Manual desktop/touch playthrough and browser-storage reload QA remain outstanding; the final sequence is a text-based dossier debrief, not a bespoke cinematic or recorded voice-over.
