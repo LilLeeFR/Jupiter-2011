@@ -779,3 +779,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Hostile oscillator and transient-noise paths now share a connected stereo panner; browsers without `createStereoPanner` use the existing mono route.
 - Verified Render build: 808 tests passed, zero failed; `tsc -b` succeeded; Vite production build succeeded (1.45s). Deployment `dep-dc9gudjrjlhs73e5nnmg` LIVE.
 - No manual listening or device QA claimed.
+
+## 2026-12-04 — One-shot hostile audio graph lifecycle
+- Added `AudioNodeCleanupSystem.ts` with end-counted, idempotent disconnection for short-lived audio graphs.
+- Integrated cleanup with hostile oscillator and optional transient-noise sources. The shared stereo panner is disconnected only after all connected sources end.
+- Added six tests for single/multi-source completion, duplicate callbacks, disconnect exceptions, malformed counts, and fractional counts.
+- Render verification: 814/814 tests passed, TypeScript build passed, Vite production build passed (1.58s). Deploy `dep-dc9gvnu5uj3c739kigsg` LIVE.
+- Manual audio-device profiling not performed.
