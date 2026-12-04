@@ -425,3 +425,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify danger modulation and malformed danger input handling.
 - [x] Verify room coordinate and vent override mapping.
 - [ ] Listen-test for audible room distinction without masking dialogue, enemy cues or footsteps on desktop and iPad.
+
+
+## Radio-linked voice delivery regression
+- [x] Confirm Joseph and Nicholas receive radio delivery metadata while onboard crew do not.
+- [x] Verify radio pre-roll and interline pause exceed direct dialogue timing.
+- [x] Verify every profile's pre-roll, pause and gain remain within bounds.
+- [x] Verify delivery metadata is deterministic and profile-specific.
+- [ ] Listen-test static-to-speech transitions, voice selection, speech intelligibility and cancellation/restart on desktop/iPad.
