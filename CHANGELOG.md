@@ -334,3 +334,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Crew memory echoes now walk a short route to a workstation, perform distinct task motions, turn toward the player and fade over a longer authored sequence.
 - Added forearm articulation and procedural crew footsteps with bounded timing.
 - Added 26 tests across routine and footstep systems; full suite 479/479 passed. TypeScript/Vite passed. Render `dep-dc9do53sb24c73e49m70` LIVE.
+
+
+## 2026-12-04 — Reactive crew awareness
+- Crew echoes now respond to player proximity, crouching, flashlight use, sprinting, injury and nearby hostile threat.
+- Added defensive body/arm reactions, flashlight look-away, unique character warning dialogue and one-time distress escalation.
+- Added reaction and voice-cue tests; full suite 506/506 passed. TypeScript/Vite passed. Render `dep-dc9dr33rjlhs73fv9g00` LIVE.
