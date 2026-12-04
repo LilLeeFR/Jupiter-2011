@@ -246,3 +246,18 @@ Automated coverage verifies finite input, collision-safe smoothed movement and f
 10. Regression tests cover diagonal speed normalization, capped frame spikes, close wall approach, invalid colliders and stable collision response.
 
 The ten-stage batch is automated-test verified. Manual browser/device review of real doorways, room corners and low-clearance geometry remains outstanding.
+
+
+## Input reliability — ten-stage batch (2026-12-03/04)
+1. Keyboard gameplay input no longer captures keystrokes while the user is typing in an input, textarea, select, contenteditable region or textbox role.
+2. IME composition keystrokes are ignored by gameplay controls.
+3. Browser default behavior is prevented only for currently bound gameplay keys, so Tab is not globally suppressed after its inventory binding changes.
+4. Touch movement axes pass through finite-safe normalization and clamp to the expected range.
+5. Touch sprint/crouch state is explicitly boolean and is cleared by the shared reset path.
+6. Pointer-look deltas reject NaN/infinity, cap accumulated values, and are consumed once per frame.
+7. Gamepad polling safely falls back to keyboard/touch when the browser API is unavailable or throws.
+8. Missing, non-finite gamepad axes and malformed button values are treated as neutral.
+9. Gamepad action buttons accept pressed state or an analog value threshold while retaining one-shot press edges.
+10. Stale/disconnected selected controller slots are discarded, another connected controller can be selected, and rebinding/default restoration clears stale key/edge state.
+
+A dedicated InputManager regression suite covers these paths. Render verification: 261 tests passed, zero failed; TypeScript and Vite production build passed. Physical controller, touch-screen and browser accessibility acceptance remains outstanding.
