@@ -460,3 +460,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Reset transient emergency blend state on New Recovery.
 - [x] Add tests for severity, role differences, dialogue uniqueness, interpolation, malformed values and neutral state.
 - [ ] Manually validate crew alarm responses and dialogue mix in browser.
+
+
+## 2026-12-04 — Crew-to-crew communications
+- [x] Create a catalog-backed crew exchange system.
+- [x] Gate each exchange until both participating echoes have been encountered.
+- [x] Add commander/engineering check-back.
+- [x] Add pilot/science raw-signal exchange.
+- [x] Add medical/commander evidence-preservation exchange.
+- [x] Add remote CAPCOM/pilot channel exchange.
+- [x] Persist completed exchange IDs and sanitize restored state.
+- [x] Ensure one discovery can unlock multiple overlapping exchanges without losing either.
+- [x] Queue discovery dialogue and all newly unlocked exchanges in a single sequential voice playback call.
+- [x] Add regression coverage for unlock order, duplicate delivery, invalid saves and multi-pair unlocks.
+- [ ] Manually validate speech queue behavior and save/reload in browser.
