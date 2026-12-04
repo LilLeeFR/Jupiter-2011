@@ -448,3 +448,8 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Automated: left/right pan, centered front/rear, camera yaw rotation, malformed/extreme coordinates, and coincident positions.
 - Integration: verify hostile oscillator and transient noise share a connected panner; verify mono fallback where StereoPannerNode is unavailable.
 - Manual pending: headphones and speakers, browser compatibility, perceived localization while moving/turning, and obstruction/distance interaction.
+
+### One-shot audio graph lifecycle
+- Verify oscillator-only cues disconnect their graph after `ended`.
+- Verify transient cues wait for both oscillator and noise source before disconnecting shared nodes.
+- Verify duplicate end callbacks and individual disconnect errors cannot double-clean or interrupt remaining cleanup.
