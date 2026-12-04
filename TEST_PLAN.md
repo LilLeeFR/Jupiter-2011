@@ -82,3 +82,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Manually listen to every transition and tune room levels on desktop/iPad/headphones.
 - [ ] Verify ambience stops/mutes cleanly when audio is disabled and resumes without clicks.
 - [ ] Verify room soundscape does not mask character dialogue or gameplay warning cues.
+
+
+## Dialogue mix regression checks
+- [x] Verify room ambience ducks during voice playback.
+- [x] Verify a quiet ambience bed remains audible under dialogue.
+- [x] Verify ambience restores after speech completion/cancellation.
+- [x] Verify danger mix reserves headroom.
+- [x] Verify invalid and out-of-range gains are bounded.
+- [ ] Listen to every voice log against each room ambience on desktop, iPad and headphones.
