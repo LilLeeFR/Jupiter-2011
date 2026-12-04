@@ -989,3 +989,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed; 61 modules transformed, completed in 1.45s. Existing large Three.js chunk warning remains.
 - Render deployment `dep-dc9gudjrjlhs73e5nnmg`: LIVE.
 - Manual listening, headphone/speaker comparison, and device/browser QA: not performed.
+
+### One-shot hostile audio graph lifecycle — 2026-12-04
+- Render production build: **814 tests passed, 0 failed**.
+- TypeScript project build passed; Vite production build passed in 1.58s.
+- Render deploy `dep-dc9gvnu5uj3c739kigsg`: LIVE.
+- Automated cleanup tests cover single/multiple sources, idempotence, disconnect exceptions, and count normalization. Manual device/audio profiling remains outstanding.
