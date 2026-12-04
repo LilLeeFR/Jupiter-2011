@@ -568,3 +568,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - TypeScript compilation passed; Vite production build passed (`built in 1.29s`).
 - Render deployment `dep-dc9dtv95efls73aqfgpg` is **LIVE** for code commit `ac5926d9d25c4914623442a9b573a7a83754b8e0`.
 - Earlier test runs exposed an incorrect yaw expectation in a new retreat test; the test was corrected to match Three.js yaw convention, then the full suite passed. No unresolved test failures remain in the verified build.
+
+
+## 2026-12-04 — Role-specific crew emergency responses (verification pending)
+- Added `CrewAlarmSystem.ts` with coolant-leak warning and active-hostile distress states, smoothed intensity, and role-specific bracing/head/arm poses for Case, Forrest, Mateo, Darren and Joseph.
+- Added distinct original warning and distress lines for each onboard echo. Alarm cues are gated until that echo has actually been encountered and reuse the persisted one-warning/one-distress cue gate, so hidden echoes do not speak and already-delivered cues do not replay after reload.
+- Integrated response into the live crew pose loop; New Recovery clears transient alarm blend state. Added 26 automated tests.
+- Expected total: 556 tests (530 previous verified baseline + 26 new). Render build, typecheck and deployment verification pending.
+- Manual browser test of coolant alarm, pursuit escalation, character poses and voice mix remains NOT RUN.
