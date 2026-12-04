@@ -56,3 +56,9 @@ No external assets added. The console, three physical switch levers, indicators 
 - Runtime motion: `CrewBehaviorSystem.ts` gesture profiles and `CrewRoutineSystem.ts` walk/work/react/fade choreography.
 - Audio: timed footsteps synthesized through `AudioManager.footstep`; character dialogue still uses browser SpeechSynthesis.
 - Status: prototype assets only. No bespoke character meshes, motion capture, recorded voice performances or final spatial Foley have been delivered. Browser/device visual and audio QA pending.
+
+
+## 2026-12-04 — Character voice playback hardening
+- No new audio assets were added. Existing six character voice profiles continue to use browser SpeechSynthesis, with preferred voice hints and fallback selection.
+- Playback now sanitizes transcript text, chunks long lines, preserves speaker identity and has watchdog recovery for stalled utterances.
+- Status: procedural/browser-generated voices only; no professional cast recordings. Manual listening and browser/device QA pending.
