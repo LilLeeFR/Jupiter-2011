@@ -532,3 +532,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render verification: **220 passed, 0 failed**; TypeScript/Vite production build succeeded.
 - Gameplay integration commit: `f3bb66f98257b3136b637630cf0466208c64acdf`; deployment `dep-dc91lql76cfc738l7f40` is being finalized.
 - A dedicated radial vignette now pulses for hostile damage and coolant exposure, then fades. Manual visual validation, accessibility review, and intensity tuning remain required.
+
+
+## Ten-stage survival and accessibility batch — 2026-12-03
+- Hardened survival frame timing, state normalization, damage and medical-kit inventory handling.
+- Prevented medical kits from reviving fatal states and added stable/injured/critical health classification.
+- Hardened coolant hazard coordinates, timing and cooldowns; unified hazard damage handling.
+- Made damage vignette decay frame-rate independent and added a persistent reduced-flashing setting.
+- Added an accessible low-health HUD warning with live-region updates only when the displayed health changes.
+- Latest Render deployment `dep-dc91stqfj3vc73b6jvi0` is **LIVE** for commit `c89ce6f5f58da983cc8f7fdcdfccde8fc535a214`.
+- Render build: **228 tests passed, 0 failed**; TypeScript check and Vite production build succeeded.
+- Intermediate builds caught an extensionless runtime import and a stale test import; both were corrected before the successful deployment. Manual in-game, screen-reader and reduced-flashing preference validation remains outstanding.
