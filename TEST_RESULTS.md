@@ -718,3 +718,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render confirms **372 passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
 - Ten new PostgameSystem tests cover gated unlock, fragment recovery, duplicate handling, catalog integrity, defensive restore and archive completion.
 - Manual player traversal, pressure-door occupancy, fragment interactions and browser-storage reload QA remain outstanding.
+
+
+## 2026-12-04 — Observation-array puzzle
+- Added nine GalleryPowerSystem regression tests covering initial state, order enforcement, successful completion, reset behavior, immutability after completion, defensive restoration and progress bounds.
+- Added a fourth archive discovery and expanded archive tests to validate unique IDs/source attribution.
+- Production verification pending. Manual console, lighting and signal-cache walkthrough remains outstanding.
