@@ -108,3 +108,10 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - Darren Watkins Jr.: contains the coolant fault during instability; monitors coolant load after auxiliary restoration.
 - Joseph J. Bartolozzi: preserves the raw signal during coolant instability; monitors the relay after communications restoration.
 - These are role-specific archival memory behaviors, not evidence of living crew members. Nicholas Stewart remains radio-only.
+
+
+## Persistent adaptive memory recurrences — 2026-12-04
+- Case, Forrest, Mateo, Darren and Joseph can each reappear once when a previously unseen adaptive task becomes available after their earlier apparition fades.
+- If a mission change occurs during an active appearance, that echo changes task in place rather than restarting.
+- The replay is a recurring visual memory fragment with a static cue and task label, not evidence of a living crew member or a new canonical incident event.
+- Nicholas Stewart remains radio-only and is explicitly excluded from physical apparition replay.
