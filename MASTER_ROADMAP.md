@@ -285,3 +285,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Update objective progress when new transmissions are recovered.
 - [x] Add regression tests for progression order, gates, completion and bounded progress.
 - [ ] Add a full end-of-incident debrief, branching evidence interpretation and post-game investigation mode.
+
+
+## Post-incident investigation board
+- [x] Catalog the maintenance case and four crew transmissions as evidence files.
+- [x] Keep unavailable evidence sealed until recovered in play.
+- [x] Add competing instrumentation-failure, compartment-breach and anomalous-signal hypotheses.
+- [x] Calculate recovered supporting, counter and missing evidence per hypothesis.
+- [x] Avoid declaring any interpretation the definitive canon answer.
+- [x] Build a dynamic evidence board with locked and recovered file states.
+- [x] Link recovered audio evidence to its full transcript and voice playback.
+- [x] Persist the investigator's selected hypothesis locally.
+- [x] Unlock the full incident chronology link after all five files are recovered.
+- [x] Make the board accessible from the main menu and in-session inventory.
+- [ ] Add a richer final debrief scene and post-game exploration state after the board is fully recovered.
