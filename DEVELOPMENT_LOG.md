@@ -589,3 +589,11 @@ A code-path review uncovered three connected issues in the newly added observati
 - Integrated independent persistence in jupiter2011-crew-memory-v1. New Recovery clears it; Continue Recording retains it.
 - Added a dedicated responsive memory panel, original character dialogue playback through the existing browser speech system, and explicit stop/close handling.
 - Added 15 automated regression tests. Source commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0 reached LIVE as Render deployment dep-dc9dfru0tbcc73dhqs60. Render confirms 419/419 tests passed, TypeScript compilation and Vite production build succeeded. Physical traversal/voice acceptance remains NOT RUN.
+
+
+## 2026-12-04 — Crew presence echoes
+- Added src/game/CrewPresenceSystem.ts with six catalog-backed character encounters, proximity radius, one-time encounter state, sanitized restore and progress.
+- WorldBuilder now creates six translucent holographic silhouettes in crew quarters, navigation, medical, engineering, storage and signal lab. Silhouettes have deterministic phase, subtle drift/flicker, distance fade and no collision bodies.
+- Main loop detects proximity, persists the encounter in jupiter2011-crew-presence-v1, plays the character-specific original line with radio static and keeps a brief apparition fade-out. New Recovery clears the archive; Continue Recording preserves it.
+- Added an archive progress readout and 15 tests.
+- Render deployment dep-dc9dhpa1rhus73dhtjh0 is LIVE for commit f382c876aba4a76061fe16766b11b834a926a0fa. 434/434 tests passed, 0 failed; TypeScript and Vite build passed. Manual visual/voice traversal is outstanding.
