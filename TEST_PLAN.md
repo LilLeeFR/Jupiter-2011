@@ -433,3 +433,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify every profile's pre-roll, pause and gain remain within bounds.
 - [x] Verify delivery metadata is deterministic and profile-specific.
 - [ ] Listen-test static-to-speech transitions, voice selection, speech intelligibility and cancellation/restart on desktop/iPad.
+
+
+## Directional hostile audio regression
+- [x] Left/right hostile positions produce corresponding stereo pan.
+- [x] Front/back hostile positions center the pan.
+- [x] Pan follows player camera yaw.
+- [x] Invalid and extreme coordinates resolve to finite bounded values.
+- [x] Coincident listener/source positions center the pan.
+- [ ] Verify perceived direction on desktop headphones, speakers and mono fallback devices.
