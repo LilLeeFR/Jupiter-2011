@@ -328,3 +328,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added 17 behavior tests; production suite 452/452 passed. TypeScript/Vite build passed. Render deployment `dep-dc9dk095efls73apur80` LIVE.
 
 - Continuity correction: Nicholas Stewart now appears only as a remote radio presence, consistent with the selected working roster; physical apparition rigs are limited to the five onboard crew.
+
+
+## 2026-12-04 — Crew routines
+- Crew memory echoes now walk a short route to a workstation, perform distinct task motions, turn toward the player and fade over a longer authored sequence.
+- Added forearm articulation and procedural crew footsteps with bounded timing.
+- Added 26 tests across routine and footstep systems; full suite 479/479 passed. TypeScript/Vite passed. Render `dep-dc9do53sb24c73e49m70` LIVE.
