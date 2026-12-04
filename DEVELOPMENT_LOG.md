@@ -736,3 +736,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Crew apparition visual/behavior work is skipped between scheduled updates, with accumulated delta passed to routines, behavior, alarm/evasion smoothing and footsteps. Encounter age still advances on skipped frames.
 - Creature pose/rig writes are distance-budgeted independently from the full-rate enemy simulation. Enemy AI, route refresh, collision, attacks/damage and audio remain active regardless of visual tier.
 - Added 12 automated tests. Render verification pending; manual visual and device profiling remains outstanding.
+
+## 2026-12-04 — Shared spacecraft material cache
+- Added a generic lazy material cache keyed by stable authored descriptors. Cache hits return the same material instance; factory errors do not leave a poisoned entry.
+- Reused identical standard materials throughout the world builder and shared repeated ceiling-panel, medical-tank glass, lab-vial glass, crew-memory screen and recorder-display materials. Animated crew echo materials remain isolated because their opacity is changed per apparition.
+- Added static-world material/cache and instancing totals to F3 diagnostics.
+- Changed room chunk prewarm radius checks to squared-distance math without changing the inclusive radius boundary.
+- Added 19 regression tests across material caching, diagnostics and chunk preload boundaries. Production verification pending.
