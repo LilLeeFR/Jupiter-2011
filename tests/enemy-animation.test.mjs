@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyPose,enemyMotionFromDelta,enemyNeckPose,blendEnemyNeckPose,blendEnemyPose} from '../src/game/EnemyAnimation.ts';
+import {enemyPose,enemyMotionFromDelta,enemyNeckPose,blendEnemyNeckPose,blendEnemyPose,enemyFootPlacements} from '../src/game/EnemyAnimation.ts';
 
 test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
  const pose=enemyPose(true,1,true,false);
@@ -202,4 +202,27 @@ test('neck follow-through preserves its last pose on invalid frame timing',()=>{
  const prior={yaw:.08,pitch:-.04};
  assert.deepEqual(blendEnemyNeckPose(prior,.4,.2,0),prior);
  assert.deepEqual(blendEnemyNeckPose(prior,.4,.2,.016,Number.NaN),prior);
+});
+
+
+test('hostile alternates foot clearance so only the swing foot lifts',()=>{
+ const feet=enemyFootPlacements(Math.PI/2,.4,.2,1);
+ assert.ok(feet[0].lift>.1);
+ assert.equal(feet[1].lift,0);
+ const opposite=enemyFootPlacements(3*Math.PI/2,-.4,.2,1);
+ assert.equal(opposite[0].lift,0);
+ assert.ok(opposite[1].lift>.1);
+});
+
+test('hostile ankle counter-rotation keeps both feet level through opposite leg swings',()=>{
+ const feet=enemyFootPlacements(1,.35,.2,1);
+ assert.ok(Math.abs(feet[0].anklePitch+.55)<1e-9);
+ assert.ok(Math.abs(feet[1].anklePitch-.55)<1e-9);
+});
+
+test('hostile foot placement rejects non-finite inputs and clamps movement speed',()=>{
+ const feet=enemyFootPlacements(Number.NaN,Number.NaN,.2,4);
+ assert.ok(feet.every(foot=>Number.isFinite(foot.lift)&&Number.isFinite(foot.anklePitch)));
+ assert.equal(feet[0].lift,0);
+ assert.ok(feet[1].lift>=0&&feet[1].lift<=.11);
 });
