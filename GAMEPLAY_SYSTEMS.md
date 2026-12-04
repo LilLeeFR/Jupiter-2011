@@ -216,3 +216,18 @@ Added a separate screen-space damage vignette for hostile hits and coolant expos
 10. Added an accessible HUD health status with injured/critical styling and change-only live-region updates.
 
 All changes include regression coverage. The preference is stored with existing local settings; save schema was not changed.
+
+
+## Input and movement reliability — ten-stage batch (2026-12-03)
+1. Analog clamp/deadzone helpers now neutralize non-finite values and constrain deadzone thresholds.
+2. Added a circular radial deadzone for both gamepad sticks to prevent diagonal drift and preserve stick direction.
+3. Player movement and camera rotation sanitize analog axes, mouse/touch deltas, sensitivity and frame timing before simulation.
+4. Movement acceleration/deceleration now uses exponential response, avoiding the old linear `dt * rate` blend.
+5. Added a 30 Hz vs 60 Hz movement-consistency regression check.
+6. InputManager exposes reset() and clears held keys, touch axes/actions, pending look deltas and edge latches on window blur or hidden-page transitions.
+7. The game also resets joystick presentation and touch-look tracking when the document becomes hidden.
+8. Joystick movement resets on pointer up, cancel and lost pointer capture.
+9. Touch camera look ends on pointer up, cancel and lost pointer capture.
+10. Sprint/crouch touch buttons capture one pointer and release their held state on up, cancel or lost capture.
+
+Automated coverage verifies finite input, collision-safe smoothed movement and frame-rate consistency. Physical controller and touchscreen feel still require manual playtesting.
