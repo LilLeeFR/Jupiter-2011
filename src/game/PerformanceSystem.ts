@@ -2,7 +2,6 @@ export type PerformanceTier='low'|'balanced'|'high';
 export type DeviceProfileInput={cores?:number;memoryGb?:number;coarsePointer?:boolean;viewportPixels?:number;devicePixelRatio?:number};
 export type PerformanceProfile={tier:PerformanceTier;pixelRatio:number;shadows:boolean;antialias:boolean;maxPixelCount:number};
 export type PerformanceGovernorState={tier:PerformanceTier;slowFrames:number;fastFrames:number;sampleCount:number};
-const tierRank:Record<PerformanceTier,number>={low:0,balanced:1,high:2};
 export function selectPerformanceProfile(input:DeviceProfileInput):PerformanceProfile{
  const cores=Number.isFinite(input.cores)?Math.max(1,input.cores!):4;
  const memory=Number.isFinite(input.memoryGb)?Math.max(.5,input.memoryGb!):4;
