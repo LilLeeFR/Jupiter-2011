@@ -442,3 +442,9 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Invalid and extreme coordinates resolve to finite bounded values.
 - [x] Coincident listener/source positions center the pan.
 - [ ] Verify perceived direction on desktop headphones, speakers and mono fallback devices.
+
+
+### Directional hostile audio
+- Automated: left/right pan, centered front/rear, camera yaw rotation, malformed/extreme coordinates, and coincident positions.
+- Integration: verify hostile oscillator and transient noise share a connected panner; verify mono fallback where StereoPannerNode is unavailable.
+- Manual pending: headphones and speakers, browser compatibility, perceived localization while moving/turning, and obstruction/distance interaction.
