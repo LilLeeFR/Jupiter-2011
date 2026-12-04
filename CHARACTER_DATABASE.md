@@ -48,3 +48,13 @@ Six short text-only dialogue beats now give each roster member an operational vo
 Dialogue-seen IDs persist in save schema v9. These lines are adaptation additions; they do not establish unverified relationships, definitive character fates or universal canon.
 
 The crew dossier now includes a per-character radio log. Each dialogue beat is marked RECOVERED or LOCKED and updates after progression triggers and save restoration, allowing the player to review the original adaptation text.
+
+
+## Crew routine profiles — 2026-12-04
+- Case D. Baker: onboard visual memory echo; short walk toward room interior; manifest/roll-call checking gesture.
+- Forrest Waldron: onboard visual memory echo; navigation adjustment gesture.
+- Mateo O. Algo: onboard visual memory echo; medical examination gesture.
+- Darren Watkins Jr.: onboard visual memory echo; engineering/valve work gesture.
+- Joseph J. Bartolozzi: onboard visual memory echo; signal tuning gesture.
+- Nicholas Stewart: ground-based CAPCOM; radio-only presence, not a physical shipboard echo.
+- All visual figures remain stylized procedural memory echoes. This routine work does not assert that any character survives the incident.
