@@ -758,3 +758,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Routed both tonal and transient hostile cue layers through one shared StereoPannerNode, with mono fallback when unsupported. Unrelated footsteps, repair sounds, and enemy vocal methods retain their original routing.
 - Six isolated pan regression tests added. Latest verified suite: **808/808 passing**; TypeScript and Vite production build passed. Render deploy `dep-dc9gudjrjlhs73e5nnmg` is LIVE.
 - Manual headphone/speaker and browser-specific stereo QA remain outstanding.
+
+### One-shot hostile audio graph cleanup (2026-12-04)
+- Added `AudioNodeCleanupSystem.ts` to disconnect short-lived hostile cue graphs after their scheduled source nodes have ended.
+- Tonal-only cues clean up after the oscillator; cues with transient noise wait for both oscillator and noise source. Shared panner and filters are disconnected together only after both sources finish.
+- Cleanup is idempotent and tolerates nodes already disconnected during browser teardown.
+- Six lifecycle tests added. Verified suite: **814/814 passing**; TypeScript and Vite production build passed. Render deploy `dep-dc9gvnu5uj3c739kigsg` LIVE.
+- Manual audio/device profiling remains outstanding.
