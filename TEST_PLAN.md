@@ -102,3 +102,14 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Recording counts and progress are clamped against malformed values.
 - [ ] Verify save/load and HUD objective synchronization in a live browser session.
 - [ ] Play the complete objective chain from a fresh save through the final archive review.
+
+
+## Post-incident investigation board regression checks
+- [x] Empty archive shows no recovered evidence.
+- [x] Maintenance case and recordings unlock only when collected.
+- [x] Evidence is ordered consistently and duplicate IDs do not duplicate cards.
+- [x] Hypothesis support, counter-indicators and missing evidence are calculated.
+- [x] All five records are required for complete investigation status.
+- [x] Evidence progress remains bounded from zero to one.
+- [ ] Manually verify browser storage persistence and all five transcript links.
+- [ ] Play through a fresh save and verify the final chronology unlock.
