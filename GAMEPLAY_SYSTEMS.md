@@ -382,3 +382,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Current rigs are visual prototypes; browser visual acceptance and final character assets remain outstanding.
 
 - Continuity rule: Nicholas Stewart is ground-based CAPCOM in the selected working dossier and is represented through radio, not a physical shipboard echo. Five onboard crew receive visual apparition rigs.
+
+
+## Crew workstation routines
+- Visual crew echoes run a deterministic 10.8-second sequence: reveal, bounded in-room walk, workstation task, player reaction and fade.
+- Five onboard profiles: Case/manifest, Forrest/navigation, Mateo/medical, Darren/engineering and Joseph/signal. Nicholas remains a radio-only ground-based CAPCOM presence.
+- Rigs include torso, head, upper arms, forearms and legs. Task phase drives distinct arm/forearm gestures; walk phase drives alternating gait; reaction phase turns the head/body toward the player.
+- `CrewFootstepSystem.ts` emits a bounded cadence through the existing procedural footstep synthesizer. Long frames cannot create a burst of sounds; stopping resets the clock.
+- These are stylized memory echoes, not living NPC simulation or canonical evidence of survival. Manual route, prop-contact, audio and device acceptance remain outstanding.
