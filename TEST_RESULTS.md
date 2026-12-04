@@ -638,3 +638,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added ten tests for profile distinction, room/vent selection, invalid positions and danger clamping.
 - Render verification is pending; no test pass count or LIVE status is claimed yet.
 - Manual playback, crossfade, dialogue-mix and mobile-device QA remain outstanding.
+
+
+## 2026-12-04 — Room-specific ambient audio production verification
+- Added nine room ambience profiles and a deterministic world-position resolver, including a dedicated maintenance-vent override.
+- AudioManager now sustains a tone plus filtered-noise bed and smooths room/danger changes using AudioParam targets; main.ts selects the soundscape from player location and active danger state.
+- Added ten focused room-audio tests. Render deployment dep-dc9ciunrj1gc73bkgv9g is **LIVE** for commit e1432e636aeda1d082e3b539b97490353f1acb38.
+- Render build confirms **319 passed, 0 failed**; TypeScript compilation passed; Vite production build passed. Existing Three.js chunk-size warning is non-fatal.
+- No manual audio playback or device test was performed. Crossfade artifacts, ambience balance, audio-toggle lifecycle and dialogue masking still require listening QA.
