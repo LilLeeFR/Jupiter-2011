@@ -976,3 +976,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added radio delivery metadata for Joseph and Nicholas, plus static lead-in, reduced volume and longer interline spacing in the speech queue.
 - Added timer cancellation and stale-token protection for pending speech, and corrected empty-recording dialogue ducking behavior.
 - Added five regression tests; expected suite total is 802. Render test/build/deployment verification pending. Manual browser voice playback remains NOT RUN.
+
+
+## 2026-12-04 — Directional hostile audio (production verification pending)
+- Added player-relative stereo panning for all hostile audio cues, including tonal and transient noise layers, with mono fallback when StereoPannerNode is unavailable.
+- Added six regression tests for direction, yaw, invalid values and coincident positions. Expected suite total 808; Render verification pending. Manual listening QA NOT RUN.
