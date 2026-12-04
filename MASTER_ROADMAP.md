@@ -498,5 +498,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Blend adaptive offsets, posture, work intensity, footsteps and role-specific arm motion into the procedural echo rigs.
 - [x] Treat hostile pursuit as a separate urgency input rather than fabricating a coolant fault.
 - [x] Add regression tests for task transitions, malformed state, deterministic output and bounded values.
-- [ ] Verify full suite, TypeScript, Vite and Render deployment.
+- [x] Verify full suite, TypeScript, Vite and Render deployment: 626/626 tests passed; TypeScript and Vite passed; deployment LIVE.
 - [ ] Manually verify emergency and post-restoration behavior in browser on desktop and touch devices.
