@@ -679,7 +679,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 
 ## 2026-12-04 — Investigation board
-- Added ten automated tests for evidence collection, ordering, duplicate handling, hypothesis assessment, completion and bounded progress.
+- Added eleven automated tests for evidence collection, ordering, duplicate handling, hypothesis assessment, completion and bounded progress.
 - Added the in-game board UI, main-menu/inventory entry points, persistent theory choice and final chronology gating.
 - Render verification pending; do not treat this batch as released until the production build and test logs pass.
 - Manual browser persistence and complete playthrough checks remain outstanding.
@@ -694,7 +694,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 
 ## 2026-12-04 — Four-part debrief
-- Added ten automated tests for archive gating, stage sequence, report sealing, defensive restoration, progress and theory-specific conclusions.
+- Added eleven automated tests for archive gating, stage sequence, report sealing, defensive restoration, progress and theory-specific conclusions.
 - Added in-game debrief UI with evidence preservation, chronology, investigator assessment and closing statement.
 - The board exposes the debrief only when all five files are recovered; progress persists separately in browser storage.
 - Production verification pending. Manual browser, reload and mobile-layout QA remain outstanding.
