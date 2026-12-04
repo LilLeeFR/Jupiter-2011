@@ -499,3 +499,7 @@ The transit spine's 19 ceiling lights and 14 warning/alarm lights are tracked to
 
 ## Radio-linked voice delivery
 VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.ts adds a brief static pre-roll, reduced SpeechSynthesis volume and longer interline pauses for those lines; direct onboard crew voices use no pre-roll. Pending pre-roll/interline timers are cancelled on stop/dispose and guarded by the speech token. Browser SpeechSynthesis itself is not routed through an audio filter, so the spoken voice is not truly band-limited radio audio; voice choice and playback quality vary by browser/device. Manual listening QA remains outstanding.
+
+
+## Directional hostile audio
+`resolveEnemyAudioPan` computes the hostile's bearing relative to the Three.js camera yaw and clamps the result to stereo pan [-1, 1]. The main loop passes player and hostile world positions to `AudioManager.enemyCue`. Oscillator and associated noise transients share one StereoPannerNode where supported; otherwise both remain centered/mono. No per-frame panner is created: panners are created only for emitted one-shot cues. Manual listening QA remains outstanding.
