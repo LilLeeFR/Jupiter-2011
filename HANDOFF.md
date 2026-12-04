@@ -444,3 +444,10 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 
 ## Latest continuation point — adaptive crew behavior (verification pending)
 New `src/game/CrewAdaptiveBehaviorSystem.ts` and `tests/crew-adaptive-behavior-system.test.mjs` add 20 tests. `main.ts` now derives crew echo task choices from coolant/auxiliary/life-support/relay mission facts and maps them into the existing procedural animation. Emergency interruptions are role-specific; later-discovered echoes change to monitoring/audit tasks after system restoration. Nicholas remains radio-only. Focused suite: 20/20 passed locally. Previous full-suite baseline: 606; expected total: 626. Full suite, TypeScript, Vite and Render deployment are pending. Manual browser/device QA remains not run. Already-faded one-shot echoes are not respawned; new task choices apply when an echo is first encountered using current mission facts.
+
+
+### Production verification — adaptive crew behavior
+- Render deployment `dep-dc9e8pu9d1ac73e4bvh0` is LIVE at commit `631e5b2875d36f5f1dc24d2a8c36a04842fad976`.
+- **626/626 automated tests passed**, 0 failed; TypeScript compilation and Vite production build passed (`1.50s`). Render confirms `Your site is live`.
+- Existing Three.js chunk-size advisory is non-fatal.
+- Manual browser/device QA remains NOT RUN. Next work should manually inspect role-specific emergency and restored-system animations, verify one-shot echo behavior, and test Continue Recording/New Recovery on desktop and touch devices.
