@@ -402,3 +402,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment dep-dc9ciunrj1gc73bkgv9g is LIVE for documentation commit e1432e636aeda1d082e3b539b97490353f1acb38.
 - Render build confirms **319 tests passed, 0 failed**, TypeScript compilation passed, and Vite production build completed. The existing Three.js chunk-size advisory remains non-fatal.
 - Manual playback/mix checks, dialogue intelligibility, audio-toggle transition checks and mobile/headphone QA remain outstanding. Ambience is procedural prototype audio, not final recorded room tone.
+
+
+## Latest audio-mix improvement — dialogue intelligibility
+- Added a pure dialogue-aware mix policy that ducks room-tone/noise beds while character dialogue is playing, then smoothly restores the current room level when playback ends or is stopped.
+- Danger ambience reserves additional mix headroom; all mix inputs are clamped to safe normalized gains.
+- Corrected voice-line whitespace normalization so spoken dialogue collapses repeated whitespace correctly.
+- Ten focused audio-mix regression tests added. Render verification pending; no new release status is claimed until deployment completes.
