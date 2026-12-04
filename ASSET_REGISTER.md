@@ -45,3 +45,7 @@ No external assets added. The debrief uses responsive HTML/CSS panels and typed 
 
 ## Post-incident observation gallery — 2026-12-04
 No external assets added. The new gallery, observation glass, starfield points, journal terminal, recorder cache and memorial plinth are procedural Three.js geometry/materials. The room is a functional prototype; bespoke exterior vista art, authored environmental audio and detailed cinematic assets remain outstanding.
+
+
+## Observation-array puzzle — 2026-12-04
+No external assets added. The console, three physical switch levers, indicators and emergency lighting are procedural Three.js meshes and point lights. Bespoke panel textures, recorded electrical Foley and a unique return-pulse waveform asset remain outstanding.
