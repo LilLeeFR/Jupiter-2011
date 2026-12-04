@@ -564,3 +564,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment dep-dc92fd6c6qcc73dl1elg: **LIVE**.
 - The existing Three.js chunk-size warning remains; it does not fail the build.
 - Manual browser playtesting and iPad/touch-device acceptance remain outstanding.
+
+
+## 2026-12-04 — Ten-stage input reliability batch
+- Added editable-field and IME filtering for keyboard events; browser defaults are prevented only for active gameplay bindings.
+- Touch movement/actions and pointer-look accumulation now sanitize malformed values and reset cleanly.
+- Gamepad polling tolerates missing/throwing browser APIs, malformed axes/buttons, analog button thresholds and stale/disconnected controller slots.
+- Rebinding and restoring defaults clear stale held/edge state. Added 12 dedicated InputManager regression tests.
+- The first test attempt exposed a Node ESM module-resolution issue: InputManager imported `./bindings` without an explicit extension. Updated it to `./bindings.ts`, then reran the full build.
+- Final Render verification: **261 passed, 0 failed**; TypeScript compilation and Vite production build completed successfully.
+- Latest integration commit: `0712b3936942e59070a6965970bfddaf964ff308`.
+- Render deployment `dep-dc92h93rjlhs73fgam20`: **LIVE**.
+- Existing Three.js chunk-size warning remains; it does not fail the build. Physical controller/touch/browser testing remains outstanding.
