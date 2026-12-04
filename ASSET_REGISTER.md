@@ -29,3 +29,7 @@ Track source, license, attribution, file size, resolution, compression and in-ga
 
 ## Dialogue-aware mix — 2026-12-04
 No new external assets. Browser-generated voice dialogue now ducks the procedural room ambience layers through a smoothed gain policy. Final recorded character voices and manual mix tuning remain outstanding.
+
+
+## Mission progression UI data — 2026-12-04
+No external assets added. Mission stage names, objective text and progress are generated from deterministic state data in MissionProgressionSystem.ts. Final debrief presentation and evidence visualization assets remain unbuilt.
