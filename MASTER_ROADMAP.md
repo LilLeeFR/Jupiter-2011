@@ -525,3 +525,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add 24 regression tests covering gates, branches, malformed state, one-shot delivery and persistence.
 - [x] Verify production: 670/670 tests passed; TypeScript and Vite passed; Render deployment LIVE.
 - [ ] Manually verify voice timing, scene triggers, order variants and save/reset in browser and on touch devices.
+
+
+### Performance guardrails
+- [x] Add low/balanced/high profiles selected from available device capability hints.
+- [x] Cap render pixel ratio by tier and disable shadow maps/antialiasing on conservative tiers.
+- [x] Add a frame-time governor that degrades after sustained slow frames and recovers only after a long stable window.
+- [x] Reuse raycast result buffers and precomputed interaction lookup structures.
+- [x] Cache enemy door targets and reuse dynamic collision/output buffers.
+- [x] Remove repeated obstacle-array filtering in enemy collision checks.
+- [x] Add automated tests for profile selection, governor hysteresis, invalid telemetry and reusable ray/collision buffers.
+- [x] Production verification: 691/691 tests passed; TypeScript and Vite passed; Render LIVE.
+- [ ] Measure real FPS/frame-time on desktop and iPad; inspect GPU memory, draw calls, thermal throttling and long-session stability.
