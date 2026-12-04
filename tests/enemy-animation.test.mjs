@@ -226,3 +226,28 @@ test('hostile foot placement rejects non-finite inputs and clamps movement speed
  assert.equal(feet[0].lift,0);
  assert.ok(feet[1].lift>=0&&feet[1].lift<=.11);
 });
+
+
+test('hostile attack impact produces a recoil that settles through recovery',()=>{
+ const slashImpact=enemyPose(false,1,false,true,false,'slash',0,0,.32);
+ const slashHalf=enemyPose(false,1,false,true,false,'slash',0,0,.16);
+ const slashEnd=enemyPose(false,1,false,true,false,'slash',0,0,0);
+ assert.ok(slashImpact.bodyPitch<slashHalf.bodyPitch);
+ assert.ok(slashHalf.bodyPitch<slashEnd.bodyPitch);
+ assert.ok(slashImpact.headPitch>slashHalf.headPitch);
+ assert.ok(Math.abs(slashEnd.bodyPitch)<1e-9);
+ assert.ok(Math.abs(slashEnd.torsoTwist)<1e-9);
+});
+
+test('heavy lunge recovery has a stronger counter-recoil than a quick slash',()=>{
+ const slash=enemyPose(false,1,false,true,false,'slash',0,0,.32);
+ const lunge=enemyPose(false,1,false,true,false,'lunge',0,0,.55);
+ assert.ok(lunge.bodyPitch<slash.bodyPitch);
+ assert.ok(lunge.bodyLean<slash.bodyLean);
+});
+
+test('attack recovery pose remains finite and bounded for invalid recovery timing',()=>{
+ const pose=enemyPose(false,1,false,true,false,'lunge',0,0,Number.NaN);
+ assert.ok(Object.values(pose).every(Number.isFinite));
+ assert.equal(pose.bodyPitch,0);
+});
