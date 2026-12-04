@@ -469,3 +469,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Hidden chunks are excluded from active interaction hitboxes and enemy sight blockers. Physical colliders, door blockers, mission state and save state are deliberately separate from render visibility.
 - Main-loop visibility checks run every 0.12 seconds. Raycast arrays are rebuilt only when a chunk actually changes visibility, avoiding repeated allocations/scans on steady frames.
 - Streaming does not yet imply asynchronous asset download or geometry construction: procedural meshes are created during world setup, but hidden groups are skipped by rendering until prewarmed/activated. Desktop/iPad performance still needs real profiling.
+
+
+## Static geometry instancing
+- `WorldBuilder.ts` caches identical `BoxGeometry` dimensions and exposes static box candidates after it has assigned scene objects to render chunks.
+- `StaticInstancing.ts` groups only opaque static `BoxGeometry` meshes sharing the exact parent, geometry and material. Each compatible group becomes one `InstancedMesh` inside that same room/corridor/deck/gallery chunk.
+- Source world transforms are converted to parent-local instance matrices. Instance bounds and shadow flags are preserved.
+- Interactive observation switches are explicitly protected. Transparent geometry, unsupported shapes, detached meshes and singleton meshes remain ordinary objects. Collision boxes and interaction hitboxes are separate from these render meshes.
+- This reduces potential draw-call count for repeated compatible props; the actual reduction and GPU performance impact have not yet been measured in a running browser.
