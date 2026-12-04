@@ -690,3 +690,7 @@ A code-path review uncovered three connected issues in the newly added observati
 - Vite production build passed (`built in 1.33s`).
 - Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
 - Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
+
+
+## 2026-12-04 — Adaptive crew behavior implementation
+Added `CrewAdaptiveBehaviorSystem.ts` and 20 regression tests. The five onboard crew now have distinct emergency task interruptions during coolant instability and changed workstation tasks after major system restoration. `main.ts` maps these states into existing procedural apparition movement, pose, arm task motion and footsteps. Hostile pursuit is represented as urgency separately from the coolant condition. Focused tests pass 20/20 locally; full repository suite, TypeScript, Vite and Render verification are pending. Browser/device QA is not performed. Already-faded one-shot echoes do not respawn; the adaptive task is selected from the restored mission facts when an echo is encountered.
