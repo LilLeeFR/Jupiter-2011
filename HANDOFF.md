@@ -535,3 +535,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Added `StaticShadowBudgetSystem.ts` to retain shadow casting on substantial static box geometry while excluding thin/decorative boxes.
 - F3 diagnostics report static shadow casters, total box meshes and excluded boxes.
 - Added 15 regression tests across classifier and diagnostics modules. Production build/deploy verification pending; visual shadow QA remains outstanding.
+
+
+## Latest audio work — room-specific harmonic ambience (verification pending)
+- `RoomAudioSystem.ts` now includes distinct harmonic pitch/gain values for all nine room profiles.
+- `AudioManager.ts` maintains one triangle oscillator/filter, smoothly retunes it on room changes, applies danger response and dialogue ducking, and clears it on disposal.
+- Added 10 profile/room-resolution tests. Production build and Render verification pending; listening QA remains outstanding.
