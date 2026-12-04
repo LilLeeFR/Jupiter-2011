@@ -604,5 +604,7 @@ A code-path review uncovered three connected issues in the newly added observati
 - Added 17 tests in `tests/crew-behavior-system.test.mjs`.
 - Rebuilt each crew echo as a procedural articulated rig with torso, head, independent arms and legs; integrated its pose into the main animation loop.
 - First Render build caught an unused frame-delta variable; corrected the validation path and redeployed.
-- Final commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae` is LIVE as `dep-dc9dk095efls73apur80`; 451/451 tests passed, 0 failed, TypeScript and Vite production build passed.
+- Final commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae` is LIVE as `dep-dc9dk095efls73apur80`; 452/452 tests passed, 0 failed, TypeScript and Vite production build passed.
 - No interactive browser/device visual test was performed. Gestures, silhouette quality, clipping, and voice timing remain to be manually reviewed.
+
+- Continuity review caught that Nicholas Stewart is the ground-based CAPCOM/Flight Director in the selected working dossier. Changed his echo to a remote radio-only encounter and restricted physical rigs to the five onboard crew; added a regression test. This avoids implying Nicholas is physically aboard the ship.
