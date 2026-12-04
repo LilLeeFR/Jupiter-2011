@@ -323,3 +323,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify serialization preserves one-shot replay history.
 - [x] Run full suite, TypeScript and production build: 646/646 tests passed; TypeScript and Vite passed.
 - [ ] Manually inspect replay visuals, timing, static cue, task animation, Continue Recording and New Recovery.
+
+
+## Mission-aware paired crew scenes
+- [x] Each scene requires its matching task event and both exact crew participants.
+- [x] A scene completed before both echoes are discovered remains pending and releases on later discovery.
+- [x] Scene order is deterministic and one-shot; repeated events do not duplicate delivery.
+- [x] Auxiliary/coolant order selects the appropriate contextual variant.
+- [x] Life-support/relay order selects the appropriate contextual variant.
+- [x] Unknown participants/events and malformed saved state cannot unlock scenes.
+- [x] Scene state survives serialization and only catalog IDs restore.
+- [x] Nicholas Stewart is excluded from physical pair scenes.
+- [x] Full suite, TypeScript and Vite verified: 670/670 tests passed; Vite build passed.
+- [ ] Browser acceptance: voice sequencing, milestone triggers, delayed discovery, order variants, Continue Recording and New Recovery.
