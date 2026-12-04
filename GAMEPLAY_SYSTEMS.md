@@ -488,3 +488,6 @@ The transit spine's 19 ceiling lights and 14 warning/alarm lights are tracked to
 
 ## Distance-tiered visual rig updates
 `AnimationBudgetSystem.ts` schedules character rig work by player distance: near rigs update every frame, mid-range rigs target 30 Hz, far rigs target 15 Hz, and rigs beyond the culling boundary stop receiving pose updates. Tier hysteresis avoids flicker, and a rig returning from culling receives an immediate update using bounded accumulated elapsed time. Crew apparition clocks continue to advance while their distant visuals are skipped. The creature's AI, route planning, collision, attacks, damage and audio are deliberately not gated by this visual scheduler.
+
+## Shared world material reuse
+`WorldBuilder.ts` uses a descriptor-keyed `MaterialCacheSystem` for immutable environment materials. Repeated standard-material parameters and repeated ceiling-panel, medical glass, lab vial, crew-memory screen and recorder-display materials share instances. Animated crew apparition materials remain per-character because their opacity is updated independently. F3 exposes unique world material count, cache reuse count, static instancing batches and source meshes. These counters describe implementation state; they do not themselves prove GPU-time or frame-rate gains.
