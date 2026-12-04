@@ -630,3 +630,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Latest main commit: `6b4c695eb95ef3e7f99144921459526a95260ab1`.
 - Render deployment `dep-dc9cg760tbcc73dg33og`: **LIVE**.
 - Manual audio listening and browser/device QA remain outstanding; procedural cues are not final recorded Foley.
+
+
+## 2026-12-04 — Room-specific ambience implementation
+- Added nine room ambience profiles and a deterministic room resolver.
+- Added continuous tone and filtered-noise layers with smoothed AudioParam transitions.
+- Added ten tests for profile distinction, room/vent selection, invalid positions and danger clamping.
+- Render verification is pending; no test pass count or LIVE status is claimed yet.
+- Manual playback, crossfade, dialogue-mix and mobile-device QA remain outstanding.
