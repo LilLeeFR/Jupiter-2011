@@ -682,3 +682,11 @@ A code-path review uncovered three connected issues in the newly added observati
 - Integrated responses with existing crew dialogue, cross-talk and echo discovery so they enter a single `AudioManager.speakLines` sequence instead of interrupting one another.
 - Saved completed task events and delivered responses under `jupiter2011-crew-task-events-v1` and `jupiter2011-crew-task-responses-v1`. Continue Recording preserves both; New Recovery clears both.
 - These are archival reconstructions, not evidence that a living crew member is physically responding in real time. Added 24 regression tests.
+
+
+### Production verification — 2026-12-04
+- Render test run: **606 tests, 606 passed, 0 failed**.
+- TypeScript compilation passed with no reported errors.
+- Vite production build passed (`built in 1.33s`).
+- Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
+- Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
