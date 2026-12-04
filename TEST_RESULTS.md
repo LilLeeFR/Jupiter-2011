@@ -836,3 +836,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
 - Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
 - Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
+
+
+## 2026-12-04 — Crew task acknowledgements (verification pending)
+- Added 24 automated tests covering task-to-character mapping, encounter gating, deferred delivery, multi-event unlock order, one-time playback and malformed persistence.
+- Previous verified baseline: 582/582. Expected current total: 606. Awaiting Render test, TypeScript and Vite build logs.
+- Browser event-trigger and speech playback acceptance: NOT RUN.
