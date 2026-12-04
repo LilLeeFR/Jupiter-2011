@@ -325,4 +325,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-04 — Crew apparition behavior
 - Replaced static crew echo silhouettes with articulated procedural rigs and six distinct character gestures.
 - Added bounded approach, player-facing orientation, head tracking, subtle breathing/gait and timed fade.
-- Added 17 behavior tests; production suite 451/451 passed. TypeScript/Vite build passed. Render deployment `dep-dc9dk095efls73apur80` LIVE.
+- Added 17 behavior tests; production suite 452/452 passed. TypeScript/Vite build passed. Render deployment `dep-dc9dk095efls73apur80` LIVE.
+
+- Continuity correction: Nicholas Stewart now appears only as a remote radio presence, consistent with the selected working roster; physical apparition rigs are limited to the five onboard crew.
