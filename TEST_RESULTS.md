@@ -840,5 +840,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## 2026-12-04 — Crew task acknowledgements (verification pending)
 - Added 24 automated tests covering task-to-character mapping, encounter gating, deferred delivery, multi-event unlock order, one-time playback and malformed persistence.
-- Previous verified baseline: 582/582. Expected current total: 606. Awaiting Render test, TypeScript and Vite build logs.
+- Previous verified baseline: 582/582. 606. Awaiting Render test, TypeScript and Vite build logs.
 - Browser event-trigger and speech playback acceptance: NOT RUN.
+
+
+### Production verification — 2026-12-04
+- Render test run: **606 tests, 606 passed, 0 failed**.
+- TypeScript compilation passed with no reported errors.
+- Vite production build passed (`built in 1.33s`).
+- Render deployment `dep-dc9e5kdg1s2s73ak7sjg` is **LIVE**; build log confirms `Your site is live`.
+- Browser/manual QA remains NOT RUN: verify each of the six gameplay event triggers, pending responses after delayed echo discovery, voice sequencing, Continue Recording restoration and New Recovery clearing.
