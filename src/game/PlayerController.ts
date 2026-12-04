@@ -1,4 +1,4 @@
-import * as T from 'three';import type {Collider} from './WorldBuilder';import type {Frame} from './InputManager';import {clamp} from './bindings';
+import * as T from 'three';import type {Collider} from './WorldBuilder';import type {Frame} from './InputManager';import {clamp} from './bindings.ts';
 export class PlayerController{
  readonly camera:T.PerspectiveCamera;readonly position=new T.Vector3(0,.45,8);private velocity=new T.Vector3();private yaw=0;private pitch=0;private eyeHeight=.45;private readonly radius=.32;sensitivity=1;invertY=false;
  constructor(camera:T.PerspectiveCamera){this.camera=camera;this.reset();}
