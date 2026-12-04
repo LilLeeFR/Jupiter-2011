@@ -666,3 +666,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Precomputed enemy door references and reused dynamic obstacle/output buffers. Removed repeated collision obstacle filtering allocations from the hostile movement hot path.
 - Final code deployment dep-dc9etlj70vvc73bbj6u0 is LIVE at 82df008f81d4a97586ab2e86eed957da84b32f3b: 691/691 tests passed, TypeScript passed, Vite production build passed (1.77s), and Render confirms the site is live.
 - This is a defensive performance improvement, not a claim of measured lag-free operation. Desktop/iPad FPS, GPU memory, draw-call and long-session profiling have not yet been run. Existing Vite chunk-size advisory remains.
+
+
+### Door-aware spacecraft render streaming — 2026-12-04
+- Split the six side compartments, command deck and forward observation gallery into eight independent render groups; split the transit spine into seven nearby corridor chunks.
+- Room/deck/gallery groups stay hidden until the player enters, their own pressure door opens, or the player approaches within the prewarm radius. Doorway prewarming intentionally uploads geometry while the closed opaque door still occludes the room, reducing the first-open upload hitch without revealing the room early.
+- Corridor chunks activate within 12 metres of their segment. Long structural floor, ceiling, service duct and trunk lines remain shared/global where segmenting them would break continuity.
+- Hidden chunks are removed from active interaction raycasts and hostile line-of-sight occluders. Collision data remains independent and active, so hiding render geometry does not remove physical barriers or repair logic.
+- Active raycast lists rebuild only when chunk visibility changes. Door-state lookups and visibility checks use prebuilt data structures.
+- Production deployment `dep-dc9f47j70vvc73bbo5i0` is LIVE at `ce81185df00d7f41cc1812d657b48466c8b64cce`: 703/703 tests passed, TypeScript passed, Vite build passed in 1.42s, and Render confirms the site is live.
+- This reduces off-screen draw/visibility work and defers first GPU use until the area is approached. Actual desktop/iPad FPS, GPU memory, doorway transition hitch and long-session profiling remain unmeasured.
