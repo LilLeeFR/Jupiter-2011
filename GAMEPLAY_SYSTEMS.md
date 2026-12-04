@@ -193,3 +193,7 @@ Hostile movement collision now uses the exact closest-point distance from the ac
 
 ## 2026-12-03 — Alternating hostile foot placement
 Added per-foot swing clearance and ankle counter-rotation. `enemyFootPlacements` computes alternating lift from the gait phase and speed, and offsets each ankle by the combined leg-swing/knee rotation so the foot stays more level as the leg articulates. The main rig applies each foot's independent lift and counter-rotation; lift is suppressed during vent crawling and attack bracing. Regression tests cover alternating swing feet, counter-rotation, and invalid input. This is a procedural approximation of foot planting; visual contact with the floor still needs manual review.
+
+
+## 2026-12-03 — Attack impact and recovery recoil
+The hostile's attack pose now reads the remaining recovery timer. A successful slash or lunge produces a distinct counter-recoil through the torso and head, unwinds the torso twist, and gradually relaxes the striking arm and wrist during recovery. Heavy lunges use a stronger recoil envelope than quick slashes. The neutral pose is normalized to exact zero to avoid signed-zero regressions. Three new tests cover recoil decay, heavier lunge response, and invalid recovery timing.
