@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {crewMemoryEntries,initialCrewMemory,isCrewMemoryId,restoreCrewMemory,recoverCrewMemory,getCrewMemory,crewMemoryProgress,crewMemoryComplete,crewMemoryVoice} from '../src/game/CrewMemorySystem.ts';
+test('six crew members each have one distinct personal memory station',()=>{assert.equal(crewMemoryEntries.length,6);assert.equal(new Set(crewMemoryEntries.map(x=>x.crew)).size,6);assert.equal(new Set(crewMemoryEntries.map(x=>x.location)).size,6);});
+test('every memory has authored title, source role and substantive transcript',()=>{for(const item of crewMemoryEntries){assert.ok(item.title.length>8);assert.ok(item.role.includes('//'));assert.ok(item.text.length>220);}});
+test('memory IDs are unique and catalog-backed',()=>{assert.equal(new Set(crewMemoryEntries.map(x=>x.id)).size,6);assert.equal(isCrewMemoryId('darren-memory'),true);assert.equal(isCrewMemoryId('unknown'),false);});
+test('initial state contains no recovered memories',()=>{assert.deepEqual(initialCrewMemory(),{recovered:[]});assert.equal(crewMemoryProgress(initialCrewMemory()),0);});
+test('recovering one valid memory adds exactly one ID',()=>{assert.deepEqual(recoverCrewMemory(initialCrewMemory(),'case-memory'),{recovered:['case-memory']});});
+test('recovering an already recovered memory is idempotent',()=>{const state=recoverCrewMemory(initialCrewMemory(),'case-memory');assert.equal(recoverCrewMemory(state,'case-memory'),state);});
+test('invalid IDs cannot be recovered',()=>{const state=initialCrewMemory();assert.equal(recoverCrewMemory(state,'invalid'),state);assert.equal(recoverCrewMemory(state,null),state);});
+test('restoration filters unknown and malformed IDs and deduplicates',()=>{assert.deepEqual(restoreCrewMemory({recovered:['case-memory','case-memory','bogus',4,null]}),{recovered:['case-memory']});});
+test('restoration rejects malformed containers',()=>{assert.deepEqual(restoreCrewMemory(null),initialCrewMemory());assert.deepEqual(restoreCrewMemory({recovered:'case-memory'}),initialCrewMemory());});
+test('progress is normalized to the six-station catalog',()=>{let state=initialCrewMemory();for(const x of crewMemoryEntries.slice(0,3))state=recoverCrewMemory(state,x.id);assert.equal(crewMemoryProgress(state),.5);});
+test('completion requires all six unique memories',()=>{let state=initialCrewMemory();for(const x of crewMemoryEntries.slice(0,5))state=recoverCrewMemory(state,x.id);assert.equal(crewMemoryComplete(state),false);state=recoverCrewMemory(state,'nicholas-memory');assert.equal(crewMemoryComplete(state),true);});
+test('lookup never returns content for an unknown ID',()=>{assert.equal(getCrewMemory('joseph-memory')?.name,'Joseph J. Bartolozzi');assert.equal(getCrewMemory('unknown'),null);});
+test('voice routing maps each station to its corresponding crew identity',()=>{for(const item of crewMemoryEntries)assert.equal(crewMemoryVoice(item.id),item.crew);assert.equal(crewMemoryVoice('unknown'),null);});
+test('records remain unchanged when a new memory is recovered',()=>{const first=recoverCrewMemory(initialCrewMemory(),'forrest-memory');const second=recoverCrewMemory(first,'mateo-memory');assert.deepEqual(first.recovered,['forrest-memory']);assert.deepEqual(second.recovered,['forrest-memory','mateo-memory']);});
+test('memory transcripts distinguish observation from unsupported certainty',()=>{const all=crewMemoryEntries.map(x=>x.text.toLowerCase()).join(' ');assert.ok(all.includes('not necessarily'));assert.ok(all.includes('not a diagnosis'));assert.ok(all.includes('not an answer'));});
