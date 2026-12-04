@@ -391,3 +391,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add archive progress UI and 15 regression tests.
 - [x] Render production gate: 434/434 tests pass, TypeScript and Vite build pass, deployment LIVE.
 - [ ] Manually verify sightlines, trigger placement, apparition readability, voice timing and touch/desktop behavior.
+
+
+## 2026-12-04 — Crew behavior milestone
+- [x] Add a deterministic crew apparition behavior model with bounded time and coordinate inputs.
+- [x] Add player-facing head/body orientation and short bounded approach motion.
+- [x] Add six character-specific gestures and settle/release phases.
+- [x] Replace static silhouettes with articulated torso, head, arm and leg pivots.
+- [x] Integrate reveal, breathing/bob and fade timing into the live frame loop.
+- [x] Add 17 automated behavior regression tests.
+- [ ] Validate all six poses, facing direction, approach clearance and timing in a real browser.
+- [ ] Replace procedural silhouettes with final character art/animation assets after lore and visual reference review.
+- [ ] Synchronize gestures with final recorded voice performances and spatial audio.
