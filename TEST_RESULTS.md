@@ -676,3 +676,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment dep-dc9cml68bjmc738pfoag is LIVE for commit eb0dd2582f3ce19ce98b1fa98cc10f9ee5aba229.
 - Render confirms 340 passed, 0 failed, TypeScript compilation passed and Vite production build completed.
 - Manual end-to-end fresh-save playthrough and reload verification remain outstanding.
+
+
+## 2026-12-04 — Investigation board
+- Added ten automated tests for evidence collection, ordering, duplicate handling, hypothesis assessment, completion and bounded progress.
+- Added the in-game board UI, main-menu/inventory entry points, persistent theory choice and final chronology gating.
+- Render verification pending; do not treat this batch as released until the production build and test logs pass.
+- Manual browser persistence and complete playthrough checks remain outstanding.
