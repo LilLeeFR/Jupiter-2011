@@ -480,3 +480,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify New Recovery resets the pickup flag.
 - Verify malformed charge values normalize safely and the input object is not mutated.
 - Manual storage-room pickup and reload acceptance remains required.
+
+## Environmental and resource warning tests
+- [x] Coolant approach, danger and exposure thresholds.
+- [x] Coolant warning hysteresis, escalation-only messages, exit and repair clearing.
+- [x] Invalid coordinate and frame-delta handling for hazard warning state.
+- [x] Flashlight low, critical and empty thresholds; transition-only alerts.
+- [x] Recharge hysteresis and malformed charge fallback.
+- [ ] Manually verify toast readability and timing during live movement through engineering.
+- [ ] Verify battery warnings do not overlap the depletion shutdown message during play.
