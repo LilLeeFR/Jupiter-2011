@@ -240,3 +240,7 @@ Latest verified gameplay change: hostile obstacle collision uses exact closest-p
 
 ## Latest continuation point — 2026-12-03
 Latest verified gameplay change: alternating hostile foot placement. `enemyFootPlacements` provides independent swing-foot lift and ankle counter-rotation; `src/main.ts` applies each foot's transforms and suppresses lift during vent crawl and attack bracing. Three regression tests cover alternation, compensation, and invalid inputs. Latest integration commit `5d76fed35b18a5d1011b952ba94a2269f3551673`; Render deployment `dep-dc91jpdb47ls73fq7tk0` is LIVE with 214 tests passing and a successful production build. This is not full world-space foot locking; visually inspect floor contact in browser before claiming realistic planting. Full game remains incomplete.
+
+
+## Latest continuation point — 2026-12-03
+Latest verified gameplay change: recovery-timer-driven hostile impact recoil. `enemyPose` accepts `attackRecoveryRemaining`; main passes `enemyState.attackRecovery`. Torso/head counter-recoil, torso twist unwind, and arm/wrist relaxation create follow-through; lunge response is stronger than slash. Final gameplay commit `b479621834b96a139b4cd1893e65abc464b0034a`; Render deployment `dep-dc91krut2fps73fqdmmg` is LIVE with 217 tests passing and a successful production build. Earlier intermediate builds failed due to caught test/code defects; they were fixed before this verified deployment. Visual in-game validation remains outstanding. Full game remains incomplete.
