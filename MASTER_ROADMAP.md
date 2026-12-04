@@ -243,3 +243,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [ ] Replace synthesized hostile cues with original recorded/produced creature Foley.
 - [ ] Implement room/door acoustic transmission and true spatial positioning.
 - [ ] Manually validate mix and playback on desktop browsers, iPad/iPhone Safari and headphones.
+
+
+## Room-specific ambience — ten-stage batch (2026-12-04)
+- [x] Define a distinct transit-spine ambience profile.
+- [x] Define crew-quarters and navigation profiles.
+- [x] Define medical-bay and engineering profiles.
+- [x] Define storage and signal-lab profiles.
+- [x] Define command-deck and maintenance-vent profiles.
+- [x] Select the active ambience from the player's current deck compartment.
+- [x] Override room selection while the player is inside the maintenance vent.
+- [x] Smoothly crossfade tonal and filtered-noise layers when the room changes.
+- [x] Intensify the engineering soundscape during the coolant emergency and modestly raise tension during pursuit.
+- [x] Add ten regression tests for room mapping, distinct profiles, invalid coordinates and bounded danger response. Final Render verification pending.
+- [ ] Manually tune ambience levels and verify transitions on desktop, mobile Safari and headphones.
