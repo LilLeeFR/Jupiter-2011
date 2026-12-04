@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {crewBehavior,crewBehaviorDuration} from '../src/game/CrewBehaviorSystem.ts';
 const base={age:2,delta:1/60,playerX:2,playerZ:0,originX:0,originZ:0,phase:0,crew:'case'};
-test('crew apparition has a bounded reveal and fade lifetime',()=>{assert.equal(crewBehaviorDuration,6.4);assert.equal(crewBehavior({...base,age:7}).active,false);assert.equal(crewBehavior({...base,age:.2}).active,true);});
+test('crew apparition has a bounded reveal and fade lifetime',()=>{assert.equal(crewBehaviorDuration,10.8);assert.equal(crewBehavior({...base,age:11}).active,false);assert.equal(crewBehavior({...base,age:.2}).active,true);});
 test('apparition approaches only a short bounded distance',()=>{const p=crewBehavior(base);assert.ok(Math.abs(p.offsetX)<=.34);assert.ok(Math.abs(p.offsetZ)<=.34);});
 test('apparition turns toward the player with finite yaw',()=>{const p=crewBehavior(base);assert.ok(Number.isFinite(p.yaw));assert.ok(p.yaw>0);});
 test('invalid player coordinates fail closed',()=>{const p=crewBehavior({...base,playerX:NaN});assert.equal(p.active,false);assert.equal(p.opacity,0);});
