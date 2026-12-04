@@ -393,3 +393,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Preserved repair-event chronology and added contextual dialogue variants for auxiliary/coolant and life-support/relay order.
 - Integrated paired dialogue into the existing per-character voice queue and persisted scene history.
 - Added 24 automated tests; final production verification: 670/670 passed, TypeScript and Vite passed, Render LIVE.
+
+
+## 2026-12-04 — Adaptive performance guardrails
+- Added device-aware low/balanced/high render presets and bounded pixel-ratio settings.
+- Added sustained-frame-time quality reduction and conservative recovery hysteresis.
+- Reused interaction raycast arrays and cached target lookups.
+- Cached enemy door targets and reused collision obstacle buffers to reduce per-frame garbage.
+- Added 19 performance-system tests and 2 collision-buffer regression tests. Production verification: 691/691 tests passed; TypeScript and Vite passed; Render LIVE.
