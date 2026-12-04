@@ -21,8 +21,9 @@ export function restoreExploration(value:unknown):ExplorationState{
  return {discovered:[...new Set(raw.filter(isExplorationId))]};
 }
 export function discoverExploration(state:ExplorationState,id:unknown):ExplorationState{
+ if(!isExplorationId(id)||state.discovered.includes(id))return state;
  const safe=restoreExploration(state);
- if(!isExplorationId(id)||safe.discovered.includes(id))return safe;
+ if(safe.discovered.includes(id))return state;
  return {discovered:[...safe.discovered,id]};
 }
 export function explorationProgress(state:ExplorationState):number{return restoreExploration(state).discovered.length/explorationEntries.length;}
