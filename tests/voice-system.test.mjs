@@ -104,3 +104,9 @@ test('speech watchdog scales with length and remains bounded for malformed rates
  const short=speechWatchdogMs('Hello.',1),long=speechWatchdogMs('A long message. '.repeat(40),1);
  assert.ok(long>short);assert.ok(speechWatchdogMs('x',0)>=7000);assert.ok(speechWatchdogMs('x'.repeat(10000),2)<=90000);
 });
+
+
+test('voice matching safely ignores incomplete browser voice entries',()=>{
+ const voices=[null,{name:'No language'},{lang:'en-US'},{name:'Daniel',lang:'en-GB'}];
+ assert.equal(selectSpeechVoice(voiceProfile('case'),voices)?.name,'Daniel');
+});
