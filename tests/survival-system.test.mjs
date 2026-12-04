@@ -56,3 +56,24 @@ test('health band transitions at clear warning thresholds',()=>{
  assert.equal(survivalHealthBand(-1),'critical');
  assert.equal(survivalHealthBand(Number.NaN),'critical');
 });
+
+import {recoverBatteryCell} from '../src/game/BatterySupplySystem.ts';
+test('emergency battery cell restores charge once and clamps at maximum',()=>{
+ const low={...initialSurvival(),battery:18};
+ const recovered=recoverBatteryCell(low,false);
+ assert.equal(recovered.ok,true);assert.equal(recovered.state.battery,68);
+ assert.equal(recoverBatteryCell(recovered.state,true).ok,false);
+ assert.equal(recoverBatteryCell({...low,battery:90},false).state.battery,100);
+});
+test('battery cell recovery rejects malformed charge without mutating input',()=>{
+ const input={...initialSurvival(),battery:NaN};
+ const result=recoverBatteryCell(input,false);
+ assert.equal(result.ok,true);assert.equal(result.state.battery,50);
+ assert.ok(Number.isNaN(input.battery));
+});
+test('battery cell capacity and duplicate recovery are explicit',()=>{
+ const full=recoverBatteryCell(initialSurvival(),false);
+ assert.equal(full.state.battery,100);assert.equal(full.ok,true);
+ const duplicate=recoverBatteryCell(full.state,true);
+ assert.equal(duplicate.ok,false);assert.match(duplicate.reason,/ALREADY/);
+});
