@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialSurvival,restoreSurvival,advanceSurvival,applyDamage,addMedkit,useMedkit} from '../src/game/SurvivalSystem.ts';
+import {initialSurvival,restoreSurvival,advanceSurvival,applyDamage,addMedkit,useMedkit,survivalHealthBand} from '../src/game/SurvivalSystem.ts';
 test('survival defaults and saved values are bounded',()=>{
  assert.deepEqual(initialSurvival(),{health:100,stamina:100,battery:100,medkits:0});
  assert.deepEqual(restoreSurvival({health:140,stamina:-2,battery:55,medkits:9}),{health:100,stamina:0,battery:55,medkits:2});
@@ -50,7 +50,6 @@ test('medical kits cannot revive an operator after fatal damage',()=>{
 });
 
 test('health band transitions at clear warning thresholds',()=>{
- const {survivalHealthBand}=await import('../src/game/SurvivalSystem.ts');
  assert.equal(survivalHealthBand(100),'stable');
  assert.equal(survivalHealthBand(50),'injured');
  assert.equal(survivalHealthBand(25),'critical');
