@@ -28,11 +28,14 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
  const windup=attacking?Math.sin(progress*Math.PI):0;
  const strike=attacking?progress*progress:0;
  const slash=attackType==='slash';
+ const recoveryDuration=slash?.32:.55;
+ const recovery=attacking&&Number.isFinite(attackRecoveryRemaining)?Math.max(0,Math.min(1,attackRecoveryRemaining/recoveryDuration)):0;
+ const recoil=recovery*(1-recovery*.12);
  return {
-  bodyPitch:0,
+  bodyPitch:attacking?-(slash?.12:.2)*recoil:0,
   legSwing:attacking?gait*.35:gait,
-  armSwing:attacking?(slash?-1.15- .85*windup-.45*strike:-.72- .5*windup):moving?-gait*.68:0,
-  headPitch:attacking?.12+.2*windup:searching?Math.sin(phase*1.4)*.035:0,
+  armSwing:attacking?(slash?-1.15- .85*windup-.45*strike:-.72- .5*windup)*(recovery>0?.28+.72*recoil:1):moving?-gait*.68:0,
+  headPitch:attacking?.12+.2*windup+.14*recoil:searching?Math.sin(phase*1.4)*.035:0,
   bodyBob:attacking?(slash?-.025:.055*windup):moving?Math.abs(Math.sin(phase*4.8*(.55+speed*.45)))*.035*speed:0,
   elbowBend:attacking?(slash?.38+.62*windup:.82+.24*windup):Math.max(0,gait)*.12,
   shoulderRoll:attacking?(slash?.18+.42*windup:.12+.18*windup):0,
