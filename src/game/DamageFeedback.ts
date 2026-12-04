@@ -8,5 +8,5 @@ export function pulseDamageFeedback(state:DamageFeedbackState,severity:number):D
 export function advanceDamageFeedback(state:DamageFeedbackState,dt:number):DamageFeedbackState{
  const current=Number.isFinite(state.intensity)?Math.max(0,Math.min(1,state.intensity)):0;
  const step=Number.isFinite(dt)?Math.max(0,Math.min(.1,dt)):0;
- return {intensity:Math.max(0,current-Math.max(.0,step)*1.65)};
+ return {intensity:current*Math.exp(-6*step)};
 }
