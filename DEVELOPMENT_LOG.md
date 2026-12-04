@@ -657,3 +657,12 @@ A code-path review uncovered three connected issues in the newly added observati
 - TypeScript passed; Vite production build passed (`built in 1.51s`).
 - Deployment `dep-dc9e01f3fafs73bp5hbg` status **LIVE**, deployed documentation commit `379b88b00c0eb169594ea0812f2747a68dfe09cf` with the complete source changes.
 - Manual browser/audio acceptance remains open.
+
+
+## 2026-12-04 — Crew-to-crew archival cross-talk
+- Added `CrewCoordinationSystem.ts` with four paired exchanges: Case/Darren (engineering check-back), Forrest/Joseph (raw navigation/signal trace), Mateo/Case (preserving original measurements), and Nicholas/Forrest (remote CAPCOM heading request).
+- Exchanges unlock only when both crew presence IDs are in the encountered set and the newly encountered echo participates. The resolver returns all eligible pairs in deterministic catalog order, avoiding lost interactions where one character participates in multiple pairs.
+- Integrated exchange playback with the discovery line in one `AudioManager.speakLines` call. This matters because AudioManager intentionally cancels any currently playing speech when a new speech sequence begins.
+- Saved delivered exchange IDs under `jupiter2011-crew-exchanges-v1`, restored with catalog validation, preserved on Continue Recording, and cleared on New Recovery.
+- The conversations are authored archival reconstructions, not newly asserted canonical incident dialogue or evidence of additional character relationships.
+- Added 25 tests. Deployment verification pending.
