@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment} from '../src/game/PostgameSystem.ts';
+import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId} from '../src/game/PostgameSystem.ts';
 test('postgame starts locked with no recovered fragments',()=>assert.deepEqual(initialPostgame(),{unlocked:false,recovered:[]}));
 test('cannot unlock the gallery before the debrief is sealed',()=>assert.deepEqual(unlockPostgame(initialPostgame(),false),initialPostgame()));
 test('sealed debrief unlocks the gallery',()=>assert.equal(unlockPostgame(initialPostgame(),true).unlocked,true));
@@ -13,3 +13,7 @@ test('all four recovered fragments complete the optional archive',()=>{let s=unl
 test('each archive fragment has distinct narrative and source attribution',()=>{const ids=new Set(postgameFragments.map(f=>f.id)),sources=new Set(postgameFragments.map(f=>f.source));assert.equal(ids.size,4);assert.equal(sources.size,4);assert.ok(postgameFragments.every(f=>f.body.length>80&&f.detail.length>10));});
 
 test('return-pulse fragment is present as a fourth optional discovery',()=>assert.ok(postgameFragments.some(f=>f.id==='signal-echo'&&f.source.includes('AUXILIARY ARRAY'))));
+
+test('every catalog fragment passes the same identifier guard used by the recovery UI',()=>{for(const fragment of postgameFragments)assert.equal(isPostgameFragmentId(fragment.id),true);});
+test('recovery UI identifier guard rejects malformed and unknown values',()=>{for(const value of [null,undefined,4,{},'signal','signal-echo ','unknown'])assert.equal(isPostgameFragmentId(value),false);});
+test('the fourth return-pulse discovery can be preserved through the shared recovery path',()=>{const unlocked=unlockPostgame(initialPostgame(),true);const recovered=recoverPostgameFragment(unlocked,'signal-echo',true);assert.deepEqual(recovered.recovered,['signal-echo']);});
