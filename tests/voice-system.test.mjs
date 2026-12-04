@@ -61,3 +61,46 @@ test('voice delivery resolution is stable and independent of call order',()=>{
  assert.deepEqual(voiceDelivery('joseph'),voiceDelivery('joseph'));
  assert.notDeepEqual(voiceDelivery('joseph'),voiceDelivery('mateo'));
 });
+
+
+import {expandVoiceLines,selectSpeechVoice,speechWatchdogMs,splitSpeechText} from '../src/game/VoiceSystem.ts';
+test('speaker alias normalization tolerates periods and extra spacing',()=>{
+ assert.equal(parseVoiceLog('MATEO O. ALGO: Check the readings.','case')[0].speaker,'mateo');
+});
+test('spoken text strips control characters without joining adjacent words',()=>{
+ assert.equal(cleanSpokenText('Ready\u0000 now\u0007.'),'Ready now.');
+});
+test('empty and cue-only transcript lines do not create speech',()=>{
+ assert.deepEqual(parseVoiceLog('[STATIC]\n[PAUSE]\n   ','case'),[]);
+});
+test('long speech is split into bounded word-preserving chunks',()=>{
+ const chunks=splitSpeechText(('The crew checks the relay before returning to the flight deck. ').repeat(8),100);
+ assert.ok(chunks.length>1);assert.ok(chunks.every(chunk=>chunk.length<=100));
+ assert.ok(chunks.join(' ').startsWith('The crew checks'));
+});
+test('single oversized tokens are safely split instead of overflowing utterance limits',()=>{
+ const chunks=splitSpeechText('A'.repeat(500),90);
+ assert.ok(chunks.length>1);assert.ok(chunks.every(chunk=>chunk.length<=90));
+ assert.equal(chunks.join('').length,500);
+});
+test('speech chunk limits are clamped to safe minimum and maximum',()=>{
+ assert.ok(splitSpeechText('x '.repeat(300),1).every(chunk=>chunk.length<=80));
+ assert.ok(splitSpeechText('x '.repeat(500),9999).every(chunk=>chunk.length<=400));
+});
+test('expanded voice lines retain the original speaker on every segment',()=>{
+ const expanded=expandVoiceLines([{speaker:'joseph',text:('Signal is unstable. ').repeat(30)}],90);
+ assert.ok(expanded.length>1);assert.ok(expanded.every(line=>line.speaker==='joseph'));
+});
+test('speech voice selection prefers the character hint among English voices',()=>{
+ const voices=[{name:'Samantha',lang:'en-US'},{name:'Daniel',lang:'en-GB'},{name:'Alex',lang:'en-US'}];
+ assert.equal(selectSpeechVoice(voiceProfile('forrest'),voices)?.name,'Alex');
+});
+test('speech voice selection falls back to English and excludes non-English voices',()=>{
+ const voices=[{name:'Daniel',lang:'fr-FR'},{name:'System Voice',lang:'en-AU'}];
+ assert.equal(selectSpeechVoice(voiceProfile('case'),voices)?.name,'System Voice');
+ assert.equal(selectSpeechVoice(voiceProfile('case'),[{name:'Voice',lang:'fr-FR'}]),null);
+});
+test('speech watchdog scales with length and remains bounded for malformed rates',()=>{
+ const short=speechWatchdogMs('Hello.',1),long=speechWatchdogMs('A long message. '.repeat(40),1);
+ assert.ok(long>short);assert.ok(speechWatchdogMs('x',0)>=7000);assert.ok(speechWatchdogMs('x'.repeat(10000),2)<=90000);
+});
