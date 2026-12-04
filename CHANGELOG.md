@@ -372,3 +372,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added persistent mission-fact-driven post-restoration tasks for maintenance, coolant, life support and communications monitoring.
 - Integrated adaptive task states with existing procedural body posture, arm motion, offsets and footstep cadence.
 - Added 20 automated regression tests. Full build/deployment verification pending.
+
+
+### Adaptive crew behavior — release verification
+- Production deployment `dep-dc9e8pu9d1ac73e4bvh0` is LIVE.
+- 626/626 tests passed; TypeScript and Vite production build passed.
+- Manual visual and device QA remains outstanding.
