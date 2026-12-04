@@ -510,3 +510,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render test run: **211 passed, 0 failed**.
 - TypeScript/Vite production build completed successfully; deployment `dep-dc91j32fj3vc73b6e0fg` is LIVE for commit `aadc0fb70fa943a23121503db789b5b620bf67ff`.
 - This verifies collision geometry math, not live navigation quality or manual doorway/prop traversal.
+
+
+## 2026-12-03 — Alternating foot placement
+- Added three tests for alternating left/right swing clearance, ankle counter-rotation, and safe handling of non-finite gait inputs/clamped speed.
+- Render test run: **214 passed, 0 failed**.
+- TypeScript/Vite production build completed successfully; deployment `dep-dc91jpdb47ls73fq7tk0` is LIVE for commit `5d76fed35b18a5d1011b952ba94a2269f3551673`.
+- The procedural placement is not full world-space foot locking; manual visual review and floor-contact tuning remain outstanding.
