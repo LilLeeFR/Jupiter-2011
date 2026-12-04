@@ -553,3 +553,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - The first builds exposed an extensionless ESM import and two outdated test assumptions; these were fixed. Final Render build: **235 tests passed, 0 failed**; TypeScript project build and Vite production build passed.
 - Deployment `dep-dc92csu7bikc738gritg` is **LIVE** for commit `f999f11b4eda77009f6f3af653bea499a6edca41`.
 - No physical controller/touchscreen session or browser interaction test was performed; manual feel and device acceptance remain outstanding.
+
+
+## 2026-12-03 — Ten-stage player collision fidelity batch
+- Player collision now uses circular XZ clearance against rectangular obstacles, vertical overlap checks, validated collider bounds and a finer 0.04 m swept step.
+- The full player radius is constrained by the hull bounds; crouch clearance and wall sliding are covered by regression tests.
+- The first wall-slide assertion incorrectly expected the player to remain blocked after it had travelled beyond the wall's endpoint. The test was corrected to verify both the blocked interval and successful passage after clearing the endpoint.
+- Final Render verification: **249 passed, 0 failed**; the production build completed its test, TypeScript tsc -b, and Vite production-build steps.
+- Latest integration commit: a6ccfcb36c30a566a6fd80d82bde43c721aa55c7.
+- Render deployment dep-dc92fd6c6qcc73dl1elg: **LIVE**.
+- The existing Three.js chunk-size warning remains; it does not fail the build.
+- Manual browser playtesting and iPad/touch-device acceptance remain outstanding.
