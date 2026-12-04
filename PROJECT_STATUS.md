@@ -473,3 +473,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render build logs confirm **372/372 tests PASS**, TypeScript compilation PASS and Vite production build PASS.
 - The forward observation gallery is connected beyond the command deck and sealed behind a pressure bulkhead that requires a fully sealed four-part debrief. The observation window is physically solid and cannot be walked through.
 - Three optional discoveries have separate persistent recovery state. Manual traversal, door occupancy, mobile touch and save/reload acceptance remain NOT RUN.
+
+
+## Observation-array power restoration and return-pulse cache — verification pending
+- Added a three-step auxiliary array restoration procedure: isolate, route, stabilize. Controls must be completed in order; an incorrect action after progress resets the procedure safely.
+- Added a dedicated in-world console panel and physical switch levers that visibly move as stages are completed.
+- Gallery lighting changes from emergency illumination to stable full lighting when restoration completes.
+- Power state persists separately and is defensively restored; invalid final-step states are rejected.
+- Added a fourth optional archive fragment, the return-pulse trace, which remains inaccessible until array power is restored.
+- Expanded postgame archive progress to four discoveries. Automated regression coverage added; production verification pending.
