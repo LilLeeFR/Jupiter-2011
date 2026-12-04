@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {crewEvasion} from '../src/game/CrewEvasionSystem.ts';
+import {crewEvasion,advanceCrewEvasion} from '../src/game/CrewEvasionSystem.ts';
 const base={crewX:0,crewZ:0,enemyX:0,enemyZ:-3,fear:1,delta:1/60};
 test('crew retreats away from a nearby hostile',()=>{const p=crewEvasion(base);assert.ok(p.offsetZ>0);assert.ok(p.weight>0);});
 test('retreat direction is horizontal and normalized by distance',()=>{const p=crewEvasion({...base,enemyX:-3,enemyZ:0});assert.ok(p.offsetX>0);assert.equal(p.offsetZ,0);});
@@ -17,3 +17,11 @@ test('all outputs remain finite for extreme finite coordinates',()=>{const p=cre
 test('threat response fades as hostile moves away',()=>assert.ok(crewEvasion({...base,enemyZ:-8}).weight<crewEvasion(base).weight));
 test('independent inputs produce deterministic output',()=>assert.deepEqual(crewEvasion(base),crewEvasion(base)));
 test('evasion never moves crew toward hostile',()=>{const p=crewEvasion(base);assert.ok((p.offsetX* (base.enemyX-base.crewX)+p.offsetZ*(base.enemyZ-base.crewZ))<=0);});
+
+test('retreat movement accelerates toward its target instead of teleporting',()=>{const p=advanceCrewEvasion({x:0,z:0},crewEvasion(base),1/60);assert.ok(p.z>0&&p.z<.05);});
+test('retreat movement eases back after danger passes',()=>{const p=advanceCrewEvasion({x:0,z:.6},{offsetX:0,offsetZ:0,yaw:0,weight:0},1/60);assert.ok(p.z<.6&&p.z>0);});
+test('retreat interpolation respects frame delta cap',()=>{const a=advanceCrewEvasion({x:0,z:0},crewEvasion(base),.05),b=advanceCrewEvasion({x:0,z:0},crewEvasion(base),5);assert.deepEqual(a,b);});
+test('retreat interpolation rejects invalid state',()=>assert.deepEqual(advanceCrewEvasion({x:NaN,z:0},crewEvasion(base),1/60),{x:0,z:0,weight:0}));
+test('retreat interpolation rejects negative delta',()=>assert.deepEqual(advanceCrewEvasion({x:0,z:0},crewEvasion(base),-1),{x:0,z:0,weight:0}));
+test('interpolated retreat remains inside spatial bound',()=>{let p={x:0,z:0};for(let i=0;i<100;i++){const n=advanceCrewEvasion(p,crewEvasion(base),1/60);p={x:n.x,z:n.z};}assert.ok(Math.hypot(p.x,p.z)<=.72);});
+test('retreat settles exactly at target',()=>{let p={x:0,z:0};for(let i=0;i<100;i++){const n=advanceCrewEvasion(p,crewEvasion(base),1/60);p={x:n.x,z:n.z};}assert.ok(Math.abs(p.z-crewEvasion(base).offsetZ)<.001);});
