@@ -401,3 +401,10 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Integrated smooth arm/torso/head/leg pose blending and encounter-gated voice playback using the existing persistent cue system. New Recovery clears transient alarm blend state.
 - Render verification is pending; expected suite total is 556. Do not report deployment as verified until Render confirms tests, TypeScript, Vite and LIVE status.
 - Manual browser and audio acceptance remain outstanding.
+
+
+### Crew alarm response verification closeout
+- Render deployment `dep-dc9e01f3fafs73bp5hbg` is LIVE.
+- Production checks: **556/556 tests passed**, TypeScript passed, Vite build passed (`1.51s`).
+- Deployment commit: `379b88b00c0eb169594ea0812f2747a68dfe09cf`.
+- Manual coolant-alarm/pursuit encounter, animation and audio QA remain NOT RUN.
