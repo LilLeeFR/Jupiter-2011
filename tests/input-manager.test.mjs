@@ -66,14 +66,12 @@ test('unavailable or throwing gamepad APIs fall back to keyboard safely',()=>{
  input.dispose();
 });
 test('malformed gamepad axes and button values are treated as neutral',()=>{
- pads=[{index:0,connected:true,axes:[NaN,Infinity,undefined],buttons:[{pressed:false,value:NaN}],}];
- const input=make();const f=input.frame();
+ const input=make();pads=[{index:0,connected:true,axes:[NaN,Infinity,undefined],buttons:[{pressed:false,value:NaN}],}];const f=input.frame();
  assert.equal(f.moveX,0);assert.equal(f.moveY,0);assert.equal(f.gamepadLookX,0);assert.equal(f.gamepadLookY,0);
  assert.equal(f.interactPressed,false);input.dispose();
 });
 test('gamepad action buttons trigger one edge per press and support analog button thresholds',()=>{
- pads=[{index:0,connected:true,axes:[],buttons:[{pressed:false,value:0}]}];
- const input=make();assert.equal(input.frame().interactPressed,false);
+ const input=make();pads=[{index:0,connected:true,axes:[],buttons:[{pressed:false,value:0}]}];assert.equal(input.frame().interactPressed,false);
  pads[0].buttons[0]={pressed:false,value:.7};
  assert.equal(input.frame().interactPressed,true);
  assert.equal(input.frame().interactPressed,false);
@@ -83,8 +81,7 @@ test('gamepad action buttons trigger one edge per press and support analog butto
  assert.equal(input.frame().interactPressed,true);input.dispose();
 });
 test('a disconnected selected gamepad falls back to another connected controller',()=>{
- pads=[{index:0,connected:true,axes:[0,0,0,0],buttons:[]},{index:1,connected:true,axes:[-.8,0,0,0],buttons:[]}];
- const input=make();assert.equal(input.frame().moveX,0);
+ const input=make();pads=[{index:0,connected:true,axes:[0,0,0,0],buttons:[]},{index:1,connected:true,axes:[-.8,0,0,0],buttons:[]}];assert.equal(input.frame().moveX,0);
  pads[0]=null;const f=input.frame();assert.ok(f.moveX<-.7);assert.equal(f.gamepad,true);input.dispose();
 });
 test('rebinding rejects duplicates and invalid actions and clears stale held keys',()=>{
