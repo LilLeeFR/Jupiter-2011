@@ -447,3 +447,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add hostile proximity, invalid-input, spatial-bound and frame-delta tests.
 - [x] Add saved cue continuity and escalation tests.
 - [ ] Manually verify hostile search/pursuit behavior, room clearances, and audio mix.
+
+
+## 2026-12-04 — Crew emergency teamwork
+- [x] Add a shared coolant-emergency warning state.
+- [x] Escalate crew response during active hostile pursuit.
+- [x] Give each onboard role a distinct bracing/attention pose.
+- [x] Smooth emergency response onset and recovery to avoid snapping.
+- [x] Author separate warning and distress lines for each onboard character.
+- [x] Gate voice playback until the corresponding echo is encountered.
+- [x] Reuse persistent one-shot cue state to prevent repeated alarm dialogue after reload.
+- [x] Reset transient emergency blend state on New Recovery.
+- [x] Add tests for severity, role differences, dialogue uniqueness, interpolation, malformed values and neutral state.
+- [ ] Manually validate crew alarm responses and dialogue mix in browser.
