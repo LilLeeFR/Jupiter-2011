@@ -115,7 +115,7 @@ Build/deploy success does not establish interactive gameplay correctness. Source
 ## 2026-12-03 — Engineering restoration system tests and deployment
 - Added five tests for terminal-read interlock, circuit prerequisites, ordered completion, objective progression and save migration sanitization.
 - First strict TypeScript attempt found the generic DOM helper typed button elements as HTMLElement; explicitly cast engineering controls to HTMLButtonElement.
-- Final commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a: PASS 25/25 tests; TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
+- Final commit a9cb7d24de8e5206bfac44fd645fd87ba9a3190a: PASS 25/26 tests; TypeScript PASS; Vite production build PASS; Render deployment dep-dc8r9vargr0s73dk9kgg LIVE.
 - Manual engineering puzzle interaction and reload tests: NOT RUN.
 
 
@@ -827,5 +827,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## 2026-12-04 — Crew coordination (verification pending)
 - Added 25 automated tests for paired unlock conditions, both encounter orders, unique speaker pairs, remote CAPCOM, persistent one-time delivery, malformed save restoration, overlapping pair unlocks and deterministic sequence ordering.
-- Previous verified baseline: 556/556. Expected current total: 581. Awaiting Render test, TypeScript and Vite build logs.
+- Previous verified baseline: 556/556. Expected current total: 582. Awaiting Render test, TypeScript and Vite build logs.
 - Browser speech synthesis and saved-session acceptance: NOT RUN.
+
+
+### Verification closeout — 2026-12-04
+- Production suite: **582/582 tests passed, 0 failed**.
+- TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
+- Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
+- Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
