@@ -698,3 +698,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added in-game debrief UI with evidence preservation, chronology, investigator assessment and closing statement.
 - The board exposes the debrief only when all five files are recovered; progress persists separately in browser storage.
 - Production verification pending. Manual browser, reload and mobile-layout QA remain outstanding.
+
+
+## 2026-12-04 — Final debrief production verification
+- Render deployment dep-dc9cql6g51as73aq95b0 is LIVE for commit e04c4f0154e540f6d8058882c95b2c606fa75fe9.
+- Render confirms **362 passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
+- Eleven debrief tests cover archive gating, ordered progression, closing/sealing, defensive restoration, bounded progress and theory-specific unresolved conclusions.
+- Manual desktop/touch playthrough, save/reload persistence and end-to-end five-file unlock remain outstanding.
