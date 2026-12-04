@@ -694,3 +694,7 @@ A code-path review uncovered three connected issues in the newly added observati
 
 ## 2026-12-04 — Adaptive crew behavior implementation
 Added `CrewAdaptiveBehaviorSystem.ts` and 20 regression tests. The five onboard crew now have distinct emergency task interruptions during coolant instability and changed workstation tasks after major system restoration. `main.ts` maps these states into existing procedural apparition movement, pose, arm task motion and footsteps. Hostile pursuit is represented as urgency separately from the coolant condition. Focused tests pass 20/20 locally; full repository suite, TypeScript, Vite and Render verification are pending. Browser/device QA is not performed. Already-faded one-shot echoes do not respawn; the adaptive task is selected from the restored mission facts when an echo is encountered.
+
+
+### Adaptive crew behavior — production verification closeout
+Render deployment `dep-dc9e8pu9d1ac73e4bvh0` is LIVE at commit `631e5b2875d36f5f1dc24d2a8c36a04842fad976`. Production tests: **626/626 passed, 0 failed**. TypeScript compilation passed; Vite production build passed (`built in 1.50s`); Render emitted `Your site is live`. The pre-existing Three.js chunk-size warning is non-fatal. Manual browser/device animation, audio, and save-flow acceptance remains NOT RUN.
