@@ -519,4 +519,4 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 - `expandVoiceLines` retains the originating crew speaker for every generated chunk.
 - `selectSpeechVoice` chooses a preferred matching English voice, then another English voice, then lets the browser use its default when none is available.
 - `speechWatchdogMs` estimates a bounded timeout from text length and speech rate.
-- `AudioManager.speakLines` uses the helpers, guards duplicate end/error callbacks, cancels a stalled utterance at the watchdog, and advances only the current playback token. Browser/device behavior still needs manual verification.
+- `AudioManager.speakLines` uses the helpers, guards duplicate end/error callbacks, cancels a stalled utterance at the watchdog, and advances only the current playback token. Automated suite: 824/824 passing; TypeScript and Vite passed; deploy `dep-dc9h4qihfp6c73fkdleg` LIVE. Browser/device behavior still needs manual verification.
