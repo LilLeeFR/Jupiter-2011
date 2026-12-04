@@ -379,3 +379,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add 15 automated tests for catalog, recovery, persistence, progress and voice routing.
 - [x] Render production gate: 419/419 automated tests pass, TypeScript and Vite production build pass, deployment LIVE.
 - [ ] Verify all six stations, voice playback and save/reload manually in desktop and touch browsers.
+
+
+## Crew presence echoes
+- [x] Add six crew-specific proximity encounter definitions and original spoken lines.
+- [x] Create six translucent, non-colliding silhouettes in six compartments.
+- [x] Add bounded proximity detection and one-time encounter logic.
+- [x] Trigger matching character voice playback and radio static cue.
+- [x] Add separate sanitized persistence and New Recovery reset behavior.
+- [x] Add apparition fade, subtle drift and flicker; keep them separate from hostile AI/collision.
+- [x] Add archive progress UI and 15 regression tests.
+- [x] Render production gate: 434/434 tests pass, TypeScript and Vite build pass, deployment LIVE.
+- [ ] Manually verify sightlines, trigger placement, apparition readability, voice timing and touch/desktop behavior.
