@@ -857,3 +857,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Tests cover five role baselines, emergency task interruptions, auxiliary/life-support/relay task changes, pursuit urgency, invalid input handling and deterministic bounded output.
 - Previous verified repository baseline: 606 tests; expected new total: 626.
 - Full repository suite, TypeScript compilation, Vite production build and Render deployment are **PENDING**. No manual browser/device QA has been performed.
+
+
+## Adaptive crew behavior — production verification closeout
+- Render test run: **626 tests, 626 passed, 0 failed**.
+- TypeScript compilation passed.
+- Vite production build passed (`built in 1.50s`).
+- Render deployment `dep-dc9e8pu9d1ac73e4bvh0` is **LIVE** at commit `631e5b2875d36f5f1dc24d2a8c36a04842fad976`; build log confirms `Your site is live`.
+- The existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser/device QA remains NOT RUN: role-specific emergency task animation, post-restoration task behavior, animation/prop alignment, and save-flow acceptance.
