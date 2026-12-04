@@ -69,3 +69,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Manually test Xbox-compatible controller reconnect and deadzone feel.
 - [ ] Manually test iPad/phone joystick, look, sprint and crouch across orientation changes and app background/foreground.
 - [ ] Perform browser playtest for camera comfort and movement tuning.
+
+
+## Room ambience regression checks
+- [x] Confirm all nine room profiles are available and distinct.
+- [x] Verify port/starboard compartment mapping for quarters/navigation, medical/engineering and storage/signal lab.
+- [x] Verify central transit spine and command deck boundaries.
+- [x] Verify maintenance vent overrides room mapping.
+- [x] Verify invalid coordinates fall back safely.
+- [x] Verify danger intensity increases gains within bounded values.
+- [x] Verify extreme/non-finite danger values are normalized.
+- [ ] Manually listen to every transition and tune room levels on desktop/iPad/headphones.
+- [ ] Verify ambience stops/mutes cleanly when audio is disabled and resumes without clicks.
+- [ ] Verify room soundscape does not mask character dialogue or gameplay warning cues.
