@@ -23,6 +23,6 @@ export function advanceHazardWarning(state:HazardWarningState,x:number,z:number,
  else level='clear';
  const entered=previous==='clear'&&level!=='clear',exited=previous!=='clear'&&level==='clear';
  const insideSince=level==='clear'?0:Math.max(0,finite(state.insideSince))+step;
- const message=entered?(level==='exposure'?'COOLANT LEAK — IMMEDIATE EXPOSURE. LEAVE THE AREA.':level==='danger'?'COOLANT LEAK DETECTED — KEEP CLEAR OF ENGINEERING.':'ENGINEERING ATMOSPHERE UNSTABLE — COOLANT LEAK NEARBY.'):exited?'COOLANT EXPOSURE CLEARED.':null;
+ const rank:Record<HazardWarningLevel,number>={clear:0,caution:1,danger:2,exposure:3};const escalated=rank[level]>rank[previous];const message=escalated?(level==='exposure'?'COOLANT LEAK — IMMEDIATE EXPOSURE. LEAVE THE AREA.':level==='danger'?'COOLANT LEAK DETECTED — KEEP CLEAR OF ENGINEERING.':'ENGINEERING ATMOSPHERE UNSTABLE — COOLANT LEAK NEARBY.'):exited?'COOLANT EXPOSURE CLEARED.':null;
  return {state:{level,insideSince,cooldown},level,entered,exited,message};
 }
