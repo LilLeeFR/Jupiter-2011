@@ -454,3 +454,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## Audio — directional hostile cues
 - Hostile footsteps, vent scrapes, search/pursuit cues, breathing, attack windups and impacts are now panned relative to player view direction when StereoPannerNode is supported. Both tonal and transient noise components use the same pan; unsupported browsers fall back to mono.
+
+
+### Added — 2026-12-04
+- Directional hostile audio: player-relative left/right stereo positioning follows camera yaw. Tonal and impact/footstep/vent transient layers share the same panner; mono fallback retained.
+- Added six regression tests for direction, orientation, invalid inputs, extreme values, and coincident positions.
