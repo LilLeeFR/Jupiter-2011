@@ -529,3 +529,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Render: `dep-dc9g180clc5c73ej5nug` LIVE.
 - Production: 772/772 tests passed, TypeScript passed, Vite built in 1.38s.
 - F3 includes world material count/cache hits and static instancing batches/source mesh totals. Manual desktop/iPad inspection and actual GPU/FPS measurements remain outstanding.
+
+
+## Latest performance work — static shadow-caster budget (verification pending)
+- Added `StaticShadowBudgetSystem.ts` to retain shadow casting on substantial static box geometry while excluding thin/decorative boxes.
+- F3 diagnostics report static shadow casters, total box meshes and excluded boxes.
+- Added 15 regression tests across classifier and diagnostics modules. Production build/deploy verification pending; visual shadow QA remains outstanding.
