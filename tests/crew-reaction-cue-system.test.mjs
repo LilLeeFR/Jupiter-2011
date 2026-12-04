@@ -11,4 +11,4 @@ test('blank crew identifiers fail closed',()=>assert.equal(requestCrewCue({},' '
 test('invalid stored state restores empty',()=>assert.deepEqual(restoreCrewCueState(null),{}));
 test('malformed cue levels are discarded',()=>assert.deepEqual(restoreCrewCueState({case:'panic',mateo:'warning'}),{mateo:'warning'}));
 test('array storage is rejected',()=>assert.deepEqual(restoreCrewCueState(['warning']),{}));
-test('oversized ids are discarded',()=>assert.deepEqual(restoreCrewCueState({'x'.repeat(90):'warning'}),{}));
+test('oversized ids are discarded',()=>assert.deepEqual(restoreCrewCueState(Object.fromEntries([['x'.repeat(90),'warning']])),{}));
