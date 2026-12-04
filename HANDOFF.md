@@ -565,8 +565,8 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Tests: `tests/audio-node-cleanup.test.mjs` (six tests). Render verified 814/814 tests, TypeScript and Vite production build passed.
 - Latest verified live deploy: `dep-dc9gvnu5uj3c739kigsg` (commit `9ed0f287f11da568b3aee1ab817616ebb16dd37e`). Manual audio QA remains pending.
 
-### Character voice playback resilience — latest implementation (verification pending)
+### Character voice playback resilience — latest verified implementation
 - `VoiceSystem.ts` now normalizes speaker aliases, sanitizes text, chunks long lines, selects preferred English voices with fallbacks and calculates bounded watchdog durations.
 - `AudioManager.speakLines` uses guarded queue advancement and cancels stalled utterances. Ten new tests were added.
-- Render verification for the current revision is pending. The last verified live deployment remains `dep-dc9gvnu5uj3c739kigsg` (814/814 tests, TypeScript and Vite passed before this increment).
+- Render verified **824/824 tests passing**, TypeScript passed, Vite built in 1.50s. Latest verified live deployment: `dep-dc9h4qihfp6c73fkdleg` (commit `d514e5885ddfe4075459e17ae59ce3eb79ba8f77`).
 - Manual voice listening, radio playback and cross-browser/device QA remain outstanding.
