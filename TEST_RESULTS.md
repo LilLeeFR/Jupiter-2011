@@ -619,3 +619,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Final integration commit: `d8fed5dc344cb1f84ba92c3d41b4aa1e30a20e01` (short `d8fed5d`); Render deployment `dep-dc9c8vgm7kps73fql320` LIVE.
 - A first build exposed a malformed regex in a test; it was replaced with a simpler `startsWith` assertion. A later typecheck identified an unused state property, which was removed. The final build is clean.
 - This verifies code and transcript parsing, not real playback quality. Browser voice availability/pronunciation varies by device. No professional voice recordings or complete sound asset library have been added yet. Manual audio QA remains open.
+
+
+## 2026-12-04 — Hostile movement and attack audio follow-up
+- Added a stateful hostile-audio cue scheduler independent of rendering, with cadence-limited movement and vocal events.
+- Added movement-only footfalls, distinct vent scrapes, slash/lunge windup and impact cues, search calls and pursuit breathing/growl.
+- Added distance attenuation plus reduced level/low-pass filtering when the existing sight ray reports opaque geometry between player and hostile. This is a first-pass occlusion proxy, not a complete acoustic room/door model.
+- Added nine scheduler regression tests. An initial assertion expected two search cues on the same transition; the scheduler correctly suppresses the duplicate, and the test was corrected to expect one cue.
+- Final Render verification: **309 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Latest main commit: `6b4c695eb95ef3e7f99144921459526a95260ab1`.
+- Render deployment `dep-dc9cg760tbcc73dg33og`: **LIVE**.
+- Manual audio listening and browser/device QA remain outstanding; procedural cues are not final recorded Foley.
