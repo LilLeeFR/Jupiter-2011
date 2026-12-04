@@ -552,3 +552,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Integrated reactions into the live crew pose and voice loop. Added 16 reaction tests and 11 cue-state tests.
 - Production suite: **506/506 PASS, 0 failed**. TypeScript compilation and Vite production build passed. Code commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`; Render deployment `dep-dc9dr33rjlhs73fv9g00` LIVE.
 - Manual browser testing of flashlight response, crouch/sprint reactions, enemy proximity, injury response, and spoken cue timing remains NOT RUN.
+
+
+## 2026-12-04 — Crew emergency evasion and response continuity
+- Added `CrewEvasionSystem.ts`: active hostile threats cause crew echoes to turn away and retreat in a bounded direction, with acceleration/deceleration smoothing and a safe return when danger passes.
+- Dormant enemy state is explicitly excluded from crew threat calculations, preventing the hostile's parked spawn position from falsely frightening nearby echoes.
+- Retreat motion now contributes to the crew gait and footsteps; new recoveries clear in-memory evasion and cue state. Warning/distress cue levels persist in `jupiter2011-crew-cues-v1` so reloads do not replay already delivered lines.
+- Added 22 evasion tests and 2 cue persistence tests. Expected suite: **530 tests**; final Render logs are authoritative.
+- Code commits include `22dcaaa4` (evasion integration), `39ce1230` (cue persistence), `d5fa36ab` (dormant-threat correction), `a11a9517` (continuity tests). Deployment verification pending.
+- Manual hostile encounter, audio timing and retreat path visual QA remains NOT RUN.
