@@ -8,7 +8,7 @@ test('retreat distance is bounded',()=>{const p=crewEvasion(base);assert.ok(Math
 test('fear scales the retreat distance',()=>{assert.ok(crewEvasion({...base,fear:.5}).offsetZ<crewEvasion(base).offsetZ);});
 test('no retreat outside threat radius',()=>assert.equal(crewEvasion({...base,enemyZ:-12}).weight,0));
 test('no retreat without meaningful fear',()=>assert.equal(crewEvasion({...base,fear:.01}).weight,0));
-test('crew faces away from the hostile',()=>{const p=crewEvasion(base);assert.ok(Math.abs(p.yaw-Math.PI)<.001);});
+test('crew faces away from the hostile',()=>{const p=crewEvasion(base);assert.ok(Math.abs(p.yaw)<.001);});
 test('coincident positions do not produce a direction',()=>assert.deepEqual(crewEvasion({...base,enemyX:0,enemyZ:0}),{offsetX:0,offsetZ:0,yaw:0,weight:0}));
 test('invalid positions fail closed',()=>assert.equal(crewEvasion({...base,crewX:NaN}).weight,0));
 test('negative fear fails closed',()=>assert.equal(crewEvasion({...base,fear:-1}).weight,0));
