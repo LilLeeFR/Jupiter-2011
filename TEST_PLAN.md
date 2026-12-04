@@ -361,3 +361,17 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Invalid player coordinates fail closed; visibility updates report changes only when group state changes.
 - [x] Production suite: 703/703 tests passed; TypeScript and Vite passed.
 - [ ] Manual desktop/iPad checks: inspect every closed doorway for visible clipping, verify first-open hitch, cross all chunk boundaries in both directions, test door close while player inside, and profile GPU memory/FPS.
+
+
+## Static geometry instancing
+- [x] Compatible opaque boxes with shared parent/geometry/material form one instance batch.
+- [x] Per-instance transforms preserve source positions under transformed parents.
+- [x] Different room/corridor parents are never combined.
+- [x] Protected interactive switches remain individually addressable.
+- [x] Transparent geometry is excluded to avoid sorting changes.
+- [x] Different geometry dimensions remain in separate batches.
+- [x] Singletons remain ordinary meshes.
+- [x] Cast/receive shadow flags are preserved.
+- [x] Detached objects are not attached to the target scene by instancing.
+- [x] Production suite: 713/713 tests passed; TypeScript/Vite passed.
+- [ ] Browser acceptance: verify visual parity, switch manipulation, room visibility, shadows, collision and door transitions; record renderer.info draw calls and FPS on desktop/iPad.
