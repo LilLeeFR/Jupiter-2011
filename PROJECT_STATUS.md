@@ -322,3 +322,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment `dep-dc92csu7bikc738gritg` is **LIVE**.
 - Automated verification: **235 passed, 0 failed**; TypeScript and Vite production build passed.
 - Manual gamepad, touch-device and browser gameplay acceptance remains outstanding; full game remains in development.
+
+
+## Latest verified update — ten-stage player collision fidelity batch
+- Player movement collision now uses circular horizontal clearance, vertical body overlap, validated obstacle bounds, 0.04 m sweep substeps and full-radius hull margins.
+- Automated verification: **249 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- GitHub main commit: a6ccfcb36c30a566a6fd80d82bde43c721aa55c7.
+- Render deployment dep-dc92fd6c6qcc73dl1elg: **LIVE**.
+- The first wall-slide regression expectation was corrected after identifying that movement past the wall endpoint should be allowed; the final build passes.
+- Manual doorway/corner/crouch visual testing on desktop and iPad remains outstanding. The full game remains in development.
