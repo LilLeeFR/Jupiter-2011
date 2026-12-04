@@ -392,3 +392,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify the 19 ceiling and 14 alarm lights are included in the budget.
 - Verify the F3 overlay reports the active corridor-light count and remains hidden by default.
 - Manually compare doorway, warning-light and corridor illumination at several positions on desktop and iPad; check for visible light popping and frame-time changes.
+
+## Distance-tiered rig animation checks
+- Verify near rigs update every frame; mid and far tiers throttle to 30 Hz and 15 Hz.
+- Verify hysteresis around each tier boundary and immediate pose refresh after leaving the culled range.
+- Verify invalid distance/delta inputs fail closed and accumulated elapsed time is bounded.
+- Verify crew echo ages continue while distant rigs are culled; returning to range does not restart or extend an apparition's lifetime.
+- Verify enemy AI, pathing, collision, attack damage and audio continue while its visual rig is culled or throttled.
+- Manually inspect pose continuity, attack telegraphs, vent crawl, fade timing and desktop/iPad frame-time using F3. Automated tests do not establish a real FPS improvement.
