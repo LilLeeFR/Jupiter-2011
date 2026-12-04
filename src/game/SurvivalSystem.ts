@@ -14,14 +14,17 @@ export function advanceSurvival(state:SurvivalState,dt:number,sprinting:boolean,
  return {...safe,stamina,battery};
 }
 export function applyDamage(state:SurvivalState,amount:number):SurvivalState{
+ const safe=restoreSurvival(state);
  const damage=Number.isFinite(amount)?Math.max(0,amount):0;
- return {...state,health:Math.max(0,state.health-damage)};
+ return {...safe,health:Math.max(0,safe.health-damage)};
 }
 export function addMedkit(state:SurvivalState):SurvivalState{
- return {...state,medkits:Math.min(2,state.medkits+1)};
+ const safe=restoreSurvival(state);
+ return {...safe,medkits:Math.min(2,safe.medkits+1)};
 }
 export function useMedkit(state:SurvivalState):{ok:boolean;state:SurvivalState;reason?:string}{
- if(state.medkits<=0)return {ok:false,state,reason:'NO MEDICAL KITS AVAILABLE.'};
- if(state.health>=100)return {ok:false,state,reason:'HEALTH IS ALREADY AT MAXIMUM.'};
- return {ok:true,state:{...state,health:Math.min(100,state.health+45),medkits:state.medkits-1}};
+ const safe=restoreSurvival(state);
+ if(safe.medkits<=0)return {ok:false,state:safe,reason:'NO MEDICAL KITS AVAILABLE.'};
+ if(safe.health>=100)return {ok:false,state:safe,reason:'HEALTH IS ALREADY AT MAXIMUM.'};
+ return {ok:true,state:{...safe,health:Math.min(100,safe.health+45),medkits:safe.medkits-1}};
 }
