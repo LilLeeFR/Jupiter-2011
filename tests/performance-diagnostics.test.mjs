@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PerformanceDiagnostics,formatPerformanceSnapshot} from '../src/game/PerformanceDiagnostics.ts';
+const render={drawCalls:12,triangles:3400,geometries:80,textures:9};
+test('frame samples are retained in a bounded rolling window',()=>{const d=new PerformanceDiagnostics(30);for(let i=1;i<=40;i++)d.recordFrame(i,render);const s=d.snapshot();assert.equal(s.samples,30);assert.equal(s.p50Ms,25);assert.equal(s.maxMs,40);assert.equal(d.recordedFrames,40);});
+test('invalid frame samples are ignored without corrupting counters',()=>{const d=new PerformanceDiagnostics();d.recordFrame(NaN,render);d.recordFrame(0,render);d.recordFrame(-1,render);assert.equal(d.snapshot().samples,0);assert.equal(d.recordedFrames,0);});
+test('percentiles use nearest-rank ordering and average is accurate',()=>{const d=new PerformanceDiagnostics(30);[10,20,30,40,50].forEach(v=>d.recordFrame(v,render));const s=d.snapshot();assert.equal(s.averageMs,30);assert.equal(s.p50Ms,30);assert.equal(s.p95Ms,50);assert.equal(s.p99Ms,50);});
+test('estimated frame rate is derived from mean frame duration',()=>{const d=new PerformanceDiagnostics();for(let i=0;i<4;i++)d.recordFrame(20,render);assert.equal(d.snapshot().estimatedFps,50);});
+test('render counters are safely clamped and latest sample wins',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,{drawCalls:-2,triangles:Infinity,geometries:8,textures:3});d.recordFrame(17,render);const s=d.snapshot();assert.equal(s.drawCalls,12);assert.equal(s.triangles,3400);assert.equal(s.geometries,80);assert.equal(s.textures,9);});
+test('chunk transitions retain latest timing and visible chunk count',()=>{const d=new PerformanceDiagnostics();d.recordChunkTransition(2.75,4);d.recordChunkTransition(-1,6);const s=d.snapshot();assert.equal(s.chunkTransitions,2);assert.equal(s.lastChunkTransitionMs,0);assert.equal(s.visibleChunks,6);});
+test('chunk counters are independent from frame sample availability',()=>{const d=new PerformanceDiagnostics();d.recordChunkTransition(1.2,3);assert.equal(d.snapshot().samples,0);assert.equal(d.snapshot().chunkTransitions,1);});
+test('reset clears frame and chunk statistics',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordChunkTransition(2,5);d.reset();const s=d.snapshot();assert.equal(s.samples,0);assert.equal(s.chunkTransitions,0);assert.equal(s.drawCalls,0);assert.equal(d.recordedFrames,0);});
+test('capacity is clamped to a safe bounded range',()=>{const d=new PerformanceDiagnostics(100000);for(let i=0;i<1900;i++)d.recordFrame(16,render);assert.equal(d.snapshot().samples,1800);});
+test('empty snapshot and overlay text are safe before first frame',()=>{const s=new PerformanceDiagnostics().snapshot();assert.equal(s.estimatedFps,0);assert.match(formatPerformanceSnapshot(s),/WAITING FOR SAMPLES/);});
