@@ -49,3 +49,10 @@ No external assets added. The new gallery, observation glass, starfield points, 
 
 ## Observation-array puzzle — 2026-12-04
 No external assets added. The console, three physical switch levers, indicators and emergency lighting are procedural Three.js meshes and point lights. Bespoke panel textures, recorded electrical Foley and a unique return-pulse waveform asset remain outstanding.
+
+
+## 2026-12-04 — Crew routine prototype assets
+- Procedural crew rigs: torso, head, upper arms, forearms, hands and legs, constructed in `WorldBuilder.ts` with translucent material.
+- Runtime motion: `CrewBehaviorSystem.ts` gesture profiles and `CrewRoutineSystem.ts` walk/work/react/fade choreography.
+- Audio: timed footsteps synthesized through `AudioManager.footstep`; character dialogue still uses browser SpeechSynthesis.
+- Status: prototype assets only. No bespoke character meshes, motion capture, recorded voice performances or final spatial Foley have been delivered. Browser/device visual and audio QA pending.
