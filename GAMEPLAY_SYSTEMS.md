@@ -328,3 +328,7 @@ Render verification: **309 passed, 0 failed**; TypeScript and Vite production bu
 10. Added ten automated tests covering room mapping, profile distinction, vent override, invalid coordinates and danger-level clamping.
 
 Final build, Render test count and deployment state pending. These remain procedural ambience prototypes; they are not final recorded location soundscapes. Manual mix and device listening remain outstanding.
+
+
+## Dialogue intelligibility audio mix
+Character voice playback now reduces the current room's tonal and filtered-noise ambience layers without muting them entirely. On speech completion, cancellation or stop, the room mix returns smoothly to its current danger-adjusted target. The pure AudioMixSystem clamps all gain inputs and reserves headroom as danger rises. Transcript whitespace is normalized before speech synthesis. This is a browser-generated voice/mix system, not a substitute for final recorded voice performances.
