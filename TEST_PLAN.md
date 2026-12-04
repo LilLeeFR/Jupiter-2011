@@ -56,3 +56,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Verify reduced-flashing preference persistence and HUD warning visually in browser.
 - [ ] Verify screen-reader announcements and visual contrast with assistive technology.
 - [ ] Test full death/restart/medkit/coolant encounter loop in a real browser.
+
+
+## Input/movement reliability regression checks
+- [x] Non-finite analog axes become neutral and scalar deadzone thresholds are bounded.
+- [x] Radial deadzone suppresses diagonal drift and preserves analog direction.
+- [x] Player movement/look reject malformed axes, deltas and invalid frame timing.
+- [x] Movement acceleration/deceleration is tested across 30 Hz and 60 Hz updates.
+- [x] Collision sweep still prevents body penetration with smoothed approach.
+- [x] Input resets on blur and hidden-page transitions.
+- [x] Touch joystick/look/sprint/crouch release on cancellation or lost pointer capture.
+- [ ] Manually test Xbox-compatible controller reconnect and deadzone feel.
+- [ ] Manually test iPad/phone joystick, look, sprint and crouch across orientation changes and app background/foreground.
+- [ ] Perform browser playtest for camera comfort and movement tuning.
