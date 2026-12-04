@@ -692,3 +692,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Diagnostics are disabled by default. The fixed 240-frame ring records only while enabled; DOM output refreshes at 2 Hz. Chunk transition timing is measured only when diagnostics are enabled.
 - Added 10 diagnostics regression tests. Render build verified 723/723 tests, zero failures, TypeScript build and Vite production build (1.78s); deployment dep-dc9fdblf04nc73bs84h0 LIVE at c819a07fe89674ccb2f115b224946cea8205e5e3.
 - Browser FPS/GPU measurements have not been collected; values appear only when a player enables F3 and plays the game. Estimated FPS is calculated from the sampled average frame duration, not a hardware benchmark.
+
+
+## 2026-12-04 — Local corridor point-light budgeting
+- Added `LightingBudgetSystem.ts` to keep corridor point lights within a 24 m player radius, with a 3 m exit hysteresis margin to avoid boundary flicker. Invalid player/light coordinates fail closed.
+- The budget now covers both corridor ceiling fixtures and warning/alarm point lights (33 authored corridor point lights total). It updates on the existing 0.12 s world refresh, not every render frame.
+- F3 diagnostics now display the number of active corridor point lights. Fixed the overlay line-break formatting while extending the diagnostic row.
+- Added 14 lighting-budget tests and 4 lighting-telemetry tests. Production verification: 741/741 tests passed, zero failures; TypeScript passed; Vite built in 1.65s; Render deploy dep-dc9fn2mpb8vc739mp6h0 LIVE at 825eab36b1ebfef59223ed8c387dc65baf6ad2e3.
+- This is a conservative visibility budget based on authored light distance, not a measured GPU benchmark. Visual lighting balance and frame-time impact still require browser/device profiling.
