@@ -520,3 +520,10 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 - `selectSpeechVoice` chooses a preferred matching English voice, then another English voice, then lets the browser use its default when none is available.
 - `speechWatchdogMs` estimates a bounded timeout from text length and speech rate.
 - `AudioManager.speakLines` uses the helpers, guards duplicate end/error callbacks, cancels a stalled utterance at the watchdog, and advances only the current playback token. Automated suite: 824/824 passing; TypeScript and Vite passed; deploy `dep-dc9h4qihfp6c73fkdleg` LIVE. Browser/device behavior still needs manual verification.
+
+## Voice playback reliability
+- Crew speaker aliases are normalized before matching, reducing transcript formatting sensitivity.
+- Spoken text removes bracketed production cues, whitespace noise and unsafe control characters.
+- Character profiles select a preferred English browser voice where available and fall back safely when voice metadata is incomplete.
+- Long lines are split into bounded utterances; every segment retains its original character profile.
+- A bounded watchdog advances a queue if the browser omits an utterance completion/error callback. This remains system SpeechSynthesis, not recorded actor dialogue.
