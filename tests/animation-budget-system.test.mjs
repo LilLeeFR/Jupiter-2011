@@ -12,5 +12,5 @@ test('near-to-mid and mid-to-far boundaries have hysteresis',()=>{let a=advanceA
 test('far tier remains active through its exit margin',()=>{let a=advanceAnimationBudget(undefined,40,1/60);assert.equal(a.tier,'far');a=advanceAnimationBudget(a.state,45,1/60);assert.equal(a.tier,'far');a=advanceAnimationBudget(a.state,47,1/60);assert.equal(a.tier,'culled');});
 test('culled rigs reactivate immediately when they return',()=>{const hidden=advanceAnimationBudget(undefined,60,1/60);const shown=advanceAnimationBudget(hidden.state,40,1/60);assert.equal(shown.update,true);assert.equal(shown.tier,'far');});
 test('scheduler returns accumulated elapsed time on a due update',()=>{let a=advanceAnimationBudget(undefined,20,.01);a=advanceAnimationBudget(a.state,20,.02);assert.equal(a.update,true);assert.ok(a.elapsed>=.03);});
-test('input state is not mutated',()=>{const state={tier:'mid' as const,elapsed:.01};const before={...state};advanceAnimationBudget(state,24,.02);assert.deepEqual(state,before);});
+test('input state is not mutated',()=>{const state={tier:'mid',elapsed:.01};const before={...state};advanceAnimationBudget(state,24,.02);assert.deepEqual(state,before);});
 test('large frame deltas are bounded',()=>{const a=advanceAnimationBudget(undefined,20,5);assert.ok(a.elapsed<=.25);});
