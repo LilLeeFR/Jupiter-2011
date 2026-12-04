@@ -32,9 +32,15 @@ export function collectEnemyObstacles(
  dynamicObstacles:readonly ActiveEnemyCollisionObstacle[]=[],
  output:EnemyCollisionObstacle[]=[]
 ):EnemyCollisionObstacle[]{
- output.length=0;
- const append=(o:EnemyCollisionObstacle)=>{if([o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ)output.push(o);};
- for(const obstacle of staticObstacles)append(obstacle);
- for(const obstacle of dynamicObstacles)if(obstacle.active)append(obstacle);
+ let count=0;
+ const valid=(o:EnemyCollisionObstacle)=>[o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ;
+ for(const obstacle of staticObstacles)if(valid(obstacle))output[count++]=obstacle;
+ for(const obstacle of dynamicObstacles)if(obstacle.active&&valid(obstacle)){
+  const slot=output[count];
+  if(slot){slot.minX=obstacle.minX;slot.maxX=obstacle.maxX;slot.minZ=obstacle.minZ;slot.maxZ=obstacle.maxZ;}
+  else output[count]={minX:obstacle.minX,maxX:obstacle.maxX,minZ:obstacle.minZ,maxZ:obstacle.maxZ};
+  count++;
+ }
+ output.length=count;
  return output;
 }
