@@ -38,7 +38,7 @@ export function cleanSpokenText(value:string):string{
 }
 export type SpeechVoiceCandidate={name:string;lang:string;};
 export function selectSpeechVoice(profile:VoiceProfile,voices:readonly SpeechVoiceCandidate[]):SpeechVoiceCandidate|null{
- const english=voices.filter(v=>typeof v?.lang==='string'&&/^en([_-]|$)/i.test(v.lang));
+ const english=voices.filter(v=>typeof v?.name==='string'&&typeof v?.lang==='string'&&/^en([_-]|$)/i.test(v.lang));
  return profile.preferredVoice.map(name=>english.find(v=>v.name.toLowerCase().includes(name))).find((voice):voice is SpeechVoiceCandidate=>Boolean(voice))??english[0]??null;
 }
 export function splitSpeechText(value:string,maxChars=220):string[]{
