@@ -310,7 +310,7 @@ The mission progression batch is LIVE in Render deployment dep-dc9cml68bjmc738pf
 
 
 ## Latest continuation point — post-incident investigation board
-InvestigationBoardSystem.ts catalogs five files (maintenance case plus four crew transmissions) and three competing, non-canonical hypotheses. The board is accessible from the menu and field inventory; it displays locked/recovered evidence, assessment counts, transcript shortcuts, persists selected theory and unlocks chronology after all five files are found. Ten tests cover evidence and theory logic. Build verification pending. Next: resolve build issues, verify deployment, then develop a richer final debrief and post-game exploration state. Manual fresh-session and browser-storage testing remain required.
+InvestigationBoardSystem.ts catalogs five files (maintenance case plus four crew transmissions) and three competing, non-canonical hypotheses. The board is accessible from the menu and field inventory; it displays locked/recovered evidence, assessment counts, transcript shortcuts, persists selected theory and unlocks chronology after all five files are found. eleven tests cover evidence and theory logic. Build verification pending. Next: resolve build issues, verify deployment, then develop a richer final debrief and post-game exploration state. Manual fresh-session and browser-storage testing remain required.
 
 
 ## Investigation board — production verification
@@ -318,7 +318,7 @@ The investigation board is LIVE in Render deployment dep-dc9col6g51as73aq7n30 (c
 
 
 ## Latest continuation point — final incident debrief
-DebriefSystem.ts implements evidence → chronology → assessment → closing. It is gated behind all five recovered evidence records, produces theory-specific findings/counter-indicators with unresolved conclusions, and persists review progress separately from the gameplay save. Ten tests cover the state machine and report logic. Production verification pending. Next: verify deployment, then build a distinct post-game exploration state. Manual save/reload and desktop/touch walkthroughs remain required.
+DebriefSystem.ts implements evidence → chronology → assessment → closing. It is gated behind all five recovered evidence records, produces theory-specific findings/counter-indicators with unresolved conclusions, and persists review progress separately from the gameplay save. eleven tests cover the state machine and report logic. Production verification pending. Next: verify deployment, then build a distinct post-game exploration state. Manual save/reload and desktop/touch walkthroughs remain required.
 
 
 ## Final debrief — production verification
