@@ -671,3 +671,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## Environmental feedback follow-up
+- [x] Add approach/caution/danger/exposure messaging for the engineering coolant leak.
+- [x] Add hysteresis and transition-only alerts to avoid boundary flicker and repeated toast spam.
+- [x] Escalate warnings as the player moves closer; clear warnings after leaving the area or repairing the leak.
+- [x] Add low/critical/empty flashlight charge warnings and recharge hysteresis.
+- [ ] Tune warning distances, copy and readability through a manual gameplay pass on desktop and iPad.
