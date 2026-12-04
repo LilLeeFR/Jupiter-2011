@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment} from '../src/game/PostgameSystem.ts';
+test('postgame starts locked with no recovered fragments',()=>assert.deepEqual(initialPostgame(),{unlocked:false,recovered:[]}));
+test('cannot unlock the gallery before the debrief is sealed',()=>assert.deepEqual(unlockPostgame(initialPostgame(),false),initialPostgame()));
+test('sealed debrief unlocks the gallery',()=>assert.equal(unlockPostgame(initialPostgame(),true).unlocked,true));
+test('fragment recovery requires both unlocked state and completed debrief',()=>{const s=recoverPostgameFragment(initialPostgame(),'window-log',true);assert.equal(s.recovered.length,0);});
+test('valid fragment is recovered once',()=>{const s=recoverPostgameFragment(unlockPostgame(initialPostgame(),true),'window-log',true);assert.deepEqual(s.recovered,['window-log']);assert.equal(recoverPostgameFragment(s,'window-log',true),s);});
+test('fragment identifiers are constrained to the catalog',()=>assert.equal(postgameFragments.length,3));
+test('restore strips unknown fragments and requires completed debrief',()=>{assert.deepEqual(restorePostgame({unlocked:true,recovered:['window-log','bogus']},false),initialPostgame());assert.deepEqual(restorePostgame({unlocked:true,recovered:['window-log','bogus']},true),{unlocked:true,recovered:['window-log']});});
+test('progress is bounded from zero to one',()=>{let s=unlockPostgame(initialPostgame(),true);assert.equal(postgameProgress(s),0);for(const f of postgameFragments)s=recoverPostgameFragment(s,f.id,true);assert.equal(postgameProgress(s),1);});
+test('all three recovered fragments complete the optional archive',()=>{let s=unlockPostgame(initialPostgame(),true);for(const f of postgameFragments)s=recoverPostgameFragment(s,f.id,true);assert.equal(postgameComplete(s),true);});
+test('each archive fragment has distinct narrative and source attribution',()=>{const ids=new Set(postgameFragments.map(f=>f.id)),sources=new Set(postgameFragments.map(f=>f.source));assert.equal(ids.size,3);assert.equal(sources.size,3);assert.ok(postgameFragments.every(f=>f.body.length>80&&f.detail.length>10));});
