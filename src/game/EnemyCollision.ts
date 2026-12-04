@@ -6,16 +6,15 @@ export const ENEMY_HULL_BOUNDS:EnemyBounds={minX:-13.7,maxX:13.7,minZ:-80.8,maxZ
 export function resolveEnemyPosition(
  start:{x:number;z:number},
  desired:{x:number;z:number},
- obstacles:EnemyCollisionObstacle[],
+ obstacles:readonly EnemyCollisionObstacle[],
  bounds:EnemyBounds=ENEMY_HULL_BOUNDS,
  radius=.38
 ):{x:number;z:number}{
  if(![start.x,start.z,desired.x,desired.z,radius,bounds.minX,bounds.maxX,bounds.minZ,bounds.maxZ].every(Number.isFinite)||radius<0)return {x:start.x,z:start.z};
- const valid=obstacles.filter(o=>[o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ);
  const distance=Math.hypot(desired.x-start.x,desired.z-start.z),steps=Math.max(1,Math.ceil(distance/.18));
  let x=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,start.x));
  let z=Math.max(bounds.minZ+radius,Math.min(bounds.maxZ-radius,start.z));
- const blocked=(px:number,pz:number)=>valid.some(o=>{const closestX=Math.max(o.minX,Math.min(o.maxX,px)),closestZ=Math.max(o.minZ,Math.min(o.maxZ,pz));const dx=px-closestX,dz=pz-closestZ;return dx*dx+dz*dz<radius*radius-1e-9;});
+ const blocked=(px:number,pz:number)=>{for(const o of obstacles){if(![o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)||o.minX>o.maxX||o.minZ>o.maxZ)continue;const closestX=Math.max(o.minX,Math.min(o.maxX,px)),closestZ=Math.max(o.minZ,Math.min(o.maxZ,pz));const dx=px-closestX,dz=pz-closestZ;if(dx*dx+dz*dz<radius*radius-1e-9)return true;}return false;};
  const stepX=(desired.x-start.x)/steps,stepZ=(desired.z-start.z)/steps;
  for(let i=0;i<steps;i++){
   const nx=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,x+stepX));
@@ -29,9 +28,13 @@ export function resolveEnemyPosition(
 export type ActiveEnemyCollisionObstacle=EnemyCollisionObstacle&{active:boolean};
 /** Combines immutable scenery with the currently active moving-door colliders. */
 export function collectEnemyObstacles(
- staticObstacles:EnemyCollisionObstacle[],
- dynamicObstacles:ActiveEnemyCollisionObstacle[]=[]
+ staticObstacles:readonly EnemyCollisionObstacle[],
+ dynamicObstacles:readonly ActiveEnemyCollisionObstacle[]=[],
+ output:EnemyCollisionObstacle[]=[]
 ):EnemyCollisionObstacle[]{
- const valid=(o:EnemyCollisionObstacle)=>[o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ;
- return [...staticObstacles.filter(valid),...dynamicObstacles.filter(o=>o.active&&valid(o)).map(({minX,maxX,minZ,maxZ})=>({minX,maxX,minZ,maxZ}))];
+ output.length=0;
+ const append=(o:EnemyCollisionObstacle)=>{if([o.minX,o.maxX,o.minZ,o.maxZ].every(Number.isFinite)&&o.minX<=o.maxX&&o.minZ<=o.maxZ)output.push(o);};
+ for(const obstacle of staticObstacles)append(obstacle);
+ for(const obstacle of dynamicObstacles)if(obstacle.active)append(obstacle);
+ return output;
 }
