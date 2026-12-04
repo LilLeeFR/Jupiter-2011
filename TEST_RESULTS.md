@@ -1001,3 +1001,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render verified **824 tests passed, 0 failed**. TypeScript project build passed; Vite production build passed in 1.50s. Deploy `dep-dc9h4qihfp6c73fkdleg`: LIVE.
 - Manual browser/device listening and integration QA remain outstanding.
 - Manual voice listening and browser/device QA remain outstanding.
+
+## 2026-12-04 — Character voice playback resilience
+- Added automated coverage for normalized speaker labels, text sanitization, long-utterance chunking, speaker preservation, preferred English voice selection, malformed voice metadata and bounded speech watchdog timing.
+- Build/deployment verification for the final batch is recorded after the final queued Render build completes.
+- Actual browser SpeechSynthesis voice quality, device-specific voice availability, interruption behavior and listening QA: NOT RUN.
