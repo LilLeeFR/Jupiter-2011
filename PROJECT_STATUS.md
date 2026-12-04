@@ -719,3 +719,8 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Room preloading now uses squared-distance comparisons rather than a square root while preserving the same circular boundary behavior.
 - Added 10 material-cache tests, four diagnostics tests and three chunk-preload tests, plus two static-instancing diagnostics tests. Production verification pending.
 - No draw-call or FPS improvement is claimed until F3 measurements are collected on real devices.
+
+### Shared material cache — production verification
+- Render deployment `dep-dc9g180clc5c73ej5nug` is LIVE at code commit `9f88d425b6ca20afc6d6db6a4e6876ac1882087d`.
+- **772/772 automated tests passed**, zero failures; TypeScript compilation passed; Vite production build passed in 1.38s.
+- F3 now reports world material/cache totals and static instancing batches/source meshes. Use these in-game values for device profiling; no FPS or draw-call reduction is claimed until measured.
