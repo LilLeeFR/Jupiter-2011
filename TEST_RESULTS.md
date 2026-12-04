@@ -587,3 +587,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Gameplay commit: `18ebcfac819ea4fc6895ddd5f2bfb1e766c460ea`.
 - Render deployment `dep-dc92iia1rhus73dajd6g`: **LIVE**.
 - Existing Three.js chunk-size warning remains non-fatal. Manual desktop/iPad interaction acceptance remains open.
+
+
+## 2026-12-04 — Interaction hitbox hardening
+- `InteractionTargets.ts` now validates finite coordinates and positive finite dimensions before allocating geometry.
+- Hitboxes receive stable debugging metadata, explicit non-rendering material flags, precomputed bounds and raycast-preserving double-sided geometry.
+- Added `disposeInteractionHitbox` to detach and release geometry/material resources.
+- Expanded the suite with 12 interaction-target tests. The first deployment exposed an overly strict test assumption: a double-sided box can return multiple face intersections. The assertion was corrected to verify raycast availability rather than an exact face-hit count.
+- Final Render verification: **281 passed, 0 failed**; TypeScript and Vite production build passed.
+- Gameplay commit: `f0a4be5a4c633e2f9b27b60bf8f374f6e7d0bfdb`.
+- Render deployment `dep-dc92kbgm7kps73fee8gg`: **LIVE**.
+- The Three.js 500 kB chunk warning remains non-fatal. Manual desktop/iPad interaction acceptance remains open.
