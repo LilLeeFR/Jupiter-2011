@@ -295,3 +295,7 @@ RoomAudioSystem.ts defines nine ambience profiles and maps the player's position
 
 ## Latest continuation point — dialogue intelligibility mix
 AudioMixSystem.ts provides a pure normalized gain policy. AudioManager ducks the current room's tonal/noise layers while voice lines play and restores the active room/danger target after speech ends or is stopped. A quiet ambience bed remains beneath dialogue; danger reserves additional headroom. Transcript whitespace normalization was corrected. Ten tests are in audio-mix-system.test.mjs. Render verification pending; manually check voice/ambience balance on desktop, mobile Safari and headphones. Browser speech remains a prototype, not final cast recordings.
+
+
+## Dialogue-aware mix — final verification
+The dialogue-aware mix batch is verified and LIVE in Render deployment dep-dc9ckq3rjlhs73ft4qpg (commit 635c043a896bf077b8d41e8e9d16c8a36607fbe1). Render reports 329/329 tests passing, TypeScript passing and Vite production build passing. The initial incorrect gain expectation in a test fixture was corrected without changing the implementation. Continue by addressing further core gameplay systems and audio propagation; manual audio listening and final voice performances remain outstanding.
