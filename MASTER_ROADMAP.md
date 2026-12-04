@@ -144,3 +144,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Make sprint/crouch pointer capture robust.
 - [x] Verify final automated suite and production deployment: 235/235 tests, TypeScript/Vite PASS, Render LIVE.
 - [ ] Manually validate physical gamepad and touchscreen controls.
+
+
+## Player collision fidelity — ten-stage batch (2026-12-03)
+- [x] Replace square-footprint player collision with closest-point circular clearance against rectangular obstacles.
+- [x] Check vertical body overlap so overhead machinery and crouch-height clearances are respected.
+- [x] Ignore inactive colliders and safely reject malformed, non-finite or reversed collider bounds.
+- [x] Preserve a small numerical tangent tolerance so exact grazing contact does not create a false block.
+- [x] Refine swept movement to 0.04 m substeps, improving approach precision near walls.
+- [x] Keep the full player radius inside the authored spacecraft hull bounds.
+- [x] Verify diagonal corner clearance and genuine corner overlap separately.
+- [x] Verify axis-separated wall sliding and allow the player to pass once clear of a wall endpoint.
+- [x] Verify crouch passage under low machinery while standing remains blocked.
+- [x] Verify diagonal speed normalization, frame-spike limiting, wall approach and collision stability; Render: 249/249 tests, TypeScript and Vite build PASS.
+- [ ] Manually review doorway traversal, tight corners and crouch clearance in desktop and iPad browsers.
