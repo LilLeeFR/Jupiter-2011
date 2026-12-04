@@ -552,3 +552,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 ## Latest audio work — directional hostile audio (verification pending)
 - Hostile cues now pan according to player-relative bearing and camera yaw, including the tonal and transient layers. Browsers without StereoPannerNode use mono fallback.
 - Six regression tests cover left/right, front/back, camera rotation, malformed input and coincident positions. Expected suite total 808; Render verification pending. Manual headphone/speaker QA remains NOT RUN.
+
+
+### Latest verified change — directional hostile audio
+- `src/game/EnemyAudioPanSystem.mjs` computes view-relative stereo pan; `src/game/AudioManager.ts` routes hostile oscillator and transient layers through the same panner with mono fallback; `src/main.ts` supplies player/hostile positions and camera yaw.
+- Tests: `tests/enemy-audio-pan.test.mjs`; verified Render suite 808/808, TypeScript build and Vite production build passed.
+- Live deploy: `dep-dc9gudjrjlhs73e5nnmg`; gameplay commit `1f1fc02e5ab120f0714d99acfa48d0688502c111`.
+- Manual stereo listening QA is still required.
