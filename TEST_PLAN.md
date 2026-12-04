@@ -234,3 +234,18 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Verify work gestures align with the nearby console/valve/medical props.
 - [ ] Listen to footsteps with game ambience and dialogue; validate distance/spatial behavior.
 - [ ] Check desktop/iPad animation smoothness and touch controls during encounters.
+
+
+## Context-aware crew reaction checks
+- [x] Attention increases as the investigator approaches.
+- [x] Crouching changes attention response.
+- [x] Flashlight causes an echo to look away.
+- [x] Sprinting nearby creates a startle response.
+- [x] Enemy proximity creates fear and a distress cue.
+- [x] Low health increases defensive reaction.
+- [x] Each onboard crew warning line is distinct.
+- [x] Cue state allows one warning and one distress escalation, but no repeated playback or downgrade.
+- [x] Invalid distances and timing fail closed.
+- [ ] Browser-test reactions against the actual enemy AI and lighting.
+- [ ] Verify voice playback does not overlap key story dialogue or logs.
+- [ ] Test audio cue audibility on desktop speakers, headphones and iPad.
