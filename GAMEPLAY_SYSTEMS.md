@@ -356,3 +356,7 @@ GalleryPowerSystem requires isolate → route → stabilize in order. Incorrect 
 
 ## Postgame archive integrity and persistence
 Observation-array progress is restored from `jupiter2011-gallery-power-v1` at startup, and physical switch visuals are synchronized from that restored state. Archive fragment IDs are validated against the fragment catalog. `isPostgameFragmentAvailable` requires a completed debrief for all discoveries and additionally requires restored array power for `signal-echo`. `recoverPostgameFragment` applies this rule itself, so bypassing the UI does not bypass the puzzle gate. The UI progress denominator is derived from the catalog. New Recovery clears debrief, archive and array state; Continue Recording retains these independent progress records.
+
+
+## Environmental exploration survey
+src/game/ExplorationSystem.ts defines nine discoverable ship zones and their original environmental observations. The live update records the zone the player occupies, with the maintenance duct mapped to the transit-spine survey. Discovery is idempotent and stored independently in jupiter2011-exploration-v1. The HUD shows the number of surveyed zones; the inventory opens an archive that conceals each note until its zone has been entered. New Recovery resets the survey, while Continue Recording preserves it. Notes describe the playable environment and explicitly avoid treating observations as proof of a disputed cause.
