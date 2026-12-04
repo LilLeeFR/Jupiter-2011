@@ -429,3 +429,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment dep-dc9cml68bjmc738pfoag is LIVE for commit eb0dd2582f3ce19ce98b1fa98cc10f9ee5aba229.
 - Render confirms **340 tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed.
 - Manual fresh-session playthrough and save/load objective synchronization remain outstanding; the complete post-game debrief/investigation mode is not yet implemented.
+
+
+## Post-incident investigation board — verification pending
+- Added a deterministic evidence catalog for the sealed maintenance case and all four recovered crew transmissions.
+- Added three competing investigator hypotheses: cascading instrumentation failure, physical compartment breach and anomalous return signal. Each displays recovered supporting evidence, counter-indicators and missing records; none is presented as canonically proven.
+- Added an interactive in-game evidence board with locked/recovered file cards, transcript shortcuts, theory selection, review progress and a chronology link unlocked after all five files are recovered.
+- The selected theory persists separately in local browser storage. The evidence board is accessible from the main menu and field inventory.
+- Added ten automated tests. Build/deployment verification pending.
