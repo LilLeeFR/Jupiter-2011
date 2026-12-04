@@ -597,3 +597,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Replace room-preload square-root distance checks with equivalent squared-distance comparisons.
 - [x] Add 10 cache tests, four diagnostics tests, three preload tests and two instancing diagnostic tests.
 - [ ] Measure actual material count, draw calls, GPU time and frame-time on desktop/iPad; verify no material-state bleed between props.
+
+
+## Stage 12 — Static shadow-map budget
+- [x] Add conservative shadow eligibility classification for static box meshes.
+- [x] Retain large structural geometry and pressure doors as casters; exclude thin/decorative geometry.
+- [x] Add finite-safe regression coverage and F3 caster/exclusion counters.
+- [ ] Inspect actual shadow appearance and performance on desktop/iPad with shadow maps enabled.
