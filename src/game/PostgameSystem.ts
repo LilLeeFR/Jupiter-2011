@@ -4,7 +4,8 @@ export type PostgameState={unlocked:boolean;recovered:PostgameFragmentId[]};
 export function initialPostgame():PostgameState{return {unlocked:false,recovered:[]};}
 export function restorePostgame(value:unknown,debriefComplete:boolean):PostgameState{if(!value||typeof value!=='object')return initialPostgame();const v=value as Partial<PostgameState>;const valid=Array.isArray(v.recovered)?postgameFragments.map(f=>f.id).filter(id=>v.recovered!.includes(id)):[];return {unlocked:debriefComplete&&v.unlocked===true,recovered:debriefComplete&&v.unlocked===true?valid:[]};}
 export function unlockPostgame(state:PostgameState,debriefComplete:boolean):PostgameState{return debriefComplete?{...state,unlocked:true}:state;}
-export function recoverPostgameFragment(state:PostgameState,id:PostgameFragmentId,debriefComplete:boolean):PostgameState{if(!state.unlocked||!debriefComplete||!postgameFragments.some(f=>f.id===id)||state.recovered.includes(id))return state;return {...state,recovered:[...state.recovered,id]};}
+export function isPostgameFragmentAvailable(id:unknown,debriefComplete:boolean,galleryPowerComplete:boolean):id is PostgameFragmentId{return debriefComplete&&isPostgameFragmentId(id)&&(id!=='signal-echo'||galleryPowerComplete);}
+export function recoverPostgameFragment(state:PostgameState,id:PostgameFragmentId,debriefComplete:boolean,galleryPowerComplete=false):PostgameState{if(!state.unlocked||!isPostgameFragmentAvailable(id,debriefComplete,galleryPowerComplete)||state.recovered.includes(id))return state;return {...state,recovered:[...state.recovered,id]};}
 export function postgameProgress(state:PostgameState):number{return state.recovered.length/postgameFragments.length;}
 export function postgameComplete(state:PostgameState):boolean{return state.unlocked&&postgameFragments.every(f=>state.recovered.includes(f.id));}
 export function getPostgameFragment(id:PostgameFragmentId){return postgameFragments.find(f=>f.id===id)!;}
