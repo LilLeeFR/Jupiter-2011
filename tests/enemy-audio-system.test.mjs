@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {advanceEnemyAudio,initialEnemyAudioState} from '../src/game/EnemyAudioSystem.ts';
-import {resolveEnemyAudioPan} from '../src/game/EnemyAudioPanSystem.mjs';
+const {resolveEnemyAudioPan}=await import('../src/game/EnemyAudioPanSystem.mjs').catch(error=>{console.error('PAN_IMPORT_FAILURE',error);throw error;});
 const input=(overrides={})=>({dt:.1,mode:'dormant',moving:false,speed:0,insideVent:false,attacking:false,attackType:null,attackWindup:0,attackRecovery:0,distance:0,occluded:false,...overrides});
 test('hostile audio announces a pursuit transition once',()=>{const r=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit'}));assert.deepEqual(r.events.map(e=>e.cue),['pursuit','breath']);});
 test('hostile audio distinguishes entering a search state',()=>{const r=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'search'}));assert.deepEqual(r.events.map(e=>e.cue),['search']);});
