@@ -298,3 +298,18 @@ The hitbox factory now rejects non-finite positions and dimensions, as well as z
 10. Added a continuous coolant-leak hiss that follows the engineering fault state and shuts down when repaired or audio is disabled.
 
 Automated verification: 300 tests passed, zero failed; TypeScript compilation and Vite production build passed. Render deployment `dep-dc9c8vgm7kps73fql320` is LIVE. Browser/system speech voices are device-dependent and are not bespoke recorded performances. Manual playback, mixing, headphones, mobile Safari and Xbox/browser audio acceptance remain outstanding. Professional recorded character performances, full Foley/prop libraries, enemy movement/attack layers and room-specific ambience remain planned audio-production work.
+
+
+## Hostile movement and attack audio — ten-stage follow-up (2026-12-04)
+1. Added `EnemyAudioSystem.ts` as a stateful cue scheduler, separate from rendering and the hostile AI state machine.
+2. Hostile footfalls are triggered only by collision-resolved movement, with speed-sensitive volume and a cadence timer to prevent rapid repeats.
+3. Vent traversal uses a distinct scrape/crawl cue and independent cadence instead of upright footfalls.
+4. Slash and lunge windups trigger one anticipatory cue when the attack timer begins.
+5. Completed attack windups trigger a separate impact cue, with distinct slash and heavier lunge synthesis.
+6. Search mode produces a restrained call on entry and a spaced follow-up cadence, not a repeated sound every frame.
+7. Pursuit mode adds a low breathing/growl layer on a long cooldown.
+8. Hostile cues are attenuated by player-to-hostile distance.
+9. Opaque sight blockers reduce cue level and low-pass the sound to suggest bulkhead/room occlusion; this uses the existing hostile sight-block result as a first-pass acoustic proxy, not full room/door acoustic propagation.
+10. Added nine focused scheduler tests for transitions, cadence, attack timing, distance attenuation, occlusion and finite-safe gains; layered procedural Web Audio is routed through `AudioManager.enemyCue`.
+
+Render verification: **309 passed, 0 failed**; TypeScript and Vite production build passed. Deployment `dep-dc9cg760tbcc73dg33og` is LIVE. The effects are original procedural prototypes, not recorded creature Foley. Manual in-game mix, directional positioning, headphones and device playback checks remain outstanding.
