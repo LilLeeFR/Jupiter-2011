@@ -648,3 +648,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Production test run: **646/646 passed, 0 failed**. TypeScript compilation passed and Vite production build passed (`built in 1.76s`); Render confirms `Your site is live`.
 - The existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser/device acceptance remains NOT RUN: confirm faded echoes reappear after a new mission milestone, verify active task adaptation, one-shot history across reload, static cue timing and New Recovery reset.
+
+
+### Mission-aware paired crew scenes — production verification
+- Added `src/game/CrewSceneSystem.ts` with six paired archival scenes for Case/Darren, Mateo/Case and Forrest/Joseph. Scenes require both exact onboard echoes and the matching mission milestone.
+- Repair and recording event order is persisted. Coolant/auxiliary and life-support/relay order select distinct contextual variants without rewriting the recorded sequence.
+- Scenes are queued with existing character-voiced task responses, released when the second participant is discovered, and saved under `jupiter2011-crew-scenes-v1`. New Recovery clears this state; Continue Recording restores it. Nicholas remains radio-only.
+- Render deployment `dep-dc9eo1uc6qcc73fdtorg` is LIVE at test-fix commit `1efaaf3de0f992203ae9838c753cde7036699ec2`. **670/670 tests passed**, TypeScript compilation passed, Vite production build passed (`1.48s`), and Render confirms `Your site is live`.
+- A first build exposed two incorrect test fixtures for the progress helper; the fixtures were corrected and the final build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser acceptance remains NOT RUN: verify actual paired scene timing, voice queue ordering, repair-order branches, delayed echo discovery and save/reset behavior.
