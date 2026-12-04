@@ -380,3 +380,5 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Encounters turn toward the player, move a short bounded distance toward them, settle their gait, breathe subtly and fade on a bounded 6.4-second timeline.
 - The existing encounter state remains one-time and persistent; this animation does not imply that a crew member survived or establish a canonical explanation.
 - Current rigs are visual prototypes; browser visual acceptance and final character assets remain outstanding.
+
+- Continuity rule: Nicholas Stewart is ground-based CAPCOM in the selected working dossier and is represented through radio, not a physical shipboard echo. Five onboard crew receive visual apparition rigs.
