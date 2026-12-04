@@ -299,3 +299,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Unlock the full incident chronology link after all five files are recovered.
 - [x] Make the board accessible from the main menu and in-session inventory.
 - [ ] Add a richer final debrief scene and post-game exploration state after the board is fully recovered.
+
+
+## Post-incident debrief and closure
+- [x] Gate the final debrief behind complete recovery of the maintenance case and four transmissions.
+- [x] Add evidence-preservation review.
+- [x] Add a cautious reconstruction of the anomaly chronology.
+- [x] Generate a theory-specific investigator assessment.
+- [x] Include explicit counter-indicators for every theory.
+- [x] Add a closing statement that preserves unresolved status.
+- [x] Require all four review sections before sealing the report.
+- [x] Persist debrief progress independently from the gameplay save.
+- [x] Add responsive in-game debrief interface and progress indicator.
+- [x] Add ten automated debrief state and report tests.
+- [ ] Build a distinct post-game exploration state with new interactive spaces and narrative content.
