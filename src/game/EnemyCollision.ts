@@ -15,7 +15,7 @@ export function resolveEnemyPosition(
  const distance=Math.hypot(desired.x-start.x,desired.z-start.z),steps=Math.max(1,Math.ceil(distance/.18));
  let x=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,start.x));
  let z=Math.max(bounds.minZ+radius,Math.min(bounds.maxZ-radius,start.z));
- const blocked=(px:number,pz:number)=>valid.some(o=>px>=o.minX-radius&&px<=o.maxX+radius&&pz>=o.minZ-radius&&pz<=o.maxZ+radius);
+ const blocked=(px:number,pz:number)=>valid.some(o=>{const closestX=Math.max(o.minX,Math.min(o.maxX,px)),closestZ=Math.max(o.minZ,Math.min(o.maxZ,pz));const dx=px-closestX,dz=pz-closestZ;return dx*dx+dz*dz<radius*radius-1e-9;});
  const stepX=(desired.x-start.x)/steps,stepZ=(desired.z-start.z)/steps;
  for(let i=0;i<steps;i++){
   const nx=Math.max(bounds.minX+radius,Math.min(bounds.maxX-radius,x+stepX));
