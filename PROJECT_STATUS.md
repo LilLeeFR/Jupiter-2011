@@ -351,3 +351,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - GitHub main commit: `18ebcfac819ea4fc6895ddd5f2bfb1e766c460ea`.
 - Render deployment `dep-dc92iia1rhus73dajd6g`: **LIVE**.
 - Manual checks of individual interactions on desktop and iPad remain outstanding. Full game remains in development.
+
+
+## Latest verified update — interaction hitbox hardening
+- Interaction hitbox creation now rejects invalid coordinates and dimensions, marks targets for debugging, guarantees non-rendering material flags while preserving raycasting, precomputes bounds and provides explicit geometry/material cleanup.
+- Added 12 targeted regression tests. Automated verification: **281 passed, 0 failed**; TypeScript and Vite production build passed.
+- Gameplay commit: `f0a4be5a4c633e2f9b27b60bf8f374f6e7d0bfdb`.
+- Render deployment `dep-dc92kbgm7kps73fee8gg`: **LIVE**.
+- Manual interaction testing on desktop/iPad remains outstanding. Full game remains in development.
