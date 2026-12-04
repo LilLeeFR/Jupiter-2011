@@ -331,3 +331,7 @@ PostgameSystem.ts adds a debrief-gated optional archive with three fragments: wi
 
 ## Post-incident exploration gallery — production verification
 The gated forward observation gallery is LIVE in Render deployment `dep-dc9cu5rrjlhs73ftkh0g` (source commit `5e1cbb4db47ec6e6252ccda31ce39e4c322179b9`). Render confirms 372/372 tests pass, TypeScript compilation passes and Vite production build passes. The gallery has a sealed pressure bulkhead, physically solid observation window and three optional archive discoveries with independent persistence. Ten postgame tests are included. Manual traversal, touch, door occupancy and save/reload QA remain outstanding. Next: expand optional environmental storytelling and conduct hands-on traversal testing.
+
+
+## Latest continuation point — observation-array restoration puzzle
+GalleryPowerSystem.ts adds the ordered isolate → route → stabilize procedure, reset handling, defensive localStorage restoration and progress calculation. The forward gallery has a physical console and animated switch levers; successful restoration changes the gallery lighting and unlocks a fourth archive fragment, the cached return pulse. Postgame progress now tracks four fragments. Nine puzzle tests plus archive tests were added. Production verification pending. Manual full-gallery console, lighting, cache-unlock and reload QA remain outstanding. Next: verify deployment, then improve postgame environmental storytelling and perform a complete walkthrough.
