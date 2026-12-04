@@ -116,3 +116,17 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 5. **Compartment-aware sweep:** pressure-door topology constrains search points to the hostile's current room or the transit spine, so a perimeter leg does not jump across a bulkhead into a neighboring compartment.
 
 Regression coverage added for waypoint dwell, hull limits, obstacle-contained targets, sound-source stability and compartment bounds. Render deployment for source commit `34e23dd36013fe6a9b562c69968ab1af69ad8456` is LIVE; build logs confirm 155 tests passed, 0 failed, TypeScript compilation passed, and Vite production build completed. Earlier intermediate builds exposed two regression-test expectation/bounds issues; both were corrected before this successful deployment. No manual browser, touch, controller or vent encounter validation has been performed. These are navigation/AI prototype improvements, not proof of final Keys behavior or canon accuracy.
+
+
+## Survival polish — ten implementation stages (2026-12-03)
+- [x] Validate survival simulation delta and normalize saved/runtime survival state.
+- [x] Harden damage and medical inventory operations against malformed values.
+- [x] Prevent medical kits from reviving fatal states.
+- [x] Add bounded stable/injured/critical health bands.
+- [x] Validate coolant hazard coordinates, frame timing and cooldown state.
+- [x] Route coolant damage through the central survival damage function.
+- [x] Make damage vignette decay frame-rate independent.
+- [x] Add persisted reduced-flashing accessibility preference.
+- [x] Add accessible low-health HUD warnings and change-only live-region updates.
+- [x] Verify final automated suite and production deployment: 228/228 tests, TypeScript/Vite build PASS, Render LIVE.
+- [ ] Perform manual browser, screen-reader, and accessibility acceptance.
