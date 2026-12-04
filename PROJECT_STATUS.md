@@ -544,3 +544,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added 17 routine tests and 9 footstep cadence tests; updated behavior lifecycle tests. Production suite **479/479 PASS, 0 failed**. TypeScript and Vite production build passed.
 - Latest code commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c` deployed LIVE as `dep-dc9do53sb24c73e49m70`.
 - Manual browser review of path placement, workstation contact, animation clipping, footstep audibility, voice timing and iPad performance remains NOT RUN. These remain procedural memory echoes, not proof of crew survival or final character assets.
+
+
+## 2026-12-04 — Context-aware crew reactions
+- Added `CrewReactionSystem.ts`: echoes respond to player proximity, crouching, flashlight use, sprinting, injury and nearby hostile threat with attention, look-away, defensive arm lift, recoil/lean and fear intensity.
+- Added distinct original warning/distress lines for each onboard character and `CrewReactionCueSystem.ts` to prevent repeated voice spam while allowing one warning-to-distress escalation.
+- Integrated reactions into the live crew pose and voice loop. Added 16 reaction tests and 11 cue-state tests.
+- Production suite: **506/506 PASS, 0 failed**. TypeScript compilation and Vite production build passed. Code commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`; Render deployment `dep-dc9dr33rjlhs73fv9g00` LIVE.
+- Manual browser testing of flashlight response, crouch/sprint reactions, enemy proximity, injury response, and spoken cue timing remains NOT RUN.
