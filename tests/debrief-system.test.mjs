@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initialDebrief,restoreDebrief,advanceDebrief,debriefProgress,debriefReport,debriefIsComplete} from '../src/game/DebriefSystem.ts';
+test('debrief starts at evidence review',()=>assert.equal(initialDebrief().step,'evidence'));
+test('archive gate prevents entering debrief before all files are recovered',()=>assert.deepEqual(advanceDebrief(initialDebrief(),false),initialDebrief()));
+test('evidence review advances to chronology',()=>assert.equal(advanceDebrief(initialDebrief(),true).step,'chronology'));
+test('chronology advances to investigator assessment',()=>{let s=initialDebrief();s=advanceDebrief(s,true);s=advanceDebrief(s,true);assert.equal(s.step,'assessment');});
+test('assessment advances to closing statement',()=>{let s=initialDebrief();for(let i=0;i<3;i++)s=advanceDebrief(s,true);assert.equal(s.step,'closing');});
+test('closing step seals a complete debrief',()=>{let s=initialDebrief();for(let i=0;i<4;i++)s=advanceDebrief(s,true);assert.equal(s.closed,true);assert.equal(debriefIsComplete(s),true);});
+test('closed debrief cannot advance again',()=>{let s=initialDebrief();for(let i=0;i<5;i++)s=advanceDebrief(s,true);assert.equal(s.visited.length,4);assert.equal(s.closed,true);});
+test('restored state sanitizes unknown steps and visited values',()=>assert.deepEqual(restoreDebrief({step:'hack',visited:['evidence','bogus'],closed:true}),{step:'evidence',visited:['evidence'],closed:false}));
+test('progress is bounded and increases across the four stages',()=>{let s=initialDebrief();assert.equal(debriefProgress(s),0);for(let i=0;i<4;i++)s=advanceDebrief(s,true);assert.equal(debriefProgress(s),1);});
+test('each investigator theory receives a distinct cautious conclusion',()=>{const a=debriefReport('signal'),b=debriefReport('intrusion'),c=debriefReport('instrumentation');assert.notEqual(a.finding,b.finding);assert.notEqual(b.finding,c.finding);for(const r of [a,b,c])assert.match(r.closing,/UNRESOLVED/);});
+test('unknown theory safely falls back to signal assessment',()=>assert.deepEqual(debriefReport('unknown' as never),debriefReport('signal')));
