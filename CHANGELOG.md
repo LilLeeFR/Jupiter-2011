@@ -235,3 +235,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added contextual footsteps, vent crawl, pickup, repair, injury, hostile vocal and coolant-leak ambience effects.
 - Verified 300 automated tests, TypeScript and Vite production build; Render deployment LIVE.
 - Browser speech depends on installed system voices; recorded character performances and complete sound asset coverage remain outstanding.
+
+
+## 2026-12-04 — Hostile movement and attack audio
+- Added stateful, cadence-limited hostile footfalls and distinct maintenance-vent scrape sounds.
+- Added slash/lunge anticipation and impact cues, search vocal calls and pursuit breathing/growl.
+- Added distance-based attenuation and provisional wall/obstacle muffling using low-pass filtering.
+- Added nine scheduler regression tests; Render verified 309 passing tests, TypeScript and Vite production build.
+- Procedural effects are prototypes; manual mix QA and final recorded creature Foley remain outstanding.
