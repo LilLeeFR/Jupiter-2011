@@ -668,3 +668,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - HUD objectives now derive from persistent mission state and update on evidence/recording/engineering changes.
 - Render verification pending; no pass count or deployment status is claimed until logs confirm.
 - Full fresh-session playthrough and save/load objective synchronization remain manual QA items.
+
+
+## 2026-12-04 — Mission progression production verification
+- Eleven mission progression tests cover diagnostics/evidence gates, ordered engineering prerequisites, final transmission recovery, completion and bounded progress.
+- First TypeScript build caught two remaining legacy engineeringObjective references after the import was removed; both were switched to currentMissionObjective and the final build passed.
+- Render deployment dep-dc9cml68bjmc738pfoag is LIVE for commit eb0dd2582f3ce19ce98b1fa98cc10f9ee5aba229.
+- Render confirms 340 passed, 0 failed, TypeScript compilation passed and Vite production build completed.
+- Manual end-to-end fresh-save playthrough and reload verification remain outstanding.
