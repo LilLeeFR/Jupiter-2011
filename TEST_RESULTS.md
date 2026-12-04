@@ -935,3 +935,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added 12 scheduler regression tests covering update intervals, distance tiers, hysteresis, invalid inputs, accumulated time and immediate reactivation.
 - Full production suite, TypeScript, Vite and Render deployment verification pending.
 - Manual browser/device animation and performance acceptance remains NOT RUN.
+
+### Distance-tiered animation — production verification
+- **753/753 automated tests passed, 0 failed.**
+- TypeScript compilation passed; Vite production build passed in 1.65s.
+- Render deployment `dep-dc9ftjsipgvc739ni5ug` is LIVE at code commit `a12c8668a97b744f9592e369c55b09a7950d11aa`.
+- Twelve new tests cover scheduler cadence, tier transitions, hysteresis, invalid inputs, bounded accumulated time and immediate reactivation.
+- Manual desktop/iPad animation continuity and frame-time profiling remain NOT RUN.
