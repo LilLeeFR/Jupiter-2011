@@ -705,3 +705,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render confirms **362 passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
 - Eleven debrief tests cover archive gating, ordered progression, closing/sealing, defensive restoration, bounded progress and theory-specific unresolved conclusions.
 - Manual desktop/touch playthrough, save/reload persistence and end-to-end five-file unlock remain outstanding.
+
+
+## 2026-12-04 — Post-incident exploration gallery
+- Added ten automated PostgameSystem tests for unlock gating, fragment recovery, duplicate handling, catalog integrity, state restoration and completion.
+- Added a physically connected forward observation gallery behind a debrief-gated pressure bulkhead, with three optional discoveries and a separate persistent archive panel.
+- Production verification pending. Manual gallery traversal, door collision, interaction range and reload tests remain outstanding.
