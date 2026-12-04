@@ -462,3 +462,12 @@ Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test
 - **646/646 tests passed**, 0 failed; TypeScript compilation and Vite production build passed (`1.76s`). Render confirms `Your site is live`.
 - Existing Three.js chunk-size warning is non-fatal.
 - Manual browser/device acceptance remains NOT RUN. Next, inspect a faded crew echo reappearing after each relevant restoration, verify it adapts in place if restoration occurs mid-appearance, and check persistence across Continue Recording and reset on New Recovery.
+
+
+## Latest continuation — mission-aware paired crew scenes
+- New `src/game/CrewSceneSystem.ts` and `tests/crew-scene-system.test.mjs` add six milestone-gated paired archival scenes.
+- Scenes require both participants to be discovered and their linked event to have occurred. Pending scenes release when the second echo is found. Repair chronology drives contextual variants for auxiliary/coolant and life-support/relay.
+- Paired lines join the existing character voice queue. State is persisted in `jupiter2011-crew-scenes-v1`; Continue Recording restores it and New Recovery clears it. Nicholas remains radio-only.
+- Final production verification: Render `dep-dc9eo1uc6qcc73fdtorg` LIVE, 670/670 tests pass, TypeScript passes, Vite build passes (1.48s). First test run's two progress-fixture errors were corrected.
+- Manual browser/device acceptance is still required for voice order, scene trigger timing, contextual variants and save/reset.
+- Next priority: strengthen scene staging with visible paired character blocking/prop interaction, then verify animation/audio in an actual browser session.
