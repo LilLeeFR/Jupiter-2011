@@ -24,6 +24,7 @@ export function addMedkit(state:SurvivalState):SurvivalState{
 }
 export function useMedkit(state:SurvivalState):{ok:boolean;state:SurvivalState;reason?:string}{
  const safe=restoreSurvival(state);
+ if(safe.health<=0)return {ok:false,state:safe,reason:'OPERATOR IS LOST. MEDICAL RECOVERY UNAVAILABLE.'};
  if(safe.medkits<=0)return {ok:false,state:safe,reason:'NO MEDICAL KITS AVAILABLE.'};
  if(safe.health>=100)return {ok:false,state:safe,reason:'HEALTH IS ALREADY AT MAXIMUM.'};
  return {ok:true,state:{...safe,health:Math.min(100,safe.health+45),medkits:safe.medkits-1}};
