@@ -548,7 +548,7 @@ Added RoomAudioSystem.ts with nine distinct authored ambience profiles and a det
 
 
 ## 2026-12-04 — Dialogue-aware ambience mix
-Added AudioMixSystem.ts with normalized, deterministic gain policy. AudioManager now ducks the active room tone and filtered-noise layers during character voice playback and smoothly restores their current target gains when playback finishes, is stopped or is cancelled. The mix preserves a quiet ambience bed and reserves headroom under danger. Corrected transcript whitespace normalization in the speech path. Added ten regression tests for ducking, restoration and invalid gain inputs. Render verification pending.
+Added AudioMixSystem.ts with normalized, deterministic gain policy. AudioManager now ducks the active room tone and filtered-noise layers during character voice playback and smoothly restores their current target gains when playback finishes, is stopped or is cancelled. The mix preserves a quiet ambience bed and reserves headroom under danger. Corrected transcript whitespace normalization in the speech path. Added eleven regression tests for ducking, restoration and invalid gain inputs. Render verification pending.
 
 
 ## 2026-12-04 — Explicit mission progression
@@ -556,8 +556,8 @@ Added MissionProgressionSystem.ts with deterministic stages for diagnostics, mai
 
 
 ## 2026-12-04 — Post-incident evidence investigation
-Created InvestigationBoardSystem.ts to catalog the maintenance case and four crew transmissions, calculate hypothesis support/counter/missing evidence, and determine when the five-file archive is complete. Added three deliberately non-exclusive interpretations rather than presenting uncertain incident details as settled canon. Integrated a responsive in-game evidence board with sealed/recovered file states, transcript links, persistent investigator selection and a chronology unlock after complete recovery. Added ten automated tests. Render verification pending.
+Created InvestigationBoardSystem.ts to catalog the maintenance case and four crew transmissions, calculate hypothesis support/counter/missing evidence, and determine when the five-file archive is complete. Added three deliberately non-exclusive interpretations rather than presenting uncertain incident details as settled canon. Integrated a responsive in-game evidence board with sealed/recovered file states, transcript links, persistent investigator selection and a chronology unlock after complete recovery. Added eleven automated tests. Render verification pending.
 
 
 ## 2026-12-04 — Four-part post-incident debrief
-Added DebriefSystem.ts with a four-step review state machine, defensive state restoration, progress calculation and theory-specific report text. Integrated an archive-completion gate so the final review cannot begin before all five evidence records are recovered. The interactive panel covers evidence preservation, chronology reconstruction, selected hypothesis assessment and an unresolved closing statement with counter-indicators. Progress persists independently in local browser storage. Added ten automated tests. Production verification pending.
+Added DebriefSystem.ts with a four-step review state machine, defensive state restoration, progress calculation and theory-specific report text. Integrated an archive-completion gate so the final review cannot begin before all five evidence records are recovered. The interactive panel covers evidence preservation, chronology reconstruction, selected hypothesis assessment and an unresolved closing statement with counter-indicators. Progress persists independently in local browser storage. Added eleven automated tests. Production verification pending.
