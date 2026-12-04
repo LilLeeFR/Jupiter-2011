@@ -922,3 +922,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Production verification: 723 tests, 723 passed, 0 failed; TypeScript build passed; Vite production build passed in 1.78s.
 - Render deployment `dep-dc9fdblf04nc73bs84h0` is LIVE at commit `c819a07fe89674ccb2f115b224946cea8205e5e3`.
 - Manual browser/device performance measurements remain outstanding.
+
+
+## 2026-12-04 — Corridor lighting budget
+- Added 14 tests in `tests/lighting-budget.test.mjs` for range boundaries, invalid inputs, state transitions, hysteresis, stable updates and non-mutation of positions.
+- Added 4 diagnostics tests for active-light count, clamping, reset and overlay display.
+- Production verification: 741 tests, 741 passed, 0 failed; TypeScript passed; Vite built in 1.65s.
+- Render deployment `dep-dc9fn2mpb8vc739mp6h0` LIVE at `825eab36b1ebfef59223ed8c387dc65baf6ad2e3`.
+- Visual and hardware profiling remain outstanding.
