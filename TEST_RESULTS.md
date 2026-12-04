@@ -525,3 +525,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript/Vite production build succeeded; deployment `dep-dc91krut2fps73fqdmmg` is LIVE for commit `b479621834b96a139b4cd1893e65abc464b0034a`.
 - An intermediate test run caught missing recoil initialization and signed-zero assertions; both were corrected and the final deployment passed all tests. No failed build is being represented as a successful release.
 - Manual in-game attack/impact visual validation remains outstanding.
+
+
+## 2026-12-03 — Screen-space damage feedback
+- Added three tests for feedback initialization/decay, repeated-hit accumulation, and severity/timing bounds.
+- Render verification: **220 passed, 0 failed**; TypeScript/Vite production build succeeded.
+- Gameplay integration commit: `f3bb66f98257b3136b637630cf0466208c64acdf`; deployment `dep-dc91lql76cfc738l7f40` is being finalized.
+- A dedicated radial vignette now pulses for hostile damage and coolant exposure, then fades. Manual visual validation, accessibility review, and intensity tuning remain required.
