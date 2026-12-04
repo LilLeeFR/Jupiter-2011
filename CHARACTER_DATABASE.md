@@ -73,3 +73,12 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - Onboard memory echoes now retreat from a nearby active hostile, turn away from it, and use defensive gait/forearm movement with procedural footsteps.
 - They do not react to the hostile while its AI is dormant. This avoids a false encounter response from the enemy's initial spawn location.
 - Retreat is an echo-memory animation, not a claim that the original crew physically survived or navigated the incident.
+
+
+## Emergency station behavior — 2026-12-04
+- Case D. Baker: commander-style arm signal and passage-clear warning.
+- Forrest Waldron: turns toward route/navigation information and warns about route stability.
+- Mateo O. Algo: protective brace and medical-bay equipment warning.
+- Darren Watkins Jr.: stronger pressure-line brace and engineering evacuation warning.
+- Joseph J. Bartolozzi: turns toward the receiver and warns to preserve raw signal captures.
+- Each has separate warning and distress dialogue. These are original reconstructed echo reactions and do not add new canonical incident events.
