@@ -482,3 +482,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Power state persists separately and is defensively restored; invalid final-step states are rejected.
 - Added a fourth optional archive fragment, the return-pulse trace, which remains inaccessible until array power is restored.
 - Expanded postgame archive progress to four discoveries. Automated regression coverage added; production verification pending.
+
+
+## Observation-array restoration — production verified 2026-12-04
+- Render deployment `dep-dc9d0ru8hq8s73dfl17g` is LIVE for commit `b3a120ad2feae5b50e6c580d91a1e6e4715b3bed`.
+- Render build confirms **382 tests passed, 0 failed**, TypeScript compilation passed and Vite production build completed.
+- The observation array has a three-stage puzzle, visible physical switch levers, persistent state and a lighting transition. The fourth archive discovery remains locked until the array is stabilized.
+- Manual in-world console interaction, visual inspection, save/reload and full postgame walkthrough remain NOT RUN.
