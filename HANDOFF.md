@@ -323,3 +323,7 @@ DebriefSystem.ts implements evidence → chronology → assessment → closing. 
 
 ## Final debrief — production verification
 The four-part incident debrief is LIVE in Render deployment dep-dc9cql6g51as73aq95b0 (commit e04c4f0154e540f6d8058882c95b2c606fa75fe9). Render confirms 362/362 tests pass, TypeScript compilation and Vite production build pass. It is gated behind all five evidence files and supports ordered evidence, chronology, theory assessment and closing review. Progress persists in a separate localStorage record. It is a text-based dossier debrief, not a final cinematic. Manual desktop/touch and save/reload QA remain outstanding. Next: build a distinct post-game exploration state with new explorable content and interactions.
+
+
+## Latest continuation point — post-incident exploration gallery
+PostgameSystem.ts adds a debrief-gated optional archive with three fragments: window-log, flight-recorder and crew-memorial. WorldBuilder adds a connected forward observation gallery behind a real pressure-door collider; main.ts enforces debrief completion, persists fragments independently, renders the archive panel and tracks progress. Ten automated tests were added. Production verification pending. Next: verify the latest Render build, then expand postgame exploration with further interactive environmental storytelling. Manual traversal, touch and save/reload QA remain outstanding.
