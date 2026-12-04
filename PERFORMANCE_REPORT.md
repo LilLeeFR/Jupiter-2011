@@ -66,3 +66,11 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Added F3 reporting for unique world materials, material cache hits, static instancing batches and instanced source meshes.
 - Replaced room-preload `Math.hypot` checks with squared-distance comparisons, retaining the inclusive circular threshold.
 - Automated coverage added. Actual draw-call, GPU-time and FPS changes have not been measured; desktop/iPad profiling and visual material-isolation QA remain outstanding.
+
+
+## 2026-12-04 — Static shadow-caster budget
+- Added a conservative static-box shadow eligibility rule. Substantial walls, floors, ceilings, doors and equipment retain shadow casting; thin floor plates, narrow trims, cable strips and small indicator blocks are excluded from shadow-map casting.
+- Invalid/non-finite and degenerate dimensions fail closed. Negative dimensions are normalized by absolute size.
+- `WorldBuilder.ts` applies the rule at mesh creation and counts eligible/excluded box meshes. The F3 overlay reports casters, total boxes and excluded boxes.
+- Added 12 focused classifier tests and three diagnostics tests. Full production verification pending.
+- This is a reduction in shadow-map caster submissions for excluded static boxes, not a measured FPS or GPU-time claim. Visual shadow quality and desktop/iPad impact require browser/device profiling.
