@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 11dac7ca3792fbe0bf992a28bd91a412b351a7cf (static shadow-caster budget and diagnostics; 787/787 tests verified).  
-**Latest verified deployment:** dep-dc9g3n693pps7397mcg0 — LIVE (documentation commit f2b1aac9f2c17f932afbc0f54f1652fb07c7bb93; includes source/test revision 11dac7ca3792fbe0bf992a28bd91a412b351a7cf).
+**Latest verified gameplay/source revision:** 4141da7bfd344cd08e2ac8ab7c4244e8be235842 (room-specific harmonic ambience; 797/797 tests verified).  
+**Latest verified deployment:** dep-dc9g7vqhfp6c73fjq3sg — LIVE (documentation commit a7618da9331b981aad76205973fca73081bf4601; includes room-harmonic implementation and 797/797 passing tests).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -732,3 +732,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added 12 classifier tests and three diagnostics tests. Render build confirms **787/787 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed in **1.86s**.
 - Render deployment `dep-dc9g3n693pps7397mcg0` is **LIVE** for documentation commit `f2b1aac9f2c17f932afbc0f54f1652fb07c7bb93` and includes the static shadow budget implementation.
 - Existing Three.js chunk-size advisory remains non-fatal. Visual shadow appearance, desktop/iPad FPS and GPU-time impact remain unmeasured; browser/device visual QA is NOT RUN.
+
+
+## 2026-12-04 — Room-specific harmonic ambience — production verification
+- Added a persistent triangle oscillator and low-pass filter to the existing ambience graph. All nine room profiles have distinct harmonic frequency/gain values; the oscillator is smoothly retuned during room transitions instead of allocated per transition.
+- Danger subtly modulates the harmonic layer; dialogue ducking attenuates it. Disposal resets the oscillator references and target gain.
+- Added 10 regression tests for profile bounds, room differentiation, danger handling and room/vent resolution. Render confirms **797/797 tests passed, 0 failed**, TypeScript passed, and Vite built in **1.98s**.
+- Render deployment `dep-dc9g7vqhfp6c73fjq3sg` was LIVE for documentation revision `a7618da9331b981aad76205973fca73081bf4601`. Further documentation-only commits are being auto-deployed separately.
+- Manual headphone, desktop and iPad listening QA remains NOT RUN. The harmonic ambience is procedural and does not replace the planned recorded machinery Foley or professional character performances.
