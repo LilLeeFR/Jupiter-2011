@@ -204,3 +204,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Improved swept wall approach precision, hull-edge clearance, crouch passage and wall sliding.
 - Added regression coverage for invalid colliders, diagonal corners, wall endpoints and movement stability.
 - Verified on Render with 249 passing tests and a successful TypeScript/Vite production build.
+
+
+## 2026-12-04 — Input reliability
+- Prevented gameplay key capture while typing or composing IME text; only active bindings suppress browser defaults.
+- Hardened touch axes/actions and pointer-look accumulation against invalid values and stale state.
+- Made gamepad polling resilient to missing APIs, malformed input, analog button values and controller disconnect/reconnect.
+- Added 12 InputManager regression tests; Render build passes with 261 tests.
