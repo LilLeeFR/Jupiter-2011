@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {advanceBatteryWarning,initialBatteryWarning} from '../src/game/BatteryWarningSystem.ts';
+test('full charge begins in normal state without a message',()=>{const r=advanceBatteryWarning(initialBatteryWarning(),100);assert.equal(r.level,'normal');assert.equal(r.message,null);});
+test('low threshold emits one conservation warning',()=>{const r=advanceBatteryWarning(initialBatteryWarning(),20);assert.equal(r.level,'low');assert.match(r.message,/CONSERVE POWER/);});
+test('low warning does not repeat every frame',()=>{const a=advanceBatteryWarning(initialBatteryWarning(),19);const b=advanceBatteryWarning(a.state,17);assert.equal(b.message,null);});
+test('critical threshold escalates once',()=>{const a=advanceBatteryWarning({level:'low'},8);assert.equal(a.level,'critical');assert.match(a.message,/CRITICAL/);});
+test('empty threshold emits depletion warning',()=>{const r=advanceBatteryWarning({level:'critical'},0);assert.equal(r.level,'empty');assert.match(r.message,/DEPLETED/);});
+test('hysteresis prevents rapid warning changes near threshold',()=>{const low=advanceBatteryWarning(initialBatteryWarning(),20);const stillLow=advanceBatteryWarning(low.state,25);assert.equal(stillLow.level,'low');const normal=advanceBatteryWarning(stillLow.state,27);assert.equal(normal.level,'normal');});
+test('recharging from empty clears warning only above reset threshold',()=>{const a=advanceBatteryWarning({level:'empty'},2);assert.equal(a.level,'empty');const b=advanceBatteryWarning(a.state,5);assert.equal(b.level,'critical');const c=advanceBatteryWarning(b.state,27);assert.equal(c.level,'normal');});
+test('malformed charge fails safe as depleted',()=>{const r=advanceBatteryWarning(initialBatteryWarning(),NaN);assert.equal(r.level,'empty');});
