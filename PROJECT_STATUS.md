@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 (persistent nine-zone environmental survey; 404/404 tests and production build verified).  
-**Latest verified deployment:** dep-dc9dcfmmhmes738caae0 — LIVE (commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3).
+**Latest verified gameplay/source revision:** 11dac7ca3792fbe0bf992a28bd91a412b351a7cf (static shadow-caster budget and diagnostics; 787/787 tests verified).  
+**Latest verified deployment:** dep-dc9g3n693pps7397mcg0 — LIVE (documentation commit f2b1aac9f2c17f932afbc0f54f1652fb07c7bb93; includes source/test revision 11dac7ca3792fbe0bf992a28bd91a412b351a7cf).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -724,3 +724,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment `dep-dc9g180clc5c73ej5nug` is LIVE at code commit `9f88d425b6ca20afc6d6db6a4e6876ac1882087d`.
 - **772/772 automated tests passed**, zero failures; TypeScript compilation passed; Vite production build passed in 1.38s.
 - F3 now reports world material/cache totals and static instancing batches/source meshes. Use these in-game values for device profiling; no FPS or draw-call reduction is claimed until measured.
+
+
+## 2026-12-04 — Static shadow-caster budget — production verified
+- Added a finite-safe classifier for static box meshes. Substantial structure, floor slabs, pressure doors and large equipment remain shadow casters; thin floor plates, cable strips, trim and small indicators are excluded.
+- `WorldBuilder.ts` applies the rule at construction and reports eligible/excluded counts. F3 now shows static caster count, total box count and excluded count; no per-frame scene traversal is added.
+- Added 12 classifier tests and three diagnostics tests. Render build confirms **787/787 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed in **1.86s**.
+- Render deployment `dep-dc9g3n693pps7397mcg0` is **LIVE** for documentation commit `f2b1aac9f2c17f932afbc0f54f1652fb07c7bb93` and includes the static shadow budget implementation.
+- Existing Three.js chunk-size advisory remains non-fatal. Visual shadow appearance, desktop/iPad FPS and GPU-time impact remain unmeasured; browser/device visual QA is NOT RUN.
