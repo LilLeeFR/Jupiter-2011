@@ -604,3 +604,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Retain large structural geometry and pressure doors as casters; exclude thin/decorative geometry.
 - [x] Add finite-safe regression coverage and F3 caster/exclusion counters.
 - [ ] Inspect actual shadow appearance and performance on desktop/iPad with shadow maps enabled.
+
+
+## Stage 13 — Distinct room acoustic signatures
+- [x] Add a second harmonic layer to all nine ambient room profiles.
+- [x] Give engineering, medical, navigation, storage, signal lab, command, corridor, quarters and vent spaces distinct harmonic pitches/levels.
+- [x] Smoothly retune the persistent oscillator during room transitions rather than creating a new sound source per transition.
+- [x] Apply danger response and dialogue ducking to the new layer.
+- [x] Add profile and room-resolution regression tests.
+- [ ] Listen-test room transitions, headphone mix and speech intelligibility on desktop/iPad; replace procedural tones with final recorded/processed assets.
