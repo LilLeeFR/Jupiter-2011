@@ -11,3 +11,13 @@ export function crewEvasion(input:CrewEvasionInput):CrewEvasion{
  const nx=dx/distance,nz=dz/distance;
  return {offsetX:nx*length,offsetZ:nz*length,yaw:Math.atan2(nx,nz),weight};
 }
+
+export function advanceCrewEvasion(current:{x:number;z:number},target:CrewEvasion,delta:number):{x:number;z:number;weight:number}{
+ if(![current.x,current.z,delta,target.offsetX,target.offsetZ].every(Number.isFinite)||delta<0)return {x:0,z:0,weight:0};
+ const dx=target.offsetX-current.x,dz=target.offsetZ-current.z,distance=Math.hypot(dx,dz),step=2.4*Math.min(delta,.05);
+ const scale=distance<=step||distance<.0001?1:step/distance;
+ const x=current.x+dx*scale,z=current.z+dz*scale,length=Math.hypot(x,z);
+ const bounded=length>.72?.72/length:1;
+ const bx=x*bounded,bz=z*bounded;
+ return {x:bx,z:bz,weight:Math.min(1,Math.hypot(bx,bz)/.72)};
+}
