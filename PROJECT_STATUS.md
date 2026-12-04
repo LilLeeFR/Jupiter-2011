@@ -700,3 +700,9 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - F3 diagnostics now display the number of active corridor point lights. Fixed the overlay line-break formatting while extending the diagnostic row.
 - Added 14 lighting-budget tests and 4 lighting-telemetry tests. Production verification: 741/741 tests passed, zero failures; TypeScript passed; Vite built in 1.65s; Render deploy dep-dc9fn2mpb8vc739mp6h0 LIVE at 825eab36b1ebfef59223ed8c387dc65baf6ad2e3.
 - This is a conservative visibility budget based on authored light distance, not a measured GPU benchmark. Visual lighting balance and frame-time impact still require browser/device profiling.
+
+## Latest continuation — distance-tiered rig animation budget
+- Added `AnimationBudgetSystem.ts` with four distance tiers: near updates every frame, mid targets 30 Hz, far targets 15 Hz, and culled rigs stop visual updates. Tier boundaries use hysteresis; a culled rig updates immediately when it re-enters range.
+- Crew apparitions use accumulated elapsed time for their lower-frequency behavior/pose updates. Distant crew meshes are hidden, but encounter ages continue advancing so one-shot/replay progression is not frozen.
+- The creature's visual rig uses the same budget, while enemy AI, pathing, collision resolution, attacks/damage, and enemy audio continue to run on the normal simulation tick.
+- Added 12 deterministic scheduler tests. Production verification pending. No measured FPS improvement is claimed; browser/device profiling and animation re-entry visual QA remain outstanding.
