@@ -764,9 +764,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## 2026-12-04 — Reactive crew apparition behavior
 - Added 17 automated tests for bounded lifetime, approach, facing, invalid-input handling, six distinct gestures, gait settling, opacity fade, gesture release and deterministic output.
-- Render production test result: **451/451 passed, 0 failed**.
+- Render production test result: **452/452 passed, 0 failed**.
 - TypeScript compilation: PASS.
 - Vite production build: PASS.
 - Render deployment `dep-dc9dk095efls73apur80` for commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae`: LIVE.
 - Manual browser visual/interaction test: NOT RUN.
 - Device performance and audio synchronization tests: NOT RUN.
+
+- Continuity regression: Nicholas Stewart remains a remote radio presence; five visual onboard crew rigs only. Updated suite **452/452 passed, 0 failed** (pending final deployment confirmation).
