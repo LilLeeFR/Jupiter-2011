@@ -510,3 +510,9 @@ The corridor now budgets 33 point lights (19 ceiling, 14 alarm) using `src/game/
 
 ## Latest continuation — distance-tiered rig animation budget
 The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/animation-budget-system.test.mjs`. Near rigs update every frame, mid-range rigs target 30 Hz, far rigs target 15 Hz, and distant rigs are culled with hysteresis and immediate refresh on re-entry. Crew encounter ages continue while visuals are skipped. The creature's AI, pathing, collision, attacks/damage and audio remain full-rate; only visual rig work is throttled. Twelve scheduler tests were added. Verify the latest Render build and manually inspect desktop/iPad pose continuity and F3 performance before claiming an actual frame-rate improvement.
+
+### Distance-tiered animation — verification closeout
+- Code commit: `a12c8668a97b744f9592e369c55b09a7950d11aa`.
+- Render: `dep-dc9ftjsipgvc739ni5ug` LIVE.
+- Production: 753/753 tests passed, TypeScript passed, Vite built in 1.65s.
+- Manual browser/device acceptance remains outstanding; use F3 during gameplay to compare frame-time and inspect crew/creature reactivation, attack poses, vent crawl and fades.
