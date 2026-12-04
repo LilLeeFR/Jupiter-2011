@@ -14,3 +14,6 @@
 - Low/medium/high quality presets.
 - Long-session memory leak test.
 - Consider splitting the Three.js vendor chunk and instancing repeated environmental geometry.
+
+## 2026-12-04 — Ambient audio runtime considerations
+Room ambience uses one continuously looping oscillator and one looping noise buffer source, with room changes applied through smoothed AudioParam targets rather than allocating a new sound graph per frame. Profile updates are skipped while the room and danger level remain stable. Manual profiling on lower-powered mobile devices and listening for transition artifacts remain outstanding.
