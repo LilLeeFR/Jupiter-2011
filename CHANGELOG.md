@@ -378,3 +378,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Production deployment `dep-dc9e8pu9d1ac73e4bvh0` is LIVE.
 - 626/626 tests passed; TypeScript and Vite production build passed.
 - Manual visual and device QA remains outstanding.
+
+
+## 2026-12-04 — Persistent crew echo continuity
+- Added one-shot visual reappearances for previously encountered onboard crew echoes when a new adaptive workstation task becomes available after their prior apparition fades.
+- Active echoes adapt their task in place; distinct tasks are replayed at most once per character.
+- Persisted replay history and added New Recovery reset handling.
+- Added 20 automated regression tests. Full production verification pending.
