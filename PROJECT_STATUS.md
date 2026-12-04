@@ -359,3 +359,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Gameplay commit: `f0a4be5a4c633e2f9b27b60bf8f374f6e7d0bfdb`.
 - Render deployment `dep-dc92kbgm7kps73fee8gg`: **LIVE**.
 - Manual interaction testing on desktop/iPad remains outstanding. Full game remains in development.
+
+
+## Latest verified update — pressure-door interaction integrity
+- Door transitions now use a validated planner. Invalid actuator states/angles fail closed; signed opening directions are preserved; doors cannot close on the player or hostile; blocked closing attempts restore the original transform without changing the collider.
+- Added 11 targeted tests. Automated verification: **292 passed, 0 failed**; TypeScript and Vite production build passed.
+- Gameplay integration commit: `6fcbbe044ab26b00441c4d11bbb66e6e9fb91fa9`.
+- Render deployment `dep-dc9c1eu9d1ac73e2q7og`: **LIVE**.
+- Manual in-browser door/hostile traversal checks remain outstanding. The full game is still in development.
