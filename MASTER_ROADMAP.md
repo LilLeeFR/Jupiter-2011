@@ -255,7 +255,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Override room selection while the player is inside the maintenance vent.
 - [x] Smoothly crossfade tonal and filtered-noise layers when the room changes.
 - [x] Intensify the engineering soundscape during the coolant emergency and modestly raise tension during pursuit.
-- [x] Add ten regression tests for room mapping, distinct profiles, invalid coordinates and bounded danger response. Final Render verification pending.
+- [x] Add eleven regression tests for room mapping, distinct profiles, invalid coordinates and bounded danger response. Final Render verification pending.
 - [ ] Manually tune ambience levels and verify transitions on desktop, mobile Safari and headphones.
 
 
