@@ -494,3 +494,7 @@ Implemented `blendEnemyNeckPose` and wired its persistent smoothed state into th
 
 ## 2026-12-03 — Rounded hostile collision clearance
 Replaced expanded-AABB corner collision with closest-point circle-vs-rectangle distance in `resolveEnemyPosition`. The swept axis-separated movement solver and .38 m radius remain; diagonal clearance is now rounded rather than square, reducing false corner blocks. Added safe-clearance and must-block regression tests. GitHub commits: `7ce234998b1af00623b3f0cc73d742045ed7a125` (solver), `aadc0fb70fa943a23121503db789b5b620bf67ff` (tests). Render deployment `dep-dc91j32fj3vc73b6e0fg` is LIVE; 211 tests passed, zero failed; production build succeeded. Manual in-game pathing validation remains outstanding.
+
+
+## 2026-12-03 — Alternating foot clearance and ankle compensation
+Added `enemyFootPlacements` to calculate independent swing-foot lift and ankle counter-rotation. Integrated per-foot transforms into the hostile rig; vent crawl and attack bracing suppress the ground-walking lift. Added regression tests for phase alternation, level-foot compensation, and invalid inputs. GitHub commits: `61a600aaaf3215dab8aad869b21ad6a8d04d2452` (placement helper), `1b052cf0eadeeab1eb76b460cb2a575bcf5905e0` (tests), `5d76fed35b18a5d1011b952ba94a2269f3551673` (main integration). Render deployment `dep-dc91jpdb47ls73fq7tk0` is LIVE; 214 tests passed, zero failed; production build succeeded. Manual visual testing remains required.
