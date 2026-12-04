@@ -275,3 +275,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - GitHub `main` integration commit: `847f23e449c13f51fc2c710fdac3e49bcd28c4ab`.
 - Render deployment `dep-dc91hsc3s6es73ad0de0`: **LIVE**.
 - Remaining quality gate: manually inspect the creature in motion and tune its visual proportions/animation in the browser; automated pose tests are not a substitute for visual playtesting. The overall game remains in development and is not complete.
+
+
+## Latest verified update — 2026-12-03
+- Hostile obstacle collision now uses closest-point circle-vs-rectangle clearance, avoiding unnecessary square-corner blocks while retaining the .38 m radius and swept movement.
+- Automated verification: **211 passed, 0 failed**; TypeScript/Vite production build succeeded.
+- GitHub `main` test commit: `aadc0fb70fa943a23121503db789b5b620bf67ff`.
+- Render deployment `dep-dc91j32fj3vc73b6e0fg`: **LIVE**.
+- Manual validation of hostile movement around actual doors, equipment, and room geometry remains outstanding. The overall game is still in development.
