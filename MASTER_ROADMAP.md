@@ -326,3 +326,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add archive progress and completion feedback.
 - [x] Add ten automated state and recovery tests.
 - [ ] Manually verify bulkhead collision, gallery traversal, all three interactions and reload persistence on desktop/touch devices.
+
+
+## Observation array and hidden signal trace
+- [x] Add a three-stage isolate / route / stabilize power restoration sequence.
+- [x] Reject out-of-order operations and safely reset partial progress after an incorrect step.
+- [x] Add an in-world observation-array console with a dedicated control panel.
+- [x] Animate the physical switch levers to reflect completed stages.
+- [x] Change gallery emergency lighting when the array is stabilized.
+- [x] Persist array restoration independently and validate restored state.
+- [x] Gate a fourth optional return-pulse fragment behind restored array power.
+- [x] Expand optional archive progress and completion to four discoveries.
+- [x] Add automated tests for sequence, reset, persistence normalization and completion.
+- [ ] Manually test console interaction, switch visuals, lighting transition and signal-cache unlock in a full postgame playthrough.
