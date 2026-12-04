@@ -898,3 +898,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Performance tests cover device tier selection, pixel-ratio caps, low-tier shadows/antialiasing, sustained slow-frame degradation, stable recovery, malformed telemetry and raycast visibility.
 - Collision regression tests cover stable output-buffer reuse, stale-entry clearing and malformed/inactive obstacles.
 - Automated tests do not measure real GPU frame rates. Browser/iPad profiling remains outstanding; the Three.js bundle-size advisory persists.
+
+
+## Door-aware world streaming — production verification
+- **703/703 automated tests passed, 0 failed.**
+- TypeScript compilation passed; Vite production build passed (`built in 1.42s`).
+- Render deployment `dep-dc9f47j70vvc73bbo5i0` is **LIVE** at commit `ce81185df00d7f41cc1812d657b48466c8b64cce`; build logs confirm `Your site is live`.
+- New regression coverage validates room-door gates, occupancy persistence, corridor activation distance, command-deck gating, invalid coordinates, door-approach prewarming and no-op visibility updates.
+- These are automated domain tests, not real browser rendering/FPS measurements. Manual doorway visibility and iPad/desktop profiling remain outstanding.
