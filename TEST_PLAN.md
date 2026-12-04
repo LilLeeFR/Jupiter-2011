@@ -177,3 +177,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Browser traversal unlocks the correct zone for each compartment.
 - [ ] Survey progress survives Continue Recording and reload.
 - [ ] New Recovery clears survey progress and the HUD counter.
+
+
+## In-world crew memory stations
+- [x] Six unique records map one-to-one to six crew identities.
+- [x] Six stations are placed in six distinct compartments.
+- [x] Record identifiers are catalog-backed; invalid IDs are rejected.
+- [x] Recovery is idempotent and state restoration sanitizes unknown/duplicate IDs.
+- [x] Progress is normalized and completion requires all six records.
+- [x] Each recovered record routes to its matching character voice profile.
+- [ ] Manually interact with all six stations and verify the correct room placement.
+- [ ] Test playback, stop, close and repeated playback on desktop and touch devices.
+- [ ] Verify Continue Recording/reload persistence and New Recovery reset.
