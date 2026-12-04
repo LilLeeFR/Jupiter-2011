@@ -1,6 +1,6 @@
 export type CrewBehaviorInput={age:number;delta:number;playerX:number;playerZ:number;originX:number;originZ:number;phase:number;crew:string};
 export type CrewBehaviorPose={active:boolean;offsetX:number;offsetZ:number;yaw:number;bob:number;torsoLean:number;torsoTwist:number;headYaw:number;headPitch:number;leftArm:number;rightArm:number;leftArmRoll:number;rightArmRoll:number;leftLeg:number;rightLeg:number;opacity:number;gesture:'approach'|'acknowledge'|'point'|'inspect'|'brace'|'radio'|'signal'|'fade'};
-const DURATION=6.4;
+const DURATION=10.8;
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
 const smooth=(v:number)=>{const t=clamp(v,0,1);return t*t*(3-2*t);};
 const gestureByCrew:Record<string,CrewBehaviorPose['gesture']>={case:'acknowledge',forrest:'point',mateo:'inspect',darren:'brace',nicholas:'radio',joseph:'signal'};
@@ -14,7 +14,7 @@ export function crewBehavior(input:CrewBehaviorInput):CrewBehaviorPose{
  const yaw=distance>.001?Math.atan2(dx,dz):0;
  const approach=smooth(age/1.15),reveal=smooth(age/.42),fade=1-smooth((age-4.85)/1.55);
  const stride=(1-approach)*Math.sin(age*8.5+input.phase);
- const gesture=age<1.05?'approach':age>4.85?'fade':gestureByCrew[input.crew]??'acknowledge';
+ const gesture=age<1.05?'approach':age>9.65?'fade':gestureByCrew[input.crew]??'acknowledge';
  const pose: CrewBehaviorPose={
   active,offsetX:clamp(dx/(distance||1),-.75,.75)*.34*approach,
   offsetZ:clamp(dz/(distance||1),-.75,.75)*.34*approach,
@@ -38,7 +38,7 @@ export function crewBehavior(input:CrewBehaviorInput):CrewBehaviorPose{
    case'signal':pose.rightArm=-1.22*pulse;pose.rightArmRoll=.12*pulse;break;
   }
  }
- if(age>4.85){const release=1-fade;pose.leftArm*=fade;pose.rightArm*=fade;pose.leftLeg*=fade;pose.rightLeg*=fade;pose.torsoLean+=release*.12;}
+ if(age>9.65){const release=1-fade;pose.leftArm*=fade;pose.rightArm*=fade;pose.leftLeg*=fade;pose.rightLeg*=fade;pose.torsoLean+=release*.12;}
  return {...pose,bob:active?pose.bob:0,opacity:clamp(pose.opacity,0,.32),offsetX:active?pose.offsetX:0,offsetZ:active?pose.offsetZ:0,yaw:active?yaw:0};
 }
 export const crewBehaviorDuration= DURATION;
