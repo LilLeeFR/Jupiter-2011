@@ -1,4 +1,4 @@
-import {actions,defaults,clamp,dead,bindable,sanitizeBindings,type Action} from './bindings';
+import {actions,defaults,clamp,radialDeadzone,bindable,sanitizeBindings,type Action} from './bindings';
 export type {Action} from './bindings';
 export type Frame={moveX:number;moveY:number;lookX:number;lookY:number;gamepadLookX:number;gamepadLookY:number;sprint:boolean;crouch:boolean;interactPressed:boolean;flashlightPressed:boolean;inventoryPressed:boolean;gamepad:boolean};
 export class InputManager{
@@ -13,8 +13,8 @@ export class InputManager{
  restoreDefaults(){Object.assign(this.bindings,defaults);try{localStorage.setItem('jupiter2011-controls-v1',JSON.stringify(this.bindings));}catch{}}
  private down(a:Action){return this.keys.has(this.bindings[a]);}
  frame():Frame{const pads=typeof navigator.getGamepads==='function'?navigator.getGamepads():null;let p:Gamepad|null=null;if(pads){if(this.padIndex!==null)p=pads[this.padIndex]??null;if(!p)for(let i=0;i<pads.length;i++)if(pads[i]){p=pads[i];this.padIndex=i;break;}}
- const axis=(i:number)=>dead(p?.axes[i]??0),btn=(i:number)=>!!p?.buttons[i]?.pressed;
+ const leftStick=radialDeadzone(p?.axes[0]??0,p?.axes[1]??0),rightStick=radialDeadzone(p?.axes[2]??0,p?.axes[3]??0),btn=(i:number)=>!!p?.buttons[i]?.pressed;
  const edge=(a:Action,b:number)=>{const now=this.down(a)||btn(b),was=this.prev.has(a);if(now)this.prev.add(a);else this.prev.delete(a);return now&&!was;};
- const f:Frame={moveX:clamp(Number(this.down('right'))-Number(this.down('left'))+this.tx+axis(0)),moveY:clamp(Number(this.down('forward'))-Number(this.down('back'))-this.ty-axis(1)),lookX:this.lx,lookY:this.ly,gamepadLookX:axis(2),gamepadLookY:axis(3),sprint:this.down('sprint')||this.ts||btn(4),crouch:this.down('crouch')||this.tc||btn(1),interactPressed:edge('interact',0),flashlightPressed:edge('flashlight',2),inventoryPressed:edge('inventory',3),gamepad:!!p};this.lx=0;this.ly=0;return f;}
+ const f:Frame={moveX:clamp(Number(this.down('right'))-Number(this.down('left'))+this.tx+leftStick.x),moveY:clamp(Number(this.down('forward'))-Number(this.down('back'))-this.ty-leftStick.y),lookX:this.lx,lookY:this.ly,gamepadLookX:rightStick.x,gamepadLookY:rightStick.y,sprint:this.down('sprint')||this.ts||btn(4),crouch:this.down('crouch')||this.tc||btn(1),interactPressed:edge('interact',0),flashlightPressed:edge('flashlight',2),inventoryPressed:edge('inventory',3),gamepad:!!p};this.lx=0;this.ly=0;return f;}
  dispose(){window.removeEventListener('keydown',this.kd);window.removeEventListener('keyup',this.ku);window.removeEventListener('blur',this.blur);window.removeEventListener('gamepadconnected',this.con);window.removeEventListener('gamepaddisconnected',this.dis);}
 }
