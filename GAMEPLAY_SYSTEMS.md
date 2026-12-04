@@ -397,3 +397,10 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Echoes turn their attention toward the investigator, look away from a close flashlight, and startle when the investigator rushes them. Nearby hostile threat or critical injury produces a stronger defensive response.
 - Each onboard character has an original warning line. `CrewReactionCueSystem.ts` gates one warning and allows one escalation to distress without repeated voice playback or downgrade.
 - Reactions are tied to existing echo encounters; no crew survival state is implied. Browser visual and voice timing QA remains outstanding.
+
+
+## Crew emergency evasion and voice continuity
+- `CrewEvasionSystem.ts` computes a bounded retreat vector away from a nearby active hostile. The main loop explicitly treats dormant enemy state as no threat, avoiding false fear from the hostile's initial spawn coordinates.
+- `advanceCrewEvasion` smooths movement at a bounded rate and eases the echo back to its authored position when threat recedes. Maximum displacement is 0.72m.
+- Retreat contributes to head/body orientation, gait, forearm movement and procedural footsteps. It does not grant the echoes independent navigation or physical collision with the hostile.
+- Crew warning/distress cue state is stored in `jupiter2011-crew-cues-v1`; reload preserves delivered cues, while New Recovery clears the key.
