@@ -981,3 +981,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 ## 2026-12-04 — Directional hostile audio (production verification pending)
 - Added player-relative stereo panning for all hostile audio cues, including tonal and transient noise layers, with mono fallback when StereoPannerNode is unavailable.
 - Added six regression tests for direction, yaw, invalid values and coincident positions. Expected suite total 808; Render verification pending. Manual listening QA NOT RUN.
+
+
+### Directional hostile audio — 2026-12-04
+- Render production build: **808 tests passed, 0 failed**.
+- TypeScript project build (`tsc -b`): passed (Vite ran afterward).
+- Vite production build: passed; 61 modules transformed, completed in 1.45s. Existing large Three.js chunk warning remains.
+- Render deployment `dep-dc9gudjrjlhs73e5nnmg`: LIVE.
+- Manual listening, headphone/speaker comparison, and device/browser QA: not performed.
