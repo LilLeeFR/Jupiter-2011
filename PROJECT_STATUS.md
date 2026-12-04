@@ -561,3 +561,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added 22 evasion tests and 2 cue persistence tests. Expected suite: **530 tests**; final Render logs are authoritative.
 - Code commits include `22dcaaa4` (evasion integration), `39ce1230` (cue persistence), `d5fa36ab` (dormant-threat correction), `a11a9517` (continuity tests). Deployment verification pending.
 - Manual hostile encounter, audio timing and retreat path visual QA remains NOT RUN.
+
+
+### Verification closeout — 2026-12-04
+- Final production run: **530/530 tests passed, 0 failed**.
+- TypeScript compilation passed; Vite production build passed (`built in 1.29s`).
+- Render deployment `dep-dc9dtv95efls73aqfgpg` is **LIVE** for code commit `ac5926d9d25c4914623442a9b573a7a83754b8e0`.
+- Earlier test runs exposed an incorrect yaw expectation in a new retreat test; the test was corrected to match Three.js yaw convention, then the full suite passed. No unresolved test failures remain in the verified build.
