@@ -503,3 +503,9 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 
 ## Directional hostile audio
 `resolveEnemyAudioPan` computes the hostile's bearing relative to the Three.js camera yaw and clamps the result to stereo pan [-1, 1]. The main loop passes player and hostile world positions to `AudioManager.enemyCue`. Oscillator and associated noise transients share one StereoPannerNode where supported; otherwise both remain centered/mono. No per-frame panner is created: panners are created only for emitted one-shot cues. Manual listening QA remains outstanding.
+
+
+### Hostile spatial audio
+- `EnemyAudioPanSystem.mjs` calculates bounded stereo pan from player X/Z, hostile X/Z, and camera yaw. It returns center for invalid or coincident coordinates.
+- `AudioManager.enemyCue` applies the pan to a shared panner connected to master output; oscillator and transient noise layers both route through it. Unsupported browsers fall back to mono.
+- Existing distance attenuation and obstruction low-pass/gain behavior remain in place.
