@@ -360,3 +360,5 @@ Observation-array progress is restored from `jupiter2011-gallery-power-v1` at st
 
 ## Environmental exploration survey
 src/game/ExplorationSystem.ts defines nine discoverable ship zones and their original environmental observations. The live update records the zone the player occupies, with the maintenance duct mapped to the transit-spine survey. Discovery is idempotent and stored independently in jupiter2011-exploration-v1. The HUD shows the number of surveyed zones; the inventory opens an archive that conceals each note until its zone has been entered. New Recovery resets the survey, while Continue Recording preserves it. Notes describe the playable environment and explicitly avoid treating observations as proof of a disputed cause.
+
+Production verification: commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 is LIVE as dep-dc9dcfmmhmes738caae0; 404 automated tests passed, TypeScript and Vite production build passed. Manual gameplay acceptance is still outstanding.
