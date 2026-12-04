@@ -151,3 +151,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Return-pulse archive entry is present and distinct.
 - [ ] Manually verify in-world switch animation, console button states and emergency-to-stable lighting.
 - [ ] Verify return-pulse cache remains locked until power restoration and remains unlocked after reload.
+
+
+## Postgame archive integrity acceptance
+- [x] Every catalogued fragment passes the shared ID validator.
+- [x] Unknown, malformed and non-string IDs are rejected.
+- [x] All ordinary discoveries become available only after debrief completion.
+- [x] Return-pulse remains locked until array restoration is complete.
+- [x] Domain recovery rejects attempts to preserve return-pulse without array power.
+- [x] Return-pulse can be preserved after array restoration.
+- [x] Optional archive completion requires all four valid discoveries.
+- [ ] Browser reload restores array state and physical lever appearance.
+- [ ] New Recovery resets postgame state; Continue Recording preserves it.
