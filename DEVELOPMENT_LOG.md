@@ -553,3 +553,7 @@ Added AudioMixSystem.ts with normalized, deterministic gain policy. AudioManager
 
 ## 2026-12-04 — Explicit mission progression
 Added MissionProgressionSystem.ts with deterministic stages for diagnostics, maintenance evidence, fuse replacement, auxiliary distribution, coolant restoration, life-support stabilization, communications relay and final crew-transmission recovery. Replaced the HUD's scattered objective strings with a mission-facts resolver and refresh objectives after evidence/recording collection and engineering changes. Added eleven tests for stage ordering, prerequisite gates, final completion and progress clamping. Render build verification pending.
+
+
+## 2026-12-04 — Post-incident evidence investigation
+Created InvestigationBoardSystem.ts to catalog the maintenance case and four crew transmissions, calculate hypothesis support/counter/missing evidence, and determine when the five-file archive is complete. Added three deliberately non-exclusive interpretations rather than presenting uncertain incident details as settled canon. Integrated a responsive in-game evidence board with sealed/recovered file states, transcript links, persistent investigator selection and a chronology unlock after complete recovery. Added ten automated tests. Render verification pending.
