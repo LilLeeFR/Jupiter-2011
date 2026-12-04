@@ -1004,5 +1004,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## 2026-12-04 — Character voice playback resilience
 - Added automated coverage for normalized speaker labels, text sanitization, long-utterance chunking, speaker preservation, preferred English voice selection, malformed voice metadata and bounded speech watchdog timing.
-- Build/deployment verification for the final batch is recorded after the final queued Render build completes.
+- Final gameplay/test commit: `dddf12de97d73f29aa1d5c34cf5c6ada80a9aad7`.
+- Render gameplay deployment `dep-dc9h8iu93pps7398g7v0`: successfully built and reached LIVE.
+- Automated suite: **825 passed, 0 failed**.
+- TypeScript compilation: PASS; Vite production build: PASS (2.35s).
 - Actual browser SpeechSynthesis voice quality, device-specific voice availability, interruption behavior and listening QA: NOT RUN.
