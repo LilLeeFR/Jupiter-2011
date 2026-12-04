@@ -550,3 +550,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add tests for room gates, corridor distance, preload radius, invalid coordinates and visibility-change hysteresis.
 - [x] Production verification: 703/703 tests passed; TypeScript and Vite passed; Render LIVE.
 - [ ] Measure real desktop/iPad FPS, GPU memory and doorway-prewarm transition frame times.
+
+
+### Static geometry optimization
+- [x] Cache repeated box geometries by dimensions in the world builder.
+- [x] Instance compatible opaque static boxes by exact render parent, geometry and material.
+- [x] Keep instance batches inside their own room/corridor render chunk.
+- [x] Preserve world transforms, shadow flags and instanced bounds.
+- [x] Keep interactive switches, transparent geometry, unsupported shapes and singleton meshes separate.
+- [x] Keep collision and interaction state independent from instanced render meshes.
+- [x] Add 10 regression tests for grouping, transforms, parent isolation, protected meshes, transparency, geometry separation and shadows.
+- [x] Production build: 713/713 tests pass; TypeScript/Vite pass; Render LIVE.
+- [ ] Profile actual draw-call reduction, GPU time, FPS and memory on desktop/iPad; inspect all room/chunk transitions.
