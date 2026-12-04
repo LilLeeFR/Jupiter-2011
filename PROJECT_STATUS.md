@@ -711,3 +711,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Render deployment `dep-dc9ftjsipgvc739ni5ug` is LIVE at code commit `a12c8668a97b744f9592e369c55b09a7950d11aa`.
 - **753/753 automated tests passed**, zero failures; TypeScript compilation passed; Vite production build passed in 1.65s.
 - The animation budget is implemented, but actual FPS gains and visual continuity have not been measured in a browser. Desktop/iPad acceptance remains outstanding.
+
+## Latest continuation — spacecraft material reuse and chunk-preload cost
+- Added `MaterialCacheSystem.ts`, a generic descriptor-key cache with lazy construction, exact-key identity reuse, and safe retry after a failed factory.
+- `WorldBuilder.ts` now shares identical standard-material descriptors and repeated ceiling-panel, medical glass, lab vial, crew-memory screen and recorder-display materials. Dynamic crew apparition materials remain separate because their opacity is animated independently.
+- Exposes static-world unique material count, cache reuse count, static instancing batch count and instanced source-mesh count in F3 diagnostics.
+- Room preloading now uses squared-distance comparisons rather than a square root while preserving the same circular boundary behavior.
+- Added 10 material-cache tests, four diagnostics tests and three chunk-preload tests, plus two static-instancing diagnostics tests. Production verification pending.
+- No draw-call or FPS improvement is claimed until F3 measurements are collected on real devices.
