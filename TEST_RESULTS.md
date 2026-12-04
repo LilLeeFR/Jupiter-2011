@@ -731,3 +731,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render confirms **382 passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
 - Nine GalleryPowerSystem tests and expanded postgame archive tests cover sequence ordering, resets, completed-state integrity, defensive restoration, progress and the fourth discovery.
 - Manual console interaction, lighting observation, cache unlock and browser-storage reload acceptance remain outstanding.
+
+
+## 2026-12-04 — Postgame integrity regression release
+- Added catalog-backed fragment identifier validation and shared availability logic.
+- Added regression tests for malformed IDs, the four-fragment catalog, return-pulse power gating, domain-level bypass prevention and full archive completion.
+- Render deployment `dep-dc9d5qrv73ms73824r10` LIVE for commit `c763cae849959530b6fbd731f5b082d09e349f01`.
+- Render build confirms **389 passed, 0 failed**; TypeScript compilation passed and Vite production build completed.
+- Browser reload, fresh-session reset and complete postgame walkthrough are not manually verified.
