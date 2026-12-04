@@ -613,3 +613,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Apply danger response and dialogue ducking to the new layer.
 - [x] Add profile and room-resolution regression tests.
 - [ ] Listen-test room transitions, headphone mix and speech intelligibility on desktop/iPad; replace procedural tones with final recorded/processed assets.
+
+
+## Stage 14 — Radio-linked voice delivery
+- [x] Distinguish radio-linked Joseph and Nicholas voice profiles from direct onboard crew speech.
+- [x] Add short static lead-ins, restrained voice gain and longer pauses for radio-linked lines.
+- [x] Preserve per-character voice selection and keep direct crew dialogue free of radio pre-roll.
+- [x] Make speech queue advancement token-safe and cancel pending interline/pre-roll timers when playback stops.
+- [x] Guard empty recordings before enabling dialogue ducking.
+- [x] Add regression coverage for radio/direct delivery timing, gain bounds and profile stability.
+- [ ] Test actual browser voice selection, static timing, speech intelligibility and stop/restart behavior on desktop/iPad; native SpeechSynthesis remains unfiltered and varies by device.
