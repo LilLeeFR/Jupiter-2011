@@ -307,3 +307,7 @@ MissionProgressionSystem.ts defines the mandatory progression: diagnostics, seal
 
 ## Mission progression — final verification
 The mission progression batch is LIVE in Render deployment dep-dc9cml68bjmc738pfoag (commit eb0dd2582f3ce19ce98b1fa98cc10f9ee5aba229). Render confirms 340/340 tests passing, TypeScript compilation and Vite production build passing. Two stale engineeringObjective references were caught by the first TypeScript build and corrected. Mandatory progression: diagnostics → maintenance case → fuse → auxiliary bus → coolant bypass → life-support regulator → communications relay → all four crew transmissions. Continue by implementing a complete debrief/post-game investigation and manually verifying a fresh save through completion and reload.
+
+
+## Latest continuation point — post-incident investigation board
+InvestigationBoardSystem.ts catalogs five files (maintenance case plus four crew transmissions) and three competing, non-canonical hypotheses. The board is accessible from the menu and field inventory; it displays locked/recovered evidence, assessment counts, transcript shortcuts, persists selected theory and unlocks chronology after all five files are found. Ten tests cover evidence and theory logic. Build verification pending. Next: resolve build issues, verify deployment, then develop a richer final debrief and post-game exploration state. Manual fresh-session and browser-storage testing remain required.
