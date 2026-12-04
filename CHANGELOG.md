@@ -440,3 +440,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-04 — Static shadow-map budget
 - Substantial static spacecraft structure retains shadow casting while thin floor plates, trim, cable strips and small indicators are excluded.
 - Added F3 reporting for eligible and excluded static box casters.
+
+
+## Audio — room-specific mechanical signatures
+- Added a quiet, room-specific harmonic layer across all nine ambient profiles, smoothly retuned on transitions.
+- Applied danger response and dialogue ducking to the additional layer; it shares the persistent ambience lifecycle.
