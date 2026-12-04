@@ -372,3 +372,11 @@ Production verification: commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0 is LIVE
 
 ## Crew presence echo system
 src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuilder constructs translucent non-colliding silhouettes in six compartments. The main update loop reveals each echo as the player approaches, then triggers its original speaker-specific line and radio-static cue inside a bounded radius. Each encounter is recorded once in a separately sanitized persistence key, jupiter2011-crew-presence-v1. New Recovery clears this archive; Continue Recording restores it. A short apparition fade-out follows the encounter. These are deliberately framed as unexplained sensory echoes, not confirmed literal survivors or canonical events. Production verification: 434/434 tests passed, TypeScript and Vite build passed, Render deployment dep-dc9dhpa1rhus73dhtjh0 LIVE. Manual in-game visual/audio acceptance remains outstanding.
+
+
+## Crew apparition behavior
+- Crew echoes are represented by procedural articulated rigs with torso, head, separate arm pivots and separate leg pivots.
+- `CrewBehaviorSystem.ts` supplies deterministic per-frame pose values. Each character has a distinct gesture: Case acknowledgement, Forrest pointing, Mateo inspection, Darren bracing, Nicholas radio gesture and Joseph signal.
+- Encounters turn toward the player, move a short bounded distance toward them, settle their gait, breathe subtly and fade on a bounded 6.4-second timeline.
+- The existing encounter state remains one-time and persistent; this animation does not imply that a crew member survived or establish a canonical explanation.
+- Current rigs are visual prototypes; browser visual acceptance and final character assets remain outstanding.
