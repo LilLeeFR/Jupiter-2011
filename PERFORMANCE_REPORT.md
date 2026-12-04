@@ -107,3 +107,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - A duration-scaled watchdog cancels a stalled utterance before moving to the next segment; queue callbacks are idempotent and playback-token guarded.
 - Voice selection is cached per utterance through the browser's available voice list; no per-frame work or render-loop allocation is introduced.
 - No measured performance gain is claimed. The 824-test suite and TypeScript/Vite production build passed; browser speech timing and audio output require manual device testing.
+
+## 2026-12-04 — Speech playback resource and queue safeguards
+- Long transcripts are segmented into bounded utterances to avoid excessively large individual browser speech requests.
+- Queue advancement uses one bounded watchdog timer per active utterance; timer cleanup remains integrated with speech cancellation.
+- Voice selection filters available system voices without creating persistent audio nodes or per-frame work.
+- No measurable FPS or memory change is claimed; listening and device profiling remain outstanding.
