@@ -191,3 +191,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Hardened survival and coolant hazard state against invalid timing and corrupted values.
 - Medical kits no longer revive fatal states; added clear injured/critical health bands.
 - Added frame-rate-independent damage feedback, a saved reduced-flashing option and an accessible low-health HUD warning.
+
+
+## 2026-12-03 — Input and movement reliability
+- Added circular deadzones and finite-safe analog input handling.
+- Smoothed movement with frame-rate-consistent exponential acceleration/deceleration.
+- Added focus/visibility resets and pointer-capture cleanup for touch movement, look, sprint and crouch.
