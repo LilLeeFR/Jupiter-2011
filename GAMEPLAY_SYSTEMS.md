@@ -477,3 +477,7 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Source world transforms are converted to parent-local instance matrices. Instance bounds and shadow flags are preserved.
 - Interactive observation switches are explicitly protected. Transparent geometry, unsupported shapes, detached meshes and singleton meshes remain ordinary objects. Collision boxes and interaction hitboxes are separate from these render meshes.
 - This reduces potential draw-call count for repeated compatible props; the actual reduction and GPU performance impact have not yet been measured in a running browser.
+
+
+## Developer performance diagnostics
+Press F3 to show/hide the developer-only performance overlay. It reports sampled frame time (average and p50/p95/p99/max), estimated FPS, Three.js draw calls and triangles, geometry/texture counts, visible world chunks and chunk transition count/last transition duration. The overlay is hidden by default and telemetry is sampled only while enabled. The feature is diagnostic, not a guarantee of performance; frame-time results depend on the browser and hardware.
