@@ -516,3 +516,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Render: `dep-dc9ftjsipgvc739ni5ug` LIVE.
 - Production: 753/753 tests passed, TypeScript passed, Vite built in 1.65s.
 - Manual browser/device acceptance remains outstanding; use F3 during gameplay to compare frame-time and inspect crew/creature reactivation, attack poses, vent crawl and fades.
+
+## Latest continuation — shared spacecraft material cache
+- Added `src/game/MaterialCacheSystem.ts` and `tests/material-cache-system.test.mjs`.
+- WorldBuilder now reuses exact standard-material descriptors and repeated ceiling, medical glass, lab vial, crew-memory screen and recorder-display materials. Crew apparition materials stay isolated for per-character opacity animation.
+- F3 now includes world material count/cache hits and static instancing batch/source-mesh totals.
+- Room chunk preloading uses squared-distance checks with unchanged circular boundary semantics.
+- New tests: 10 material cache, four diagnostics, three preload and two instancing diagnostics. Verify production results and manually inspect materials for unintended shared-state changes. Measure F3 draw calls/frame times on desktop/iPad before claiming performance gains.
