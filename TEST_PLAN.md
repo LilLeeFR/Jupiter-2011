@@ -311,3 +311,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify finite, bounded, deterministic outputs.
 - [x] Run the complete repository test suite and production build: 626/626 tests pass; TypeScript and Vite pass.
 - [ ] Manually inspect task-specific animation transitions and footstep cadence in browser.
+
+
+## Persistent crew echo continuity
+- [x] First encounter establishes task baseline without an immediate replay.
+- [x] Active apparition task changes adapt in place.
+- [x] Faded apparitions replay once for a new task.
+- [x] Repeated/previously seen tasks do not replay again.
+- [x] Each onboard echo has independent history; Nicholas remains radio-only.
+- [x] Malformed IDs, tasks and save state fail closed; histories are bounded and deduplicated.
+- [x] Verify serialization preserves one-shot replay history.
+- [ ] Run full suite, TypeScript and production build.
+- [ ] Manually inspect replay visuals, timing, static cue, task animation, Continue Recording and New Recovery.
