@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 192b8c32b21cadaf77293fcca62a09d2b4fd05eb (navigation graph filtering; 86/86 tests and production build verified).  
-**Latest verified deployment:** dep-dc8slgo9kt9s73fba290 — LIVE (commit dc948d06e661e9050914ce49b89370371c81673e).
+**Latest verified gameplay/source revision:** 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 (persistent nine-zone environmental survey; 404/404 tests and production build verified).  
+**Latest verified deployment:** dep-dc9dcfmmhmes738caae0 — LIVE (commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -501,10 +501,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Manual browser reload, fresh-session reset, switch visuals and end-to-end archive walkthrough remain NOT RUN.
 
 
-## Environmental exploration survey — implementation pending production verification
+## Environmental exploration survey — production verified
 - Added a persistent nine-zone environmental survey covering the transit spine, six side compartments, command deck and forward observation gallery.
 - Entering a zone records it once; the HUD displays survey progress and the inventory opens a responsive survey archive with authored room-specific observations.
 - Survey notes are original adaptation observations and preserve uncertainty rather than asserting a disputed incident explanation.
 - New Recovery resets survey progress; Continue Recording restores it from its independent local-storage key.
 - Added 15 automated tests for catalog coverage, identifier validation, discovery idempotence, progress, completion, malformed-save recovery and uncertainty wording.
-- Source changes are committed to main; Render test/build/deployment verification is pending. Manual traversal and persistence checks remain NOT RUN.
+- Source commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 is LIVE on Render as dep-dc9dcfmmhmes738caae0. Render confirms 404/404 tests passed, TypeScript compilation and Vite production build succeeded. Manual traversal and persistence checks remain NOT RUN.
