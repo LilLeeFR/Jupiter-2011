@@ -82,7 +82,7 @@ test('obstacle collection reuses a caller-owned output buffer',()=>{
  assert.deepEqual(output,[]);
 });
 test('reused obstacle output excludes malformed static and inactive dynamic entries',()=>{
- const output:unknown[]=[];
- const result=collectEnemyObstacles([{minX:2,maxX:1,minZ:0,maxZ:1},{minX:0,maxX:1,minZ:0,maxZ:1}],[{minX:1,maxX:2,minZ:0,maxZ:1,active:false}],output as never);
+ const output=[];
+ const result=collectEnemyObstacles([{minX:2,maxX:1,minZ:0,maxZ:1},{minX:0,maxX:1,minZ:0,maxZ:1}],[{minX:1,maxX:2,minZ:0,maxZ:1,active:false}],output);
  assert.deepEqual(result,[{minX:0,maxX:1,minZ:0,maxZ:1}]);
 });
