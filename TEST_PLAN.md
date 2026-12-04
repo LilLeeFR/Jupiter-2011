@@ -173,6 +173,7 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Progress is normalized to the catalog and completion requires all zones.
 - [x] Malformed, duplicate and unknown saved IDs are safely sanitized.
 - [x] Archive lookup exposes only catalog-backed records.
+- [x] Render production gate passes all 404 automated tests, TypeScript compilation and Vite build.
 - [ ] Browser traversal unlocks the correct zone for each compartment.
 - [ ] Survey progress survives Continue Recording and reload.
 - [ ] New Recovery clears survey progress and the HUD counter.
