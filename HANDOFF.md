@@ -244,3 +244,7 @@ Latest verified gameplay change: alternating hostile foot placement. `enemyFootP
 
 ## Latest continuation point — 2026-12-03
 Latest verified gameplay change: recovery-timer-driven hostile impact recoil. `enemyPose` accepts `attackRecoveryRemaining`; main passes `enemyState.attackRecovery`. Torso/head counter-recoil, torso twist unwind, and arm/wrist relaxation create follow-through; lunge response is stronger than slash. Final gameplay commit `b479621834b96a139b4cd1893e65abc464b0034a`; Render deployment `dep-dc91krut2fps73fqdmmg` is LIVE with 217 tests passing and a successful production build. Earlier intermediate builds failed due to caught test/code defects; they were fixed before this verified deployment. Visual in-game validation remains outstanding. Full game remains incomplete.
+
+
+## Latest continuation point — 2026-12-03
+Latest gameplay addition: screen-space damage vignette. `src/game/DamageFeedback.ts` provides bounded pulse accumulation and time-based decay; hostile damage and coolant exposure trigger it. `index.html` adds `#damage-vignette`, `src/style.css` styles the non-interactive radial overlay, and `src/main.ts` drives opacity each frame. Three tests added; Render reported 220 passing tests and a successful production build. Integration commit `f3bb66f98257b3136b637630cf0466208c64acdf`; deployment `dep-dc91lql76cfc738l7f40` was still in progress at documentation time. Confirm LIVE status before representing the deployment as complete. Manual visual and accessibility review remain outstanding.
