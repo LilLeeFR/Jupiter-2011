@@ -359,5 +359,7 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 
 ## Latest verified change — 2026-12-04
 - Crew echoes now use articulated procedural torso/head/arm/leg rigs and a deterministic behavior system with player-facing orientation, bounded approach, six character-specific gestures, breathing, gait settling and timed fade.
-- `CrewBehaviorSystem.ts` has 17 regression tests. Render commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae` is LIVE as `dep-dc9dk095efls73apur80`; 451/451 tests pass, TypeScript and Vite production build pass.
+- `CrewBehaviorSystem.ts` has 17 regression tests. Render commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae` is LIVE as `dep-dc9dk095efls73apur80`; 452/452 tests pass, TypeScript and Vite production build pass.
 - Manual visual review, prop clipping, voice/gesture timing, desktop/iPad and performance tests remain NOT RUN. Procedural apparitions are not final character assets.
+
+- Continuity safeguard: Nicholas Stewart is ground-based CAPCOM and remains radio-only; only the five onboard crew are represented by physical apparition rigs. A dedicated automated test protects this rule.
