@@ -181,3 +181,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## 2026-12-03
 - Added attack impact counter-recoil and timed recovery follow-through, with a heavier response for the lunge than the slash.
+
+
+## 2026-12-03
+- Added a fading red damage vignette for hostile hits and coolant exposure, with bounded intensity and automated tests.
