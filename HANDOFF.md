@@ -343,3 +343,7 @@ The three-stage observation-array puzzle and fourth power-gated return-pulse dis
 
 ## Latest continuation — postgame integrity correction
 The gallery power state now restores from `jupiter2011-gallery-power-v1` at startup and physical switch visuals are synchronized immediately. Archive preservation validates against the complete catalog, fixing the fourth return-pulse fragment. A shared availability rule and the domain recovery function both enforce that the return pulse requires completed array power, while all fragments require a sealed debrief. New Recovery clears debrief/archive/array progress; Continue Recording preserves it. Render deployment `dep-dc9d5qrv73ms73824r10` is LIVE for commit `c763cae849959530b6fbd731f5b082d09e349f01`, with 389/389 tests, TypeScript and Vite passing. Manual browser reload, switch-state visuals and full gallery walkthrough remain outstanding.
+
+
+## Current work — environmental exploration survey
+The latest source changes add src/game/ExplorationSystem.ts and tests/exploration-system.test.mjs. Nine zones have individual environmental notes. Entering a zone unlocks its note in the new inventory survey archive and increments the HUD counter. Survey state uses jupiter2011-exploration-v1, resets on New Recovery and persists through Continue Recording. Fifteen automated tests were added. Render build/deployment and hands-on browser acceptance are still pending until verified; do not claim the feature is production-live yet.
