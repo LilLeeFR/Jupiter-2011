@@ -823,3 +823,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dc9e01f3fafs73bp5hbg`: **LIVE**.
 - Verified deployment commit: `379b88b00c0eb169594ea0812f2747a68dfe09cf`.
 - Manual browser, emergency encounter, voice timing and audio mix acceptance: NOT RUN.
+
+
+## 2026-12-04 — Crew coordination (verification pending)
+- Added 25 automated tests for paired unlock conditions, both encounter orders, unique speaker pairs, remote CAPCOM, persistent one-time delivery, malformed save restoration, overlapping pair unlocks and deterministic sequence ordering.
+- Previous verified baseline: 556/556. Expected current total: 581. Awaiting Render test, TypeScript and Vite build logs.
+- Browser speech synthesis and saved-session acceptance: NOT RUN.
