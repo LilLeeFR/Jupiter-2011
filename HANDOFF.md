@@ -319,3 +319,7 @@ The investigation board is LIVE in Render deployment dep-dc9col6g51as73aq7n30 (c
 
 ## Latest continuation point — final incident debrief
 DebriefSystem.ts implements evidence → chronology → assessment → closing. It is gated behind all five recovered evidence records, produces theory-specific findings/counter-indicators with unresolved conclusions, and persists review progress separately from the gameplay save. Ten tests cover the state machine and report logic. Production verification pending. Next: verify deployment, then build a distinct post-game exploration state. Manual save/reload and desktop/touch walkthroughs remain required.
+
+
+## Final debrief — production verification
+The four-part incident debrief is LIVE in Render deployment dep-dc9cql6g51as73aq95b0 (commit e04c4f0154e540f6d8058882c95b2c606fa75fe9). Render confirms 362/362 tests pass, TypeScript compilation and Vite production build pass. It is gated behind all five evidence files and supports ordered evidence, chronology, theory assessment and closing review. Progress persists in a separate localStorage record. It is a text-based dossier debrief, not a final cinematic. Manual desktop/touch and save/reload QA remain outstanding. Next: build a distinct post-game exploration state with new explorable content and interactions.
