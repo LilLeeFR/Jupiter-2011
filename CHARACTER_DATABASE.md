@@ -67,3 +67,9 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - Darren Watkins Jr.: urgently directs the investigator away from the pressure line.
 - Joseph J. Bartolozzi: warns that the signal appears to answer before transmission and tells the investigator to step away.
 - These are original fictional adaptation lines for the echo sequence; they do not establish additional canonical events.
+
+
+## Emergency response behavior — 2026-12-04
+- Onboard memory echoes now retreat from a nearby active hostile, turn away from it, and use defensive gait/forearm movement with procedural footsteps.
+- They do not react to the hostile while its AI is dormant. This avoids a false encounter response from the enemy's initial spawn location.
+- Retreat is an echo-memory animation, not a claim that the original crew physically survived or navigated the incident.
