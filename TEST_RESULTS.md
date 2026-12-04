@@ -646,3 +646,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added ten focused room-audio tests. Render deployment dep-dc9ciunrj1gc73bkgv9g is **LIVE** for commit e1432e636aeda1d082e3b539b97490353f1acb38.
 - Render build confirms **319 passed, 0 failed**; TypeScript compilation passed; Vite production build passed. Existing Three.js chunk-size warning is non-fatal.
 - No manual audio playback or device test was performed. Crossfade artifacts, ambience balance, audio-toggle lifecycle and dialogue masking still require listening QA.
+
+
+## 2026-12-04 — Dialogue-aware audio mix
+- Added ten tests for dialogue ducking, nonzero ambience bed, restoration, danger headroom and gain sanitization.
+- Corrected speech transcript whitespace normalization.
+- Render test/build verification pending; no pass count is claimed for this change yet.
+- Manual listening and mobile audio checks remain outstanding.
