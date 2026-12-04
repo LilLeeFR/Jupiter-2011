@@ -401,3 +401,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Reused interaction raycast arrays and cached target lookups.
 - Cached enemy door targets and reused collision obstacle buffers to reduce per-frame garbage.
 - Added 19 performance-system tests and 2 collision-buffer regression tests. Production verification: 691/691 tests passed; TypeScript and Vite passed; Render LIVE.
+
+
+## 2026-12-04 — Door-aware world chunk streaming
+- Added eight independently gated interior chunks (six side rooms, command deck and observation gallery) plus seven near-field corridor chunks.
+- Rooms prewarm behind closed doors as the player approaches, then remain hidden until the matching door opens or the player enters.
+- Hidden room meshes are excluded from interaction raycasts and hostile sight blockers; collision remains intact.
+- Active raycast lists rebuild only when chunk visibility changes.
+- Added world-chunk regression tests. Production verification: 703/703 tests passed; TypeScript/Vite passed; Render LIVE.
