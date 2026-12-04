@@ -549,3 +549,7 @@ Added RoomAudioSystem.ts with nine distinct authored ambience profiles and a det
 
 ## 2026-12-04 — Dialogue-aware ambience mix
 Added AudioMixSystem.ts with normalized, deterministic gain policy. AudioManager now ducks the active room tone and filtered-noise layers during character voice playback and smoothly restores their current target gains when playback finishes, is stopped or is cancelled. The mix preserves a quiet ambience bed and reserves headroom under danger. Corrected transcript whitespace normalization in the speech path. Added ten regression tests for ducking, restoration and invalid gain inputs. Render verification pending.
+
+
+## 2026-12-04 — Explicit mission progression
+Added MissionProgressionSystem.ts with deterministic stages for diagnostics, maintenance evidence, fuse replacement, auxiliary distribution, coolant restoration, life-support stabilization, communications relay and final crew-transmission recovery. Replaced the HUD's scattered objective strings with a mission-facts resolver and refresh objectives after evidence/recording collection and engineering changes. Added eleven tests for stage ordering, prerequisite gates, final completion and progress clamping. Render build verification pending.
