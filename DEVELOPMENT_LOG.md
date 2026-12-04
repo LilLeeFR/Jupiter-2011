@@ -642,3 +642,11 @@ A code-path review uncovered three connected issues in the newly added observati
 - TypeScript and Vite production build passed; Vite reported `built in 1.29s`.
 - Deployment `dep-dc9dtv95efls73aqfgpg` LIVE, code commit `ac5926d9d25c4914623442a9b573a7a83754b8e0`.
 - The yaw direction assertion was corrected after initial failed test runs. The final build is clean. Manual visual/audio acceptance remains open.
+
+
+## 2026-12-04 — Role-specific crew emergency responses
+- Added `CrewAlarmSystem.ts`. Coolant leak produces a warning-level bracing response; active hostile pursuit escalates to distress. Intensity fades in and is interpolated with bounded acceleration/recovery.
+- Five onboard characters have distinct emergency body language: Case signals/commands, Forrest turns toward route information, Mateo braces protectively, Darren uses a stronger engineering brace, and Joseph turns toward the signal console.
+- Authored unique warning and distress dialogue per onboard crew member. Main loop only plays these cues after the relevant echo is encountered; it reuses persisted cue gating and won't repeatedly speak the same warning or distress line.
+- Integrated head, torso, arm and leg pose offsets; reset transient response state on New Recovery.
+- Added 26 tests. Render verification pending.
