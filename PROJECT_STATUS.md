@@ -267,3 +267,11 @@ Hostile locomotion now includes gait-driven torso counter-rotation and lateral w
 
 ## Latest verified gameplay update — 2026-12-03
 Hostile attack cooldown now counts down correctly, allowing repeated alternating attacks instead of permanently disabling attacks after the first hit. Regression tests cover cooldown countdown and a subsequent slash-to-lunge sequence. Latest Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE; 207/207 automated tests passed, TypeScript compilation and Vite production build passed. Manual browser combat testing and balance review remain outstanding. The game is still in active development and is not complete.
+
+
+## Latest verified update — 2026-12-03
+- Hostile neck animation now has damped secondary follow-through driven by frame delta time.
+- Automated verification: **209 passed, 0 failed**; TypeScript/Vite production build succeeded.
+- GitHub `main` integration commit: `847f23e449c13f51fc2c710fdac3e49bcd28c4ab`.
+- Render deployment `dep-dc91hsc3s6es73ad0de0`: **LIVE**.
+- Remaining quality gate: manually inspect the creature in motion and tune its visual proportions/animation in the browser; automated pose tests are not a substitute for visual playtesting. The overall game remains in development and is not complete.
