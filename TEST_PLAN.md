@@ -190,3 +190,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Manually interact with all six stations and verify the correct room placement.
 - [ ] Test playback, stop, close and repeated playback on desktop and touch devices.
 - [ ] Verify Continue Recording/reload persistence and New Recovery reset.
+
+
+## Crew presence echoes
+- [x] Six unique crew encounters map to six character identities.
+- [x] Proximity detection rejects invalid coordinates and respects the bounded trigger radius.
+- [x] Encounter recovery is idempotent and rejects invalid identifiers.
+- [x] Save restoration filters invalid and duplicate identifiers.
+- [x] Progress reflects unique recovered encounters only.
+- [x] Render production gate: 434/434 tests pass, TypeScript and Vite build pass.
+- [ ] Manually inspect each silhouette for occlusion, placement, scale and lighting.
+- [ ] Listen to all six voice triggers and verify speech does not collide with other dialogue.
+- [ ] Verify encounter persistence after reload and New Recovery reset on desktop and touch browsers.
