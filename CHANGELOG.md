@@ -164,3 +164,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Fixed the hostile attack cooldown never decreasing after a successful hit.
 - Restored the intended alternating slash/lunge cadence after cooldown expiry.
 - Added two regression tests; deployed with 207/207 automated tests passing.
+
+
+## 2026-12-03
+- Added damped hostile neck follow-through so the neck trails head turns and settles smoothly instead of moving as a rigid head/neck unit.
+- Added regression tests for neck lag, convergence, and invalid timing.
