@@ -24,4 +24,4 @@ test('material cache counters reset with the diagnostic session',()=>{const d=ne
 test('F3 overlay includes cached world material count and reuse total',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordMaterialCache(18,42);const text=formatPerformanceSnapshot(d.snapshot());assert.match(text,/WORLD MATERIALS  18  CACHE REUSES 42/);});
 
 test('static instancing totals are exposed in diagnostics',()=>{const d=new PerformanceDiagnostics();d.recordMaterialCache(18,42,7,29);const snapshot=d.snapshot();assert.equal(snapshot.instancedBatches,7);assert.equal(snapshot.instancedMeshes,29);});
-test('F3 reports static instancing batches and source mesh count',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordMaterialCache(18,42,7,29);assert.match(formatPerformanceSnapshot(d.snapshot()),/STATIC INSTANCING  7 BATCHES \/ 29 MESHES/);});
+test('F3 reports static instancing batches and source mesh count',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordMaterialCache(18,42,7,29);assert.ok(formatPerformanceSnapshot(d.snapshot()).includes('STATIC INSTANCING  7 BATCHES / 29 MESHES'));});
