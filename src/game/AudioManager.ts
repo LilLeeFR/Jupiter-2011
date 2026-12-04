@@ -1,4 +1,4 @@
-import {createAudioNodeCleanup} from './AudioNodeCleanupSystem';
+import {createAudioNodeCleanup} from './AudioNodeCleanupSystem.ts';
 import type {VoiceLine,VoiceProfile} from './VoiceSystem.ts';
 import {voiceDelivery} from './VoiceSystem.ts';
 import {ambientProfile,type AmbientRoom} from './RoomAudioSystem.ts';
