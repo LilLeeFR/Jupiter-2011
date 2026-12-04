@@ -185,3 +185,7 @@ The hostile attack cooldown now decreases using the clamped simulation delta eac
 
 ## 2026-12-03 — Damped hostile neck follow-through
 The hostile neck now uses a damped secondary pose rather than directly mirroring the head's scan rotation. `blendEnemyNeckPose` derives a bounded target from head yaw/pitch and exponentially approaches it using frame delta time, with a capped step and safe handling for invalid timing/response. The neck therefore trails abrupt head movement and settles toward the head's target without an instantaneous pivot. The main render loop retains the smoothed neck state between frames. This is procedural animation logic; in-game visual tuning still requires manual playtesting.
+
+
+## 2026-12-03 — Rounded hostile obstacle clearance
+Hostile movement collision now uses the exact closest-point distance from the actor center to each axis-aligned obstacle rectangle. The previous expanded-square test treated the rectangle's corners as square expansions, unnecessarily blocking diagonal paths that were outside the true circular clearance radius. The revised test preserves the hostile's circular radius around flat faces and rounded corners, while keeping the existing swept, axis-separated substeps and hull bounds. Regression tests cover both safe diagonal corner clearance and a diagonal path that must still collide.
