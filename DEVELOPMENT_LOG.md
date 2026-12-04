@@ -545,3 +545,7 @@ Added `EnemyAudioSystem.ts`, a stateful scheduler that emits cues from hostile m
 
 ## 2026-12-04 — Room-specific ambient audio implementation
 Added RoomAudioSystem.ts with nine distinct authored ambience profiles and a deterministic world-position-to-room resolver. AudioManager now creates a continuous, low-level tonal layer plus filtered noise and crossfades profile parameters with AudioParam smoothing. main.ts selects the active soundscape from the player's location, switches to the maintenance-vent profile during duct traversal, and raises ambience intensity for the coolant emergency/hostile pursuit. Added ten focused tests for all room mappings, distinct profile frequencies, vent override, invalid coordinates and danger clamping. Final automated build and Render deployment verification are pending.
+
+
+## 2026-12-04 — Dialogue-aware ambience mix
+Added AudioMixSystem.ts with normalized, deterministic gain policy. AudioManager now ducks the active room tone and filtered-noise layers during character voice playback and smoothly restores their current target gains when playback finishes, is stopped or is cancelled. The mix preserves a quiet ambience bed and reserves headroom under danger. Corrected transcript whitespace normalization in the speech path. Added ten regression tests for ducking, restoration and invalid gain inputs. Render verification pending.
