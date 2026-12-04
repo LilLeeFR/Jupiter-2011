@@ -332,3 +332,7 @@ Final build, Render test count and deployment state pending. These remain proced
 
 ## Dialogue intelligibility audio mix
 Character voice playback now reduces the current room's tonal and filtered-noise ambience layers without muting them entirely. On speech completion, cancellation or stop, the room mix returns smoothly to its current danger-adjusted target. The pure AudioMixSystem clamps all gain inputs and reserves headroom as danger rises. Transcript whitespace is normalized before speech synthesis. This is a browser-generated voice/mix system, not a substitute for final recorded voice performances.
+
+
+## Mission progression and incident investigation
+MissionProgressionSystem derives the current objective from terminal diagnostics, maintenance evidence, engineering faults/circuits and recovered recordings. The mandatory sequence is diagnostics → maintenance case → fuse → auxiliary bus → coolant bypass → life-support regulator → communications relay → recover all available crew transmissions. Objective updates are driven by the same persistent facts saved by the session. The final stage directs players to review the crew archive and incident timeline. A branching debrief/post-game investigation mode is still outstanding.
