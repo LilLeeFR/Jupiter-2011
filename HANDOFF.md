@@ -480,3 +480,13 @@ Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test
 - Production: Render dep-dc9etlj70vvc73bbj6u0 LIVE, 691/691 tests pass, TypeScript passes, Vite build 1.77s.
 - Do not claim lag-free performance from automated tests alone. Still required: desktop/iPad frame-time and GPU profiling, draw-call review, thermal checks and long-session leak test.
 - Next: continue reducing render cost (instancing repeated geometry, visibility culling and bundle splitting) before adding heavier scene animation; then perform actual browser/device profiling.
+
+
+## Latest continuation — door-aware render chunk streaming
+- Added `src/game/WorldChunkSystem.ts` and split `WorldBuilder.ts` into eight interior groups (six side rooms, command deck, observation gallery) plus seven 12-metre corridor groups.
+- Closed rooms stay hidden until entered or their matching door opens. They prewarm when the player approaches the closed door (5.5 metres for side rooms; 6 metres for command/gallery), allowing GPU buffers to initialize while the opaque door still hides the interior.
+- Hidden room meshes are excluded from active interaction raycasts and enemy line-of-sight occluders. Collision data remains active and independent of rendering.
+- Main refreshes chunk state every 0.12 seconds and rebuilds raycast/occlusion arrays only when chunk visibility changes.
+- Production: Render `dep-dc9f47j70vvc73bbo5i0` LIVE, 703/703 tests pass, TypeScript passes, Vite build 1.42s.
+- This is render-visibility streaming, not asynchronous asset downloads: procedural mesh objects are still created at world setup. Actual desktop/iPad FPS, GPU memory, doorway clipping and first-open hitch need manual verification.
+- Next: run browser visual acceptance for every door and corridor transition; then instance repeated corridor geometry and reduce the Three.js vendor chunk.
