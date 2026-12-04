@@ -673,3 +673,12 @@ A code-path review uncovered three connected issues in the newly added observati
 - TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
 - Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
 - Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
+
+
+## 2026-12-04 — Crew task acknowledgement system
+- Created `CrewTaskResponseSystem.ts` and mapped six concrete gameplay milestones to role-appropriate remote acknowledgements.
+- Responses are not broadcast before the responsible crew echo is encountered. If a player completes an engineering or recording task first, its event is retained; discovering the relevant echo later unlocks the response.
+- The resolver can release several pending acknowledgements in deterministic catalog order when a new echo is encountered.
+- Integrated responses with existing crew dialogue, cross-talk and echo discovery so they enter a single `AudioManager.speakLines` sequence instead of interrupting one another.
+- Saved completed task events and delivered responses under `jupiter2011-crew-task-events-v1` and `jupiter2011-crew-task-responses-v1`. Continue Recording preserves both; New Recovery clears both.
+- These are archival reconstructions, not evidence that a living crew member is physically responding in real time. Added 24 regression tests.
