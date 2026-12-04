@@ -25,7 +25,7 @@ test('hostile audio centers when the hostile is directly ahead or behind',()=>{
 });
 test('hostile audio pan follows player view yaw',()=>{
  assert.ok(Math.abs(resolveEnemyAudioPan(0,0,4,0,Math.PI/2))<1e-9);
- assert.ok(resolveEnemyAudioPan(0,0,0,-4,Math.PI/2)>0.9);
+ assert.ok(resolveEnemyAudioPan(0,0,0,-4,Math.PI/2)<-.9);
 });
 test('hostile audio pan is finite and clamped for malformed and extreme inputs',()=>{
  assert.equal(resolveEnemyAudioPan(NaN,0,1,1,0),0);
