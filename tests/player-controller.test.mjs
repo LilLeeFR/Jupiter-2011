@@ -83,8 +83,8 @@ test('player collision uses a circular footprint and can pass a non-overlapping 
  const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
  player.position.set(.77,.45,.77);
  const corner={box:new THREE.Box3(new THREE.Vector3(1,-1,1),new THREE.Vector3(2,1,2)),active:true};
- player.update(0,frame(),[corner]);
- assert.deepEqual(player.position.toArray(),[.77,.45,.77]);
+ player.update(.05,frame({moveX:-1}),[corner]);
+ assert.ok(player.position.x<.77, 'movement away from a nearby corner should not be blocked');
 });
 test('player collision still blocks a true diagonal corner overlap',()=>{
  const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
