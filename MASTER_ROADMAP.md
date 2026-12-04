@@ -654,3 +654,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Guard speech queue advancement against duplicate end/error callbacks.
 - [x] Add a duration-scaled watchdog that cancels a stalled utterance before advancing.
 - [x] Verify ten new regression tests, TypeScript, Vite, and Render deployment: **824/824 tests passed**, TypeScript passed, Vite built in 1.50s; deploy `dep-dc9h4qihfp6c73fkdleg` LIVE.
+
+## 2026-12-04 voice playback refinement
+- Harden speaker label parsing and spoken-text sanitization.
+- Prefer per-character English system voices where available, safely fall back where not.
+- Bound long speech into manageable chunks and guard stalled utterances with a timeout; preserve speaker identity across chunks.
+- Keep human listening QA and recorded character performances as later production work.
