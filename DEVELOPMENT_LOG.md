@@ -581,3 +581,11 @@ A code-path review uncovered three connected issues in the newly added observati
 - Integrated zone discovery into the live player update, added a HUD survey counter and an inventory-accessible archive. Unvisited room notes remain concealed until the player enters the zone.
 - Survey data is stored under its own local-storage key; New Recovery resets it and Continue Recording retains it.
 - Added 15 Node regression tests. Commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 reached LIVE as Render deployment dep-dc9dcfmmhmes738caae0. Render confirms 404/404 tests passed, TypeScript compilation and Vite production build succeeded. Physical room traversal, reload and reset acceptance remain NOT RUN.
+
+
+## 2026-12-04 — In-world crew memory stations
+- Added src/game/CrewMemorySystem.ts with six original personal memory entries, catalog-backed identifiers, safe restore/recovery, idempotence, progress/completion and crew voice routing.
+- Added six physical stations to crew quarters, navigation, medical, engineering, storage and signal lab. Each station is a raycastable in-world interaction target.
+- Integrated independent persistence in jupiter2011-crew-memory-v1. New Recovery clears it; Continue Recording retains it.
+- Added a dedicated responsive memory panel, original character dialogue playback through the existing browser speech system, and explicit stop/close handling.
+- Added 15 automated regression tests. Render build/deployment verification and physical traversal/voice acceptance remain pending.
