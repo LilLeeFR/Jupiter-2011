@@ -236,3 +236,7 @@ Latest verified gameplay change: damped secondary neck follow-through for the ho
 
 ## Latest continuation point — 2026-12-03
 Latest verified gameplay change: hostile obstacle collision uses exact closest-point circle-vs-rectangle clearance rather than a square-expanded rectangle. The .38 m radius, swept substeps, and hull bounds remain. Regression tests cover both safe diagonal clearance and genuine corner collision. Latest test commit `aadc0fb70fa943a23121503db789b5b620bf67ff`; Render deployment `dep-dc91j32fj3vc73b6e0fg` is LIVE with 211 tests passing and a successful production build. Next work should continue to prioritize observed navigation and collision quality; manually test actual doors and room props before claiming the pathing is visually or physically validated. Full game remains incomplete.
+
+
+## Latest continuation point — 2026-12-03
+Latest verified gameplay change: alternating hostile foot placement. `enemyFootPlacements` provides independent swing-foot lift and ankle counter-rotation; `src/main.ts` applies each foot's transforms and suppresses lift during vent crawl and attack bracing. Three regression tests cover alternation, compensation, and invalid inputs. Latest integration commit `5d76fed35b18a5d1011b952ba94a2269f3551673`; Render deployment `dep-dc91jpdb47ls73fq7tk0` is LIVE with 214 tests passing and a successful production build. This is not full world-space foot locking; visually inspect floor contact in browser before claiming realistic planting. Full game remains incomplete.
