@@ -390,3 +390,10 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Rigs include torso, head, upper arms, forearms and legs. Task phase drives distinct arm/forearm gestures; walk phase drives alternating gait; reaction phase turns the head/body toward the player.
 - `CrewFootstepSystem.ts` emits a bounded cadence through the existing procedural footstep synthesizer. Long frames cannot create a burst of sounds; stopping resets the clock.
 - These are stylized memory echoes, not living NPC simulation or canonical evidence of survival. Manual route, prop-contact, audio and device acceptance remain outstanding.
+
+
+## Context-aware crew reactions
+- `CrewReactionSystem.ts` derives a continuous response from investigator distance/speed, crouch, flashlight, health and hostile distance. Outputs attention, startle/fear, look-away, defensive arm lift, torso recoil and opacity modulation.
+- Echoes turn their attention toward the investigator, look away from a close flashlight, and startle when the investigator rushes them. Nearby hostile threat or critical injury produces a stronger defensive response.
+- Each onboard character has an original warning line. `CrewReactionCueSystem.ts` gates one warning and allows one escalation to distress without repeated voice playback or downgrade.
+- Reactions are tied to existing echo encounters; no crew survival state is implied. Browser visual and voice timing QA remains outstanding.
