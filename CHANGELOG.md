@@ -416,3 +416,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Batched compatible opaque static box meshes into `InstancedMesh` objects per render chunk, preserving transforms and shadows.
 - Kept interactive controls, transparent objects, unsupported shapes and singletons unbatched; collision and interaction data remain independent.
 - Added 10 regression tests. Production verification: 713/713 tests passed; TypeScript/Vite passed; Render LIVE.
+
+
+## 2026-12-04 — Performance diagnostics
+- Added F3-only developer telemetry for frame-time distribution, estimated FPS, renderer draw calls/triangles, geometry/texture counts and world-chunk transitions.
+- Diagnostics are opt-in and bounded; no persistent HUD or continuous diagnostics sampling in ordinary play.
