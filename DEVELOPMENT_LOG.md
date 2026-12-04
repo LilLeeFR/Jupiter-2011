@@ -635,3 +635,10 @@ A code-path review uncovered three connected issues in the newly added observati
 - Corrected threat input so a dormant hostile at its spawn position cannot create false fear. Only active search/pursuit coordinates influence the crew response.
 - Integrated evasion into the procedural gait, forearms and footsteps. Existing one-shot warning/distress voice cues now persist across reloads in a dedicated localStorage key; New Recovery clears that state.
 - Added 22 evasion tests and 2 cue continuity tests. Deployment and final test/build results to be recorded after Render completes.
+
+
+### Final verification — crew emergency evasion
+- Full production suite passed: **530/530, 0 failed**.
+- TypeScript and Vite production build passed; Vite reported `built in 1.29s`.
+- Deployment `dep-dc9dtv95efls73aqfgpg` LIVE, code commit `ac5926d9d25c4914623442a9b573a7a83754b8e0`.
+- The yaw direction assertion was corrected after initial failed test runs. The final build is clean. Manual visual/audio acceptance remains open.
