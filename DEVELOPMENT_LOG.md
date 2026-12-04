@@ -565,3 +565,7 @@ Added DebriefSystem.ts with a four-step review state machine, defensive state re
 
 ## 2026-12-04 — Post-incident exploration gallery
 Added PostgameSystem with an explicit debrief-completion unlock requirement, three validated optional discoveries, defensive restoration, progress and completion checks. Extended the spacecraft beyond the command deck with a gated pressure bulkhead, observation gallery, exterior starfield window, journal terminal, flight-recorder cache and crew memorial. Added separate localStorage persistence and an in-game archive reading/preservation panel. Ten automated state tests cover unlocking, fragment gating, duplicate recovery, catalog validation, restoration and completion. Production verification pending; manual traversal and mobile QA remain outstanding.
+
+
+## 2026-12-04 — Observation-array restoration puzzle
+Added GalleryPowerSystem with a three-step isolate → route → stabilize sequence, out-of-order protection, safe reset, bounded progress and defensive persistence restoration. The observation gallery now contains a physical array console, animated switch levers and a power-gated fourth archive discovery containing a return-pulse trace. Successful restoration switches the gallery from emergency lighting to stable illumination. The archive progress display now tracks four fragments. Automated tests cover the sequence and state integrity; production verification pending. Manual full-gallery interaction QA remains outstanding.
