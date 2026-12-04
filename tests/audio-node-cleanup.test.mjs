@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAudioNodeCleanup} from '../src/game/AudioNodeCleanupSystem.ts';
+const node=()=>({calls:0,disconnect(){this.calls++;}});
+test('single-source cleanup disconnects its complete graph on end',()=>{const nodes=[node(),node()];const end=createAudioNodeCleanup(nodes);end();assert.deepEqual(nodes.map(n=>n.calls),[1,1]);});
+test('shared graph waits for every scheduled source to end',()=>{const nodes=[node(),node(),node()];const end=createAudioNodeCleanup(nodes,2);end();assert.deepEqual(nodes.map(n=>n.calls),[0,0,0]);end();assert.deepEqual(nodes.map(n=>n.calls),[1,1,1]);});
+test('extra ended callbacks cannot disconnect a graph twice',()=>{const n=node(),end=createAudioNodeCleanup([n],1);end();end();end();assert.equal(n.calls,1);});
+test('disconnect exceptions do not prevent cleanup of remaining nodes',()=>{const broken={calls:0,disconnect(){this.calls++;throw Error('already disconnected');}},good=node();const end=createAudioNodeCleanup([broken,good]);end();assert.equal(broken.calls,1);assert.equal(good.calls,1);});
+test('invalid source counts safely fall back to one source',()=>{const n=node(),end=createAudioNodeCleanup([n],NaN);end();assert.equal(n.calls,1);});
+test('fractional source counts round up to a safe integer',()=>{const n=node(),end=createAudioNodeCleanup([n],1.8);end();assert.equal(n.calls,0);end();assert.equal(n.calls,1);});
