@@ -445,3 +445,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Audio — room-specific mechanical signatures
 - Added a quiet, room-specific harmonic layer across all nine ambient profiles, smoothly retuned on transitions.
 - Applied danger response and dialogue ducking to the additional layer; it shares the persistent ambience lifecycle.
+
+
+## Audio — radio-linked character delivery
+- Joseph and Nicholas now use radio-style static lead-ins, lower voice gain and longer pauses between transcript lines; direct crew voices retain their onboard delivery timing.
+- Speech stop/dispose cancels pending delayed lines, and empty transcripts no longer leave dialogue ducking enabled.
