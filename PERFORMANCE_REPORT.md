@@ -101,3 +101,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 ### Audio graph lifecycle cleanup
 - Short-lived hostile cue nodes now disconnect on source completion; transient cues wait for both scheduled sources before releasing shared graph nodes.
 - Cleanup is event-driven via source `ended` callbacks, not polling or per-frame work. This reduces lingering graph connections; no measured memory or performance gain is claimed.
+
+### Character speech queue
+- Long recordings are split into bounded utterances to avoid browser-specific speech limits.
+- A duration-scaled watchdog cancels a stalled utterance before moving to the next segment; queue callbacks are idempotent and playback-token guarded.
+- Voice selection is cached per utterance through the browser's available voice list; no per-frame work or render-loop allocation is introduced.
+- No measured performance gain is claimed. Browser speech timing and audio output require manual device testing.
