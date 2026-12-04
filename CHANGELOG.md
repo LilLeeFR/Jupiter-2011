@@ -430,3 +430,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Performance — distance-tiered rig animation
 - Reduced unnecessary distant crew and creature visual updates using near/mid/far/culled tiers, 30/15 Hz distance intervals and reactivation hysteresis.
 - Kept enemy gameplay simulation and audio independent from render/pose culling; crew encounter clocks continue while distant rigs are skipped.
+
+## Performance — shared world materials and preload checks
+- Added descriptor-keyed material reuse for repeated spacecraft environment and prop materials.
+- Extended F3 with world material/cache and static instancing totals.
+- Removed unnecessary square-root work from room chunk preloading using equivalent squared-distance bounds.
