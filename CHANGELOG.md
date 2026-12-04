@@ -340,3 +340,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Crew echoes now respond to player proximity, crouching, flashlight use, sprinting, injury and nearby hostile threat.
 - Added defensive body/arm reactions, flashlight look-away, unique character warning dialogue and one-time distress escalation.
 - Added reaction and voice-cue tests; full suite 506/506 passed. TypeScript/Vite passed. Render `dep-dc9dr33rjlhs73fv9g00` LIVE.
+
+
+## 2026-12-04 — Crew emergency reactions
+- Active hostile threats now make crew echoes retreat smoothly, face away from danger and produce matching movement/footsteps.
+- Dormant enemy spawn position no longer triggers false crew fear.
+- Crew warning/distress cue state persists across reloads and resets on New Recovery.
+- Added evasion and persistence regression tests.
