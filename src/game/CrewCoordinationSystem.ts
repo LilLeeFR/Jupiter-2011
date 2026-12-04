@@ -1,4 +1,4 @@
-import {isCrewPresenceId,type CrewPresenceId} from './CrewPresenceSystem';
+import {isCrewPresenceId,type CrewPresenceId} from './CrewPresenceSystem.ts';
 export type CrewExchangeLine={speaker:'case'|'forrest'|'mateo'|'darren'|'joseph'|'nicholas';text:string};
 export type CrewExchange={id:string;members:readonly [CrewPresenceId,CrewPresenceId];lines:readonly [CrewExchangeLine,CrewExchangeLine]};
 export const crewExchanges:readonly CrewExchange[]=[
