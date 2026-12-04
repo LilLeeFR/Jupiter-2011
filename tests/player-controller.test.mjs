@@ -155,9 +155,11 @@ test('crouching changes the collision body clearance beneath low machinery',()=>
 test('player can slide along a wall when the other movement axis is blocked',()=>{
  const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
  const wall={box:new THREE.Box3(new THREE.Vector3(.5,-1,6),new THREE.Vector3(2,1,10)),active:true};
- for(let i=0;i<30;i++)p.update(.05,frame({moveX:1,moveY:1}),[wall]);
- assert.ok(p.position.x<=.18+1e-6);
- assert.ok(p.position.z<7, 'unblocked tangent movement should continue along the wall');
+ for(let i=0;i<10;i++)p.update(.05,frame({moveX:1,moveY:1}),[wall]);
+ assert.ok(p.position.x<=.18+1e-6, 'the blocked axis should stop at the circular clearance boundary');
+ assert.ok(p.position.z<7.8, 'unblocked tangent movement should continue along the wall');
+ for(let i=0;i<35;i++)p.update(.05,frame({moveX:1,moveY:1}),[wall]);
+ assert.ok(p.position.x>.18, 'the player should be able to pass the wall after clearing its end');
 });
 test('exact tangent contact does not create a false corner collision',()=>{
  const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
