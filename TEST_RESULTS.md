@@ -691,3 +691,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Initial TypeScript error: chronology button was typed as HTMLElement; corrected with HTMLButtonElement cast.
 - Ten new tests cover evidence visibility, order, duplicate handling, theory assessment, completion and bounded progress.
 - Manual browser testing of theory-choice persistence, transcript links and full archive unlock remains outstanding.
+
+
+## 2026-12-04 — Four-part debrief
+- Added ten automated tests for archive gating, stage sequence, report sealing, defensive restoration, progress and theory-specific conclusions.
+- Added in-game debrief UI with evidence preservation, chronology, investigator assessment and closing statement.
+- The board exposes the debrief only when all five files are recovered; progress persists separately in browser storage.
+- Production verification pending. Manual browser, reload and mobile-layout QA remain outstanding.
