@@ -500,3 +500,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add regression tests for task transitions, malformed state, deterministic output and bounded values.
 - [x] Verify full suite, TypeScript, Vite and Render deployment: 626/626 tests passed; TypeScript and Vite passed; deployment LIVE.
 - [ ] Manually verify emergency and post-restoration behavior in browser on desktop and touch devices.
+
+
+## Persistent crew echo continuity batch
+- [x] Track each onboard echo's last adaptive workstation task.
+- [x] Establish a non-replaying baseline on first discovery.
+- [x] Let active apparitions adapt in place when mission facts change.
+- [x] Replay a faded apparition once when it acquires a previously unseen task.
+- [x] Persist task/replay history across Continue Recording and clear it on New Recovery.
+- [x] Keep Nicholas Stewart radio-only and exclude him from physical replay logic.
+- [x] Add malformed-save, deduplication, per-character isolation and one-shot replay tests.
+- [ ] Verify full test suite, TypeScript, Vite and Render deployment.
+- [ ] Manually verify replay timing, audio/static transition, task poses and save/reset behavior in browser.
