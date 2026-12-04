@@ -491,3 +491,7 @@ The transit spine's 19 ceiling lights and 14 warning/alarm lights are tracked to
 
 ## Shared world material reuse
 `WorldBuilder.ts` uses a descriptor-keyed `MaterialCacheSystem` for immutable environment materials. Repeated standard-material parameters and repeated ceiling-panel, medical glass, lab vial, crew-memory screen and recorder-display materials share instances. Animated crew apparition materials remain per-character because their opacity is updated independently. F3 exposes unique world material count, cache reuse count, static instancing batches and source meshes. These counters describe implementation state; they do not themselves prove GPU-time or frame-rate gains.
+
+
+## Room-specific harmonic ambience
+`RoomAudioSystem.ts` now provides a distinct quiet harmonic frequency/level for each of the nine room profiles. `AudioManager.ts` maintains one triangle oscillator through room changes and smoothly retunes its pitch/filter/gain instead of allocating a new oscillator per transition. Danger slightly modulates the layer; dialogue ducking attenuates it alongside the room bed. This is procedural ambience, not final recorded machinery Foley. Listening and device QA remain outstanding.
