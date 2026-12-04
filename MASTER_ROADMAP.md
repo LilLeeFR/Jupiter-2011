@@ -227,3 +227,19 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [ ] Manually validate voice playback and mix on desktop Chrome/Safari, iPad/iPhone Safari, headphones and supported gamepads.
 - [ ] Replace prototype system voices with original recorded/produced character performances.
 - [ ] Complete Foley, hostile footfalls/attack layers, room-specific ambience, radio filtering and spatial audio.
+
+
+## Hostile movement and attack audio — ten-stage follow-up (2026-12-04)
+- [x] Create a stateful hostile cue scheduler separate from the renderer.
+- [x] Trigger footfalls from actual collision-resolved movement and apply cadence control.
+- [x] Give vent crawling a distinct scrape/crawl sound and independent cadence.
+- [x] Trigger a one-shot anticipatory cue for slash windup.
+- [x] Trigger a distinct heavier anticipatory cue for lunge windup.
+- [x] Trigger separate slash and lunge impact cues when windup completes.
+- [x] Add cadence-limited search vocal calls and pursuit breathing/growl.
+- [x] Attenuate hostile cues by player distance.
+- [x] Muffle cues behind opaque blockers with lower gain and low-pass filtering (provisional sight-ray proxy).
+- [x] Add nine cue scheduler regression tests. Render: 309/309 tests; TypeScript and Vite production build PASS.
+- [ ] Replace synthesized hostile cues with original recorded/produced creature Foley.
+- [ ] Implement room/door acoustic transmission and true spatial positioning.
+- [ ] Manually validate mix and playback on desktop browsers, iPad/iPhone Safari and headphones.
