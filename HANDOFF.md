@@ -507,3 +507,6 @@ Performance diagnostics are available with F3 during gameplay. The overlay is hi
 
 ## Latest handoff — 2026-12-04
 The corridor now budgets 33 point lights (19 ceiling, 14 alarm) using `src/game/LightingBudgetSystem.ts`: activate within 24 m, disable beyond 27 m, update on the 0.12 s world refresh. F3 diagnostics reports active corridor lights. Tests: `tests/lighting-budget.test.mjs` (14 tests) plus 4 additional diagnostics checks. Latest verified Render deployment: `dep-dc9fn2mpb8vc739mp6h0` LIVE, commit `825eab36b1ebfef59223ed8c387dc65baf6ad2e3`, 741/741 tests, TypeScript and Vite pass. Visual lighting and physical-device performance profiling are still required.
+
+## Latest continuation — distance-tiered rig animation budget
+The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/animation-budget-system.test.mjs`. Near rigs update every frame, mid-range rigs target 30 Hz, far rigs target 15 Hz, and distant rigs are culled with hysteresis and immediate refresh on re-entry. Crew encounter ages continue while visuals are skipped. The creature's AI, pathing, collision, attacks/damage and audio remain full-rate; only visual rig work is throttled. Twelve scheduler tests were added. Verify the latest Render build and manually inspect desktop/iPad pose continuity and F3 performance before claiming an actual frame-rate improvement.
