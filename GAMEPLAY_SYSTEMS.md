@@ -284,3 +284,17 @@ The hitbox factory now rejects non-finite positions and dimensions, as well as z
 
 ## Pressure-door interaction state
 `DoorInteraction.ts` owns the pure pressure-door transition plan. It validates current rotation and authored open angle, preserves signed angles for doors on either side of the corridor, distinguishes opening from closing, blocks closing when the threshold is occupied, and reports the collider state that should accompany the planned transform. The live `door()` interaction uses a provisional transform to measure the closing volume against both player and hostile body bounds; if either occupies the threshold, it restores the original rotation and leaves the collider unchanged. On success, the live door mesh, collider bounds/active flag, audio, noise and save are updated together. Unit tests cover invalid values, signed directions, occupancy and collider-state planning. Physical door traversal and enemy doorway behavior still require manual gameplay QA.
+
+## Audio and character voice playback — ten-stage batch (2026-12-04)
+1. Added `VoiceSystem.ts` with six original character voice profiles; profiles vary pitch, speaking rate and preferred English system-voice name hints without imitating the real people who inspired the fictional cast.
+2. Added transcript parsing that separates spoken character lines from bracketed recorder/room cues and non-spoken adaptation notes.
+3. Added a queued Web Speech playback path that reads lines in order and changes profile when the speaker changes.
+4. Mapped the four current recovered recorder transcripts to Forrest, Mateo, Joseph and Darren.
+5. Recovered voice logs now begin spoken playback when opened; the transcript remains visible as captions/reference.
+6. Added explicit replay and stop controls for each recovered recording.
+7. Added playback for recovered crew radio dialogue in the personnel archive; newly triggered crew dialogue is also spoken.
+8. Speech can be stopped from the archive/recording panels or by disabling game audio; unsupported browser speech leaves the transcript available.
+9. Added contextual procedural sounds for player footsteps (based on actual movement), vent crawling, pickups, repairs, injuries and hostile vocal cues.
+10. Added a continuous coolant-leak hiss that follows the engineering fault state and shuts down when repaired or audio is disabled.
+
+Automated verification: 300 tests passed, zero failed; TypeScript compilation and Vite production build passed. Render deployment `dep-dc9c8vgm7kps73fql320` is LIVE. Browser/system speech voices are device-dependent and are not bespoke recorded performances. Manual playback, mixing, headphones, mobile Safari and Xbox/browser audio acceptance remain outstanding. Professional recorded character performances, full Foley/prop libraries, enemy movement/attack layers and room-specific ambience remain planned audio-production work.
