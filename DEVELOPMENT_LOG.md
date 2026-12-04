@@ -811,3 +811,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## 2026-12-04 — Environmental warning feedback
+- Implemented `HazardWarningSystem.ts`: caution, danger and exposure tiers around the existing coolant hazard; squared-distance thresholds; exit hysteresis; repair/exit clearing; escalation-only messages.
+- Integrated warning transitions into `main.ts` without adding render objects or per-frame scene work.
+- Implemented `BatteryWarningSystem.ts`: low, critical and empty charge tiers, one-shot transition messaging and recharge hysteresis; existing zero-charge flashlight shutdown is unchanged.
+- Added dedicated regression suites for both warning state machines. Render build verification is being finalized.
