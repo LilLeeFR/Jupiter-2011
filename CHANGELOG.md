@@ -450,3 +450,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Audio — radio-linked character delivery
 - Joseph and Nicholas now use radio-style static lead-ins, lower voice gain and longer pauses between transcript lines; direct crew voices retain their onboard delivery timing.
 - Speech stop/dispose cancels pending delayed lines, and empty transcripts no longer leave dialogue ducking enabled.
+
+
+## Audio — directional hostile cues
+- Hostile footsteps, vent scrapes, search/pursuit cues, breathing, attack windups and impacts are now panned relative to player view direction when StereoPannerNode is supported. Both tonal and transient noise components use the same pan; unsupported browsers fall back to mono.
