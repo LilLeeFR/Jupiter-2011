@@ -433,3 +433,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add automated tests for reactions, malformed inputs, dialogue uniqueness and cue state restoration.
 - [ ] Manually test all reactions in browser with hostile AI, flashlight, sprint and injury scenarios.
 - [ ] Validate spatial dialogue mixing and replace system voices with final recorded performances.
+
+
+## 2026-12-04 — Crew emergency behavior
+- [x] Threaten echoes only when hostile AI is active (search/pursuit), not while dormant.
+- [x] Calculate bounded retreat direction away from an active hostile.
+- [x] Smooth retreat acceleration and recovery to avoid positional snapping.
+- [x] Turn threatened echoes away from the hostile.
+- [x] Synchronize defensive arm/forearm movement, gait and procedural footsteps with retreat.
+- [x] Return echoes gradually to their authored position after threat passes.
+- [x] Persist warning/distress cue levels across Continue Recording sessions.
+- [x] Clear evasion and response state when starting a New Recovery.
+- [x] Add hostile proximity, invalid-input, spatial-bound and frame-delta tests.
+- [x] Add saved cue continuity and escalation tests.
+- [ ] Manually verify hostile search/pursuit behavior, room clearances, and audio mix.
