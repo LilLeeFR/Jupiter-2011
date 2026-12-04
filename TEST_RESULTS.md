@@ -683,3 +683,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added the in-game board UI, main-menu/inventory entry points, persistent theory choice and final chronology gating.
 - Render verification pending; do not treat this batch as released until the production build and test logs pass.
 - Manual browser persistence and complete playthrough checks remain outstanding.
+
+
+## 2026-12-04 — Investigation board production verification
+- Render deployment dep-dc9col6g51as73aq7n30 is LIVE for commit 66069af23a2027bb3c434a0a41903749e3dcbe7f.
+- Render confirms 351 passed, 0 failed; TypeScript compilation passed and Vite production build completed.
+- Initial TypeScript error: chronology button was typed as HTMLElement; corrected with HTMLButtonElement cast.
+- Ten new tests cover evidence visibility, order, duplicate handling, theory assessment, completion and bounded progress.
+- Manual browser testing of theory-choice persistence, transcript links and full archive unlock remains outstanding.
