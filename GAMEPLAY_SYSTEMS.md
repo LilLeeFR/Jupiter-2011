@@ -231,3 +231,18 @@ All changes include regression coverage. The preference is stored with existing 
 10. Sprint/crouch touch buttons capture one pointer and release their held state on up, cancel or lost capture.
 
 Automated coverage verifies finite input, collision-safe smoothed movement and frame-rate consistency. Physical controller and touchscreen feel still require manual playtesting.
+
+
+## Player collision fidelity — ten-stage batch (2026-12-03)
+1. Player horizontal clearance now uses a circular footprint against rectangular colliders, avoiding the overly conservative square-corner behavior.
+2. Collision checks include vertical overlap, allowing crouched clearance under low machinery while standing clearance remains blocked.
+3. Inactive colliders are ignored; non-finite and reversed bounds are rejected safely.
+4. Exact tangent contact uses a small numerical tolerance to avoid false-positive corner snags.
+5. Swept movement now uses up to 0.04 m substeps, improving how closely the player can approach a wall without tunneling.
+6. The player's full horizontal radius is kept within the spacecraft hull bounds.
+7. Regression tests distinguish a safe diagonal corner graze from a genuine circular overlap.
+8. Regression tests verify axis-separated sliding along a wall and continued traversal after reaching its endpoint.
+9. Regression tests verify crouch-only passage beneath low machinery.
+10. Regression tests cover diagonal speed normalization, capped frame spikes, close wall approach, invalid colliders and stable collision response.
+
+The ten-stage batch is automated-test verified. Manual browser/device review of real doorways, room corners and low-clearance geometry remains outstanding.
