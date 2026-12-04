@@ -91,3 +91,14 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Verify danger mix reserves headroom.
 - [x] Verify invalid and out-of-range gains are bounded.
 - [ ] Listen to every voice log against each room ambience on desktop, iPad and headphones.
+
+
+## Mission progression regression checks
+- [x] Diagnostics are the first required stage.
+- [x] Maintenance evidence is required before engineering repair.
+- [x] Fuse, auxiliary bus, coolant, life support and relay prerequisites are ordered.
+- [x] All available crew transmissions form the final investigation stage.
+- [x] Completion is withheld until every required recording is recovered.
+- [x] Recording counts and progress are clamped against malformed values.
+- [ ] Verify save/load and HUD objective synchronization in a live browser session.
+- [ ] Play the complete objective chain from a fresh save through the final archive review.
