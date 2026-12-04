@@ -269,3 +269,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added three competing investigator interpretations with supporting and counter-evidence indicators.
 - Added persistent theory selection, recovered transcript links and a complete-archive chronology unlock.
 - Added ten investigation-system regression tests.
+
+
+## 2026-12-04 — Final incident debrief
+- Added a four-part post-incident debrief unlocked after complete evidence recovery.
+- Added hypothesis-specific findings, counter-indicators and unresolved closing statements.
+- Added independently persisted debrief progress and a responsive review interface.
+- Added ten debrief regression tests.
