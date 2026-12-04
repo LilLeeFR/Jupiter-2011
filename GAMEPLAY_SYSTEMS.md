@@ -348,3 +348,7 @@ DebriefSystem defines the evidence → chronology → assessment → closing seq
 
 ## Post-incident exploration archive
 PostgameSystem controls access to the forward observation gallery and its three optional fragments. The gallery bulkhead is a normal door target with an additional gate condition: debriefIsComplete must be true. The state module repeats this condition during restoration and fragment recovery, so stale local storage cannot independently unlock the gallery. Fragments are preserved in a separate localStorage record and progress is tracked independently of the campaign save. The three texts are original adaptation content, not authenticated source records or canonical crew outcomes.
+
+
+## Observation-array restoration
+GalleryPowerSystem requires isolate → route → stabilize in order. Incorrect input after partial progress resets the sequence, while a completed state cannot be changed. Restored state is normalized and an impossible final step without a completion flag is rejected. The in-world console displays progress, disables unavailable controls and animates the corresponding physical levers. Completion changes gallery lighting and unlocks the return-pulse cache; this gate is enforced in the interaction handler. Power state is persisted separately from the main campaign and postgame archive.
