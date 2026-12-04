@@ -219,3 +219,7 @@ The procedural creature gait now includes subtle torso counter-rotation and late
 
 ## Combat cadence correction — 2026-12-03
 Fixed a hostile combat state bug: attack cooldown now counts down in simulation time rather than remaining frozen after the first successful hit. The alternating pattern can progress from slash to lunge after the configured cooldown. Two regression tests cover countdown and repeated attack sequence. Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE with 207/207 tests passing. Damage values and timings still require hands-on gameplay balance testing.
+
+
+## Animation update — secondary neck response (2026-12-03)
+The hostile's neck now has independent damped follow-through. Head scans and pitch changes lead; the neck follows at a restrained response rate (default 10) and converges smoothly. The helper bounds head-derived targets and preserves its previous pose on invalid frame timing. This improves separation between head and torso motion without changing enemy perception, pathing, attacks, or canonical story behavior. Visual review and final tuning remain outstanding.
