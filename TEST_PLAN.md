@@ -455,11 +455,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify duplicate end callbacks and individual disconnect errors cannot double-clean or interrupt remaining cleanup.
 
 ### Character voice playback resilience
-- Verify punctuation/spacing variants in crew speaker aliases.
-- Verify control characters and bracketed stage cues are removed without merging words.
-- Verify long dialogue and oversized tokens are split into bounded utterances.
-- Verify speaker identity is preserved for every chunk.
-- Verify preferred English voice selection, language fallback and no-English-voice behavior.
-- Verify watchdog duration scales with text length and is bounded for malformed rates.
-- Integration: verify end/error/watchdog callbacks advance at most once; stop/replay invalidates pending timers and stale utterance callbacks.
-- Manual pending: compare all six voices, radio static, long recordings and cancellation across supported browsers/devices.
+- [x] Verify punctuation/spacing variants in crew speaker aliases.
+- [x] Verify control characters and bracketed stage cues are removed without merging words.
+- [x] Verify long dialogue and oversized tokens are split into bounded utterances.
+- [x] Verify speaker identity is preserved for every chunk.
+- [x] Verify preferred English voice selection, language fallback and no-English-voice behavior.
+- [x] Verify watchdog duration scales with text length and is bounded for malformed rates.
+- [ ] Integration: verify end/error/watchdog callbacks advance at most once; stop/replay invalidates pending timers and stale utterance callbacks (source-level implementation; browser runtime QA pending).
+- Automated helper tests: **10/10 passed** within the 824-test suite; TypeScript and Vite passed. Manual pending: compare all six voices, radio static, long recordings and cancellation across supported browsers/devices.
