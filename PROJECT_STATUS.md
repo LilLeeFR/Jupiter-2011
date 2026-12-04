@@ -510,9 +510,9 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Source commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 is LIVE on Render as dep-dc9dcfmmhmes738caae0. Render confirms 404/404 tests passed, TypeScript compilation and Vite production build succeeded. Manual traversal and persistence checks remain NOT RUN.
 
 
-## In-world crew memory stations — production verification pending
+## In-world crew memory stations — production verified
 - Added six optional crew-memory stations across crew quarters, navigation, medical, engineering, storage and signal-lab compartments.
 - Each station unlocks an original personal record for one of the six dossier characters, with room-specific authored context and uncertainty-aware wording.
 - Added an independent, catalog-validated persistence key; New Recovery clears the cache and Continue Recording restores it.
 - Added a dedicated memory panel, six-record progress, speaker-specific browser voice playback, and stop/close audio handling.
-- Added 15 automated regression tests. Render verification and hands-on station/voice/save acceptance are pending.
+- Added 15 automated regression tests. Source commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0 is LIVE as Render deployment dep-dc9dfru0tbcc73dhqs60. Render confirms 419/419 tests passed, 0 failed, and Vite production build completed. Hands-on station/voice/save acceptance remains NOT RUN.
