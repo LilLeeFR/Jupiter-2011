@@ -471,3 +471,12 @@ Added `src/game/CrewEchoReplaySystem.ts` and `tests/crew-echo-replay-system.test
 - Final production verification: Render `dep-dc9eo1uc6qcc73fdtorg` LIVE, 670/670 tests pass, TypeScript passes, Vite build passes (1.48s). First test run's two progress-fixture errors were corrected.
 - Manual browser/device acceptance is still required for voice order, scene trigger timing, contextual variants and save/reset.
 - Next priority: strengthen scene staging with visible paired character blocking/prop interaction, then verify animation/audio in an actual browser session.
+
+
+## Latest continuation — adaptive performance guardrails
+- New src/game/PerformanceSystem.ts and tests/performance-system.test.mjs add hardware-aware low/balanced/high presets and a hysteretic frame-time governor. Low/balanced profiles cap pixel ratio and disable shadows/antialiasing; sustained slow frames reduce quality, while recovery requires a long stable window.
+- main.ts reuses interaction raycast arrays and target lookups. Enemy door references are cached; dynamic collider and collision output buffers are reused.
+- EnemyCollision.ts no longer allocates a filtered valid-obstacle list on every collision query. Added two buffer regression tests.
+- Production: Render dep-dc9etlj70vvc73bbj6u0 LIVE, 691/691 tests pass, TypeScript passes, Vite build 1.77s.
+- Do not claim lag-free performance from automated tests alone. Still required: desktop/iPad frame-time and GPU profiling, draw-call review, thermal checks and long-session leak test.
+- Next: continue reducing render cost (instancing repeated geometry, visibility culling and bundle splitting) before adding heavier scene animation; then perform actual browser/device profiling.
