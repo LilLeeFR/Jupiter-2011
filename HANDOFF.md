@@ -347,3 +347,7 @@ The gallery power state now restores from `jupiter2011-gallery-power-v1` at star
 
 ## Current work — environmental exploration survey
 The latest source changes add src/game/ExplorationSystem.ts and tests/exploration-system.test.mjs. Nine zones have individual environmental notes. Entering a zone unlocks its note in the new inventory survey archive and increments the HUD counter. Survey state uses jupiter2011-exploration-v1, resets on New Recovery and persists through Continue Recording. Fifteen automated tests were added. Source commit 9055101d49d4d4ae8f188bc07458d1cc21ca25c3 is LIVE on Render as dep-dc9dcfmmhmes738caae0; 404/404 tests passed, TypeScript and Vite build passed. Hands-on browser traversal, reload and New Recovery acceptance remain NOT RUN.
+
+
+## Current work — in-world crew memory stations
+Latest source adds src/game/CrewMemorySystem.ts and tests/crew-memory-system.test.mjs. Six physical stations are placed in crew quarters, navigation, medical, engineering, storage and signal lab. Each reveals an original character-specific personal record and can play it using that character's browser voice profile. Progress is saved separately in jupiter2011-crew-memory-v1, cleared by New Recovery and restored by Continue Recording. Fifteen tests were added. Render verification and manual station/audio/save acceptance must be completed before declaring this batch production-live.
