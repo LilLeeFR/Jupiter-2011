@@ -547,3 +547,8 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Joseph and Nicholas use radio delivery metadata: brief static pre-roll, lower SpeechSynthesis gain and longer pauses. Other crew remain direct/onboard voices.
 - Speech queue timers are cancelled on stop/dispose and guarded against stale callbacks; empty recordings no longer enable ducking.
 - Five new regression tests; Render confirms **802/802 tests passed, 0 failed**, TypeScript passed and Vite built in **1.44s**. Gameplay/test deployment `dep-dc9gaf4cpn9c73beld40` is LIVE at commit `67a0e81ea884e31b5d8edbbcb3295556946087db`. Manual listening QA remains NOT RUN. SpeechSynthesis is not actually EQ-filtered, and voice quality varies by browser/device.
+
+
+## Latest audio work — directional hostile audio (verification pending)
+- Hostile cues now pan according to player-relative bearing and camera yaw, including the tonal and transient layers. Browsers without StereoPannerNode use mono fallback.
+- Six regression tests cover left/right, front/back, camera rotation, malformed input and coincident positions. Expected suite total 808; Render verification pending. Manual headphone/speaker QA remains NOT RUN.
