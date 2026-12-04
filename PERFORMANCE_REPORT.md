@@ -55,3 +55,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - F3 overlay reports active corridor point-light count. Added 14 budget tests and 4 diagnostics tests.
 - Production build: 741/741 tests passed, TypeScript passed, Vite built in 1.65s; Render dep-dc9fn2mpb8vc739mp6h0 LIVE.
 - Expected effect: fewer active point lights away from the local corridor area. Actual GPU cost and frame-time improvement have not been measured; lighting appearance must be checked on desktop and iPad before changing the radius.
+
+## 2026-12-04 — Distance-tiered character rig updates
+- Added deterministic near/mid/far/culled scheduling with 30 Hz and 15 Hz lower-frequency tiers, boundary hysteresis and immediate reactivation.
+- Crew apparition updates use accumulated elapsed time; distant visual groups are hidden while encounter clocks continue. Enemy gameplay simulation remains full-rate and independent from rig pose writes.
+- Added 12 scheduler tests. Render verification and manual device profiling pending. This change is an optimization strategy, not evidence of measured FPS gains.
