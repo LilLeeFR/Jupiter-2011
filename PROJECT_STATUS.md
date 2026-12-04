@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 67a0e81ea884e31b5d8edbbcb3295556946087db (radio-linked character voice delivery; 802/802 tests verified).  
-**Latest verified deployment:** dep-dc9gaf4cpn9c73beld40 — LIVE (gameplay/test commit 67a0e81ea884e31b5d8edbbcb3295556946087db; includes radio voice changes and 802/802 passing tests).
+**Latest verified gameplay/source revision:** d514e5885ddfe4075459e17ae59ce3eb79ba8f77 (character voice playback resilience; 824/824 tests verified).  
+**Latest verified deployment:** dep-dc9h4qihfp6c73fkdleg — LIVE (gameplay/test commit d514e5885ddfe4075459e17ae59ce3eb79ba8f77; 824/824 passing tests, TypeScript and Vite build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -766,10 +766,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Six lifecycle tests added. Verified suite: **814/814 passing**; TypeScript and Vite production build passed. Render deploy `dep-dc9gvnu5uj3c739kigsg` LIVE.
 - Manual audio/device profiling remains outstanding.
 
-## 2026-12-04 — Character voice playback hardening (verification pending)
+## 2026-12-04 — Character voice playback hardening (verified)
 - Normalized speaker aliases so punctuation and spacing variants resolve to the intended crew identity.
 - Sanitized spoken text by removing recorder/stage cues and unsafe control characters while preserving word boundaries.
 - Split long dialogue into bounded utterance chunks, including safe splitting of oversized unbroken tokens; speaker identity is retained across chunks.
 - Added preferred-English voice selection with an English fallback and a no-match system-voice fallback.
 - Added duration-scaled speech watchdog recovery; a stalled browser utterance is cancelled before the queue advances, and duplicate completion/error callbacks are guarded.
-- Ten focused regression tests were added. Render verification and deployment for this increment are pending; manual browser/device listening remains outstanding.
+- Ten focused regression tests were added. Render verified **824/824 tests passing**, TypeScript project build passed, Vite production build passed in 1.50s, and deploy `dep-dc9h4qihfp6c73fkdleg` is LIVE. Manual browser/device listening remains outstanding.
