@@ -113,3 +113,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Evidence progress remains bounded from zero to one.
 - [ ] Manually verify browser storage persistence and all five transcript links.
 - [ ] Play through a fresh save and verify the final chronology unlock.
+
+
+## Final debrief regression checks
+- [x] Debrief starts with evidence preservation.
+- [x] Incomplete archive cannot advance the debrief.
+- [x] Review advances through chronology, assessment and closing in order.
+- [x] Closing seals only after all four sections are visited.
+- [x] A sealed report cannot be advanced again.
+- [x] Restored state rejects invalid steps and visited values.
+- [x] Progress is bounded across the four review sections.
+- [x] Each hypothesis receives a distinct cautious assessment and unresolved conclusion.
+- [ ] Manually test save/reload during each debrief step.
+- [ ] Complete a fresh-save evidence recovery and final report walkthrough in desktop and touch layouts.
