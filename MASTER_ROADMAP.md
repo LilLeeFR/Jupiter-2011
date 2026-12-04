@@ -271,3 +271,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add regression coverage for ducking, restoration and invalid values.
 - [x] Correct voice transcript whitespace normalization.
 - [ ] Manually verify dialogue intelligibility against every room ambience on desktop and mobile.
+
+
+## Mission progression and incident investigation
+- [x] Formalize diagnostics as the first required stage.
+- [x] Make recovery of the sealed maintenance case an explicit investigation beat.
+- [x] Gate fuse replacement before auxiliary distribution.
+- [x] Gate coolant bypass behind auxiliary distribution.
+- [x] Gate life-support regulator behind coolant restoration.
+- [x] Gate outbound communications relay behind life-support stabilization.
+- [x] Make crew transmission recovery the final investigation objective.
+- [x] Derive HUD objectives from persistent mission facts.
+- [x] Update objective progress when new transmissions are recovered.
+- [x] Add regression tests for progression order, gates, completion and bounded progress.
+- [ ] Add a full end-of-incident debrief, branching evidence interpretation and post-game investigation mode.
