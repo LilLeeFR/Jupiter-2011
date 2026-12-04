@@ -124,9 +124,10 @@ test('diagonal movement is normalized to avoid a faster diagonal sprint',()=>{
  assert.ok(Math.abs(straight-diagonal)<.02);
 });
 test('player remains inside hull bounds even with outward movement input',()=>{
- const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));p.position.x=14.34;
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));p.position.x=14.0;
  for(let i=0;i<20;i++)p.update(.05,frame({moveX:1}),[]);
- assert.ok(p.position.x<=14.35);
+ assert.ok(p.position.x<=14.03+1e-9);
+ assert.ok(p.position.x+.32<=14.35+1e-9);
 });
 test('large frame deltas are capped before collision sweeps',()=>{
  const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
@@ -139,4 +140,36 @@ test('blocked movement does not accumulate velocity that pushes through a wall',
  for(let i=0;i<30;i++)p.update(.05,frame({moveY:1}),[wall]);
  assert.ok(p.position.z>=7.919);
  assert.ok(p.position.z<=7.93);
+});
+
+
+test('crouching changes the collision body clearance beneath low machinery',()=>{
+ const obstacle={box:new THREE.Box3(new THREE.Vector3(-1,.5,7),new THREE.Vector3(1,.7,9)),active:true};
+ const standing=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const crouched=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ standing.update(.05,frame({moveY:1}),[obstacle]);
+ crouched.update(.05,frame({moveY:1,crouch:true}),[obstacle]);
+ assert.equal(standing.position.z,8);
+ assert.ok(crouched.position.z<8);
+});
+test('player can slide along a wall when the other movement axis is blocked',()=>{
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const wall={box:new THREE.Box3(new THREE.Vector3(.5,-1,6),new THREE.Vector3(2,1,10)),active:true};
+ for(let i=0;i<30;i++)p.update(.05,frame({moveX:1,moveY:1}),[wall]);
+ assert.ok(p.position.x<=.18+1e-6);
+ assert.ok(p.position.z<7, 'unblocked tangent movement should continue along the wall');
+});
+test('exact tangent contact does not create a false corner collision',()=>{
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ p.position.set(.68,.45,.5);
+ const wall={box:new THREE.Box3(new THREE.Vector3(1,-1,0),new THREE.Vector3(2,1,2)),active:true};
+ p.update(.05,frame({moveY:1}),[wall]);
+ assert.ok(p.position.z<.5);
+});
+test('hull boundary clearance applies to the rear and side of the player body',()=>{
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ p.position.z=-81.15;
+ p.update(.05,frame({moveY:1}),[]);
+ assert.ok(p.position.z>=-81.18-1e-6);
+ assert.ok(p.position.z-.32>=-81.5-1e-6);
 });
