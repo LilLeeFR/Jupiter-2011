@@ -348,3 +348,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Raycast hit buffers and enemy collision output buffers can be reused without stale entries.
 - [x] Final production suite: 691/691 tests passed; TypeScript and Vite passed.
 - [ ] Browser/device profiling: measure frame-time distributions, FPS, GPU memory, draw calls, thermal behavior and long-session stability on desktop and iPad.
+
+
+## Door-aware render streaming
+- [x] Closed side-room chunks remain hidden when player is outside and away from their door.
+- [x] Opening a door reveals only its matching room chunk.
+- [x] Entering a room keeps it rendered even if its door closes behind the player.
+- [x] Leaving and closing the door hides the room again.
+- [x] Command deck and gallery use their own bulkhead gates and player-occupancy bounds.
+- [x] Corridor chunks activate only within their near-field range.
+- [x] Room geometry prewarms within the door approach radius while the door remains closed.
+- [x] Invalid player coordinates fail closed; visibility updates report changes only when group state changes.
+- [x] Production suite: 703/703 tests passed; TypeScript and Vite passed.
+- [ ] Manual desktop/iPad checks: inspect every closed doorway for visible clipping, verify first-open hitch, cross all chunk boundaries in both directions, test door close while player inside, and profile GPU memory/FPS.
