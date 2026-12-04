@@ -126,3 +126,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Each hypothesis receives a distinct cautious assessment and unresolved conclusion.
 - [ ] Manually test save/reload during each debrief step.
 - [ ] Complete a fresh-save evidence recovery and final report walkthrough in desktop and touch layouts.
+
+
+## Postgame gallery regression and acceptance checks
+- [x] Gallery starts locked before debrief completion.
+- [x] Unlock requires a sealed four-section debrief.
+- [x] Fragment recovery requires both unlock and debrief completion.
+- [x] Duplicate fragment recovery does not change state.
+- [x] Unknown fragment IDs are rejected during restoration.
+- [x] Postgame progress remains bounded and completes at three fragments.
+- [ ] Walk the player through the gate and validate collision/door occupancy behavior.
+- [ ] Interact with all three discoveries in-world and reload between discoveries.
+- [ ] Validate the observation room location label and touch layout on physical hardware.
