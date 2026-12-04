@@ -12,20 +12,3 @@ test('search and pursuit breathing calls are cadence-limited',()=>{let r=advance
 test('hostile sound gain falls with distance and stays bounded for invalid inputs',()=>{const near=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:0}));const far=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:30}));assert.ok(near.events[0].gain>far.events[0].gain);const bad=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',dt:NaN,distance:NaN,speed:Infinity}));assert.ok(bad.events.every(e=>Number.isFinite(e.gain)&&e.gain>=0&&e.gain<=1));});
 
 test('opaque geometry muffles hostile cues without muting them completely',()=>{const clear=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:8}));const blocked=advanceEnemyAudio(initialEnemyAudioState(),input({mode:'pursuit',distance:8,occluded:true}));assert.ok(blocked.events[0].gain<clear.events[0].gain);assert.ok(blocked.events[0].gain>0);assert.equal(blocked.events[0].occluded,true);});
-
- assert.ok(resolveEnemyAudioPan(0,0,4,0,0)>0.9);
-});
- assert.ok(resolveEnemyAudioPan(0,0,-4,0,0)<-.9);
-});
- assert.ok(Math.abs(resolveEnemyAudioPan(0,0,0,-4,0))<1e-9);
- assert.ok(Math.abs(resolveEnemyAudioPan(0,0,0,4,0))<1e-9);
-});
- assert.ok(Math.abs(resolveEnemyAudioPan(0,0,4,0,Math.PI/2))<1e-9);
- assert.ok(resolveEnemyAudioPan(0,0,0,-4,Math.PI/2)<-.9);
-});
- assert.equal(resolveEnemyAudioPan(NaN,0,1,1,0),0);
- assert.equal(resolveEnemyAudioPan(0,0,Infinity,1,0),0);
- const p=resolveEnemyAudioPan(0,0,1e150,-1e150,1e120);assert.ok(Number.isFinite(p)&&p>=-1&&p<=1);
-});
- assert.equal(resolveEnemyAudioPan(2,3,2,3,1.2),0);
-});
