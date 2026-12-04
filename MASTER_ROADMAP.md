@@ -653,4 +653,4 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Prefer character-specific English voices and provide language/system fallbacks.
 - [x] Guard speech queue advancement against duplicate end/error callbacks.
 - [x] Add a duration-scaled watchdog that cancels a stalled utterance before advancing.
-- [ ] Verify ten new regression tests, TypeScript, Vite, and Render deployment.
+- [x] Verify ten new regression tests, TypeScript, Vite, and Render deployment: **824/824 tests passed**, TypeScript passed, Vite built in 1.50s; deploy `dep-dc9h4qihfp6c73fkdleg` LIVE.
