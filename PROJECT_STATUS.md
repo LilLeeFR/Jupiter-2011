@@ -789,3 +789,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## 2026-12-04 — Environmental and flashlight warning feedback
+- Added proximity-based coolant-leak warnings with caution, danger and exposure tiers around the engineering leak.
+- Warning thresholds use squared-distance checks and hysteresis; escalation messages occur only on tier increases, with a single clear message on leaving the zone or repairing the leak.
+- Added flashlight battery warning tiers at low, critical and empty charge. Messages are transition-only; recharge hysteresis prevents threshold flicker. Existing automatic flashlight shutoff at zero remains authoritative.
+- Both warning systems run in the existing gameplay update loop with small scalar state only; no new scene objects, per-frame allocations, timers or rendering passes were added.
+- Automated regression coverage added for thresholds, escalation, hysteresis, leak repair, invalid coordinates and malformed battery values. Final Render verification pending.
+- Manual in-browser warning timing, pickup, reload, desktop/iPad and audio checks remain outstanding.
