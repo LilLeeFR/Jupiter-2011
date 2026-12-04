@@ -290,3 +290,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added physical switch feedback and a gallery lighting transition.
 - Added a power-gated fourth archive discovery containing the cached return pulse.
 - Expanded archive progress to four optional fragments and added regression tests.
+
+
+## 2026-12-04 — Postgame progression reliability
+- Fixed observation-array saved-state restoration and initial switch synchronization.
+- Fixed preservation of the fourth return-pulse archive fragment.
+- Centralized archive discovery availability checks and enforced array-power gating in the recovery domain.
+- Made new recovery reset postgame progress while continuing a session preserves it.
+- Added archive-integrity regression coverage.
