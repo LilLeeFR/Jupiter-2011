@@ -618,3 +618,13 @@ A code-path review uncovered three connected issues in the newly added observati
 - Added 17 routine tests and 9 footstep tests; updated the behavior duration regression tests. Verified production result: 479 tests passed, 0 failed; TypeScript/Vite passed.
 - Final code commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c`, Render deployment `dep-dc9do53sb24c73e49m70` LIVE.
 - Browser/device manual QA remains outstanding. The echoes are authored visual memory reenactments; no canonical survival implication is introduced.
+
+
+## 2026-12-04 — Context-aware crew reactions
+- Added `CrewReactionSystem.ts` to compute attention, fear, startle, flashlight look-away, defensive arm lift and recoil based on player distance/speed, crouch, flashlight, health and hostile distance.
+- Authored five distinct original warning lines for Case, Forrest, Mateo, Darren and Joseph. Nicholas remains remote radio-only.
+- Integrated reactions into crew head/arm/torso pose and opacity. Crew now has a warning cue and a stronger distress cue when the threat escalates.
+- Added `CrewReactionCueSystem.ts`: independent per-echo cue state, one warning, one possible distress escalation, no repeats or downgrade; restored-state sanitizer.
+- Added 16 reaction tests and 11 cue-state tests. Render verified **506 tests passed, 0 failed**, TypeScript passed and Vite built successfully.
+- Code commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`, deployment `dep-dc9dr33rjlhs73fv9g00` LIVE.
+- Manual visual and audio QA remains outstanding.
