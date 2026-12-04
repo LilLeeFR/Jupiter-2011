@@ -420,3 +420,12 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Discovery dialogue and all unlocked exchanges are passed to a single sequential `AudioManager.speakLines` call; separate calls would cancel earlier speech.
 - Delivered pair IDs persist under `jupiter2011-crew-exchanges-v1`, are catalog-sanitized on restore, and reset on New Recovery.
 - These are non-canonical reconstructed echo conversations for atmosphere and gameplay feedback. They do not establish new incident chronology, survival outcomes, or canonical character relationships.
+
+
+## Crew task acknowledgements
+- `CrewTaskResponseSystem.ts` maps six completed gameplay actions to crew-specific archival acknowledgements: fuse replacement, coolant restoration, auxiliary power, life support, outbound relay and signal recording.
+- A response is gated by discovery of its speaker's crew echo. The completed task event remains pending if the echo has not yet been encountered; the response is delivered when that echo is subsequently discovered.
+- Multiple pending responses unlock in stable catalog order. Played response IDs are saved independently from completed task event IDs.
+- Main gameplay integration joins these lines to existing character dialogue or echo-discovery lines in a single speech queue to prevent AudioManager cancellation from interrupting the first sequence.
+- State keys: `jupiter2011-crew-task-events-v1` and `jupiter2011-crew-task-responses-v1`. New Recovery clears them; Continue Recording restores them.
+- The dialogue is reconstructed archival material and does not imply the crew are physically present or communicating live.
