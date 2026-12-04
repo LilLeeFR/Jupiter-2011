@@ -998,5 +998,6 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ### Character voice playback resilience — 2026-12-04
 - Added ten focused tests for speaker alias normalization, control-character sanitization, empty cue-only lines, bounded chunking, oversized tokens, limit clamping, speaker preservation, preferred voice selection, language fallback and watchdog bounds.
-- Render test/build verification is pending. Do not count the new tests as passing until deployment logs confirm them.
+- Render verified **824 tests passed, 0 failed**. TypeScript project build passed; Vite production build passed in 1.50s. Deploy `dep-dc9h4qihfp6c73fkdleg`: LIVE.
+- Manual browser/device listening and integration QA remain outstanding.
 - Manual voice listening and browser/device QA remain outstanding.
