@@ -12,3 +12,8 @@ test('chunk counters are independent from frame sample availability',()=>{const 
 test('reset clears frame and chunk statistics',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordChunkTransition(2,5);d.reset();const s=d.snapshot();assert.equal(s.samples,0);assert.equal(s.chunkTransitions,0);assert.equal(s.drawCalls,0);assert.equal(d.recordedFrames,0);});
 test('capacity is clamped to a safe bounded range',()=>{const d=new PerformanceDiagnostics(100000);for(let i=0;i<1900;i++)d.recordFrame(16,render);assert.equal(d.snapshot().samples,1800);});
 test('empty snapshot and overlay text are safe before first frame',()=>{const s=new PerformanceDiagnostics().snapshot();assert.equal(s.estimatedFps,0);assert.match(formatPerformanceSnapshot(s),/WAITING FOR SAMPLES/);});
+
+test('active corridor point-light budget is included in snapshots',()=>{const d=new PerformanceDiagnostics();d.recordLightingState(7);assert.equal(d.snapshot().activeCorridorLights,7);});
+test('active corridor light count is clamped to a nonnegative integer',()=>{const d=new PerformanceDiagnostics();d.recordLightingState(-2);assert.equal(d.snapshot().activeCorridorLights,0);d.recordLightingState(3.9);assert.equal(d.snapshot().activeCorridorLights,3);});
+test('lighting state resets with all other diagnostics',()=>{const d=new PerformanceDiagnostics();d.recordLightingState(5);d.reset();assert.equal(d.snapshot().activeCorridorLights,0);});
+test('overlay reports active corridor point lights',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,{drawCalls:1,triangles:3,geometries:4,textures:2});d.recordLightingState(6);assert.match(formatPerformanceSnapshot(d.snapshot()),/ACTIVE CORRIDOR POINT LIGHTS  6/);});
