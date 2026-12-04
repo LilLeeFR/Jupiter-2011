@@ -303,3 +303,7 @@ The dialogue-aware mix batch is verified and LIVE in Render deployment dep-dc9ck
 
 ## Latest continuation point — mission progression
 MissionProgressionSystem.ts defines the mandatory progression: diagnostics, sealed maintenance case, fuse, auxiliary bus, coolant bypass, life-support regulator, communications relay and recovery of all four available crew transmissions. main.ts now derives HUD objectives from terminal/evidence/engineering/recording state and refreshes the objective when evidence or recordings are collected. Eleven tests in mission-progression-system.test.mjs cover stage order, gates and completion. Render verification pending. Continue by checking build logs, correcting any failures, then add more gameplay content; manual full-session playthrough and save/load checks remain necessary.
+
+
+## Mission progression — final verification
+The mission progression batch is LIVE in Render deployment dep-dc9cml68bjmc738pfoag (commit eb0dd2582f3ce19ce98b1fa98cc10f9ee5aba229). Render confirms 340/340 tests passing, TypeScript compilation and Vite production build passing. Two stale engineeringObjective references were caught by the first TypeScript build and corrected. Mandatory progression: diagnostics → maintenance case → fuse → auxiliary bus → coolant bypass → life-support regulator → communications relay → all four crew transmissions. Continue by implementing a complete debrief/post-game investigation and manually verifying a fresh save through completion and reload.
