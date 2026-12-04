@@ -169,3 +169,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-03
 - Added damped hostile neck follow-through so the neck trails head turns and settles smoothly instead of moving as a rigid head/neck unit.
 - Added regression tests for neck lag, convergence, and invalid timing.
+
+
+## 2026-12-03
+- Refined hostile obstacle collision to use rounded circular clearance around prop corners, allowing safe diagonal movement without weakening collision protection.
