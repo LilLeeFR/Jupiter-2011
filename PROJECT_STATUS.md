@@ -773,3 +773,9 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added preferred-English voice selection with an English fallback and a no-match system-voice fallback.
 - Added duration-scaled speech watchdog recovery; a stalled browser utterance is cancelled before the queue advances, and duplicate completion/error callbacks are guarded.
 - Ten focused regression tests were added. Render verified **824/824 tests passing**, TypeScript project build passed, Vite production build passed in 1.50s, and deploy `dep-dc9h4qihfp6c73fkdleg` is LIVE. Manual browser/device listening remains outstanding.
+
+## Character voice playback resilience — 2026-12-04
+- Normalized speaker labels before alias matching; stripped unsafe control characters from spoken text.
+- Added preferred-English voice selection with safe fallback for incomplete or unavailable browser voice metadata.
+- Long dialogue is split into bounded utterances while preserving speaker identity; a bounded watchdog advances playback if a browser speech event never arrives.
+- Automated voice-specific regression coverage added. Recorded voices and device-level listening remain outstanding; SpeechSynthesis output is still browser/system generated.
