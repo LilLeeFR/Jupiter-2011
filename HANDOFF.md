@@ -355,3 +355,9 @@ Latest source adds src/game/CrewMemorySystem.ts and tests/crew-memory-system.tes
 
 ## Current work — crew presence echoes
 Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system.test.mjs. Six non-colliding translucent crew silhouettes appear in crew quarters, navigation, medical, engineering, storage and signal lab. Proximity triggers each original character's spoken line, radio static and one-time encounter persistence. The six-echo progress readout appears in the crew memory panel. State uses jupiter2011-crew-presence-v1; New Recovery resets it, Continue Recording restores it. Commit f382c876aba4a76061fe16766b11b834a926a0fa is LIVE as dep-dc9dhpa1rhus73dhtjh0; 434/434 tests passed, TypeScript and Vite build passed. Manual visual/voice placement and persistence acceptance remains NOT RUN.
+
+
+## Latest verified change — 2026-12-04
+- Crew echoes now use articulated procedural torso/head/arm/leg rigs and a deterministic behavior system with player-facing orientation, bounded approach, six character-specific gestures, breathing, gait settling and timed fade.
+- `CrewBehaviorSystem.ts` has 17 regression tests. Render commit `7fd20cad3e5536cdcc2f05b8ee8031987a8569ae` is LIVE as `dep-dc9dk095efls73apur80`; 451/451 tests pass, TypeScript and Vite production build pass.
+- Manual visual review, prop clipping, voice/gesture timing, desktop/iPad and performance tests remain NOT RUN. Procedural apparitions are not final character assets.
