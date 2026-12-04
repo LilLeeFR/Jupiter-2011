@@ -80,3 +80,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Added one persistent harmonic oscillator/filter to the existing room ambience graph. It is reused and retuned on room changes rather than allocated per transition.
 - The additional voice modestly increases the persistent audio graph by one oscillator and one filter; it does not add per-frame JavaScript work.
 - This improves room identity design intent but has not been listening-tested or benchmarked on desktop/iPad. Final recorded room Foley remains outstanding.
+
+
+## 2026-12-04 — Radio-linked voice queue
+- Radio lead-in and interline timing use one tracked timeout at a time; stopping speech cancels the pending timeout and prevents stale lines from resuming.
+- No new per-frame processing or persistent audio nodes were added. Static pre-roll reuses the existing transient static effect.
+- Actual speech intelligibility, voice selection and device performance have not been measured.
