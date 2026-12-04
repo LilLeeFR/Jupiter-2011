@@ -1,0 +1,23 @@
+export type WorldChunkKind='room'|'corridor'|'deck'|'gallery';
+export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number};
+export type WorldDoorState={name:string;open:boolean};
+
+/** A room is rendered only from inside it or while its own pressure door is open. */
+export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,doors:readonly WorldDoorState[]):boolean{
+ if(!Number.isFinite(playerX)||!Number.isFinite(playerZ))return false;
+ if(chunk.kind==='corridor'){
+  const distance=playerZ<chunk.minZ?chunk.minZ-playerZ:playerZ>chunk.maxZ?playerZ-chunk.maxZ:0;
+  return distance<=Math.max(0,chunk.renderDistance??12);
+ }
+ const inside=playerX>=chunk.minX&&playerX<=chunk.maxX&&playerZ>=chunk.minZ&&playerZ<=chunk.maxZ;
+ if(inside)return true;
+ if(!chunk.doorName)return false;
+ return doors.some(door=>door.name===chunk.doorName&&door.open);
+}
+
+/** Applies visibility only when a chunk's state changes, avoiding per-frame scene churn. */
+export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChunkDescriptor;group:{visible:boolean}}[],playerX:number,playerZ:number,doors:readonly WorldDoorState[]):string[]{
+ const active:string[]=[];
+ for(const chunk of chunks){const visible=shouldRenderWorldChunk(chunk.descriptor,playerX,playerZ,doors);if(chunk.group.visible!==visible)chunk.group.visible=visible;if(visible)active.push(chunk.descriptor.id);}
+ return active;
+}
