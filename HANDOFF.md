@@ -541,3 +541,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `RoomAudioSystem.ts` now includes distinct harmonic pitch/gain values for all nine room profiles.
 - `AudioManager.ts` maintains one triangle oscillator/filter, smoothly retunes it on room changes, applies danger response and dialogue ducking, and clears it on disposal.
 - Added 10 profile/room-resolution tests. Production build and Render verification pending; listening QA remains outstanding.
+
+
+## Latest audio work — radio-linked voice delivery (verification pending)
+- Joseph and Nicholas use radio delivery metadata: brief static pre-roll, lower SpeechSynthesis gain and longer pauses. Other crew remain direct/onboard voices.
+- Speech queue timers are cancelled on stop/dispose and guarded against stale callbacks; empty recordings no longer enable ducking.
+- Five new regression tests; expected suite total 802. Render verification and manual listening QA pending. SpeechSynthesis is not actually EQ-filtered, and voice quality varies by browser/device.
