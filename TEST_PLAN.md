@@ -138,3 +138,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Walk the player through the gate and validate collision/door occupancy behavior.
 - [ ] Interact with all three discoveries in-world and reload between discoveries.
 - [ ] Validate the observation room location label and touch layout on physical hardware.
+
+
+## Observation-array puzzle regression and acceptance checks
+- [x] Array begins unpowered.
+- [x] Out-of-order route action cannot skip isolation.
+- [x] Correct three-stage sequence completes power restoration.
+- [x] Incorrect action after partial progress resets the procedure.
+- [x] Completed sequence cannot be altered.
+- [x] Restored state clamps excessive values and rejects invalid completion flags.
+- [x] Progress remains bounded between zero and one.
+- [x] Return-pulse archive entry is present and distinct.
+- [ ] Manually verify in-world switch animation, console button states and emergency-to-stable lighting.
+- [ ] Verify return-pulse cache remains locked until power restoration and remains unlocked after reload.
