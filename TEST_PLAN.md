@@ -221,3 +221,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 
 
 - [x] Ensure the ground-based CAPCOM character is not instantiated as a physical shipboard apparition.
+
+
+## Crew routine and footstep checks
+- [x] Routine lifetime and reveal/fade are bounded.
+- [x] Short station path is bounded and eases into/out of walking.
+- [x] Five onboard crew have distinct workstation task assignments.
+- [x] Crew turn attention toward the player after the work phase.
+- [x] Invalid position/time inputs fail closed; identical inputs are deterministic.
+- [x] Footstep cadence accumulates, emits at most one step per frame, resets on stop and retains remainder.
+- [ ] Inspect five paths in browser to ensure they remain clear of props and bulkheads.
+- [ ] Verify work gestures align with the nearby console/valve/medical props.
+- [ ] Listen to footsteps with game ambience and dialogue; validate distance/spatial behavior.
+- [ ] Check desktop/iPad animation smoothness and touch controls during encounters.
