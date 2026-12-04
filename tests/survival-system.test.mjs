@@ -23,4 +23,10 @@ test('medical kit capacity and full-health use are guarded',()=>{
  let state=initialSurvival();state=addMedkit(state);state=addMedkit(state);state=addMedkit(state);
  assert.equal(state.medkits,2);assert.equal(useMedkit(state).ok,false);
 });
-\ntest('survival simulation ignores invalid or negative frame deltas',()=>{\n const base=initialSurvival();\n assert.deepEqual(advanceSurvival(base,Number.NaN,true,true),base);\n assert.deepEqual(advanceSurvival(base,Number.POSITIVE_INFINITY,true,true),base);\n assert.deepEqual(advanceSurvival(base,-1,true,true),base);\n});\n
+
+test('survival simulation ignores invalid or negative frame deltas',()=>{
+ const base=initialSurvival();
+ assert.deepEqual(advanceSurvival(base,Number.NaN,true,true),base);
+ assert.deepEqual(advanceSurvival(base,Number.POSITIVE_INFINITY,true,true),base);
+ assert.deepEqual(advanceSurvival(base,-1,true,true),base);
+});
