@@ -25,3 +25,7 @@ test('F3 overlay includes cached world material count and reuse total',()=>{cons
 
 test('static instancing totals are exposed in diagnostics',()=>{const d=new PerformanceDiagnostics();d.recordMaterialCache(18,42,7,29);const snapshot=d.snapshot();assert.equal(snapshot.instancedBatches,7);assert.equal(snapshot.instancedMeshes,29);});
 test('F3 reports static instancing batches and source mesh count',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordMaterialCache(18,42,7,29);assert.ok(formatPerformanceSnapshot(d.snapshot()).includes('STATIC INSTANCING  7 BATCHES / 29 MESHES'));});
+
+test('static shadow caster counts are reported separately from excluded boxes',()=>{const d=new PerformanceDiagnostics();d.recordShadowBudget(42,108);const snapshot=d.snapshot();assert.equal(snapshot.shadowCasters,42);assert.equal(snapshot.shadowExcluded,108);assert.equal(snapshot.shadowTotal,150);});
+test('shadow budget counters clamp malformed and fractional values',()=>{const d=new PerformanceDiagnostics();d.recordShadowBudget(-2,Infinity);assert.equal(d.snapshot().shadowCasters,0);assert.equal(d.snapshot().shadowExcluded,0);d.recordShadowBudget(4.9,7.8);assert.equal(d.snapshot().shadowCasters,4);assert.equal(d.snapshot().shadowExcluded,7);});
+test('F3 reports the static shadow caster budget',()=>{const d=new PerformanceDiagnostics();d.recordFrame(16,render);d.recordShadowBudget(42,108);assert.match(formatPerformanceSnapshot(d.snapshot()),/STATIC SHADOWS  42 CASTERS \/ 150 BOXES \(108 EXCLUDED\)/);});
