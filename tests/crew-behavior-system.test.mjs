@@ -15,7 +15,7 @@ test('Darren receives a braced gesture',()=>{const p=crewBehavior({...base,crew:
 test('Nicholas receives a radio gesture',()=>{assert.equal(crewBehavior({...base,crew:'nicholas'}).gesture,'radio');});
 test('Joseph receives a raised signal gesture',()=>{const p=crewBehavior({...base,crew:'joseph'});assert.equal(p.gesture,'signal');assert.ok(p.rightArm<0);});
 test('gait settles after the approach phase',()=>{const early=crewBehavior({...base,age:.1}),late=crewBehavior({...base,age:2});assert.ok(Math.abs(early.leftLeg)+Math.abs(early.rightLeg)>Math.abs(late.leftLeg)+Math.abs(late.rightLeg));});
-test('opacity is bounded and fades at the end',()=>{const p=crewBehavior({...base,age:6.2});assert.ok(p.opacity>=0&&p.opacity<=.32);assert.ok(p.opacity<.1);});
-test('gesture releases during the disappearance phase',()=>{const p=crewBehavior({...base,crew:'case',age:6});assert.ok(Math.abs(p.leftArm)<.82);assert.equal(p.gesture,'fade');});
+test('opacity is bounded and fades at the end',()=>{const p=crewBehavior({...base,age:10.6});assert.ok(p.opacity>=0&&p.opacity<=.32);assert.ok(p.opacity<.1);});
+test('gesture releases during the disappearance phase',()=>{const p=crewBehavior({...base,crew:'case',age:10.6});assert.ok(Math.abs(p.leftArm)<.82);assert.equal(p.gesture,'fade');});
 test('pose remains deterministic for identical inputs',()=>{assert.deepEqual(crewBehavior(base),crewBehavior(base));});
 test('crew not in roster receives a safe neutral gesture',()=>{assert.equal(crewBehavior({...base,crew:'unknown'}).gesture,'acknowledge');});
