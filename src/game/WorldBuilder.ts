@@ -132,15 +132,15 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  // Render chunks are separated after world construction so the existing authored geometry,
  // colliders and interaction references remain unchanged. Hidden groups are not traversed by Three.js,
  // so their meshes do not issue draw calls or upload GPU buffers until the player can see that area.
- const worldChunks:{descriptor:{id:string;kind:'room'|'corridor'|'deck'|'gallery';minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number};group:T.Group}[]=[];
- const attachChunk=(id:string,kind:'room'|'corridor'|'deck'|'gallery',bounds:{minX:number;maxX:number;minZ:number;maxZ:number},doorName?:string,renderDistance?:number)=>{
+ const worldChunks:{descriptor:{id:string;kind:'room'|'corridor'|'deck'|'gallery';minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};group:T.Group}[]=[];
+ const attachChunk=(id:string,kind:'room'|'corridor'|'deck'|'gallery',bounds:{minX:number;maxX:number;minZ:number;maxZ:number},doorName?:string,renderDistance?:number,preload?:{x:number;z:number;distance?:number})=>{
   const group=new T.Group();group.name='world-chunk:'+id;group.visible=false;scene.add(group);
-  worldChunks.push({descriptor:{id,kind,...bounds,...(doorName?{doorName}:{}),...(renderDistance===undefined?{}:{renderDistance})},group});return group;
+  worldChunks.push({descriptor:{id,kind,...bounds,...(doorName?{doorName}:{}),...(renderDistance===undefined?{}:{renderDistance}),...(preload?{preloadX:preload.x,preloadZ:preload.z,preloadDistance:preload.distance??5.5}:{})},group});return group;
  };
  const doorRoots=new Set(interactables.filter(target=>target.action==='door'&&target.door).map(target=>target.door!));
- const roomGroups=rooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name)}));
- const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD');
- const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD');
+ const roomGroups=rooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
+ const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
+ const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
  scene.updateMatrixWorld(true);
