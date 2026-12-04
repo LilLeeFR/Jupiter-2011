@@ -955,3 +955,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dc9g180clc5c73ej5nug` is LIVE at code commit `9f88d425b6ca20afc6d6db6a4e6876ac1882087d`.
 - Nineteen tests were added across material caching, diagnostics, squared-distance preloading and static-instancing metrics.
 - Manual visual material-isolation QA and desktop/iPad profiling remain NOT RUN.
+
+
+## 2026-12-04 — Static shadow-caster budget (verification pending)
+- Added `StaticShadowBudgetSystem.ts` with conservative dimension thresholds for static box shadow eligibility.
+- Integrated the classifier into spacecraft box construction. Substantial geometry remains eligible; thin/decorative boxes do not cast shadow maps.
+- Added F3 telemetry for eligible casters, total boxes and excluded boxes.
+- Added 12 classifier tests and three diagnostics tests. Previous verified baseline: 772 tests; expected current total: 787.
+- Render build, TypeScript, Vite and deployment verification pending. Browser visual shadow inspection remains NOT RUN.
