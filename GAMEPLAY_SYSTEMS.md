@@ -444,3 +444,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - First discovery sets a baseline. Mission-driven task changes during an active appearance update its current routine without restarting it. A new task encountered after the previous apparition has faded triggers one new visual memory recurrence.
 - Each character can replay a distinct task at most once. State is defensively restored and stored in `jupiter2011-crew-echo-replay-v1`; Continue Recording preserves it and New Recovery clears it.
 - Replay cues are brief static plus a task label, not newly authored canon dialogue. Nicholas Stewart remains remote/radio-only and cannot be replayed as an onboard apparition.
+
+
+## Mission-aware paired crew memory scenes
+- `CrewSceneSystem.ts` defines six original two-person archival scenes across Case/Darren, Mateo/Case and Forrest/Joseph.
+- Each scene requires its corresponding gameplay event and both crew echoes to have been encountered. Events completed before the second echo is discovered remain pending and release on discovery.
+- Scene chronology is preserved. Coolant dialogue distinguishes auxiliary-first from coolant-first; life-support and relay scenes likewise reflect which system event was observed first.
+- Scene lines join the existing character-voice queue with task acknowledgements. State is stored in `jupiter2011-crew-scenes-v1`, restored on Continue Recording and cleared on New Recovery.
+- These are archival reconstructions, not evidence of new canonical events or living crew. Nicholas Stewart remains remote/radio-only.
