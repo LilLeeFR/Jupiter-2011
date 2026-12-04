@@ -53,3 +53,20 @@ test('look pitch remains clamped to a safe range', () => {
   player.update(0,frame(),[]);
   assert.ok(Math.abs(camera.rotation.x) <= 1.480001);
 });
+
+test('invalid frame axes and frame deltas cannot corrupt player or camera transforms',()=>{
+ const camera=new THREE.PerspectiveCamera(72,1,.08,120),player=new PlayerController(camera);
+ player.update(NaN,frame({moveX:NaN,moveY:Infinity,lookX:NaN,lookY:Infinity,gamepadLookX:NaN,gamepadLookY:Infinity}),[]);
+ assert.deepEqual(player.position.toArray(),[0,.45,8]);
+ assert.ok(camera.position.toArray().every(Number.isFinite));
+ assert.ok(camera.rotation.toArray().every(Number.isFinite));
+ player.rotate(Infinity,NaN);player.update(.016,frame(),[]);
+ assert.ok(camera.rotation.toArray().every(Number.isFinite));
+});
+test('negative and infinite frame deltas do not advance player motion',()=>{
+ for(const dt of [-1,Infinity,-Infinity]){
+  const camera=new THREE.PerspectiveCamera(72,1,.08,120),player=new PlayerController(camera);
+  player.update(dt,frame({moveY:1}),[]);
+  assert.deepEqual(player.position.toArray(),[0,.45,8]);
+ }
+});
