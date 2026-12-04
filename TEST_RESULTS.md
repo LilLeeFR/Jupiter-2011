@@ -1019,3 +1019,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
 - Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
 - Manual in-browser pickup, save/reload and device QA remain outstanding.
+
+## 2026-12-04 — Environmental warning feedback
+- Added 12 coolant-warning regression cases and 8 flashlight-warning regression cases.
+- Latest production build and test result: pending Render completion for the final warning integration commit.
+- Manual gameplay and device acceptance: NOT RUN.
