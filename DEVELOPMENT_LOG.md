@@ -726,3 +726,7 @@ Cached `BoxGeometry` by dimensions in `WorldBuilder.ts`, tracked static box cand
 
 ## 2026-12-04 — Runtime performance diagnostics
 Implemented `src/game/PerformanceDiagnostics.ts`: a fixed-capacity 240-frame rolling sample buffer, nearest-rank p50/p95/p99, average/max frame time and estimated FPS. Renderer telemetry exposes draw calls, triangles, geometry and texture counts. Door-aware chunk changes record transition duration and visible chunk count. F3 toggles a hidden developer overlay; it is off by default, samples only while enabled, and refreshes its text twice per second. Ten tests cover capacity, wraparound, invalid samples, percentiles, render counters, chunk timing, reset and empty state. Render verified 723/723 tests, TypeScript and Vite build; deploy dep-dc9fdblf04nc73bs84h0 LIVE. No actual device FPS claim is made.
+
+
+## 2026-12-04 — Local corridor light budget
+Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by player distance. Ceiling and alarm fixtures remain authored in place; only lights outside the 24 m active radius are hidden, and already-active lights use a 27 m exit threshold for 3 m hysteresis. Updates share the existing 0.12 s chunk-visibility cadence. F3 overlay now includes active corridor light count. Added 14 lighting budget tests and 4 diagnostics tests. Corrected a malformed diagnostics-module edit discovered by Render's build; the repaired build passes 741/741 tests, TypeScript and Vite in 1.65s. Render deploy dep-dc9fn2mpb8vc739mp6h0 LIVE. Manual lighting/FPS QA remains outstanding.
