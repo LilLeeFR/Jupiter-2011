@@ -58,3 +58,12 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - Joseph J. Bartolozzi: onboard visual memory echo; signal tuning gesture.
 - Nicholas Stewart: ground-based CAPCOM; radio-only presence, not a physical shipboard echo.
 - All visual figures remain stylized procedural memory echoes. This routine work does not assert that any character survives the incident.
+
+
+## Context-aware response lines — 2026-12-04
+- Case D. Baker: warns the investigator to lower their voice when threat escalates.
+- Forrest Waldron: warns against trusting corridor lighting and recommends watching motion returns.
+- Mateo O. Algo: asks the investigator to stay clear while readings remain uncertain.
+- Darren Watkins Jr.: urgently directs the investigator away from the pressure line.
+- Joseph J. Bartolozzi: warns that the signal appears to answer before transmission and tells the investigator to step away.
+- These are original fictional adaptation lines for the echo sequence; they do not establish additional canonical events.
