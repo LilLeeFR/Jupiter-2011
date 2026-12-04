@@ -1,13 +1,13 @@
 export type EnemyAudioCue='step'|'vent'|'search'|'pursuit'|'windup'|'impact'|'breath';
-export type EnemyAudioInput={dt:number;mode:'dormant'|'pursuit'|'search';moving:boolean;speed:number;insideVent:boolean;attacking:boolean;attackType:'slash'|'lunge'|null;attackWindup:number;attackRecovery:number;distance:number};
+export type EnemyAudioInput={dt:number;mode:'dormant'|'pursuit'|'search';moving:boolean;speed:number;insideVent:boolean;attacking:boolean;attackType:'slash'|'lunge'|null;attackWindup:number;attackRecovery:number;distance:number;occluded:boolean};
 export type EnemyAudioState={mode:EnemyAudioInput['mode'];stepClock:number;ventClock:number;searchClock:number;breathClock:number;previousWindup:number;previousRecovery:number;previousAttackType:EnemyAudioInput['attackType']};
-export type EnemyAudioEvent={cue:EnemyAudioCue;gain:number;attackType:'slash'|'lunge'|null};
+export type EnemyAudioEvent={cue:EnemyAudioCue;gain:number;attackType:'slash'|'lunge'|null;occluded:boolean};
 export const initialEnemyAudioState=():EnemyAudioState=>({mode:'dormant',stepClock:0,ventClock:0,searchClock:0,breathClock:0,previousWindup:0,previousRecovery:0,previousAttackType:null});
 const clamp=(v:number,min:number,max:number,fallback=0)=>Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback;
 export function advanceEnemyAudio(previous:EnemyAudioState,input:EnemyAudioInput):{state:EnemyAudioState;events:EnemyAudioEvent[]}{
  const dt=clamp(input.dt,0,.1),speed=clamp(input.speed,0,3),distance=clamp(input.distance,0,1000,1000),windup=clamp(input.attackWindup,0,.6),recovery=clamp(input.attackRecovery,0,.55),gain=clamp(1/(1+distance*.075),.12,1),events:EnemyAudioEvent[]=[];
  let stepClock=Math.max(0,previous.stepClock-dt),ventClock=Math.max(0,previous.ventClock-dt),searchClock=Math.max(0,previous.searchClock-dt),breathClock=Math.max(0,previous.breathClock-dt);
- const emit=(cue:EnemyAudioCue,scale=1,attackType:EnemyAudioInput['attackType']=null)=>events.push({cue,gain:clamp(gain*scale,0,1),attackType});
+ const emit=(cue:EnemyAudioCue,scale=1,attackType:EnemyAudioInput['attackType']=null)=>events.push({cue,gain:clamp(gain*scale*(input.occluded?.42:1),0,1),attackType,occluded:input.occluded});
  if(input.mode!==previous.mode){if(input.mode==='pursuit')emit('pursuit',1.15);else if(input.mode==='search'){emit('search',.72);searchClock=7.5;}}
  if(input.moving&&speed>.18&&input.mode!=='dormant'){
   if(input.insideVent){if(ventClock<=0){emit('vent',.7);ventClock=.46;}}
