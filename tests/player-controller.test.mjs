@@ -77,3 +77,66 @@ test('movement acceleration remains consistent at 30 and 60 updates per second',
  const at30=run(30),at60=run(60);
  assert.ok(Math.abs(at30-at60)<.035, '30Hz and 60Hz travel should remain close');
 });
+
+
+test('player collision uses a circular footprint and can pass a non-overlapping diagonal corner',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ player.position.set(.77,.45,.77);
+ const corner={box:new THREE.Box3(new THREE.Vector3(1,-1,1),new THREE.Vector3(2,1,2)),active:true};
+ player.update(0,frame(),[corner]);
+ assert.deepEqual(player.position.toArray(),[.77,.45,.77]);
+});
+test('player collision still blocks a true diagonal corner overlap',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ player.position.set(.8,.45,.8);
+ const corner={box:new THREE.Box3(new THREE.Vector3(1,-1,1),new THREE.Vector3(2,1,2)),active:true};
+ player.update(0,frame({moveX:.1}),[corner]);
+ assert.ok(player.position.x<=.8);
+});
+test('player collision ignores an obstacle vertically separated from the body',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const overhead={box:new THREE.Box3(new THREE.Vector3(-1,1.1,-1),new THREE.Vector3(1,2,1)),active:true};
+ player.update(.05,frame({moveY:1}),[overhead]);
+ assert.ok(player.position.z<8);
+});
+test('inactive colliders do not obstruct player movement',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const door={box:new THREE.Box3(new THREE.Vector3(-1,-1,7.5),new THREE.Vector3(1,1,7.6)),active:false};
+ player.update(.05,frame({moveY:1}),[door]);
+ assert.ok(player.position.z<8);
+});
+test('malformed collider bounds are ignored without corrupting player transforms',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const malformed={box:{min:new THREE.Vector3(NaN,-1,7),max:new THREE.Vector3(1,1,8)},active:true};
+ player.update(.05,frame({moveY:1}),[malformed]);
+ assert.ok(Number.isFinite(player.position.z));
+ assert.ok(player.position.z<8);
+});
+test('reversed collider bounds are ignored safely',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const malformed={box:{min:new THREE.Vector3(1,-1,7),max:new THREE.Vector3(-1,1,8)},active:true};
+ player.update(.05,frame({moveY:1}),[malformed]);
+ assert.ok(player.position.z<8);
+});
+test('diagonal movement is normalized to avoid a faster diagonal sprint',()=>{
+ const run=(moveX,moveY)=>{const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));for(let i=0;i<20;i++)p.update(.05,frame({moveX,moveY,sprint:true}),[]);return p.position.distanceTo(new THREE.Vector3(0,.45,8));};
+ const straight=run(0,1),diagonal=run(1,1);
+ assert.ok(Math.abs(straight-diagonal)<.02);
+});
+test('player remains inside hull bounds even with outward movement input',()=>{
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));p.position.x=14.34;
+ for(let i=0;i<20;i++)p.update(.05,frame({moveX:1}),[]);
+ assert.ok(p.position.x<=14.35);
+});
+test('large frame deltas are capped before collision sweeps',()=>{
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ p.update(1,frame({moveY:1}),[]);
+ assert.ok(p.position.z<8&&p.position.z>7.7);
+});
+test('blocked movement does not accumulate velocity that pushes through a wall',()=>{
+ const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const wall={box:new THREE.Box3(new THREE.Vector3(-2,-1,7.5),new THREE.Vector3(2,1,7.6)),active:true};
+ for(let i=0;i<30;i++)p.update(.05,frame({moveY:1}),[wall]);
+ assert.ok(p.position.z>=7.919);
+ assert.ok(p.position.z<=7.93);
+});
