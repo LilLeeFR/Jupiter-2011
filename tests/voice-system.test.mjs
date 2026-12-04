@@ -37,7 +37,7 @@ test('every currently authored recoverable recording contains spoken dialogue se
 test('recording transcripts never turn stage directions or adaptation disclaimers into spoken lines',()=>{
  for(const recording of recordings){
   const lines=parseVoiceLog(recording.transcript,'case');
-  assert.ok(lines.every(line=>!/^\\[/.test(line.text)));
+  assert.ok(lines.every(line=>!line.text.startsWith('[')));
   assert.ok(lines.every(line=>!line.text.includes('ORIGINAL ADAPTATION')));
  }
 });
