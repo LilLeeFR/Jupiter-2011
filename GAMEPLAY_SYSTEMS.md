@@ -485,3 +485,6 @@ Press F3 to show/hide the developer-only performance overlay. It reports sampled
 
 ## Corridor point-light budget
 The transit spine's 19 ceiling lights and 14 warning/alarm lights are tracked together. Lights activate within 24 m of the player; an active light remains enabled until it is more than 27 m away, preventing rapid toggling at the boundary. The budget updates with the existing 0.12-second world chunk refresh. The F3 diagnostics overlay shows the active corridor-light count. This changes light visibility, not light positions or authored intensity/range.
+
+## Distance-tiered visual rig updates
+`AnimationBudgetSystem.ts` schedules character rig work by player distance: near rigs update every frame, mid-range rigs target 30 Hz, far rigs target 15 Hz, and rigs beyond the culling boundary stop receiving pose updates. Tier hysteresis avoids flicker, and a rig returning from culling receives an immediate update using bounded accumulated elapsed time. Crew apparition clocks continue to advance while their distant visuals are skipped. The creature's AI, route planning, collision, attacks, damage and audio are deliberately not gated by this visual scheduler.
