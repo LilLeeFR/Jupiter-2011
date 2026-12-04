@@ -298,3 +298,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Centralized archive discovery availability checks and enforced array-power gating in the recovery domain.
 - Made new recovery reset postgame progress while continuing a session preserves it.
 - Added archive-integrity regression coverage.
+
+
+## 2026-12-04 — Spacecraft exploration survey
+- Added persistent discovery for nine playable spacecraft zones.
+- Added original room-specific environmental observations, unlocked by physically entering each zone.
+- Added a live HUD survey counter and a responsive archive accessible from inventory.
+- New Recovery resets survey progress; Continue Recording preserves it.
+- Added 15 automated exploration-system tests.
