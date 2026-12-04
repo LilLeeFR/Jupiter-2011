@@ -644,3 +644,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Wait for both oscillator and transient source when they share a graph.
 - [x] Make cleanup idempotent and safe when individual disconnect calls throw.
 - [x] Add six cleanup lifecycle regression tests; Render verified 814/814 tests and production build.
+
+### Completed implementation increment — character voice playback resilience (verification pending)
+- [x] Normalize crew speaker labels before alias lookup.
+- [x] Remove control characters and recorder/stage cues from spoken text.
+- [x] Bound utterance lengths and split oversized words safely.
+- [x] Preserve speaker identity across generated chunks.
+- [x] Prefer character-specific English voices and provide language/system fallbacks.
+- [x] Guard speech queue advancement against duplicate end/error callbacks.
+- [x] Add a duration-scaled watchdog that cancels a stalled utterance before advancing.
+- [ ] Verify ten new regression tests, TypeScript, Vite, and Render deployment.
