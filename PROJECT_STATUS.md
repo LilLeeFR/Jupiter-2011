@@ -685,3 +685,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Dynamic gallery switches remain individual meshes; transparent meshes, non-box geometry, singletons, detached objects and other unsupported candidates are preserved. Physical colliders and interaction targets are separate and unchanged.
 - Added 10 instancing regression tests. Latest verified production build: 713/713 tests passed, TypeScript passed, Vite built in 1.40s. Render deployment `dep-dc9fa89srm7s73b594o0` LIVE at code commit `03a183a994dcba0cf43bc736e69fcbf3f54c5902`.
 - Vite reports application JS 159.56 kB (54.96 kB gzip) and Three.js chunk 506.50 kB (128.30 kB gzip). No real FPS/draw-call measurement or desktop/iPad visual QA has been performed; actual instancing counts and GPU frame-time impact remain to be profiled.
+
+
+## 2026-12-04 — Opt-in runtime performance diagnostics
+- Added a hidden F3 developer overlay with rolling frame-time average, p50/p95/p99/max, estimated FPS, Three.js draw calls/triangles, geometry/texture counts, visible chunk count and room-transition timing.
+- Diagnostics are disabled by default. The fixed 240-frame ring records only while enabled; DOM output refreshes at 2 Hz. Chunk transition timing is measured only when diagnostics are enabled.
+- Added 10 diagnostics regression tests. Render build verified 723/723 tests, zero failures, TypeScript build and Vite production build (1.78s); deployment dep-dc9fdblf04nc73bs84h0 LIVE at c819a07fe89674ccb2f115b224946cea8205e5e3.
+- Browser FPS/GPU measurements have not been collected; values appear only when a player enables F3 and plays the game. Estimated FPS is calculated from the sampled average frame duration, not a hardware benchmark.
