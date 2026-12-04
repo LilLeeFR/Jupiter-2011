@@ -306,3 +306,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **220 passed, 0 failed**; TypeScript/Vite production build succeeded.
 - Integration commit: `f3bb66f98257b3136b637630cf0466208c64acdf`; Render deployment `dep-dc91lql76cfc738l7f40` is being finalized.
 - Manual visual/comfort/accessibility review remains outstanding. The game is still in development.
+
+
+## Latest completed batch — ten survival/accessibility stages
+- Completed ten focused improvements across survival state validation, damage/medical inventory safety, fatal-state handling, health classification, coolant hazard validation, hazard cooldown/damage consistency, frame-rate-independent damage feedback, reduced-flashing accessibility and low-health HUD announcements.
+- Latest source commit: `c89ce6f5f58da983cc8f7fdcdfccde8fc535a214`.
+- Render deployment `dep-dc91stqfj3vc73b6jvi0` is **LIVE**.
+- Automated verification: **228 passed, 0 failed**; TypeScript and Vite production build passed.
+- Manual gameplay, screen-reader and reduced-flashing visual checks remain outstanding; the full game remains in development.
