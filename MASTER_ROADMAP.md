@@ -212,3 +212,18 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Block closing when the hostile occupies the threshold.
 - [x] Keep the door collider active only while sealed and inactive while open.
 - [x] Preserve the original transform and collider state when a close is blocked or the actuator state is invalid. Verification: 292/292 tests pass; TypeScript and Vite production build pass. Manual in-browser door/hostile traversal checks remain outstanding.
+
+## Character voice and gameplay audio — ten-stage batch (2026-12-04)
+- [x] Define six distinct original character voice profiles without copying real-person voices.
+- [x] Parse speaker-attributed voice log lines.
+- [x] Exclude bracketed recorder/room cues from spoken text.
+- [x] Queue speech segments in transcript order and switch profile by speaker.
+- [x] Connect all four current recovered recordings to their crew speakers.
+- [x] Add recording replay and stop controls while retaining readable transcripts.
+- [x] Speak unlocked personnel-archive radio dialogue and newly triggered crew lines.
+- [x] Stop/cancel speech on explicit stop, relevant panel close and audio disable; preserve text fallback.
+- [x] Add contextual player footsteps, vent crawl, pickup, repair, injury and hostile vocal effects.
+- [x] Add fault-state coolant hiss and shut it down after repair/audio disable. Render: 300/300 tests, TypeScript and Vite production build PASS.
+- [ ] Manually validate voice playback and mix on desktop Chrome/Safari, iPad/iPhone Safari, headphones and supported gamepads.
+- [ ] Replace prototype system voices with original recorded/produced character performances.
+- [ ] Complete Foley, hostile footfalls/attack layers, room-specific ambience, radio filtering and spatial audio.
