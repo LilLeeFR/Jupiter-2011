@@ -1,13 +1,13 @@
 export type CrewVoiceId='case'|'forrest'|'mateo'|'joseph'|'darren'|'nicholas';
-export type VoiceProfile={id:CrewVoiceId;label:string;pitch:number;rate:number;preferredVoice:string[];};
+export type VoiceProfile={id:CrewVoiceId;label:string;pitch:number;rate:number;preferredVoice:string[];radio:boolean;};
 export type VoiceLine={speaker:CrewVoiceId;text:string;};
 export const voiceProfiles:Record<CrewVoiceId,VoiceProfile>={
- case:{id:'case',label:'Commander — steady, grounded',pitch:.88,rate:.94,preferredVoice:['david','guy','daniel']},
- forrest:{id:'forrest',label:'Pilot — measured, low-key',pitch:.78,rate:.91,preferredVoice:['alex','daniel','david']},
- mateo:{id:'mateo',label:'Mission specialist — analytical, alert',pitch:1.02,rate:1.01,preferredVoice:['aaron','james','guy']},
- joseph:{id:'joseph',label:'Science officer — precise, tense',pitch:1.12,rate:.96,preferredVoice:['fred','tom','lee']},
- darren:{id:'darren',label:'Flight engineer — energetic, urgent',pitch:1.18,rate:1.06,preferredVoice:['sam','aaron','alex']},
- nicholas:{id:'nicholas',label:'CAPCOM — calm, radio-formal',pitch:.96,rate:.92,preferredVoice:['daniel','david','alex']}
+ case:{id:'case',label:'Commander — steady, grounded',pitch:.88,rate:.94,preferredVoice:['david','guy','daniel'],radio:false},
+ forrest:{id:'forrest',label:'Pilot — measured, low-key',pitch:.78,rate:.91,preferredVoice:['alex','daniel','david'],radio:false},
+ mateo:{id:'mateo',label:'Mission specialist — analytical, alert',pitch:1.02,rate:1.01,preferredVoice:['aaron','james','guy'],radio:false},
+ joseph:{id:'joseph',label:'Science officer — precise, tense',pitch:1.12,rate:.96,preferredVoice:['fred','tom','lee'],radio:true},
+ darren:{id:'darren',label:'Flight engineer — energetic, urgent',pitch:1.18,rate:1.06,preferredVoice:['sam','aaron','alex'],radio:false},
+ nicholas:{id:'nicholas',label:'CAPCOM — calm, radio-formal',pitch:.96,rate:.92,preferredVoice:['daniel','david','alex'],radio:true}
 };
 const speakerAliases:Record<string,CrewVoiceId>={
  'WALDRON':'forrest','FORREST WALDRON':'forrest',
@@ -32,4 +32,10 @@ export function parseVoiceLog(transcript:string,fallback:CrewVoiceId):VoiceLine[
 export function voiceProfile(id:CrewVoiceId):VoiceProfile{return voiceProfiles[id]??voiceProfiles.case;}
 export function cleanSpokenText(value:string):string{
  return value.replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();
+}
+
+export type VoiceDelivery={radio:boolean;preRollMs:number;interlinePauseMs:number;volume:number;};
+export function voiceDelivery(id:CrewVoiceId):VoiceDelivery{
+ const profile=voiceProfile(id);
+ return profile.radio?{radio:true,preRollMs:135,interlinePauseMs:430,volume:.78}:{radio:false,preRollMs:0,interlinePauseMs:260,volume:.92};
 }
