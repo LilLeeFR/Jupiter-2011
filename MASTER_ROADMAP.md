@@ -418,3 +418,18 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add automated tests for routines, task assignment, invalid timing and footstep cadence.
 - [ ] Manually validate route clearance, object contact, animation silhouettes and spatial audio in browser.
 - [ ] Replace prototype silhouettes and procedural sounds with final character art, recorded performances and spatialized Foley.
+
+
+## 2026-12-04 — Crew reaction milestone
+- [x] Add player-proximity attention and head tracking response.
+- [x] Add crouch-aware attention intensity.
+- [x] Add flashlight avoidance/look-away behavior.
+- [x] Add sprint-nearby startle response.
+- [x] Add hostile proximity fear and defensive pose.
+- [x] Add injury-sensitive fear and defensive movement.
+- [x] Author distinct warning/distress dialogue for each onboard crew member.
+- [x] Gate warning voice cues to one-shot playback with a single distress escalation.
+- [x] Integrate pose, opacity and voice response into the live animation loop.
+- [x] Add automated tests for reactions, malformed inputs, dialogue uniqueness and cue state restoration.
+- [ ] Manually test all reactions in browser with hostile AI, flashlight, sprint and injury scenarios.
+- [ ] Validate spatial dialogue mixing and replace system voices with final recorded performances.
