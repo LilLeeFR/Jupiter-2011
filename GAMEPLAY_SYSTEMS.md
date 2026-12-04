@@ -276,3 +276,7 @@ A dedicated InputManager regression suite covers these paths. Render verificatio
 10. Invalid target distances or invalid tolerance values fail closed. The policy is integrated into the per-frame reticle interaction check.
 
 Automated verification: 271 tests passed, zero failed; TypeScript and Vite production build passed. Manual interaction checks through real doorways and from iPad touch view remain outstanding.
+
+
+## Interaction hitbox integrity
+The hitbox factory now rejects non-finite positions and dimensions, as well as zero or negative dimensions. Generated hitboxes carry a stable mesh name and `userData.interactionHitbox` marker for debugging. Their material uses zero opacity, disabled color writes and disabled depth writes so the hitboxes remain invisible without interfering with the scene depth buffer; double-sided raycasting remains enabled. Geometry bounds are precomputed, frustum culling is disabled for these gameplay targets, and `disposeInteractionHitbox` detaches the mesh and disposes its geometry and material. The factory's regression suite covers valid placement, geometry sizing, metadata, invisibility, raycastability, bounds, frustum behavior, invalid input and disposal.
