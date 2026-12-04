@@ -588,3 +588,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Preserve crew encounter age progression while visual updates are skipped.
 - [x] Add 12 scheduler regression tests.
 - [ ] Manually verify animation continuity, fade timing, creature pursuit/attack visuals and F3 frame-time on desktop/iPad.
+
+### Shared spacecraft material cache and preload math
+- [x] Add a lazy exact-key material cache with stable object identity and safe factory failure behavior.
+- [x] Reuse repeated structural and prop materials, including the ceiling panels, medical glass, lab vials, memory stations and recorder displays.
+- [x] Keep animated crew apparition materials independent to preserve per-character opacity changes.
+- [x] Report world material/cache totals and static instancing batches/source meshes in F3.
+- [x] Replace room-preload square-root distance checks with equivalent squared-distance comparisons.
+- [x] Add 10 cache tests, four diagnostics tests, three preload tests and two instancing diagnostic tests.
+- [ ] Measure actual material count, draw calls, GPU time and frame-time on desktop/iPad; verify no material-state bleed between props.
