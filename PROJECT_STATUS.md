@@ -342,3 +342,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - GitHub main commit: `0712b3936942e59070a6965970bfddaf964ff308`.
 - Render deployment `dep-dc92h93rjlhs73fgam20`: **LIVE**.
 - Physical Xbox controller, iPad touch and browser accessibility acceptance remain outstanding. The full game remains in development.
+
+
+## Latest verified update — ten-stage interaction visibility batch
+- Reticle interactions now check opaque world geometry between the player and the target, preventing activation through walls and bulkheads.
+- Targets remain interactable when the line is clear; objects behind the target do not occlude it. A small surface tolerance handles coincident raycast surfaces.
+- Added ten regression tests. Automated verification: **271 passed, 0 failed**; TypeScript and Vite production build passed.
+- GitHub main commit: `18ebcfac819ea4fc6895ddd5f2bfb1e766c460ea`.
+- Render deployment `dep-dc92iia1rhus73dajd6g`: **LIVE**.
+- Manual checks of individual interactions on desktop and iPad remain outstanding. Full game remains in development.
