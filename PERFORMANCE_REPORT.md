@@ -86,3 +86,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Radio lead-in and interline timing use one tracked timeout at a time; stopping speech cancels the pending timeout and prevents stale lines from resuming.
 - No new per-frame processing or persistent audio nodes were added. Static pre-roll reuses the existing transient static effect.
 - Actual speech intelligibility, voice selection and device performance have not been measured.
+
+
+## 2026-12-04 — Directional hostile cue processing
+- Stereo panner nodes are created only when an enemy cue is emitted, not during every frame update. Each cue routes its tonal and noise components through the same panner; mono fallback remains available.
+- No measured CPU/audio performance benchmark or manual stereo listening test has been performed.
