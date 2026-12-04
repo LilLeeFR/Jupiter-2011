@@ -405,3 +405,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [ ] Synchronize gestures with final recorded voice performances and spatial audio.
 
 - [x] Preserve the working roster distinction: Nicholas is represented remotely by radio rather than a physical shipboard apparition.
+
+
+## 2026-12-04 — Crew routine milestone
+- [x] Give onboard crew echoes a multi-phase routine instead of a single static pose.
+- [x] Add short bounded paths toward the interior of each assigned room.
+- [x] Add eased walk-in and settle transitions.
+- [x] Assign five distinct workstation tasks to the five onboard crew.
+- [x] Animate torso, head, upper arms, forearms and legs independently.
+- [x] Make the crew turn attention toward the player after their task.
+- [x] Add timed procedural footsteps with bounded cadence and no burst catch-up.
+- [x] Add automated tests for routines, task assignment, invalid timing and footstep cadence.
+- [ ] Manually validate route clearance, object contact, animation silhouettes and spatial audio in browser.
+- [ ] Replace prototype silhouettes and procedural sounds with final character art, recorded performances and spatialized Foley.
