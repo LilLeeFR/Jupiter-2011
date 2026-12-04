@@ -393,3 +393,11 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Render deployment `dep-dc9dtv95efls73aqfgpg` is LIVE.
 - Production checks: 530/530 tests passed, TypeScript passed, Vite build passed.
 - Manual hostile-encounter and audio QA remain NOT RUN.
+
+
+## Latest implementation — role-specific crew alarm response (verification pending)
+- Added `src/game/CrewAlarmSystem.ts` and 26 tests.
+- Coolant leak causes warning posture; active hostile pursuit escalates to distress. Each onboard echo has distinct body language and original warning/distress dialogue.
+- Integrated smooth arm/torso/head/leg pose blending and encounter-gated voice playback using the existing persistent cue system. New Recovery clears transient alarm blend state.
+- Render verification is pending; expected suite total is 556. Do not report deployment as verified until Render confirms tests, TypeScript, Vite and LIVE status.
+- Manual browser and audio acceptance remain outstanding.
