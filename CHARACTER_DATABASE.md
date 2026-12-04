@@ -82,3 +82,11 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - Darren Watkins Jr.: stronger pressure-line brace and engineering evacuation warning.
 - Joseph J. Bartolozzi: turns toward the receiver and warns to preserve raw signal captures.
 - Each has separate warning and distress dialogue. These are original reconstructed echo reactions and do not add new canonical incident events.
+
+
+## Reconstructed paired crew-channel exchanges — 2026-12-04
+- Case/Darren: pressure-line check-back.
+- Forrest/Joseph: unfiltered navigation and signal trace discussion.
+- Mateo/Case: preservation of original measurements.
+- Nicholas/Forrest: remote CAPCOM request for an uncorrected heading.
+- Each pair unlocks after both echoes are discovered; dialogue is a non-canonical archival reconstruction, not a claim about the exact original incident timeline.
