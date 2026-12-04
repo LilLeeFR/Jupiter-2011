@@ -173,3 +173,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## 2026-12-03
 - Refined hostile obstacle collision to use rounded circular clearance around prop corners, allowing safe diagonal movement without weakening collision protection.
+
+
+## 2026-12-03
+- Added alternating hostile swing-foot lift and ankle counter-rotation to improve apparent floor clearance and reduce foot rotation during the gait.
