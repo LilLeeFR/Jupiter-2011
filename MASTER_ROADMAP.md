@@ -199,3 +199,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Preserve raycast availability and disable frustum culling for gameplay targets.
 - [x] Precompute geometry bounds for predictable raycast/tooling behavior.
 - [x] Add deterministic cleanup that detaches and disposes geometry/material resources. Automated verification: 281/281 tests pass; TypeScript and Vite build pass. Manual desktop/iPad checks remain outstanding.
+
+
+## Pressure-door transition integrity — ten-point batch (2026-12-04)
+- [x] Centralize pressure-door state transitions in `DoorInteraction.ts` rather than duplicating toggle logic in the renderer.
+- [x] Treat non-finite current rotations as invalid and fail closed.
+- [x] Validate authored open angles before mutating the door transform.
+- [x] Require an open angle large enough to cross the interaction system's open/closed threshold.
+- [x] Detect closed-to-open transitions from the current rotation.
+- [x] Preserve signed open angles so port/starboard doors open in their authored directions.
+- [x] Block closing when the player occupies the threshold.
+- [x] Block closing when the hostile occupies the threshold.
+- [x] Keep the door collider active only while sealed and inactive while open.
+- [x] Preserve the original transform and collider state when a close is blocked or the actuator state is invalid. Verification: 292/292 tests pass; TypeScript and Vite production build pass. Manual in-browser door/hostile traversal checks remain outstanding.
