@@ -915,3 +915,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Ten new tests cover instance grouping, world transform preservation, render-parent isolation, protected switches, transparent exclusions, geometry separation, singleton preservation, shadows and detached candidates.
 - Bundle output: app 159.56 kB minified (54.96 kB gzip); Three.js 506.50 kB (128.30 kB gzip), still over Vite's 500 kB advisory threshold.
 - Automated tests do not measure actual browser frame rate, GPU draw calls or device memory. Manual desktop/iPad QA remains outstanding.
+
+
+## 2026-12-04 — Runtime performance diagnostics
+- Added 10 tests in `tests/performance-diagnostics.test.mjs`.
+- Production verification: 723 tests, 723 passed, 0 failed; TypeScript build passed; Vite production build passed in 1.78s.
+- Render deployment `dep-dc9fdblf04nc73bs84h0` is LIVE at commit `c819a07fe89674ccb2f115b224946cea8205e5e3`.
+- Manual browser/device performance measurements remain outstanding.
