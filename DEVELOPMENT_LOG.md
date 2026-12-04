@@ -750,3 +750,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added a pure, finite-safe classifier that retains shadow casting for substantial structural geometry and excludes thin/decorative static boxes.
 - Integrated the classifier in `WorldBuilder.ts`; the world now exposes eligible/excluded caster totals. Added F3 reporting without traversing the scene every frame.
 - Added 12 classifier tests and three diagnostics tests. Render production verification pending.
+
+
+## 2026-12-04 — Room-specific mechanical harmonic layer
+- Extended all nine ambient profiles with distinct harmonic frequency and gain values to make spaces more identifiable than the previous single low tone plus filtered noise.
+- Added one persistent triangle oscillator and low-pass filter, retuned smoothly with the existing room profile; no new oscillator is created on each room transition.
+- Danger subtly shifts harmonic pitch/level. Dialogue ducking also attenuates the added layer, and disposal clears its references.
+- Added 10 regression tests for profile validity, room differentiation, danger clamping and room/vent resolution. Render verification pending.
