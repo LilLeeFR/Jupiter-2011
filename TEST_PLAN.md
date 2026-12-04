@@ -375,3 +375,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Detached objects are not attached to the target scene by instancing.
 - [x] Production suite: 713/713 tests passed; TypeScript/Vite passed.
 - [ ] Browser acceptance: verify visual parity, switch manipulation, room visibility, shadows, collision and door transitions; record renderer.info draw calls and FPS on desktop/iPad.
+
+
+## Runtime performance diagnostics checks
+- Verify F3 toggles the developer overlay and leaves it hidden on startup.
+- Verify 240-frame rolling sample capacity and p50/p95/p99/max calculations.
+- Verify draw-call, triangle, geometry and texture counters reflect the latest renderer sample.
+- Verify chunk transition count, duration and visible chunk count update only on visibility changes.
+- Verify disabled diagnostics do not sample frame/render telemetry and the overlay updates no more than twice per second.
+- Manually profile desktop and physical iPad; compare corridor traversal, first room reveal and hostile pursuit. Automated tests do not establish device FPS.
