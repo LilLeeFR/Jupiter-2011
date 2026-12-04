@@ -11,9 +11,9 @@ export function instanceStaticBoxes(root:T.Object3D,candidates:readonly T.Mesh[]
  const byParent=new Map<T.Object3D,Map<T.BufferGeometry,Map<T.Material,T.Mesh[]>>>();
  let preservedMeshes=0;
  for(const mesh of candidates){
-  let belongsToRoot=false;for(let parent=mesh.parent;parent;parent=parent.parent)if(parent===root){belongsToRoot=true;break;}
-  if(!belongsToRoot||protectedMeshes.has(mesh)||!(mesh.geometry instanceof T.BoxGeometry)||Array.isArray(mesh.material)||mesh.material.transparent||mesh.visible===false||mesh.renderOrder!==0||mesh.morphTargetInfluences){preservedMeshes++;continue;}
-  let byGeometry=byParent.get(mesh.parent);if(!byGeometry){byGeometry=new Map();byParent.set(mesh.parent,byGeometry);}
+  const meshParent=mesh.parent;let belongsToRoot=false;for(let parent=meshParent;parent;parent=parent.parent)if(parent===root){belongsToRoot=true;break;}
+  if(!meshParent||!belongsToRoot||protectedMeshes.has(mesh)||!(mesh.geometry instanceof T.BoxGeometry)||Array.isArray(mesh.material)||mesh.material.transparent||mesh.visible===false||mesh.renderOrder!==0||mesh.morphTargetInfluences){preservedMeshes++;continue;}
+  let byGeometry=byParent.get(meshParent);if(!byGeometry){byGeometry=new Map();byParent.set(meshParent,byGeometry);}
   let byMaterial=byGeometry.get(mesh.geometry);if(!byMaterial){byMaterial=new Map();byGeometry.set(mesh.geometry,byMaterial);}
   let group=byMaterial.get(mesh.material);if(!group){group=[];byMaterial.set(mesh.material,group);}group.push(mesh);
  }
