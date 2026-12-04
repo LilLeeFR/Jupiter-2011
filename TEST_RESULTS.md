@@ -889,3 +889,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - The initial run had two test-fixture failures in progress assertions. Fixtures were corrected; the final full run passed.
 - Existing Three.js chunk-size warning is non-fatal.
 - Manual browser, voice, touch-device and save/reset acceptance remains NOT RUN.
+
+
+## Adaptive performance guardrails — production verification
+- 691/691 automated tests passed, 0 failed.
+- TypeScript compilation passed; Vite production build passed (built in 1.77s).
+- Render deployment dep-dc9etlj70vvc73bbj6u0 is LIVE at commit 82df008f81d4a97586ab2e86eed957da84b32f3b; build logs confirm the site is live.
+- Performance tests cover device tier selection, pixel-ratio caps, low-tier shadows/antialiasing, sustained slow-frame degradation, stable recovery, malformed telemetry and raycast visibility.
+- Collision regression tests cover stable output-buffer reuse, stale-entry clearing and malformed/inactive obstacles.
+- Automated tests do not measure real GPU frame rates. Browser/iPad profiling remains outstanding; the Three.js bundle-size advisory persists.
