@@ -257,3 +257,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Intensify the engineering soundscape during the coolant emergency and modestly raise tension during pursuit.
 - [x] Add ten regression tests for room mapping, distinct profiles, invalid coordinates and bounded danger response. Final Render verification pending.
 - [ ] Manually tune ambience levels and verify transitions on desktop, mobile Safari and headphones.
+
+
+## Dialogue intelligibility and audio mix
+- [x] Add a deterministic dialogue-aware audio mix policy.
+- [x] Duck both room ambience layers during character voice playback.
+- [x] Preserve a quiet ambience bed rather than muting the room entirely.
+- [x] Restore the active room mix after the final spoken line.
+- [x] Restore the room mix when speech is stopped or cancelled.
+- [x] Keep danger ambience within safe mix headroom.
+- [x] Clamp invalid and out-of-range room gain inputs.
+- [x] Clamp voice channel gain values.
+- [x] Add regression coverage for ducking, restoration and invalid values.
+- [x] Correct voice transcript whitespace normalization.
+- [ ] Manually verify dialogue intelligibility against every room ambience on desktop and mobile.
