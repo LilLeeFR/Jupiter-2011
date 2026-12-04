@@ -970,3 +970,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Existing room tone/noise remain intact; the new layer is smoothly retuned, danger-responsive and ducked during dialogue.
 - Added 10 regression tests. Production verification confirms **797 tests passed, 0 failed**.
 - Render build confirms **797/797 tests passed, 0 failed**; TypeScript passed; Vite production build completed in **1.98s**. Render deployment `dep-dc9g7vqhfp6c73fjq3sg` was LIVE for the documentation revision at that time. Manual audio playback and device listening remain NOT RUN.
+
+
+## 2026-12-04 — Radio-linked character voice delivery (production verification pending)
+- Added radio delivery metadata for Joseph and Nicholas, plus static lead-in, reduced volume and longer interline spacing in the speech queue.
+- Added timer cancellation and stale-token protection for pending speech, and corrected empty-recording dialogue ducking behavior.
+- Added five regression tests; expected suite total is 802. Render test/build/deployment verification pending. Manual browser voice playback remains NOT RUN.
