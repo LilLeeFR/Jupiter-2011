@@ -513,3 +513,10 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 ### One-shot hostile audio cleanup
 - `AudioNodeCleanupSystem.ts` returns an idempotent end callback that disconnects every node in a one-shot graph after the configured number of scheduled sources finish.
 - `AudioManager.enemyCue` attaches the callback to the oscillator and, when present, transient noise source. Shared panner and filter/gain nodes remain connected until both sources finish.
+
+### Character voice playback resilience
+- `VoiceSystem.ts` normalizes speaker labels before alias lookup, sanitizes control characters and recorder cues, and splits long dialogue into bounded utterances.
+- `expandVoiceLines` retains the originating crew speaker for every generated chunk.
+- `selectSpeechVoice` chooses a preferred matching English voice, then another English voice, then lets the browser use its default when none is available.
+- `speechWatchdogMs` estimates a bounded timeout from text length and speech rate.
+- `AudioManager.speakLines` uses the helpers, guards duplicate end/error callbacks, cancels a stalled utterance at the watchdog, and advances only the current playback token. Browser/device behavior still needs manual verification.
