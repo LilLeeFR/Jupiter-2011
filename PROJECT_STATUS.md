@@ -795,5 +795,5 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Warning thresholds use squared-distance checks and hysteresis; escalation messages occur only on tier increases, with a single clear message on leaving the zone or repairing the leak.
 - Added flashlight battery warning tiers at low, critical and empty charge. Messages are transition-only; recharge hysteresis prevents threshold flicker. Existing automatic flashlight shutoff at zero remains authoritative.
 - Both warning systems run in the existing gameplay update loop with small scalar state only; no new scene objects, per-frame allocations, timers or rendering passes were added.
-- Automated regression coverage added for thresholds, escalation, hysteresis, leak repair, invalid coordinates and malformed battery values. Final Render verification pending.
+- Automated regression coverage added for thresholds, escalation, hysteresis, leak repair, invalid coordinates and malformed battery values. Render verification: 848/848 tests PASS; TypeScript compilation PASS; Vite production build PASS; latest documentation deployment dep-dc9hhr5fbnus73am5fg0 LIVE. Gameplay code commit: de06760ce2e4ead325a97de20a6484dc4390cc93.
 - Manual in-browser warning timing, pickup, reload, desktop/iPad and audio checks remain outstanding.
