@@ -352,3 +352,7 @@ PostgameSystem controls access to the forward observation gallery and its three 
 
 ## Observation-array restoration
 GalleryPowerSystem requires isolate → route → stabilize in order. Incorrect input after partial progress resets the sequence, while a completed state cannot be changed. Restored state is normalized and an impossible final step without a completion flag is rejected. The in-world console displays progress, disables unavailable controls and animates the corresponding physical levers. Completion changes gallery lighting and unlocks the return-pulse cache; this gate is enforced in the interaction handler. Power state is persisted separately from the main campaign and postgame archive.
+
+
+## Postgame archive integrity and persistence
+Observation-array progress is restored from `jupiter2011-gallery-power-v1` at startup, and physical switch visuals are synchronized from that restored state. Archive fragment IDs are validated against the fragment catalog. `isPostgameFragmentAvailable` requires a completed debrief for all discoveries and additionally requires restored array power for `signal-echo`. `recoverPostgameFragment` applies this rule itself, so bypassing the UI does not bypass the puzzle gate. The UI progress denominator is derived from the catalog. New Recovery clears debrief, archive and array state; Continue Recording retains these independent progress records.
