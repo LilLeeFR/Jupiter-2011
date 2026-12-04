@@ -7,7 +7,7 @@ export function updateLocalPointLightBudget(lights:readonly BudgetedPointLight[]
  let active=0;
  for(const light of lights){
   const x=light.position.x,z=light.position.z;
-  const visible=validPlayer&&Number.isFinite(x)&&Number.isFinite(z)&&(x-playerX)*(x-playerX)+(z-playerZ)*(z-playerZ)<=radiusSquared;
+  const limit=light.visible?safeRadius+safeHysteresis:safeRadius;\n  const visible=validPlayer&&Number.isFinite(x)&&Number.isFinite(z)&&(x-playerX)*(x-playerX)+(z-playerZ)*(z-playerZ)<=limit*limit;
   if(light.visible!==visible)light.visible=visible;
   if(visible)active++;
  }
