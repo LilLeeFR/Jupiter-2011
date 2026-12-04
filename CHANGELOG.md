@@ -185,3 +185,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## 2026-12-03
 - Added a fading red damage vignette for hostile hits and coolant exposure, with bounded intensity and automated tests.
+
+
+## 2026-12-03 — Survival polish
+- Hardened survival and coolant hazard state against invalid timing and corrupted values.
+- Medical kits no longer revive fatal states; added clear injured/critical health bands.
+- Added frame-rate-independent damage feedback, a saved reduced-flashing option and an accessible low-health HUD warning.
