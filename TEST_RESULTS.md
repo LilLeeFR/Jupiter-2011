@@ -661,3 +661,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Final deployment dep-dc9ckq3rjlhs73ft4qpg is LIVE at commit 635c043a896bf077b8d41e8e9d16c8a36607fbe1.
 - Render confirms **329 passed, 0 failed**; TypeScript compilation passed; Vite production build passed.
 - Manual listening, voice intelligibility, mobile playback and actual recorded voice assets remain outstanding.
+
+
+## 2026-12-04 — Mission progression
+- Added eleven automated tests for mission stage order, engineering prerequisites, evidence gate, final transmission recovery, completion and progress clamping.
+- HUD objectives now derive from persistent mission state and update on evidence/recording/engineering changes.
+- Render verification pending; no pass count or deployment status is claimed until logs confirm.
+- Full fresh-session playthrough and save/load objective synchronization remain manual QA items.
