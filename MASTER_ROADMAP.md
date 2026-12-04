@@ -130,3 +130,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add accessible low-health HUD warnings and change-only live-region updates.
 - [x] Verify final automated suite and production deployment: 228/228 tests, TypeScript/Vite build PASS, Render LIVE.
 - [ ] Perform manual browser, screen-reader, and accessibility acceptance.
+
+
+## Input/movement reliability — ten implementation stages (2026-12-03)
+- [x] Make axis clamp/deadzone helpers finite-safe.
+- [x] Add radial deadzones for both gamepad sticks.
+- [x] Sanitize PlayerController input, look deltas, sensitivity and frame timing.
+- [x] Replace linear movement blending with exponential response.
+- [x] Verify movement consistency at 30/60 Hz and retain collision safety.
+- [x] Reset all held input and edge latches on blur/hidden page.
+- [x] Reset touch joystick/look state when page becomes hidden.
+- [x] Clean up joystick and look pointer cancellation/lost capture.
+- [x] Make sprint/crouch pointer capture robust.
+- [x] Verify final automated suite and production deployment: 235/235 tests, TypeScript/Vite PASS, Render LIVE.
+- [ ] Manually validate physical gamepad and touchscreen controls.
