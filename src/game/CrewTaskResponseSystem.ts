@@ -10,11 +10,11 @@ export const crewTaskResponses:readonly CrewTaskResponse[]=[
 ];
 const validEvents=new Set<CrewTaskEvent>(crewTaskResponses.map(item=>item.event));
 const validIds=new Set(['case-echo','forrest-echo','mateo-echo','darren-echo','joseph-echo']);
-export function restoreCrewTaskResponses(value:unknown):CrewTaskEvent[]{if(!Array.isArray(value))return [];return [...new Set(value.filter((v):v is CrewTaskEvent=>typeof v==='string'&&validEvents.has(v as CrewTaskEvent)))];}
-export function resolveCrewTaskResponse(encountered:readonly string[],completed:unknown,event:unknown):{completed:CrewTaskEvent[];response:CrewTaskResponse|null}{
- const safe=restoreCrewTaskResponses(completed);
- if(typeof event!=='string'||!validEvents.has(event as CrewTaskEvent)||safe.includes(event as CrewTaskEvent))return {completed:safe,response:null};
- const response=crewTaskResponses.find(item=>item.event===event)??null;
- if(!response||!validIds.has(response.crew+'-echo')||!encountered.includes(response.crew+'-echo'))return {completed:safe,response:null};
- return {completed:[...safe,response.event],response};
+export function restoreCrewTaskEvents(value:unknown):CrewTaskEvent[]{if(!Array.isArray(value))return [];return [...new Set(value.filter((v):v is CrewTaskEvent=>typeof v==='string'&&validEvents.has(v as CrewTaskEvent)))];}
+export function restoreCrewTaskResponses(value:unknown):CrewTaskEvent[]{return restoreCrewTaskEvents(value);}
+export function resolveCrewTaskResponses(encountered:readonly string[],events:unknown,played:unknown,newEvent?:unknown):{events:CrewTaskEvent[];played:CrewTaskEvent[];responses:CrewTaskResponse[]}{
+ const safeEvents=restoreCrewTaskEvents(events),safePlayed=restoreCrewTaskResponses(played);
+ const nextEvents=typeof newEvent==='string'&&validEvents.has(newEvent as CrewTaskEvent)&&!safeEvents.includes(newEvent as CrewTaskEvent)?[...safeEvents,newEvent as CrewTaskEvent]:safeEvents;
+ const responses=crewTaskResponses.filter(item=>nextEvents.includes(item.event)&&!safePlayed.includes(item.event)&&validIds.has(item.crew+'-echo')&&encountered.includes(item.crew+'-echo'));
+ return {events:nextEvents,played:[...safePlayed,...responses.map(x=>x.event)],responses};
 }
