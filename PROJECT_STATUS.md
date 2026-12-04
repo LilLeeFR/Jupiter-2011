@@ -535,3 +535,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Browser visual review, proximity timing, voice/gesture synchronization, desktop/iPad performance and manual gameplay acceptance remain NOT RUN. Apparition models are procedural prototypes, not final character assets.
 
 - Continuity safeguard: Nicholas Stewart is kept as a remote radio/mission-control presence, not a physical apparition aboard the spacecraft; the other five onboard crew remain visual echoes. An additional regression test enforces this distinction. Updated production suite: 452/452 PASS, 0 failed. Latest code commit `405a9a5648bb20341e02fb3ea69a658c84857eae`; deployment verification pending.
+
+
+## 2026-12-04 — Crew workstation routines and movement
+- Expanded the short apparition into a 10.8-second authored memory-echo routine: reveal, walk toward an assigned nearby work position, perform a crew-specific task gesture, turn attention toward the player, then fade.
+- Added `CrewRoutineSystem.ts` with five distinct task profiles: Case/manifest, Forrest/navigation, Mateo/medical, Darren/engineering and Joseph/signal. Nicholas remains a remote radio-only CAPCOM.
+- Extended procedural rigs with separate forearm joints; integrated gait, task-driven hand motion and timed procedural footsteps through `CrewFootstepSystem.ts`.
+- Added 17 routine tests and 9 footstep cadence tests; updated behavior lifecycle tests. Production suite **479/479 PASS, 0 failed**. TypeScript and Vite production build passed.
+- Latest code commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c` deployed LIVE as `dep-dc9do53sb24c73e49m70`.
+- Manual browser review of path placement, workstation contact, animation clipping, footstep audibility, voice timing and iPad performance remains NOT RUN. These remain procedural memory echoes, not proof of crew survival or final character assets.
