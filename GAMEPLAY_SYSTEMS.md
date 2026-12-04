@@ -495,3 +495,7 @@ The transit spine's 19 ceiling lights and 14 warning/alarm lights are tracked to
 
 ## Room-specific harmonic ambience
 `RoomAudioSystem.ts` now provides a distinct quiet harmonic frequency/level for each of the nine room profiles. `AudioManager.ts` maintains one triangle oscillator through room changes and smoothly retunes its pitch/filter/gain instead of allocating a new oscillator per transition. Danger slightly modulates the layer; dialogue ducking attenuates it alongside the room bed. This is procedural ambience, not final recorded machinery Foley. Listening and device QA remain outstanding.
+
+
+## Radio-linked voice delivery
+VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.ts adds a brief static pre-roll, reduced SpeechSynthesis volume and longer interline pauses for those lines; direct onboard crew voices use no pre-roll. Pending pre-roll/interline timers are cancelled on stop/dispose and guarded by the speech token. Browser SpeechSynthesis itself is not routed through an audio filter, so the spoken voice is not truly band-limited radio audio; voice choice and playback quality vary by browser/device. Manual listening QA remains outstanding.
