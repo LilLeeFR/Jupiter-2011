@@ -29,3 +29,9 @@ export function useMedkit(state:SurvivalState):{ok:boolean;state:SurvivalState;r
  if(safe.health>=100)return {ok:false,state:safe,reason:'HEALTH IS ALREADY AT MAXIMUM.'};
  return {ok:true,state:{...safe,health:Math.min(100,safe.health+45),medkits:safe.medkits-1}};
 }
+
+export type SurvivalHealthBand='critical'|'injured'|'stable';
+export function survivalHealthBand(health:number):SurvivalHealthBand{
+ const value=Number.isFinite(health)?Math.max(0,Math.min(100,health)):0;
+ return value<=25?'critical':value<=50?'injured':'stable';
+}
