@@ -364,4 +364,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Show locked/unvisited entries without leaking their observation text.
 - [x] Reset survey data for New Recovery while retaining it for Continue Recording.
 - [x] Add automated tests for catalog integrity, idempotence, progress and malformed saves.
+- [x] Render production build: 404/404 automated tests pass; TypeScript and Vite build pass; deployment LIVE.
 - [ ] Manually traverse all zones and verify save/reload and fresh-session behavior.
