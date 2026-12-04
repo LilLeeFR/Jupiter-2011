@@ -197,3 +197,7 @@ Added per-foot swing clearance and ankle counter-rotation. `enemyFootPlacements`
 
 ## 2026-12-03 — Attack impact and recovery recoil
 The hostile's attack pose now reads the remaining recovery timer. A successful slash or lunge produces a distinct counter-recoil through the torso and head, unwinds the torso twist, and gradually relaxes the striking arm and wrist during recovery. Heavy lunges use a stronger recoil envelope than quick slashes. The neutral pose is normalized to exact zero to avoid signed-zero regressions. Three new tests cover recoil decay, heavier lunge response, and invalid recovery timing.
+
+
+## 2026-12-03 — Damage feedback vignette
+Added a separate screen-space damage vignette for hostile hits and coolant exposure. The feedback uses a bounded intensity state: each impact raises the current intensity without weakening a stronger active flash, and the overlay fades smoothly over time. Hostile hit severity is scaled by damage amount; coolant exposure has its own pulse strength. The overlay is non-interactive and sits below the HUD. Three tests cover fade behavior, repeated hit accumulation, and invalid timing/severity. Visual comfort and color-accessibility review remain outstanding.
