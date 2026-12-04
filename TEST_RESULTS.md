@@ -543,3 +543,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Latest Render deployment `dep-dc91stqfj3vc73b6jvi0` is **LIVE** for commit `c89ce6f5f58da983cc8f7fdcdfccde8fc535a214`.
 - Render build: **228 tests passed, 0 failed**; TypeScript check and Vite production build succeeded.
 - Intermediate builds caught an extensionless runtime import and a stale test import; both were corrected before the successful deployment. Manual in-game, screen-reader and reduced-flashing preference validation remains outstanding.
+
+
+## Ten-stage input and movement batch — 2026-12-03
+- Hardened analog axis clamping/deadzones and introduced circular deadzones for both gamepad sticks.
+- Guarded PlayerController against non-finite axes, look deltas, sensitivity and frame deltas.
+- Replaced linear movement response with exponential smoothing and verified 30 Hz/60 Hz travel consistency.
+- Added focus/visibility resets and pointer-capture cleanup for joystick, touch look, sprint and crouch controls.
+- The first builds exposed an extensionless ESM import and two outdated test assumptions; these were fixed. Final Render build: **235 tests passed, 0 failed**; TypeScript project build and Vite production build passed.
+- Deployment `dep-dc92csu7bikc738gritg` is **LIVE** for commit `f999f11b4eda77009f6f3af653bea499a6edca41`.
+- No physical controller/touchscreen session or browser interaction test was performed; manual feel and device acceptance remain outstanding.
