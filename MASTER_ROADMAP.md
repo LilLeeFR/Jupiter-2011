@@ -631,3 +631,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Connect live player/camera and hostile positions to the audio cue path.
 - [x] Cover left/right/front/back, player rotation, coincident positions and malformed coordinates with regression tests.
 - [ ] Listen-test stereo positioning and obstruction behavior on speakers/headphones and mono devices.
+
+
+### Completed engineering increment — directional hostile audio
+- [x] Calculate hostile left/right position relative to player view yaw.
+- [x] Apply shared stereo panning to hostile tonal and transient layers, retaining mono fallback.
+- [x] Cover left/right, front/rear, yaw changes, malformed/extreme values, and coincident positions with six tests.
+- [ ] Manually verify headphones, speakers, and supported browsers; this is not covered by automated tests.
