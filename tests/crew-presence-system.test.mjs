@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {crewPresenceCatalog,initialCrewPresence,restoreCrewPresence,isCrewPresenceId,encounterCrewPresence,crewPresenceAt,crewPresenceProgress} from '../src/game/CrewPresenceSystem.ts';
+test('six distinct crew echoes map one-to-one to the roster',()=>{assert.equal(crewPresenceCatalog.length,6);assert.equal(new Set(crewPresenceCatalog.map(x=>x.crew)).size,6);assert.equal(new Set(crewPresenceCatalog.map(x=>x.id)).size,6);});
+test('every echo has a substantive original line and safe room position',()=>{for(const x of crewPresenceCatalog){assert.ok(x.line.length>100);assert.ok(x.triggerRadius>=3&&x.triggerRadius<=6);assert.ok(Number.isFinite(x.x)&&Number.isFinite(x.z));}});
+test('presence identifiers are catalog validated',()=>{assert.equal(isCrewPresenceId('case-echo'),true);assert.equal(isCrewPresenceId('unknown'),false);});
+test('initial presence has no encounters',()=>{assert.deepEqual(initialCrewPresence(),{encountered:[]});assert.equal(crewPresenceProgress(initialCrewPresence()),0);});
+test('restoration filters unknown values and deduplicates',()=>{assert.deepEqual(restoreCrewPresence({encountered:['case-echo','case-echo','bad',3]}),{encountered:['case-echo']});});
+test('malformed saved state safely resets',()=>{assert.deepEqual(restoreCrewPresence(null),initialCrewPresence());assert.deepEqual(restoreCrewPresence({encountered:'case-echo'}),initialCrewPresence());});
+test('encountering a valid echo adds one stable identifier',()=>{assert.deepEqual(encounterCrewPresence(initialCrewPresence(),'case-echo'),{encountered:['case-echo']});});
+test('encountering an echo twice is idempotent',()=>{const a=encounterCrewPresence(initialCrewPresence(),'case-echo');assert.equal(encounterCrewPresence(a,'case-echo'),a);});
+test('invalid encounter cannot mutate state',()=>{const a=initialCrewPresence();assert.equal(encounterCrewPresence(a,'not-real'),a);});
+test('proximity selects only an unencountered nearby echo',()=>{assert.equal(crewPresenceAt(initialCrewPresence(),-11.8,-9.2)?.id,'case-echo');const a=encounterCrewPresence(initialCrewPresence(),'case-echo');assert.equal(crewPresenceAt(a,-11.8,-9.2),null);});
+test('distant and invalid coordinates do not trigger echoes',()=>{assert.equal(crewPresenceAt(initialCrewPresence(),0,0),null);assert.equal(crewPresenceAt(initialCrewPresence(),NaN,0),null);});
+test('echo proximity uses bounded radius',()=>{assert.equal(crewPresenceAt(initialCrewPresence(),-11.8+4.3,-9.2),null);});
+test('progress advances only for unique catalog entries',()=>{let s=initialCrewPresence();for(const x of crewPresenceCatalog.slice(0,3))s=encounterCrewPresence(s,x.id);assert.equal(crewPresenceProgress(s),.5);});
+test('all six echoes complete the presence archive',()=>{let s=initialCrewPresence();for(const x of crewPresenceCatalog)s=encounterCrewPresence(s,x.id);assert.equal(crewPresenceProgress(s),1);});
+test('echo dialogue keeps uncertainty and avoids definitive lore claims',()=>{const all=crewPresenceCatalog.map(x=>x.line.toLowerCase()).join(' ');assert.ok(all.includes('do not trust'));assert.ok(all.includes('does not make it a message'));assert.ok(all.includes('do not know'));});
