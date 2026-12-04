@@ -385,3 +385,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Active echoes adapt their task in place; distinct tasks are replayed at most once per character.
 - Persisted replay history and added New Recovery reset handling.
 - Added 20 automated regression tests. Full production verification pending.
+
+
+## 2026-12-04 — Mission-aware paired crew scenes
+- Added six original paired crew memory scenes linked to repair and signal milestones.
+- Added scene unlock gates requiring both crew echoes to have been discovered.
+- Preserved repair-event chronology and added contextual dialogue variants for auxiliary/coolant and life-support/relay order.
+- Integrated paired dialogue into the existing per-character voice queue and persisted scene history.
+- Added 24 automated tests; final production verification: 670/670 passed, TypeScript and Vite passed, Render LIVE.
