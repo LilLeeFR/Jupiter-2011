@@ -359,3 +359,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added four unlockable two-person archival exchanges, including a remote CAPCOM/pilot channel.
 - Exchanges play only after both participating echoes have been discovered, and completed exchanges are saved to prevent replay.
 - Multiple newly eligible exchanges are serialized in a single character-voice playback sequence.
+
+
+## 2026-12-04 — Crew task acknowledgements
+- Added six discovery-gated crew responses to completed shipboard tasks.
+- Task events completed before a crew echo is discovered are held and acknowledged when that echo is later encountered.
+- Crew responses join existing dialogue playback without starting competing speech queues.
