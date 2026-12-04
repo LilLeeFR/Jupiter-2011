@@ -47,3 +47,11 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Door-aware chunk visibility changes record transition duration and visible chunk count. Diagnostics are disabled by default; sampling starts only when F3 is enabled and UI text refreshes at 2 Hz.
 - Ten regression tests; production build verified 723/723 tests, TypeScript and Vite (1.78s). Render deploy dep-dc9fdblf04nc73bs84h0 LIVE.
 - These are instrumentation capabilities, not collected performance results. No FPS, GPU time or VRAM claim is made until measured in a real browser/device session. Three.js vendor chunk remains 506.50 kB minified (128.30 kB gzip), above Vite's advisory threshold.
+
+
+## 2026-12-04 — Corridor point-light budget
+- Identified 33 authored corridor point lights: 19 ceiling fixtures and 14 warning/alarm fixtures.
+- Added distance gating within 24 m, with a 27 m exit threshold for hysteresis. The update runs alongside the existing 0.12 s world chunk refresh and performs no scene traversal or allocation.
+- F3 overlay reports active corridor point-light count. Added 14 budget tests and 4 diagnostics tests.
+- Production build: 741/741 tests passed, TypeScript passed, Vite built in 1.65s; Render dep-dc9fn2mpb8vc739mp6h0 LIVE.
+- Expected effect: fewer active point lights away from the local corridor area. Actual GPU cost and frame-time improvement have not been measured; lighting appearance must be checked on desktop and iPad before changing the radius.
