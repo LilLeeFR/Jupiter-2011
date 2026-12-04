@@ -351,3 +351,7 @@ The latest source changes add src/game/ExplorationSystem.ts and tests/exploratio
 
 ## Current work — in-world crew memory stations
 Latest source adds src/game/CrewMemorySystem.ts and tests/crew-memory-system.test.mjs. Six physical stations are placed in crew quarters, navigation, medical, engineering, storage and signal lab. Each reveals an original character-specific personal record and can play it using that character's browser voice profile. Progress is saved separately in jupiter2011-crew-memory-v1, cleared by New Recovery and restored by Continue Recording. Fifteen tests were added. Source commit d51ca1794eb1d9d3b48a06e7161d9dd0acb182e0 is LIVE on Render as dep-dc9dfru0tbcc73dhqs60; 419/419 tests passed, 0 failed, TypeScript and Vite build passed. Manual station/audio/save acceptance remains NOT RUN.
+
+
+## Current work — crew presence echoes
+Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system.test.mjs. Six non-colliding translucent crew silhouettes appear in crew quarters, navigation, medical, engineering, storage and signal lab. Proximity triggers each original character's spoken line, radio static and one-time encounter persistence. The six-echo progress readout appears in the crew memory panel. State uses jupiter2011-crew-presence-v1; New Recovery resets it, Continue Recording restores it. Commit f382c876aba4a76061fe16766b11b834a926a0fa is LIVE as dep-dc9dhpa1rhus73dhtjh0; 434/434 tests passed, TypeScript and Vite build passed. Manual visual/voice placement and persistence acceptance remains NOT RUN.
