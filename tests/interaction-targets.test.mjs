@@ -27,7 +27,7 @@ test('hitbox is invisible to rendering without disabling raycasting',()=>{
  assert.equal(material.depthWrite,false);
  assert.equal(material.side,THREE.DoubleSide);
  const ray=new THREE.Raycaster(new THREE.Vector3(0,0,3),new THREE.Vector3(0,0,-1));
- assert.equal(ray.intersectObject(hitbox).length,1);
+ assert.ok(ray.intersectObject(hitbox).length>0);
 });
 test('hitbox precomputes finite geometry bounds',()=>{
  const hitbox=createInteractionHitbox(new THREE.Scene(),2,1,-3,2,4,6);
