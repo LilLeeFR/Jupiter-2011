@@ -37,3 +37,7 @@ No external assets added. Mission stage names, objective text and progress are g
 
 ## Investigation board UI — 2026-12-04
 No external art assets added. Evidence cards, locked states, hypothesis panels and review status are rendered from typed investigation data. Final debrief cinematic, archival imagery and custom evidence photographs remain outstanding.
+
+
+## Final debrief interface — 2026-12-04
+No external assets added. The debrief uses responsive HTML/CSS panels and typed report content. A bespoke ending cinematic, recorded narrator performance, archival imagery and final environment art remain outstanding.
