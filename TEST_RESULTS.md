@@ -948,3 +948,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Expected suite size: 772 tests, based on the prior 753-test production baseline plus 19 new tests.
 - Production suite, TypeScript, Vite and Render verification pending.
 - No device profiling or visual material-isolation acceptance performed yet.
+
+### Shared material cache — production verification
+- **772/772 automated tests passed, 0 failed.**
+- TypeScript compilation passed; Vite production build passed in 1.38s.
+- Render deployment `dep-dc9g180clc5c73ej5nug` is LIVE at code commit `9f88d425b6ca20afc6d6db6a4e6876ac1882087d`.
+- Nineteen tests were added across material caching, diagnostics, squared-distance preloading and static-instancing metrics.
+- Manual visual material-isolation QA and desktop/iPad profiling remain NOT RUN.
