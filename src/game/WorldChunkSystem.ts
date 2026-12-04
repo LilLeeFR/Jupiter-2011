@@ -1,5 +1,5 @@
 export type WorldChunkKind='room'|'corridor'|'deck'|'gallery';
-export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number};
+export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};
 export type WorldDoorState={name:string;open:boolean};
 
 /** A room is rendered only from inside it or while its own pressure door is open. */
@@ -12,7 +12,10 @@ export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number
  const inside=playerX>=chunk.minX&&playerX<=chunk.maxX&&playerZ>=chunk.minZ&&playerZ<=chunk.maxZ;
  if(inside)return true;
  if(!chunk.doorName)return false;
- return doors.some(door=>door.name===chunk.doorName&&door.open);
+ const doorOpen=doors.some(door=>door.name===chunk.doorName&&door.open);
+ if(doorOpen)return true;
+ if(Number.isFinite(chunk.preloadX)&&Number.isFinite(chunk.preloadZ)){const distance=Math.hypot(playerX-chunk.preloadX!,playerZ-chunk.preloadZ!);if(distance<=Math.max(0,chunk.preloadDistance??5.5))return true;}
+ return false;
 }
 
 /** Applies visibility only when a chunk's state changes, avoiding per-frame scene churn. */
