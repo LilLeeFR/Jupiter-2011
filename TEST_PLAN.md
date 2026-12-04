@@ -219,3 +219,5 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Verify voice playback, gesture timing and encounter fade remain synchronized.
 - [ ] Test on desktop and iPad; profile frame cost with all six rigs present.
 
+
+- [x] Ensure the ground-based CAPCOM character is not instantiated as a physical shipboard apparition.
