@@ -228,3 +228,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Centralized pressure-door transition validation and integrated occupancy-aware close rollback for both player and hostile bodies.
 - Preserved signed door opening directions and synchronized collider activation with committed door state.
 - Added 11 tests; final verification 292 passed, 0 failed, TypeScript/Vite build passed.
+
+## 2026-12-04 — Character voices and expanded audio
+- Added six original crew voice profiles and a parser that separates spoken dialogue from recorder cues.
+- Recovered crew logs and unlocked radio dialogue can now be spoken, replayed and stopped; transcripts remain visible.
+- Added contextual footsteps, vent crawl, pickup, repair, injury, hostile vocal and coolant-leak ambience effects.
+- Verified 300 automated tests, TypeScript and Vite production build; Render deployment LIVE.
+- Browser speech depends on installed system voices; recorded character performances and complete sound asset coverage remain outstanding.
