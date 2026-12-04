@@ -424,3 +424,11 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - TypeScript compilation passed; Vite production build passed (`built in 1.39s`).
 - Render deployment `dep-dc9e30umhmes738cqsb0` completed its test/build pipeline and emitted `Your site is live`; deployment status confirmation is pending.
 - Manual browser test of paired speech ordering, echo encounter gates and reload persistence remains NOT RUN.
+
+
+## Latest implementation — crew task acknowledgements (verification pending)
+- Added `src/game/CrewTaskResponseSystem.ts` and 24 regression tests.
+- Six gameplay milestones can unlock character-specific acknowledgements. Responses require discovery of the speaker's echo; earlier completed tasks are held pending until that discovery.
+- Responses join existing voice sequences rather than interrupting them. Completed events and delivered responses persist separately and reset on New Recovery.
+- Previous verified baseline: 582 tests; expected current total: 606. Verify Render tests, TypeScript, Vite and LIVE status before claiming deployment complete.
+- Manual browser testing of all event triggers, delayed playback and persistence remains outstanding.
