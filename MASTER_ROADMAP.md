@@ -399,7 +399,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add six character-specific gestures and settle/release phases.
 - [x] Replace static silhouettes with articulated torso, head, arm and leg pivots.
 - [x] Integrate reveal, breathing/bob and fade timing into the live frame loop.
-- [x] Add 17 automated behavior regression tests.
+- [x] Add 18 automated behavior regression tests.
 - [ ] Validate all six poses, facing direction, approach clearance and timing in a real browser.
 - [ ] Replace procedural silhouettes with final character art/animation assets after lore and visual reference review.
 - [ ] Synchronize gestures with final recorded voice performances and spatial audio.
+
+- [x] Preserve the working roster distinction: Nicholas is represented remotely by radio rather than a physical shipboard apparition.
