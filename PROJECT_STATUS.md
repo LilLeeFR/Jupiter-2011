@@ -283,3 +283,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - GitHub `main` test commit: `aadc0fb70fa943a23121503db789b5b620bf67ff`.
 - Render deployment `dep-dc91j32fj3vc73b6e0fg`: **LIVE**.
 - Manual validation of hostile movement around actual doors, equipment, and room geometry remains outstanding. The overall game is still in development.
+
+
+## Latest verified update — 2026-12-03
+- Hostile locomotion now calculates independent alternating foot lift and ankle counter-rotation; vent crawl and attack bracing suppress ground-walking lift.
+- Automated verification: **214 passed, 0 failed**; TypeScript/Vite production build succeeded.
+- GitHub `main` integration commit: `5d76fed35b18a5d1011b952ba94a2269f3551673`.
+- Render deployment `dep-dc91jpdb47ls73fq7tk0`: **LIVE**.
+- Foot placement is a procedural approximation, not world-space foot locking. Manual floor-contact/animation review remains outstanding. The game is still in development.
