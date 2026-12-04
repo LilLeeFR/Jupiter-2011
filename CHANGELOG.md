@@ -353,3 +353,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Crew echoes now respond to coolant alarms with role-specific warning poses and to active hostile pursuit with stronger distress poses.
 - Added unique character emergency warnings and distress lines, gated to encountered echoes and saved cue history.
 - Emergency movement blends smoothly into and out of the crew's existing workstation gestures.
+
+
+## 2026-12-04 — Crew communications
+- Added four unlockable two-person archival exchanges, including a remote CAPCOM/pilot channel.
+- Exchanges play only after both participating echoes have been discovered, and completed exchanges are saved to prevent replay.
+- Multiple newly eligible exchanges are serialized in a single character-voice playback sequence.
