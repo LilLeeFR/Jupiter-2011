@@ -409,3 +409,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - Verify static instancing totals are reported accurately and unchanged by diagnostic resets.
 - Verify room preload exact-radius, diagonal-boundary and just-outside points match the prior circular behavior.
 - Profile actual material count, draw calls, GPU time and frame-time on desktop and physical iPad before claiming measurable gains.
+
+
+## Static shadow-budget regression
+- [x] Keep substantial structural walls, floor slabs, doors and large cabinets eligible for shadow casting.
+- [x] Exclude thin floor plates, trim, cable strips and small indicators.
+- [x] Reject non-finite and degenerate dimensions safely.
+- [x] Report eligible/excluded static box counts in F3 diagnostics.
+- [ ] Visually inspect corridor, room and door shadows on desktop and iPad with shadow maps enabled.
