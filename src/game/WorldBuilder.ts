@@ -7,7 +7,7 @@ export function buildSpacecraft(){
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
  const mat=(c:number,m=.5,r=.65,e=0)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:e,emissiveIntensity:.8});
  const wall=mat(0x303a3e,.72),floor=mat(0x252e32,.65),trim=mat(0x111a1e,.82),panel=mat(0x153039,.5,.45,0x08212a),warn=mat(0x633323,.35,.7,0x260c05),tile=mat(0x394448,.58,.72),pipe=mat(0x667276,.82,.35);
- const colliders:Collider[]=[],interactables:Target[]=[],boxMeshes:T.Mesh[]=[],protectedBoxMeshes=new Set<T.Mesh>(),boxGeometryCache=new Map<string,T.BoxGeometry>();
+ const colliders:Collider[]=[],interactables:Target[]=[],boxMeshes:T.Mesh[]=[],corridorLights:T.PointLight[]=[],protectedBoxMeshes=new Set<T.Mesh>(),boxGeometryCache=new Map<string,T.BoxGeometry>();
  function box(w:number,h:number,d:number,x:number,y:number,z:number,m:T.Material,solid=false,parent:T.Object3D=scene){
   const key=w+','+h+','+d;let geometry=boxGeometryCache.get(key);if(!geometry){geometry=new T.BoxGeometry(w,h,d);boxGeometryCache.set(key,geometry);}
   const o=new T.Mesh(geometry,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);boxMeshes.push(o);
@@ -26,7 +26,7 @@ export function buildSpacecraft(){
  box(10.3,.35,82,0,-1.65,-30,floor,true);box(10.3,.35,82,0,4.05,-30,trim);
  for(let z=10;z>=-70;z-=2)for(let x=-4;x<=4;x+=2){box(1.92,.035,1.92,x,-1.455,z,tile);box(.035,.04,1.9,x+.98,-1.43,z,trim);}
  for(const x of [-3.9,3.9]){const p=new T.Mesh(new T.CylinderGeometry(.075,.075,80,10),pipe);p.rotation.x=Math.PI/2;p.position.set(x,3.48,-30);scene.add(p);}
- for(let z=7;z>=-67;z-=4){const l=new T.PointLight(0x9dbbc2,14,14,2);l.position.set(0,3.25,z);scene.add(l);box(2.1,.08,.34,0,3.84,z,new T.MeshStandardMaterial({color:0xa7babc,emissive:0x9ab9bc,emissiveIntensity:1.1}));for(const s of [-1,1]){box(.14,.12,1.2,s*4.88,3.22,z,trim);box(.16,.16,1.25,s*4.9,-1.05,z,trim);}}
+ for(let z=7;z>=-67;z-=4){const l=new T.PointLight(0x9dbbc2,14,14,2);l.position.set(0,3.25,z);scene.add(l);corridorLights.push(l);box(2.1,.08,.34,0,3.84,z,new T.MeshStandardMaterial({color:0xa7babc,emissive:0x9ab9bc,emissiveIntensity:1.1}));for(const s of [-1,1]){box(.14,.12,1.2,s*4.88,3.22,z,trim);box(.16,.16,1.25,s*4.9,-1.05,z,trim);}}
  const rooms=[[-1,-12,'CREW QUARTERS','quarters'],[1,-12,'NAVIGATION','nav'],[-1,-34,'MEDICAL BAY','medical'],[1,-34,'ENGINEERING','engineering'],[-1,-56,'STORAGE','storage'],[1,-56,'SIGNAL LAB','lab']] as const;
  // Segmented corridor bulkheads preserve a physical opening for each pressure door.
  for(const side of [-1,1]){let start=11;for(const [,z] of rooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}const len=start+71;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-71)/2,wall,true);}
@@ -158,5 +158,5 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
   }
  }
  const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
- return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,protectedBoxMeshes,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ return {scene,colliders,interactables,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
