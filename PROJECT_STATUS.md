@@ -291,3 +291,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - GitHub `main` integration commit: `5d76fed35b18a5d1011b952ba94a2269f3551673`.
 - Render deployment `dep-dc91jpdb47ls73fq7tk0`: **LIVE**.
 - Foot placement is a procedural approximation, not world-space foot locking. Manual floor-contact/animation review remains outstanding. The game is still in development.
+
+
+## Latest verified gameplay update — 2026-12-03
+- Hostile attacks now have distinct impact recoil and timed follow-through during recovery; heavy lunges recoil more strongly than quick slashes.
+- Automated verification: **217 passed, 0 failed**; TypeScript/Vite production build succeeded.
+- Final verified gameplay commit: `b479621834b96a139b4cd1893e65abc464b0034a`.
+- Render deployment `dep-dc91krut2fps73fqdmmg`: **LIVE**.
+- Attack motion has not yet been visually validated in a live play session. The full game remains in development.
