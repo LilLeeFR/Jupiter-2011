@@ -367,3 +367,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Gameplay integration commit: `6fcbbe044ab26b00441c4d11bbb66e6e9fb91fa9`.
 - Render deployment `dep-dc9c1eu9d1ac73e2q7og`: **LIVE**.
 - Manual in-browser door/hostile traversal checks remain outstanding. The full game is still in development.
+
+## Latest verified update — character voices and expanded gameplay audio
+- Recovered crew recordings now play spoken dialogue; transcripts remain visible, and replay/stop controls are available.
+- Crew archive dialogue and newly triggered radio lines can also be spoken.
+- Added six distinct original voice profiles, transcript cue filtering and sequential speech playback.
+- Added movement-synced footsteps, vent crawling, pickups, repairs, injuries, hostile vocal cues and coolant leak ambience.
+- Automated verification: **300 passed, 0 failed**; TypeScript and Vite production build passed.
+- GitHub main commit: `d8fed5dc344cb1f84ba92c3d41b4aa1e30a20e01`.
+- Render deployment `dep-dc9c8vgm7kps73fql320`: **LIVE**.
+- Important audio limitation: character voices currently use browser/device speech synthesis with per-character pitch/rate profiles. They are not fixed recorded actor performances, and actual voice selection/quality varies by browser/device. Full Foley, enemy movement/attack layers, room-specific ambience and professional character recordings remain future work. Manual audio QA on desktop, mobile Safari and headphones remains open. Full game remains in development.
