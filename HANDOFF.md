@@ -408,3 +408,12 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Production checks: **556/556 tests passed**, TypeScript passed, Vite build passed (`1.51s`).
 - Deployment commit: `379b88b00c0eb169594ea0812f2747a68dfe09cf`.
 - Manual coolant-alarm/pursuit encounter, animation and audio QA remain NOT RUN.
+
+
+## Latest implementation — crew cross-talk (verification pending)
+- Added `src/game/CrewCoordinationSystem.ts` and 25 regression tests.
+- Four paired archival exchanges unlock when both relevant crew echoes have been encountered. Includes remote Nicholas/CAPCOM dialogue.
+- Multiple eligible exchanges serialize through one speech queue. Delivered exchange IDs persist in `jupiter2011-crew-exchanges-v1`; New Recovery clears them.
+- Exchanges are non-canonical reconstructions and should not be presented as newly verified incident events.
+- Previous verified baseline was 556 tests; expected current total 581. Verify Render tests, TypeScript, Vite and LIVE status before claiming deployment complete.
+- Manual browser speech playback and persistence QA remain outstanding.
