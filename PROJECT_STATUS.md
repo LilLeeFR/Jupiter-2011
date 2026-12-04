@@ -706,3 +706,8 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Crew apparitions use accumulated elapsed time for their lower-frequency behavior/pose updates. Distant crew meshes are hidden, but encounter ages continue advancing so one-shot/replay progression is not frozen.
 - The creature's visual rig uses the same budget, while enemy AI, pathing, collision resolution, attacks/damage, and enemy audio continue to run on the normal simulation tick.
 - Added 12 deterministic scheduler tests. Production verification pending. No measured FPS improvement is claimed; browser/device profiling and animation re-entry visual QA remain outstanding.
+
+### Distance-tiered animation — production verification
+- Render deployment `dep-dc9ftjsipgvc739ni5ug` is LIVE at code commit `a12c8668a97b744f9592e369c55b09a7950d11aa`.
+- **753/753 automated tests passed**, zero failures; TypeScript compilation passed; Vite production build passed in 1.65s.
+- The animation budget is implemented, but actual FPS gains and visual continuity have not been measured in a browser. Desktop/iPad acceptance remains outstanding.
