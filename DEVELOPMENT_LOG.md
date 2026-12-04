@@ -793,3 +793,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added deterministic preferred-English voice selection and fallback behavior.
 - Added a duration-scaled watchdog; stalled speech is cancelled before queue advancement, while a per-utterance guard prevents duplicate advancement.
 - Added ten focused regression tests. Render verification: **824/824 tests passed**, TypeScript passed, Vite production build passed in 1.50s; deploy `dep-dc9h4qihfp6c73fkdleg` LIVE. No manual listening QA is claimed.
+
+## 2026-12-04 — Character voice playback resilience
+- Normalized crew speaker aliases so punctuation and spacing variations resolve consistently.
+- Sanitized spoken text and excluded control characters.
+- Added deterministic preferred-English voice selection with fallback for incomplete browser voice entries.
+- Split long dialogue into bounded chunks without changing the speaker profile.
+- Added a bounded per-utterance watchdog so a missing SpeechSynthesis completion/error callback cannot permanently stall the recording queue.
+- Added regression tests for parsing, cleanup, chunking, voice choice, malformed voice metadata and watchdog bounds. Browser/device listening remains unperformed.
