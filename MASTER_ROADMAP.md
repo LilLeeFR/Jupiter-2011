@@ -638,3 +638,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Apply shared stereo panning to hostile tonal and transient layers, retaining mono fallback.
 - [x] Cover left/right, front/rear, yaw changes, malformed/extreme values, and coincident positions with six tests.
 - [ ] Manually verify headphones, speakers, and supported browsers; this is not covered by automated tests.
+
+### Completed increment — one-shot audio lifecycle
+- [x] Disconnect one-shot hostile audio nodes after playback ends.
+- [x] Wait for both oscillator and transient source when they share a graph.
+- [x] Make cleanup idempotent and safe when individual disconnect calls throw.
+- [x] Add six cleanup lifecycle regression tests; Render verified 814/814 tests and production build.
