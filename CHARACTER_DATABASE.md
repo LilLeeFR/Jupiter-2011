@@ -115,3 +115,10 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - If a mission change occurs during an active appearance, that echo changes task in place rather than restarting.
 - The replay is a recurring visual memory fragment with a static cue and task label, not evidence of a living crew member or a new canonical incident event.
 - Nicholas Stewart remains radio-only and is explicitly excluded from physical apparition replay.
+
+
+## Paired crew memory scenes — 2026-12-04
+- Case and Darren share archival engineering check-back scenes after fuse, auxiliary and coolant milestones. Their dialogue preserves maintenance readings and distinguishes restored power from a cleared fault.
+- Mateo and Case share a life-support handoff after regulator restoration, keeping medical samples and crew condition unresolved rather than inferring survival.
+- Forrest and Joseph share relay/navigation and signal-record scenes, preserving raw traces and avoiding unsupported claims about the source of the return.
+- All scenes are archival reconstructions, gated by discovery of both participants and the relevant task event. Nicholas Stewart remains remote/radio-only and does not appear in physical paired scenes.
