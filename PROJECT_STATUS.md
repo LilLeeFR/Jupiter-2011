@@ -676,3 +676,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Active raycast lists rebuild only when chunk visibility changes. Door-state lookups and visibility checks use prebuilt data structures.
 - Production deployment `dep-dc9f47j70vvc73bbo5i0` is LIVE at `ce81185df00d7f41cc1812d657b48466c8b64cce`: 703/703 tests passed, TypeScript passed, Vite build passed in 1.42s, and Render confirms the site is live.
 - This reduces off-screen draw/visibility work and defers first GPU use until the area is approached. Actual desktop/iPad FPS, GPU memory, doorway transition hitch and long-session profiling remain unmeasured.
+
+
+### Static geometry instancing — 2026-12-04
+- `WorldBuilder.ts` now reuses `BoxGeometry` objects for identical dimensions instead of allocating a fresh geometry for every box prop.
+- Added `StaticInstancing.ts`: opaque, static `BoxGeometry` meshes sharing the same parent render chunk, geometry and material are combined into one `InstancedMesh` per compatible group.
+- Instancing occurs after chunk assignment, so geometry in different rooms/corridor chunks is never combined across streaming boundaries. World transforms are converted into parent-local instance matrices; instance bounds are recalculated.
+- Dynamic gallery switches remain individual meshes; transparent meshes, non-box geometry, singletons, detached objects and other unsupported candidates are preserved. Physical colliders and interaction targets are separate and unchanged.
+- Added 10 instancing regression tests. Latest verified production build: 713/713 tests passed, TypeScript passed, Vite built in 1.40s. Render deployment `dep-dc9fa89srm7s73b594o0` LIVE at code commit `03a183a994dcba0cf43bc736e69fcbf3f54c5902`.
+- Vite reports application JS 159.56 kB (54.96 kB gzip) and Three.js chunk 506.50 kB (128.30 kB gzip). No real FPS/draw-call measurement or desktop/iPad visual QA has been performed; actual instancing counts and GPU frame-time impact remain to be profiled.
