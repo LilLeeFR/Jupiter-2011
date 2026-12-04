@@ -20,7 +20,8 @@ export class InputManager{
    const pads=navigator.getGamepads();if(!pads)return null;
    let selected:Gamepad|null=null;
    if(this.padIndex!==null&&Number.isInteger(this.padIndex)&&this.padIndex>=0)selected=pads[this.padIndex]??null;
-   if(selected)return selected;
+   if(selected&&selected.connected!==false)return selected;
+   if(this.padIndex!==null)this.prev.clear();
    this.padIndex=null;
    for(let i=0;i<pads.length;i++){const candidate=pads[i];if(candidate&&candidate.connected!==false){this.padIndex=i;return candidate;}}
   }catch{}
