@@ -580,3 +580,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Expose active corridor-light count in the F3 diagnostics overlay.
 - [x] Add regression tests and verify production deployment.
 - [ ] Compare lighting appearance and frame-time distributions on desktop and physical iPad; adjust the radius only from observed results.
+
+### Distance-tiered character rig updates
+- [x] Add deterministic near/mid/far/culled animation tiers with hysteresis and bounded accumulated delta.
+- [x] Reduce mid/far rig pose updates to 30 Hz and 15 Hz respectively; immediately refresh on re-entry.
+- [x] Hide distant crew apparitions and creature visuals without pausing enemy AI, pathing, collision, attacks, damage or audio.
+- [x] Preserve crew encounter age progression while visual updates are skipped.
+- [x] Add 12 scheduler regression tests.
+- [ ] Manually verify animation continuity, fade timing, creature pursuit/attack visuals and F3 frame-time on desktop/iPad.
