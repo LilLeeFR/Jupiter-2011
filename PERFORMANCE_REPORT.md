@@ -74,3 +74,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - `WorldBuilder.ts` applies the rule at mesh creation and counts eligible/excluded box meshes. The F3 overlay reports casters, total boxes and excluded boxes.
 - Added 12 focused classifier tests and three diagnostics tests. Full production verification pending.
 - This is a reduction in shadow-map caster submissions for excluded static boxes, not a measured FPS or GPU-time claim. Visual shadow quality and desktop/iPad impact require browser/device profiling.
+
+
+## 2026-12-04 — Persistent room harmonic layer
+- Added one persistent harmonic oscillator/filter to the existing room ambience graph. It is reused and retuned on room changes rather than allocated per transition.
+- The additional voice modestly increases the persistent audio graph by one oscillator and one filter; it does not add per-frame JavaScript work.
+- This improves room identity design intent but has not been listening-tested or benchmarked on desktop/iPad. Final recorded room Foley remains outstanding.
