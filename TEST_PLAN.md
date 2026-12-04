@@ -336,3 +336,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Nicholas Stewart is excluded from physical pair scenes.
 - [x] Full suite, TypeScript and Vite verified: 670/670 tests passed; Vite build passed.
 - [ ] Browser acceptance: voice sequencing, milestone triggers, delayed discovery, order variants, Continue Recording and New Recovery.
+
+
+## Performance guardrails
+- [x] Low-core/low-memory hardware selects conservative render quality.
+- [x] Coarse-pointer devices avoid the highest-cost defaults.
+- [x] High-capability desktop remains within bounded pixel-ratio and pixel-count targets.
+- [x] Sustained slow frames lower quality one tier at a time.
+- [x] Brief spikes do not cause quality oscillation; stable recovery is deliberately slow.
+- [x] Invalid frame samples and incomplete device telemetry fail safely.
+- [x] Raycast hit buffers and enemy collision output buffers can be reused without stale entries.
+- [x] Final production suite: 691/691 tests passed; TypeScript and Vite passed.
+- [ ] Browser/device profiling: measure frame-time distributions, FPS, GPU memory, draw calls, thermal behavior and long-session stability on desktop and iPad.
