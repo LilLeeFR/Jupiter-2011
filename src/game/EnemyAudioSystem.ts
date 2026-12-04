@@ -19,3 +19,14 @@ export function advanceEnemyAudio(previous:EnemyAudioState,input:EnemyAudioInput
  if(previous.previousWindup>0&&windup<=0&&recovery>0){emit('impact',input.attackType==='lunge'?1:.75,input.attackType??previous.previousAttackType);}
  return {state:{mode:input.mode,stepClock,ventClock,searchClock,breathClock,previousWindup:windup,previousRecovery:recovery,previousAttackType:input.attackType},events};
 }
+
+/** Resolve a bounded stereo pan for a hostile relative to the player's view direction.
+ * Three.js camera yaw zero faces -Z; positive pan places the cue to the listener's right.
+ */
+export function resolveEnemyAudioPan(playerX:number,playerZ:number,enemyX:number,enemyZ:number,viewYaw:number):number{
+ if(![playerX,playerZ,enemyX,enemyZ,viewYaw].every(Number.isFinite))return 0;
+ const dx=enemyX-playerX,dz=enemyZ-playerZ;
+ if(dx*dx+dz*dz<1e-8)return 0;
+ const bearing=Math.atan2(dx,-dz),relative=Math.atan2(Math.sin(bearing-viewYaw),Math.cos(bearing-viewYaw));
+ return clamp(Math.sin(relative),-1,1);
+}
