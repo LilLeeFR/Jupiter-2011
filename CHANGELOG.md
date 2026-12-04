@@ -305,4 +305,4 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added original room-specific environmental observations, unlocked by physically entering each zone.
 - Added a live HUD survey counter and a responsive archive accessible from inventory.
 - New Recovery resets survey progress; Continue Recording preserves it.
-- Added 15 automated exploration-system tests.
+- Added 15 automated exploration-system tests; Render verified 404/404 total tests, TypeScript and Vite build, deployment LIVE.
