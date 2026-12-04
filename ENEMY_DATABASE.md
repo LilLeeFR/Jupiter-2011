@@ -227,3 +227,7 @@ The hostile's neck now has independent damped follow-through. Head scans and pit
 
 ## Navigation collision update — rounded corner clearance (2026-12-03)
 The hostile's ground-plane collision check now computes closest-point distance to obstacle rectangles, producing a circular clearance around corners instead of an over-conservative square expansion. This should reduce snagging near equipment and doorway-adjacent props while retaining the .38 m collision radius. Automated regression tests cover safe and blocked diagonal approaches. Browser playtesting is still needed to assess actual path smoothness around authored scenery.
+
+
+## Locomotion update — foot placement (2026-12-03)
+The hostile now alternates swing-foot clearance instead of moving both feet at a fixed height. Each foot receives independent lift based on gait phase, while ankle rotation counteracts its parent leg and shin rotation to keep the sole closer to level. Lift is disabled during vent crawl and attack bracing. Automated tests validate the alternating phases and bounded outputs; true world-space foot locking and visual floor-contact review remain future work.
