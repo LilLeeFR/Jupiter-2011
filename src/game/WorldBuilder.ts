@@ -1,7 +1,7 @@
 import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end'};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial';postgameGate?:boolean};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -92,5 +92,26 @@ export function buildSpacecraft(){
   for(const y of [-1.05,-.72,-.39,-.06,.27])box(.86,.045,.035,3.75,y,z-.13,pipe);
   interactables.push({mesh:createInteractionHitbox(scene,2.75,.05,z-.35,1.35,1.8,1.2),action:'vent',name:label,detail:'Crawl through the connected maintenance duct.',ventId:id});
  }
- return {scene,colliders,interactables,coolantAlarmLight,coolantSteam,roomNames:rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]}))};
+ // A sealed forward gallery becomes accessible only after the investigator closes the debrief.
+ // The bulkhead uses a real collider and the same occupancy-safe door transition as the ship's other doors.
+ const galleryGate=new T.Group();galleryGate.position.set(-5,-.15,-82);scene.add(galleryGate);
+ const galleryLeaf=new T.Mesh(new T.BoxGeometry(10,2.95,.16),mat(0x344146,.72,.4));galleryLeaf.position.set(5,0,0);galleryLeaf.castShadow=true;galleryGate.add(galleryLeaf);
+ const galleryStripe=new T.Mesh(new T.BoxGeometry(9.6,.12,.18),warn);galleryStripe.position.set(5,.72,0);galleryGate.add(galleryStripe);
+ const galleryCollider={box:new T.Box3().setFromObject(galleryLeaf).expandByScalar(.05),active:true};colliders.push(galleryCollider);
+ interactables.push({mesh:galleryLeaf,action:'door',name:'FORWARD OBSERVATION BULKHEAD',detail:'The sealed observation gallery requires a completed investigator debrief.',door:galleryGate,collider:galleryCollider,openAngle:Math.PI/2,postgameGate:true});
+ box(10.3,.35,22,0,-1.65,-92,floor,true);box(10.3,.35,22,0,4.05,-92,trim);
+ box(.35,5.7,22,-5.12,1.15,-92,wall,true);box(.35,5.7,22,5.12,1.15,-92,wall,true);
+ box(2.2,5.7,.35,-4.05,1.15,-103,wall,true);box(2.2,5.7,.35,4.05,1.15,-103,wall,true);
+ box(2.2,1.45,.35,0,3.27,-103,wall,true);box(2.2,1.45,.35,0,-.97,-103,wall,true);
+ const observationGlass=new T.Mesh(new T.PlaneGeometry(5.7,2.8),new T.MeshPhysicalMaterial({color:0x8eb5bd,metalness:.18,roughness:.12,transparent:true,opacity:.22,transmission:.45,thickness:.12,emissive:0x10252c,emissiveIntensity:.28}));observationGlass.position.set(0,1.35,-102.78);scene.add(observationGlass);
+ for(let i=0;i<42;i++){const x=((i*37)%97)/97*10-5,y=((i*19)%53)/53*4.8-.7;const star=new T.Mesh(new T.SphereGeometry(i%7===0?.035:.018,6,5),new T.MeshBasicMaterial({color:i%5===0?0x9bc8d2:0xd4dedc}));star.position.set(x,y,-104.2);scene.add(star);}
+ const galleryLight=new T.PointLight(0x8eafb8,9,16,2);galleryLight.position.set(0,3.15,-91);scene.add(galleryLight);
+ sign('FORWARD OBSERVATION / ARCHIVE',0,3.35,-86);
+ box(1.5,.85,.72,-3.35,-.95,-90,trim,true);box(1.2,.48,.05,-3.35,-.48,-90,panel);
+ interactables.push({mesh:createInteractionHitbox(scene,-3.35,-.05,-90,1.5,1.8,1.2),action:'postgame',name:'Observation journal terminal',detail:'Review a personal observation log.',postgameId:'window-log'});
+ box(1.2,.72,.8,3.25,-1.02,-93,trim,true);box(.9,.05,.48,3.25,-.63,-93,warn);
+ interactables.push({mesh:createInteractionHitbox(scene,3.25,-.05,-93,1.5,1.8,1.2),action:'postgame',name:'Forward flight recorder',detail:'Recover a surviving flight-recorder buffer.',postgameId:'flight-recorder'});
+ box(2.6,.25,.9,0,-1.18,-86.5,trim,true);box(2.35,.08,.65,0,-1.03,-86.5,panel);
+ interactables.push({mesh:createInteractionHitbox(scene,0,-.05,-86.5,2.8,1.8,1.2),action:'postgame',name:'Unsent crew memorial',detail:'Review an unfinished memorial draft.',postgameId:'crew-memorial'});
+ return {scene,colliders,interactables,coolantAlarmLight,coolantSteam,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
