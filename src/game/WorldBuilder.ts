@@ -1,7 +1,7 @@
 import * as T from 'three';import {createInteractionHitbox} from './InteractionTargets';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial';postgameGate?:boolean};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -105,7 +105,7 @@ export function buildSpacecraft(){
  box(2.2,1.45,.35,0,3.27,-103,wall,true);box(2.2,1.45,.35,0,-.97,-103,wall,true);
  const observationGlass=new T.Mesh(new T.BoxGeometry(5.7,2.8,.12),new T.MeshPhysicalMaterial({color:0x8eb5bd,metalness:.18,roughness:.12,transparent:true,opacity:.22,transmission:.45,thickness:.12,emissive:0x10252c,emissiveIntensity:.28}));observationGlass.position.set(0,1.35,-102.78);scene.add(observationGlass);colliders.push({box:new T.Box3().setFromObject(observationGlass).expandByScalar(-.025),active:true});
  for(let i=0;i<42;i++){const x=((i*37)%97)/97*10-5,y=((i*19)%53)/53*4.8-.7;const star=new T.Mesh(new T.SphereGeometry(i%7===0?.035:.018,6,5),new T.MeshBasicMaterial({color:i%5===0?0x9bc8d2:0xd4dedc}));star.position.set(x,y,-104.2);scene.add(star);}
- const galleryLight=new T.PointLight(0x8eafb8,9,16,2);galleryLight.position.set(0,3.15,-91);scene.add(galleryLight);
+ const galleryLight=new T.PointLight(0x8eafb8,1.1,16,2);galleryLight.position.set(0,3.15,-91);scene.add(galleryLight);const galleryEmergencyLights=[-3.8,3.8].map(x=>{const l=new T.PointLight(0x9d4938,1.1,8,2);l.position.set(x,2.7,-91);scene.add(l);return l;});
  sign('FORWARD OBSERVATION / ARCHIVE',0,3.35,-86);
  box(1.5,.85,.72,-3.35,-.95,-90,trim,true);box(1.2,.48,.05,-3.35,-.48,-90,panel);
  interactables.push({mesh:createInteractionHitbox(scene,-3.35,-.05,-90,1.5,1.8,1.2),action:'postgame',name:'Observation journal terminal',detail:'Review a personal observation log.',postgameId:'window-log'});
@@ -113,5 +113,13 @@ export function buildSpacecraft(){
  interactables.push({mesh:createInteractionHitbox(scene,3.25,-.05,-93,1.5,1.8,1.2),action:'postgame',name:'Forward flight recorder',detail:'Recover a surviving flight-recorder buffer.',postgameId:'flight-recorder'});
  box(2.6,.25,.9,0,-1.18,-86.5,trim,true);box(2.35,.08,.65,0,-1.03,-86.5,panel);
  interactables.push({mesh:createInteractionHitbox(scene,0,-.05,-86.5,2.8,1.8,1.2),action:'postgame',name:'Unsent crew memorial',detail:'Review an unfinished memorial draft.',postgameId:'crew-memorial'});
- return {scene,colliders,interactables,coolantAlarmLight,coolantSteam,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ // Auxiliary observation-array console: its three physical controls are operated through a dedicated panel.
+ box(1.7,1.2,.82,-3.25,-.95,-97,trim,true);box(1.48,.72,.06,-3.25,-.52,-97.43,panel);
+ const gallerySwitches:T.Mesh[]=[];
+ for(let i=0;i<3;i++){const sw=box(.2,.32,.16,-3.75+i*.5,-.1,-97.5,i===0?warn:pipe);gallerySwitches.push(sw);const lamp=new T.PointLight(0x9ac9ad,.08,1.5,2);lamp.position.set(-3.75+i*.5,.25,-97.55);scene.add(lamp);}
+ sign('ARRAY POWER / MANUAL RESTORE',-3.2,1.25,-97,0);
+ interactables.push({mesh:createInteractionHitbox(scene,-3.25,-.05,-97,2.2,2,1.5),action:'postgame-console',name:'Observation array power console',detail:'Isolate, route and stabilize the auxiliary observation array.'});
+ interactables.push({mesh:createInteractionHitbox(scene,3.25,-.05,-99,1.7,1.8,1.2),action:'postgame',name:'Cached return-pulse trace',detail:'Recover the signal trace after restoring gallery array power.',postgameId:'signal-echo'});
+
+ return {scene,colliders,interactables,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
