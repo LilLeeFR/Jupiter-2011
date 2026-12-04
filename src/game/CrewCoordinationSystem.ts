@@ -1,4 +1,4 @@
-import {crewPresenceCatalog,isCrewPresenceId,type CrewPresenceId} from './CrewPresenceSystem';
+import {isCrewPresenceId,type CrewPresenceId} from './CrewPresenceSystem';
 export type CrewExchangeLine={speaker:'case'|'forrest'|'mateo'|'darren'|'joseph'|'nicholas';text:string};
 export type CrewExchange={id:string;members:readonly [CrewPresenceId,CrewPresenceId];lines:readonly [CrewExchangeLine,CrewExchangeLine]};
 export const crewExchanges:readonly CrewExchange[]=[
@@ -24,11 +24,11 @@ export function restoreCrewExchanges(value:unknown):string[]{
  if(!Array.isArray(value))return [];
  return [...new Set(value.filter((v):v is string=>typeof v==='string'&&valid.has(v)))];
 }
-export function resolveCrewExchange(encountered:readonly string[],played:unknown,newlyEncountered:unknown):{played:string[];exchange:CrewExchange|null}{
+export function resolveCrewExchanges(encountered:readonly string[],played:unknown,newlyEncountered:unknown):{played:string[];exchanges:CrewExchange[]}{
  const safePlayed=restoreCrewExchanges(played);
- if(!isCrewPresenceId(newlyEncountered)||!encountered.includes(newlyEncountered))return {played:safePlayed,exchange:null};
- const available=crewExchanges.find(item=>!safePlayed.includes(item.id)&&item.members.includes(newlyEncountered)&&item.members.every(id=>encountered.includes(id)))??null;
- if(!available)return {played:safePlayed,exchange:null};
- return {played:[...safePlayed,available.id],exchange:available};
+ if(!isCrewPresenceId(newlyEncountered)||!encountered.includes(newlyEncountered))return {played:safePlayed,exchanges:[]};
+ const available=crewExchanges.filter(item=>!safePlayed.includes(item.id)&&item.members.includes(newlyEncountered)&&item.members.every(id=>encountered.includes(id)));
+ if(!available.length)return {played:safePlayed,exchanges:[]};
+ return {played:[...safePlayed,...available.map(item=>item.id)],exchanges:available};
 }
 export function crewExchangeProgress(value:unknown):number{return restoreCrewExchanges(value).length/crewExchanges.length;}
