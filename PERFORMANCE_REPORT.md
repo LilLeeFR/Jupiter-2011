@@ -60,3 +60,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Added deterministic near/mid/far/culled scheduling with 30 Hz and 15 Hz lower-frequency tiers, boundary hysteresis and immediate reactivation.
 - Crew apparition updates use accumulated elapsed time; distant visual groups are hidden while encounter clocks continue. Enemy gameplay simulation remains full-rate and independent from rig pose writes.
 - Added 12 scheduler tests. Render verification and manual device profiling pending. This change is an optimization strategy, not evidence of measured FPS gains.
+
+## 2026-12-04 — Shared world materials and preload math
+- Added descriptor-keyed reuse for repeated world materials; dynamic apparition materials remain independent.
+- Added F3 reporting for unique world materials, material cache hits, static instancing batches and instanced source meshes.
+- Replaced room-preload `Math.hypot` checks with squared-distance comparisons, retaining the inclusive circular threshold.
+- Automated coverage added. Actual draw-call, GPU-time and FPS changes have not been measured; desktop/iPad profiling and visual material-isolation QA remain outstanding.
