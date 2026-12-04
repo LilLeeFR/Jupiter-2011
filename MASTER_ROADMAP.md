@@ -537,3 +537,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add automated tests for profile selection, governor hysteresis, invalid telemetry and reusable ray/collision buffers.
 - [x] Production verification: 691/691 tests passed; TypeScript and Vite passed; Render LIVE.
 - [ ] Measure real FPS/frame-time on desktop and iPad; inspect GPU memory, draw calls, thermal throttling and long-session stability.
+
+
+### Door-aware world streaming
+- [x] Split six side rooms, command deck and forward gallery into eight independent render chunks.
+- [x] Split the transit spine into seven 12-metre corridor sections with near-field activation.
+- [x] Keep room chunks hidden behind closed pressure doors; reveal on room entry or matching door opening.
+- [x] Prewarm room geometry from the corridor side before the door opens, while the closed opaque door occludes it.
+- [x] Exclude hidden chunk interaction hitboxes from raycasts and hidden meshes from hostile line-of-sight occluders.
+- [x] Preserve collision and mission state independently from render visibility.
+- [x] Rebuild active raycast sets only when a chunk changes visibility.
+- [x] Add tests for room gates, corridor distance, preload radius, invalid coordinates and visibility-change hysteresis.
+- [x] Production verification: 703/703 tests passed; TypeScript and Vite passed; Render LIVE.
+- [ ] Measure real desktop/iPad FPS, GPU memory and doorway-prewarm transition frame times.
