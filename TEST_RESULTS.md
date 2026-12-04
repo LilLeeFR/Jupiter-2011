@@ -503,3 +503,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render test run: **209 passed, 0 failed**.
 - TypeScript/Vite production build completed successfully; Render deployment `dep-dc91hsc3s6es73ad0de0` is LIVE for commit `847f23e449c13f51fc2c710fdac3e49bcd28c4ab`.
 - The test suite validates the pose math and integration build, not visual quality in a manually controlled browser session. Manual creature-animation review remains required.
+
+
+## 2026-12-03 — Rounded hostile obstacle collision
+- Added two regression tests: diagonal movement outside the true rounded corner clearance remains possible; diagonal movement inside the collision radius remains blocked.
+- Render test run: **211 passed, 0 failed**.
+- TypeScript/Vite production build completed successfully; deployment `dep-dc91j32fj3vc73b6e0fg` is LIVE for commit `aadc0fb70fa943a23121503db789b5b620bf67ff`.
+- This verifies collision geometry math, not live navigation quality or manual doorway/prop traversal.
