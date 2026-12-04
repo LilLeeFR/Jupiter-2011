@@ -608,3 +608,13 @@ A code-path review uncovered three connected issues in the newly added observati
 - No interactive browser/device visual test was performed. Gestures, silhouette quality, clipping, and voice timing remain to be manually reviewed.
 
 - Continuity review caught that Nicholas Stewart is the ground-based CAPCOM/Flight Director in the selected working dossier. Changed his echo to a remote radio-only encounter and restricted physical rigs to the five onboard crew; added a regression test. This avoids implying Nicholas is physically aboard the ship.
+
+
+## 2026-12-04 — Crew workstation routines and movement
+- Added `CrewRoutineSystem.ts`: 10.8-second sequence with reveal, eased walk to a short in-room station offset, task phase, player reaction and fade.
+- Assigned Case to manifest checks, Forrest to navigation adjustments, Mateo to medical examination, Darren to engineering work and Joseph to signal tuning. Nicholas remains radio-only as ground-based CAPCOM.
+- Added separate forearm pivots to each procedural rig and animated task-driven forearm/hand motion, torso/head response and alternating leg gait.
+- Added `CrewFootstepSystem.ts` for a bounded per-character cadence and integrated it with the existing footstep synthesizer.
+- Added 17 routine tests and 9 footstep tests; updated the behavior duration regression tests. Verified production result: 479 tests passed, 0 failed; TypeScript/Vite passed.
+- Final code commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c`, Render deployment `dep-dc9do53sb24c73e49m70` LIVE.
+- Browser/device manual QA remains outstanding. The echoes are authored visual memory reenactments; no canonical survival implication is introduced.
