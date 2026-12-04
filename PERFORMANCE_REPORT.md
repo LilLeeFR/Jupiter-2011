@@ -106,4 +106,4 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Long recordings are split into bounded utterances to avoid browser-specific speech limits.
 - A duration-scaled watchdog cancels a stalled utterance before moving to the next segment; queue callbacks are idempotent and playback-token guarded.
 - Voice selection is cached per utterance through the browser's available voice list; no per-frame work or render-loop allocation is introduced.
-- No measured performance gain is claimed. Browser speech timing and audio output require manual device testing.
+- No measured performance gain is claimed. The 824-test suite and TypeScript/Vite production build passed; browser speech timing and audio output require manual device testing.
