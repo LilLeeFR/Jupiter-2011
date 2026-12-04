@@ -772,3 +772,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Device performance and audio synchronization tests: NOT RUN.
 
 - Continuity regression: Nicholas Stewart remains a remote radio presence; five visual onboard crew rigs only. Updated suite **452/452 passed, 0 failed** (pending final deployment confirmation).
+
+
+## 2026-12-04 — Crew routines and footstep cadence
+- Added 17 `CrewRoutineSystem` tests for lifecycle, bounded room movement, eased gait, workstation phase, player reaction, task assignment, invalid inputs and deterministic output.
+- Added 9 `CrewFootstepSystem` tests for cadence, stop/reset, bounded catch-up, invalid timing and independent clocks.
+- Updated existing crew behavior lifecycle tests for the longer sequence.
+- Render production suite: **479/479 passed, 0 failed**.
+- TypeScript compilation: PASS. Vite production build: PASS (existing chunk-size advisory remains non-fatal).
+- Render deployment `dep-dc9do53sb24c73e49m70`, commit `f2ff68c73e60dda754f7e2ec03a67a75b5f6be1c`: LIVE.
+- Manual browser visual, audio, spatialization and device QA: NOT RUN.
