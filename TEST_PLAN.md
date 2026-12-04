@@ -321,5 +321,5 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Each onboard echo has independent history; Nicholas remains radio-only.
 - [x] Malformed IDs, tasks and save state fail closed; histories are bounded and deduplicated.
 - [x] Verify serialization preserves one-shot replay history.
-- [ ] Run full suite, TypeScript and production build.
+- [x] Run full suite, TypeScript and production build: 646/646 tests passed; TypeScript and Vite passed.
 - [ ] Manually inspect replay visuals, timing, static cue, task animation, Continue Recording and New Recovery.
