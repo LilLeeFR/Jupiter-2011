@@ -452,3 +452,11 @@ src/game/CrewPresenceSystem.ts catalogs six optional crew encounters. WorldBuild
 - Scene chronology is preserved. Coolant dialogue distinguishes auxiliary-first from coolant-first; life-support and relay scenes likewise reflect which system event was observed first.
 - Scene lines join the existing character-voice queue with task acknowledgements. State is stored in `jupiter2011-crew-scenes-v1`, restored on Continue Recording and cleared on New Recovery.
 - These are archival reconstructions, not evidence of new canonical events or living crew. Nicholas Stewart remains remote/radio-only.
+
+
+## Runtime performance safeguards
+- PerformanceSystem.ts selects conservative graphics tiers from available device hints (CPU cores, optional device-memory estimate, coarse pointer and viewport area). Pixel ratio is capped at 1.0/1.25/1.5 for low/balanced/high; low and balanced tiers disable shadow mapping and antialiasing at context creation.
+- Frame-time governor degrades after sustained slow frames and recovers only after a prolonged stable window to avoid quality oscillation. A tier change updates pixel ratio and shadow-map use.
+- Interaction raycasts reuse target/hit arrays and a precomputed mesh lookup; line-of-sight checks inspect reusable hit results without allocating mapped blocker-distance arrays.
+- Enemy door targets are cached; dynamic door collider records and the combined collision obstacle output are reused. Enemy movement no longer filters a fresh valid-obstacle array per collision query.
+- These safeguards reduce avoidable work but do not substitute for device profiling. No measured FPS guarantee is claimed.
