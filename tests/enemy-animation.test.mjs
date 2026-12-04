@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enemyPose,enemyMotionFromDelta,enemyNeckPose,blendEnemyPose} from '../src/game/EnemyAnimation.ts';
+import {enemyPose,enemyMotionFromDelta,enemyNeckPose,blendEnemyNeckPose,blendEnemyPose} from '../src/game/EnemyAnimation.ts';
 
 test('hostile adopts a horizontal body posture inside the maintenance duct',()=>{
  const pose=enemyPose(true,1,true,false);
@@ -184,4 +184,22 @@ test('hostile vent crawl uses restrained torso counter-motion without upright ga
  const pose=enemyPose(true,.7,true,false,false,null,0,1);
  assert.ok(Math.abs(pose.torsoTwist)<=.045);
  assert.ok(Math.abs(pose.bodyLean)<=.026);
+});
+
+
+test('neck lags behind a sudden head turn and smoothly catches up',()=>{
+ const start=enemyNeckPose(0,0),target=enemyNeckPose(.4,-.3);
+ const lag=blendEnemyNeckPose(start,.4,-.3,1/60);
+ assert.ok(lag.yaw>start.yaw&&lag.yaw<target.yaw);
+ assert.ok(lag.pitch<start.pitch&&lag.pitch>target.pitch);
+ let settled=lag;
+ for(let i=0;i<120;i++)settled=blendEnemyNeckPose(settled,.4,-.3,1/60);
+ assert.ok(Math.abs(settled.yaw-target.yaw)<.001);
+ assert.ok(Math.abs(settled.pitch-target.pitch)<.001);
+});
+
+test('neck follow-through preserves its last pose on invalid frame timing',()=>{
+ const prior={yaw:.08,pitch:-.04};
+ assert.deepEqual(blendEnemyNeckPose(prior,.4,.2,0),prior);
+ assert.deepEqual(blendEnemyNeckPose(prior,.4,.2,.016,Number.NaN),prior);
 });
