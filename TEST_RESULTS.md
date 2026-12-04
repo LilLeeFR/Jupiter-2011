@@ -866,3 +866,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dc9e8pu9d1ac73e4bvh0` is **LIVE** at commit `631e5b2875d36f5f1dc24d2a8c36a04842fad976`; build log confirms `Your site is live`.
 - The existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser/device QA remains NOT RUN: role-specific emergency task animation, post-restoration task behavior, animation/prop alignment, and save-flow acceptance.
+
+
+## Persistent crew echo continuity — focused tests
+- Added 20 tests for baseline discovery, active task adaptation, faded echo replay, one-shot history, character isolation, Nicholas radio-only exclusion, malformed-state sanitization, bounded history and serialization.
+- Previous verified full suite: 626 tests; expected current total: 646.
+- Full repository tests, TypeScript, Vite and Render deployment pending. Manual browser/device QA not run.
