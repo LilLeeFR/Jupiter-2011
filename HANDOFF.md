@@ -379,3 +379,10 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Integrated defensive pose/opacity and voice cues into `main.ts`.
 - Verified: 506/506 tests passed, 0 failed; TypeScript and Vite passed. Code commit `5aac5073d8d4b4f706fda47d525b86e0f2ad91e1`; Render `dep-dc9dr33rjlhs73fv9g00` LIVE.
 - Manual browser and audio acceptance remain NOT RUN.
+
+
+## Latest implementation — crew emergency evasion
+- `src/game/CrewEvasionSystem.ts` adds bounded, smoothed retreat away from an active hostile; dormant enemy spawn is not treated as a threat. Crew faces away, moves with defensive gait/footsteps, and recovers to its station after danger recedes.
+- Crew warning/distress voice cue levels persist across Continue Recording and are cleared on New Recovery.
+- Added 22 evasion tests and 2 cue persistence tests. Await Render final build logs for confirmed total before claiming deployment verification.
+- Manual browser enemy encounter and audio QA remain outstanding.
