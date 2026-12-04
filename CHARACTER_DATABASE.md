@@ -99,3 +99,12 @@ The crew dossier now includes a per-character radio log. Each dialogue beat is m
 - Joseph acknowledges outbound relay/raw-return preservation.
 - Forrest acknowledges recovered signal-recording timestamps and navigation comparison.
 - Each response is gated by the relevant echo discovery and is an uncertain archival reconstruction, not canonical live radio dialogue.
+
+
+## Adaptive workstation behavior — 2026-12-04
+- Case D. Baker: secures records during coolant instability; audits maintenance after auxiliary restoration.
+- Forrest Waldron: verifies route during coolant instability; monitors the return trace after relay restoration.
+- Mateo O. Algo: checks life-support readings during coolant instability; monitors life support after regulator restoration.
+- Darren Watkins Jr.: contains the coolant fault during instability; monitors coolant load after auxiliary restoration.
+- Joseph J. Bartolozzi: preserves the raw signal during coolant instability; monitors the relay after communications restoration.
+- These are role-specific archival memory behaviors, not evidence of living crew members. Nicholas Stewart remains radio-only.
