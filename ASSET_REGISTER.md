@@ -25,3 +25,7 @@ Track source, license, attribution, file size, resolution, compression and in-ga
 - Added nine procedural soundscape profiles generated at runtime: transit spine, crew quarters, navigation, medical bay, engineering, storage, signal lab, command deck and maintenance vent.
 - Room changes smooth tone frequency, filter and layer gains instead of cutting abruptly. Coolant emergency and hostile pursuit raise ambience intensity.
 - These are generated synthesis layers, not recorded room-tone/Foley assets. No external audio files or licenses were introduced. Manual listening and final sound design remain required.
+
+
+## Dialogue-aware mix — 2026-12-04
+No new external assets. Browser-generated voice dialogue now ducks the procedural room ambience layers through a smoothed gain policy. Final recorded character voices and manual mix tuning remain outstanding.
