@@ -1009,3 +1009,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Automated suite: **825 passed, 0 failed**.
 - TypeScript compilation: PASS; Vite production build: PASS (2.35s).
 - Actual browser SpeechSynthesis voice quality, device-specific voice availability, interruption behavior and listening QA: NOT RUN.
+
+
+## 2026-12-04 — Emergency flashlight battery supply
+- Added a dedicated, defensive battery-cell recovery system: one cell restores 50 charge points, clamps at 100%, and rejects repeat recovery.
+- Placed one interactable emergency cell in the storage compartment with a compact emissive indicator and low-intensity locator light.
+- Added the `battery-cell` pickup target type and interaction handling; successful collection plays the existing pickup cue and displays a clear confirmation.
+- Persisted `batteryCellFound` in save schema v10; old saves without the field safely treat the cell as uncollected. New Recovery resets the flag.
+- Added three regression tests covering bounded restoration, duplicate recovery, malformed charge fallback, and input immutability.
+- Render verification: 828/828 tests PASS; TypeScript compilation PASS; Vite production build PASS; deployment dep-dc9hcmmc6qcc73fiq7s0 LIVE at commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08.
+- Manual in-browser pickup, save/reload and device QA remain outstanding.
