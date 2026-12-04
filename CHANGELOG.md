@@ -435,3 +435,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added descriptor-keyed material reuse for repeated spacecraft environment and prop materials.
 - Extended F3 with world material/cache and static instancing totals.
 - Removed unnecessary square-root work from room chunk preloading using equivalent squared-distance bounds.
+
+
+## 2026-12-04 — Static shadow-map budget
+- Substantial static spacecraft structure retains shadow casting while thin floor plates, trim, cable strips and small indicators are excluded.
+- Added F3 reporting for eligible and excluded static box casters.
