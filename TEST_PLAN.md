@@ -275,3 +275,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Persisted cue gate prevents repeated warning/distress lines across reloads.
 - [ ] Browser-test coolant leak and hostile pursuit simultaneously with player proximity and injury.
 - [ ] Verify emergency dialogue does not mask mission recordings or critical objective audio.
+
+
+## Crew coordination and cross-talk
+- [x] Paired exchange remains locked until both echoes are encountered.
+- [x] Exchange unlock works regardless of which participant is encountered second.
+- [x] Each exchange uses two distinct character voice profiles.
+- [x] Remote Nicholas participation is represented as radio dialogue.
+- [x] Completed exchanges do not replay after saved-state restoration.
+- [x] Invalid and unknown saved exchange IDs are discarded.
+- [x] Multiple eligible exchanges involving one newly encountered crew member are returned in stable order.
+- [x] Discovery and exchange dialogue are sent through one sequential speech queue.
+- [ ] Browser-test actual speech queue ordering, interruption, disabled audio and reload behavior.
