@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {advanceCrewFootsteps,initialCrewFootsteps} from '../src/game/CrewFootstepSystem.ts';
+test('crew footstep clock starts empty',()=>assert.deepEqual(initialCrewFootsteps(),{elapsed:0}));
+test('walking accumulates time without immediate repeated sounds',()=>{const r=advanceCrewFootsteps({elapsed:0},.2,true);assert.equal(r.steps,0);assert.equal(r.state.elapsed,.1);});
+test('one step is emitted at the interval threshold',()=>{const r=advanceCrewFootsteps({elapsed:.48},.06,true);assert.equal(r.steps,1);assert.ok(r.state.elapsed<.1);});
+test('stopping resets the step clock',()=>assert.deepEqual(advanceCrewFootsteps({elapsed:.4},.02,false),{state:{elapsed:0},steps:0}));
+test('long frame delta cannot emit a burst of footsteps',()=>assert.equal(advanceCrewFootsteps({elapsed:.5},5,true).steps,1));
+test('invalid timing fails closed',()=>{assert.equal(advanceCrewFootsteps({elapsed:0},NaN,true).steps,0);assert.equal(advanceCrewFootsteps({elapsed:0},-.1,true).steps,0);});
+test('invalid accumulator and interval fail closed',()=>{assert.equal(advanceCrewFootsteps({elapsed:NaN},.1,true).steps,0);assert.equal(advanceCrewFootsteps({elapsed:0},.1,true,0).steps,0);});
+test('clock remainder is retained after a footstep',()=>{const r=advanceCrewFootsteps({elapsed:.49},.05,true,.52);assert.equal(r.steps,1);assert.ok(Math.abs(r.state.elapsed-.02)<1e-9);});
+test('different crew step clocks can progress independently',()=>{const a=advanceCrewFootsteps({elapsed:.4},.1,true),b=advanceCrewFootsteps({elapsed:.1},.1,true);assert.notEqual(a.steps,b.steps);});
