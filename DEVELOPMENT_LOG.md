@@ -702,3 +702,7 @@ Render deployment `dep-dc9e8pu9d1ac73e4bvh0` is LIVE at commit `631e5b2875d36f5f
 
 ## 2026-12-04 — Persistent crew echo continuity
 Added `CrewEchoReplaySystem.ts` and 20 tests. First discovery records the current task baseline without replaying. If mission facts change while an echo is active, its behavior changes in place; if a faded echo later acquires a previously unseen adaptive task, it reappears once with a brief static cue and a task label. Replay history is bounded, validated, per-character and persisted independently. New Recovery clears it; Continue Recording restores it. Nicholas remains radio-only. Full suite/build/deploy verification pending; browser/device QA not performed.
+
+
+### Persistent crew echo continuity — production verification closeout
+Render deployment `dep-dc9ebabv73ms7382vh5g` is LIVE at commit `c9804d2674a61b3b929f8bc5e877120e766e91cc`. Production suite: **646/646 passed, 0 failed**. TypeScript passed; Vite production build passed (`1.76s`); Render confirms `Your site is live`. Existing Three.js chunk-size advisory is non-fatal. Manual browser/device QA remains NOT RUN.
