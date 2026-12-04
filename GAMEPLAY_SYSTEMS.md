@@ -344,3 +344,7 @@ InvestigationBoardSystem derives recovered evidence from the saved maintenance-c
 
 ## Four-part post-incident debrief
 DebriefSystem defines the evidence → chronology → assessment → closing sequence. The UI remains locked until the maintenance case and all four crew transmissions are recovered. The selected investigator hypothesis determines the assessment and closing report, but every version explicitly records counter-indicators and an unresolved case status. Each section must be visited in order before the report can be sealed. Debrief progress is stored separately from the main gameplay save under a dedicated localStorage key. This is a fan-created interpretation, not a canonical ending or verified account of crew fates.
+
+
+## Post-incident exploration archive
+PostgameSystem controls access to the forward observation gallery and its three optional fragments. The gallery bulkhead is a normal door target with an additional gate condition: debriefIsComplete must be true. The state module repeats this condition during restoration and fragment recovery, so stale local storage cannot independently unlock the gallery. Fragments are preserved in a separate localStorage record and progress is tracked independently of the campaign save. The three texts are original adaptation content, not authenticated source records or canonical crew outcomes.
