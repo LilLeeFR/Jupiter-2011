@@ -262,3 +262,16 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Persisted warning can escalate once to distress.
 - [ ] Browser-test search/pursuit transitions and retreat path against real room geometry.
 - [ ] Confirm echo footsteps and warning voices remain balanced with ambient audio.
+
+
+## Crew alarm response
+- [x] Coolant leak produces warning-level response.
+- [x] Active hostile pursuit escalates to distress.
+- [x] Each onboard crew member has a distinct emergency pose.
+- [x] Alarm pose intensity fades in and interpolates without snapping.
+- [x] Neutral state returns no emergency pose or voice cue.
+- [x] Warning and distress lines are unique per crew member.
+- [x] Alarm cue playback is gated until the echo is encountered.
+- [x] Persisted cue gate prevents repeated warning/distress lines across reloads.
+- [ ] Browser-test coolant leak and hostile pursuit simultaneously with player proximity and injury.
+- [ ] Verify emergency dialogue does not mask mission recordings or critical objective audio.
