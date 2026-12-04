@@ -255,3 +255,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added dialogue-aware room ambience ducking and smooth restoration after speech stops or finishes.
 - Added bounded audio mix gain policy and ten regression tests.
 - Corrected whitespace normalization in the browser speech playback path.
+
+
+## 2026-12-04 — Mission progression
+- Added an explicit eight-stage recovery/investigation objective flow.
+- Made the maintenance case a required evidence beat and crew transmissions the final investigation objective.
+- Connected HUD objective updates to persistent mission facts and recording collection.
+- Added eleven mission progression regression tests.
