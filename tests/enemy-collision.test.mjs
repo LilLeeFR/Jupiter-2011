@@ -71,3 +71,18 @@ test('hostile still collides with a diagonal approach inside the rounded corner 
  assert.ok(Math.hypot(1-p.x,1-p.z)>=.38-1e-6);
  assert.ok(p.x<.75||p.z<.75);
 });
+
+test('obstacle collection reuses a caller-owned output buffer',()=>{
+ const output=[{minX:99,maxX:100,minZ:99,maxZ:100}];
+ const first=collectEnemyObstacles([{minX:0,maxX:1,minZ:0,maxZ:1}],[{minX:2,maxX:3,minZ:0,maxZ:1,active:true}],output);
+ assert.equal(first,output);
+ assert.deepEqual(output,[{minX:0,maxX:1,minZ:0,maxZ:1},{minX:2,maxX:3,minZ:0,maxZ:1}]);
+ const second=collectEnemyObstacles([],[{minX:4,maxX:5,minZ:0,maxZ:1,active:false}],output);
+ assert.equal(second,output);
+ assert.deepEqual(output,[]);
+});
+test('reused obstacle output excludes malformed static and inactive dynamic entries',()=>{
+ const output:unknown[]=[];
+ const result=collectEnemyObstacles([{minX:2,maxX:1,minZ:0,maxZ:1},{minX:0,maxX:1,minZ:0,maxZ:1}],[{minX:1,maxX:2,minZ:0,maxZ:1,active:false}],output as never);
+ assert.deepEqual(result,[{minX:0,maxX:1,minZ:0,maxZ:1}]);
+});
