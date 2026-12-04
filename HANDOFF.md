@@ -386,3 +386,10 @@ Latest source adds src/game/CrewPresenceSystem.ts and tests/crew-presence-system
 - Crew warning/distress voice cue levels persist across Continue Recording and are cleared on New Recovery.
 - Added 22 evasion tests and 2 cue persistence tests. Await Render final build logs for confirmed total before claiming deployment verification.
 - Manual browser enemy encounter and audio QA remain outstanding.
+
+
+### Verification closeout
+- Latest verified code commit: `ac5926d9d25c4914623442a9b573a7a83754b8e0`.
+- Render deployment `dep-dc9dtv95efls73aqfgpg` is LIVE.
+- Production checks: 530/530 tests passed, TypeScript passed, Vite build passed.
+- Manual hostile-encounter and audio QA remain NOT RUN.
