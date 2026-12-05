@@ -10,7 +10,8 @@ export function restoreVentAir(value:unknown):VentAirState{
  return {charge,level:tierForCharge(charge),damageAccumulator:clamp(raw.damageAccumulator??0,0,.999)};
 }
 export function advanceVentAir(state:VentAirState,dt:number,inVent:boolean):VentAirTick{
- const safe=restoreVentAir(state),step=clamp(dt,0,.1);
+ const chargeBefore=clamp(state?.charge??100,0,100),levels:VentAirLevel[]=['normal','low','critical','empty'];
+ const safe:VentAirState={charge:chargeBefore,level:levels.includes(state?.level as VentAirLevel)?state.level as VentAirLevel:tierForCharge(chargeBefore),damageAccumulator:clamp(state?.damageAccumulator??0,0,.999)},step=clamp(dt,0,.1);
  const charge=clamp(safe.charge+(inVent?-1.65:18)*step,0,100);
  let level:VentAirLevel=safe.level;
  if(inVent){const descending=tierForCharge(charge);if((level==='normal'&&descending!=='normal')||(level==='low'&&(descending==='critical'||descending==='empty'))||(level==='critical'&&descending==='empty'))level=descending;}
