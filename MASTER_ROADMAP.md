@@ -687,3 +687,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Apply periodic respiratory damage only while trapped in a depleted vent.
 - [x] Add vent-only HUD readout and audible warning pulses.
 - [ ] Playtest vent traversal timing and difficulty on desktop, iPad, and gamepad.
+
+
+## Progress update — Engineering signal calibration
+- [x] Define unique calibration sequences for each restored circuit.
+- [x] Add observation and repeat-input phases with hidden-answer feedback.
+- [x] Add mistake recovery, three-error lockout, and reset.
+- [x] Integrate successful calibration with existing circuit dependency gates.
+- [x] Add responsive controls and automated state-machine coverage.
+- [ ] Playtest puzzle difficulty, timing, accessibility, and touch input.
