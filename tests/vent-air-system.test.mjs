@@ -8,6 +8,6 @@ test('warning levels recover with hysteresis after exiting',()=>{let s={...initi
 test('air depletion causes bounded respiratory damage at one-second intervals',()=>{let s={...initialVentAir(),charge:0};let total=0;for(let i=0;i<20;i++){const t=advanceVentAir(s,.1,true);s=t.state;total+=t.damage;}assert.equal(total,10);});
 test('respiratory damage stops immediately outside the vent',()=>{const t=advanceVentAir({...initialVentAir(),charge:0},.1,false);assert.equal(t.damage,0);});
 test('leaving a vent clears partial respiratory damage timing',()=>{const s={...initialVentAir(),charge:0,damageAccumulator:.8};assert.equal(advanceVentAir(s,.1,false).state.damageAccumulator,0);});
-test('invalid frame deltas and charge values fail safely',()=>{const t=advanceVentAir({...initialVentAir(),charge:NaN},Infinity,true);assert.equal(t.state.charge,100);assert.equal(t.damage,0);});
+test('invalid frame deltas and charge values fail safely',()=>{const t=advanceVentAir({...initialVentAir(),charge:NaN},Infinity,true);assert.equal(t.state.charge,0);assert.equal(t.state.level,'empty');assert.equal(t.damage,0);});
 test('save restoration clamps charge and derives the correct warning tier',()=>{assert.equal(restoreVentAir({charge:120}).charge,100);assert.equal(restoreVentAir({charge:-5}).level,'empty');});
 test('corrupt air state is reset to a safe full reserve',()=>{assert.deepEqual(restoreVentAir(null),initialVentAir());});
