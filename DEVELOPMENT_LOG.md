@@ -817,3 +817,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Integrated warning transitions into `main.ts` without adding render objects or per-frame scene work.
 - Implemented `BatteryWarningSystem.ts`: low, critical and empty charge tiers, one-shot transition messaging and recharge hysteresis; existing zero-charge flashlight shutdown is unchanged.
 - Added dedicated regression suites for both warning state machines. Render build verification is being finalized.
+
+
+## 2026-12-05 — Maintenance-vent air reserve
+- Added `src/game/VentAirSystem.ts` and integrated it into the maintenance-vent traversal loop.
+- Air drains only while the operator is inside the duct (1.65 percentage points/second) and recharges outside (18 points/second).
+- Added low (35%), critical (15%), and depleted (0%) warnings with hysteresis, bounded frame deltas, and respiratory damage after depletion (5 health/second).
+- Added a vent-only AIR HUD readout and audible alarm pulses on warning transitions. Leaving the vent stops respiratory damage and clears partial damage timing.
+- Added 10 focused tests. Render verified 858/858 tests, TypeScript compilation, and Vite production build; deployment LIVE at `e86e0b81c910e2ca533db8818897b72283a81a66`.
+- Manual gameplay, audio, and device testing remain outstanding.
