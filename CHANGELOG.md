@@ -485,3 +485,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Environmental warning feedback
 - Added staged proximity warnings for the engineering coolant leak, including escalation, boundary hysteresis and clear-on-repair/exit behavior.
 - Added tiered flashlight battery warnings with recharge hysteresis and transition-only messaging.
+
+
+## Unreleased — Maintenance-vent survival
+- Added a finite air reserve while crawling through maintenance ducts, with gradual recharge outside.
+- Added escalating low/critical/depleted warnings, hysteresis, audible warning pulses, an in-vent HUD indicator, and respiratory damage if the player remains in a depleted duct.
