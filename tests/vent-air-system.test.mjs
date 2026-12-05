@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {advanceVentAir,initialVentAir,restoreVentAir} from '../src/game/VentAirSystem.ts';
+test('vent air reserve drains only while crawling inside the duct',()=>{const inside=advanceVentAir(initialVentAir(),1,true);assert.equal(inside.state.charge,98.35);const outside=advanceVentAir(initialVentAir(),1,false);assert.equal(outside.state.charge,100);});
+test('air reserve restores gradually outside the vent',()=>{const state={...initialVentAir(),charge:40};assert.equal(advanceVentAir(state,1,false).state.charge,58);});
+test('low and critical warnings trigger once at descending thresholds',()=>{let s=initialVentAir(),messages=[] as string[];for(let i=0;i<600;i++){const t=advanceVentAir(s,.1,true);s=t.state;if(t.message)messages.push(t.message);}assert.deepEqual(messages.slice(0,2),['VENT AIR RESERVE LOW. RETURN TO THE MAIN DECK.','CRITICAL AIR RESERVE. EXIT THE DUCT IMMEDIATELY.']);});
+test('warning levels recover with hysteresis after exiting',()=>{let s={...initialVentAir(),charge:10,level:'critical' as const};s=advanceVentAir(s,1,false).state;assert.equal(s.level,'critical');for(let i=0;i<20;i++)s=advanceVentAir(s,.1,false).state;assert.equal(s.level,'normal');});
+test('air depletion causes bounded respiratory damage at one-second intervals',()=>{let s={...initialVentAir(),charge:0};let total=0;for(let i=0;i<20;i++){const t=advanceVentAir(s,.1,true);s=t.state;total+=t.damage;}assert.equal(total,10);});
+test('respiratory damage stops immediately outside the vent',()=>{const t=advanceVentAir({...initialVentAir(),charge:0},.1,false);assert.equal(t.damage,0);});
+test('leaving a vent clears partial respiratory damage timing',()=>{const s={...initialVentAir(),charge:0,damageAccumulator:.8};assert.equal(advanceVentAir(s,.1,false).state.damageAccumulator,0);});
+test('invalid frame deltas and charge values fail safely',()=>{const t=advanceVentAir({...initialVentAir(),charge:NaN},Infinity,true);assert.equal(t.state.charge,100);assert.equal(t.damage,0);});
+test('save restoration clamps charge and derives the correct warning tier',()=>{assert.equal(restoreVentAir({charge:120}).charge,100);assert.equal(restoreVentAir({charge:-5}).level,'empty');});
+test('corrupt air state is reset to a safe full reserve',()=>{assert.deepEqual(restoreVentAir(null),initialVentAir());});
