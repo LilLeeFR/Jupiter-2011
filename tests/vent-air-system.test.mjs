@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {advanceVentAir,initialVentAir,restoreVentAir} from '../src/game/VentAirSystem.ts';
-test('vent air reserve drains only while crawling inside the duct',()=>{const inside=advanceVentAir(initialVentAir(),1,true);assert.equal(inside.state.charge,98.35);const outside=advanceVentAir(initialVentAir(),1,false);assert.equal(outside.state.charge,100);});
+test('vent air reserve drains only while crawling inside the duct',()=>{const inside=advanceVentAir(initialVentAir(),1,true);assert.ok(Math.abs(inside.state.charge-98.35)<1e-9);const outside=advanceVentAir(initialVentAir(),1,false);assert.equal(outside.state.charge,100);});
 test('air reserve restores gradually outside the vent',()=>{const state={...initialVentAir(),charge:40};assert.equal(advanceVentAir(state,1,false).state.charge,58);});
 test('low and critical warnings trigger once at descending thresholds',()=>{let s=initialVentAir(),messages=[] as string[];for(let i=0;i<600;i++){const t=advanceVentAir(s,.1,true);s=t.state;if(t.message)messages.push(t.message);}assert.deepEqual(messages.slice(0,2),['VENT AIR RESERVE LOW. RETURN TO THE MAIN DECK.','CRITICAL AIR RESERVE. EXIT THE DUCT IMMEDIATELY.']);});
 test('warning levels recover with hysteresis after exiting',()=>{let s={...initialVentAir(),charge:10,level:'critical' as const};s=advanceVentAir(s,1,false).state;assert.equal(s.level,'critical');for(let i=0;i<20;i++)s=advanceVentAir(s,.1,false).state;assert.equal(s.level,'normal');});
