@@ -797,3 +797,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Both warning systems run in the existing gameplay update loop with small scalar state only; no new scene objects, per-frame allocations, timers or rendering passes were added.
 - Automated regression coverage added for thresholds, escalation, hysteresis, leak repair, invalid coordinates and malformed battery values. Render verification: 848/848 tests PASS; TypeScript compilation PASS; Vite production build PASS; latest documentation deployment dep-dc9hhr5fbnus73am5fg0 LIVE. Gameplay code commit: de06760ce2e4ead325a97de20a6484dc4390cc93.
 - Manual in-browser warning timing, pickup, reload, desktop/iPad and audio checks remain outstanding.
+
+
+## Latest verified update — 2026-12-05
+- Added maintenance-vent air reserve gameplay: vent-only drain, outside recharge, staged warning tiers with hysteresis, audible warning cues, HUD reserve readout, and respiratory damage after depletion.
+- Automated verification: **858/858 tests passed**; TypeScript compilation passed; Vite production build passed.
+- Gameplay commit: `e86e0b81c910e2ca533db8818897b72283a81a66`; Render deployment verified LIVE.
+- Manual desktop/iPad/gamepad playtesting, audio listening, and real frame-rate profiling remain outstanding.
