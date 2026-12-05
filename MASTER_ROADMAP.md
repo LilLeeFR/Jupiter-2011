@@ -678,3 +678,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Escalate warnings as the player moves closer; clear warnings after leaving the area or repairing the leak.
 - [x] Add low/critical/empty flashlight charge warnings and recharge hysteresis.
 - [ ] Tune warning distances, copy and readability through a manual gameplay pass on desktop and iPad.
+
+
+## Progress update — Maintenance-vent survival
+- [x] Add air reserve state and bounded save-state normalization.
+- [x] Drain air during vent traversal and recharge after exiting.
+- [x] Add low, critical, and depleted warnings with hysteresis.
+- [x] Apply periodic respiratory damage only while trapped in a depleted vent.
+- [x] Add vent-only HUD readout and audible warning pulses.
+- [ ] Playtest vent traversal timing and difficulty on desktop, iPad, and gamepad.
