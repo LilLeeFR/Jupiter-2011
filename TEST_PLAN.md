@@ -489,3 +489,13 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Recharge hysteresis and malformed charge fallback.
 - [ ] Manually verify toast readability and timing during live movement through engineering.
 - [ ] Verify battery warnings do not overlap the depletion shutdown message during play.
+
+
+## Maintenance-vent air reserve regression checks
+- [ ] Enter a vent and confirm AIR appears in the HUD; exit and confirm it hides.
+- [ ] Confirm reserve drains only while inside the duct and recharges outside.
+- [ ] Confirm 35%, 15%, and 0% warning transitions each occur once and do not flicker near thresholds.
+- [ ] Confirm warning transitions play the alarm cue when game audio is enabled.
+- [ ] Confirm depleted air causes periodic health damage only while still in the duct.
+- [ ] Confirm exiting immediately stops respiratory damage and clears its partial interval.
+- [ ] Repeat on desktop, iPad touch controls, and gamepad; verify no movement or chunk-streaming regressions.
