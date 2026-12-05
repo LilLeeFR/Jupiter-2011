@@ -542,3 +542,7 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 - The engineering coolant leak now has approach, danger and immediate-exposure warning tiers. Thresholds include exit hysteresis; warnings escalate only when severity rises and clear on leaving the area or repairing the bypass.
 - Flashlight charge now produces low and critical warnings before the existing zero-charge shutdown. Alerts do not repeat every frame; recharge thresholds avoid rapid toggling.
 - Warning state is transient and intentionally not persisted; the underlying engineering repair, battery charge and pickup states remain governed by their existing save systems.
+
+
+## Maintenance-vent air reserve
+`src/game/VentAirSystem.ts` adds an air reserve for duct traversal. The reserve starts at 100%, drains at 1.65 percentage points per second while `ventState.active`, and recharges at 18 points per second outside the duct. Warning levels are low at 35%, critical at 15%, and empty at 0%, with recovery hysteresis to avoid threshold flicker. At zero reserve, respiratory damage is applied at 5 health per second; damage timing resets immediately on exit. The HUD exposes AIR only during vent traversal, and warning transitions trigger the existing short alarm-pulse audio cue. Frame deltas and restored values are bounded. This is a prototype survival mechanic; tuning requires hands-on playtesting.
