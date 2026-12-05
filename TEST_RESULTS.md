@@ -1024,3 +1024,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added 12 coolant-warning regression cases and 8 flashlight-warning regression cases.
 - Final gameplay code commit de06760ce2e4ead325a97de20a6484dc4390cc93: 848/848 Node tests PASS (0 failed); TypeScript compilation PASS; Vite production build PASS. Final documentation deployment dep-dc9hhr5fbnus73am5fg0 reached LIVE.
 - Manual gameplay and device acceptance: NOT RUN.
+
+
+## Maintenance-vent air reserve — automated verification
+- Render build: **858 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.44s`).
+- New coverage: 10 tests for vent-only drain, recharge, warning thresholds, hysteresis, depletion damage cadence, safe exit, malformed values, and save-state normalization.
+- Deployment: LIVE at gameplay commit `e86e0b81c910e2ca533db8818897b72283a81a66`.
+- Manual browser/device/audio QA: not performed.
