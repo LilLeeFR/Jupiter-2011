@@ -602,3 +602,11 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Latest verified gameplay commit: `e86e0b81c910e2ca533db8818897b72283a81a66`.
 - Render status at handoff: LIVE; 858/858 automated tests pass; TypeScript and Vite production build pass.
 - Manual vent-route timing, accessibility, device controls, and warning audio checks are still required.
+
+
+## Latest implementation handoff — 2026-12-05
+- New system: `src/game/CircuitCalibrationSystem.ts`; tests: `tests/circuit-calibration-system.test.mjs`.
+- `src/main.ts` now routes auxiliary, life-support, and relay activation through a five-step signal-memory challenge. `index.html` contains the A/B/C controls and `src/style.css` styles the responsive panel.
+- Existing engineering prerequisites still gate activation after successful calibration.
+- Latest gameplay commit before documentation: `baf0ed4c1fda518949bcc7c4583b4d3b65e56aac`.
+- Verified build: 868/868 tests, TypeScript compilation, and Vite production build passed. Manual gameplay and device testing remain outstanding.
