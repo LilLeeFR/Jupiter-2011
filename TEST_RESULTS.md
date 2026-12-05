@@ -1033,3 +1033,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: 10 tests for vent-only drain, recharge, warning thresholds, hysteresis, depletion damage cadence, safe exit, malformed values, and save-state normalization.
 - Deployment: LIVE at gameplay commit `e86e0b81c910e2ca533db8818897b72283a81a66`.
 - Manual browser/device/audio QA: not performed.
+
+
+## Engineering circuit calibration — automated verification
+- Render build: **868 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.52s`).
+- New coverage: 10 tests for per-circuit sequences, observation/input phases, successful completion, incorrect-input reset, lockout, retry, invalid input, and progress feedback.
+- Existing engineering dependency gates remain in place; manual puzzle/device/audio QA has not been performed.
