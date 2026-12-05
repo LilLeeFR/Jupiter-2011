@@ -130,3 +130,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - HUD text changes only when the rounded percentage changes; the indicator visibility follows the existing vent state.
 - Warning audio uses the existing short-lived alarm pulse path. No persistent audio nodes are added by the air system.
 - Automated build passed. No real-device frame-rate or GPU benchmark was performed, so no measured performance improvement is claimed.
+
+
+## Engineering calibration cost
+- The sequence puzzle is a small deterministic state machine with fixed five-element arrays.
+- The interface uses existing engineering overlay DOM and three static buttons; it adds no Three.js geometry, materials, raycasts, animation loops, or per-frame processing.
+- Render build and automated tests passed. The existing Three.js bundle-size warning remains; no performance gain or real-device frame-rate change is claimed.
