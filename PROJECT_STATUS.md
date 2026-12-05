@@ -804,3 +804,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **858/858 tests passed**; TypeScript compilation passed; Vite production build passed.
 - Gameplay commit: `e86e0b81c910e2ca533db8818897b72283a81a66`; Render deployment verified LIVE.
 - Manual desktop/iPad/gamepad playtesting, audio listening, and real frame-rate profiling remain outstanding.
+
+
+## Latest verified update — 2026-12-05
+- Added a memory-sequence calibration challenge to auxiliary, life-support, and communications restoration. Each circuit has a unique five-pulse signal, observe/repeat phases, mistake tracking, three-error lockout, and reset.
+- Automated verification: **868/868 tests passed**; TypeScript compilation passed; Vite production build passed.
+- Gameplay commits: `e868640344b337fdb5f270ee07a73d11c0fea828`, `8a0d4cbb467aa0aca4d9867a608a7387e11d6fc5`, `8a6f0c29165908c0903f13fb49e26c0a1093ac12`, `baf0ed4c1fda518949bcc7c4583b4d3b65e56aac`.
+- Manual desktop/iPad puzzle testing, audio listening, and real frame-rate profiling remain outstanding.
