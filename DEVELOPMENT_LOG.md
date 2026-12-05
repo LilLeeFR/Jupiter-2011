@@ -826,3 +826,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added a vent-only AIR HUD readout and audible alarm pulses on warning transitions. Leaving the vent stops respiratory damage and clears partial damage timing.
 - Added 10 focused tests. Render verified 858/858 tests, TypeScript compilation, and Vite production build; deployment LIVE at `e86e0b81c910e2ca533db8818897b72283a81a66`.
 - Manual gameplay, audio, and device testing remain outstanding.
+
+
+## 2026-12-05 — Engineering signal-calibration puzzle
+- Added `src/game/CircuitCalibrationSystem.ts`: distinct five-pulse patterns for auxiliary, life-support, and communications circuits; observe/input/success/failed phases; strict input validation; three-error lockout; and retry handling.
+- Integrated the calibration challenge into the existing engineering restoration controls. Circuit activation now requires the player to observe and repeat the correct five-step signal before the existing engineering interlocks can complete.
+- Added a responsive A/B/C control panel, temporary signal reveal, progress feedback, reset behavior, and existing alarm/confirmation audio cues.
+- Added 10 automated tests covering all circuit patterns, phase transitions, correct and incorrect input, lockout, retry, progress, and invalid actions.
+- Render verified 868/868 tests, TypeScript compilation, and Vite production build. The application bundle warning for the existing Three.js chunk remains; this feature adds no scene geometry or render loops.
+- Manual puzzle usability, touch controls, and actual audio checks remain outstanding.
