@@ -490,3 +490,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Maintenance-vent survival
 - Added a finite air reserve while crawling through maintenance ducts, with gradual recharge outside.
 - Added escalating low/critical/depleted warnings, hysteresis, audible warning pulses, an in-vent HUD indicator, and respiratory damage if the player remains in a depleted duct.
+
+
+## Unreleased — Engineering calibration challenge
+- Engineering circuit restoration now includes a five-pulse memory sequence unique to each circuit.
+- Added observation and input phases, mistake tracking, three-error lockout, and a retry control.
+- Added responsive A/B/C controls and audio feedback; existing circuit dependency gates remain authoritative.
