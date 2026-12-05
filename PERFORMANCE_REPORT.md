@@ -123,3 +123,10 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Added two small pure state machines evaluated in the existing gameplay update loop. Coolant distance checks use squared distance; no extra raycasts, scene objects, animation loops, timers or audio graph nodes were introduced.
 - Warning messages are emitted only on severity transitions, limiting DOM updates and toast churn.
 - No FPS or memory improvement is claimed; target-device profiling remains outstanding.
+
+
+## Maintenance-vent air reserve cost
+- The air simulation is scalar state math in the existing frame loop; it creates no Three.js objects, geometry, materials, raycasts, or additional animation loops.
+- HUD text changes only when the rounded percentage changes; the indicator visibility follows the existing vent state.
+- Warning audio uses the existing short-lived alarm pulse path. No persistent audio nodes are added by the air system.
+- Automated build passed. No real-device frame-rate or GPU benchmark was performed, so no measured performance improvement is claimed.
