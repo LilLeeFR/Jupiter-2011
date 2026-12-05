@@ -546,3 +546,7 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 
 ## Maintenance-vent air reserve
 `src/game/VentAirSystem.ts` adds an air reserve for duct traversal. The reserve starts at 100%, drains at 1.65 percentage points per second while `ventState.active`, and recharges at 18 points per second outside the duct. Warning levels are low at 35%, critical at 15%, and empty at 0%, with recovery hysteresis to avoid threshold flicker. At zero reserve, respiratory damage is applied at 5 health per second; damage timing resets immediately on exit. The HUD exposes AIR only during vent traversal, and warning transitions trigger the existing short alarm-pulse audio cue. Frame deltas and restored values are bounded. This is a prototype survival mechanic; tuning requires hands-on playtesting.
+
+
+## Engineering signal calibration
+`src/game/CircuitCalibrationSystem.ts` adds a five-pulse memory challenge to auxiliary, life-support, and communications restoration. Each circuit has its own fixed sequence using A/B/C. The panel first reveals the signal, then hides the answer and accepts player input. An incorrect input clears partial progress and returns to observation; three mistakes lock the sequence until the player resets it. Correct completion calls the existing `activateCircuit` gate, so fuse, coolant, auxiliary, life-support, and relay dependencies are still enforced. The challenge is UI/state logic and adds no scene objects or continuous rendering work.
