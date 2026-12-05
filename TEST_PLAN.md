@@ -499,3 +499,14 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Confirm depleted air causes periodic health damage only while still in the duct.
 - [ ] Confirm exiting immediately stops respiratory damage and clears its partial interval.
 - [ ] Repeat on desktop, iPad touch controls, and gamepad; verify no movement or chunk-streaming regressions.
+
+
+## Engineering circuit calibration checks
+- [ ] Confirm auxiliary, life-support, and relay each show a different five-pulse pattern.
+- [ ] Confirm the pattern is visible during observation and hidden once input begins.
+- [ ] Enter the correct five inputs and confirm only the selected circuit activates.
+- [ ] Enter an incorrect input and confirm partial progress resets and the pattern is shown again.
+- [ ] Confirm three errors lock the challenge until reset.
+- [ ] Confirm reset starts a fresh observation phase for the same circuit.
+- [ ] Confirm unavailable circuits remain disabled by the existing engineering interlocks.
+- [ ] Test mouse, keyboard-accessible buttons, and iPad touch targets; verify panel scrolling and small-screen layout.
