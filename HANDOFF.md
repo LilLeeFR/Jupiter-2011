@@ -594,3 +594,11 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Their dedicated tests are `tests/hazard-warning-system.test.mjs` and `tests/battery-warning-system.test.mjs`.
 - Both systems are transient; persistent hazard repair and battery pickup state remain in existing save systems.
 - Final Render build status and commit should be checked before treating this batch as deployed. Manual gameplay/device QA is still required.
+
+
+## Latest implementation handoff — 2026-12-05
+- New system: `src/game/VentAirSystem.ts`; tests: `tests/vent-air-system.test.mjs`.
+- `src/main.ts` advances air from the existing frame loop, applies respiratory damage, plays warning alarm pulses, and updates the vent-only HUD indicator in `index.html`.
+- Latest verified gameplay commit: `e86e0b81c910e2ca533db8818897b72283a81a66`.
+- Render status at handoff: LIVE; 858/858 automated tests pass; TypeScript and Vite production build pass.
+- Manual vent-route timing, accessibility, device controls, and warning audio checks are still required.
