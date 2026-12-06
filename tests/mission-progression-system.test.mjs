@@ -14,3 +14,38 @@ test('all transmissions become the final investigation objective',()=>{const f=b
 test('recovery is complete only when all transmissions are found',()=>{const f=base();Object.assign(f,{terminalRead:true});f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;assert.equal(missionStage(f).id,'complete');});
 test('recording progress is clamped to required count',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=99;assert.equal(missionStage(f).progress,4);});
 test('mission progress remains finite and bounded',()=>{assert.equal(missionProgress(base()),0);const f=base();f.recordingsRecovered=Infinity;assert.equal(missionProgress(f),0);});
+
+
+test('truthy but non-boolean terminal values cannot bypass the opening objective',()=>{
+ const f=base();f.terminalRead='true';
+ assert.equal(missionStage(f).id,'diagnostics');
+});
+
+test('truthy but non-boolean evidence values cannot unlock engineering',()=>{
+ const f=base();f.terminalRead=true;f.evidenceRecovered='yes';
+ assert.equal(missionStage(f).id,'evidence');
+});
+
+test('malformed engineering and fault containers fail closed at the first unavailable gate',()=>{
+ const f=base();f.terminalRead=true;
+ f.faults=null;
+ assert.equal(missionStage(f).id,'fuse');
+ f.faults.fuseInstalled=true;f.engineering=null;
+ assert.equal(missionStage(f).id,'auxiliary');
+});
+
+test('recording progress never exceeds the normalized required count',()=>{
+ const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;
+ f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;
+ f.recordingsRequired=4;f.recordingsRecovered=400;
+ const stage=missionStage(f);
+ assert.equal(stage.id,'complete');
+ assert.equal(stage.progress,4);
+ assert.equal(stage.total,4);
+ assert.equal(missionProgress(f),1);
+});
+
+test('null or malformed mission facts safely return the opening objective',()=>{
+ assert.equal(missionStage(null).id,'diagnostics');
+ assert.equal(missionStage({}).id,'diagnostics');
+});
