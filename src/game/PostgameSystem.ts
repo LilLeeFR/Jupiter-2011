@@ -11,3 +11,11 @@ export function postgameComplete(state:PostgameState):boolean{return state.unloc
 export function getPostgameFragment(id:PostgameFragmentId){return postgameFragments.find(f=>f.id===id)!;}
 
 export function isPostgameFragmentId(value:unknown):value is PostgameFragmentId{return typeof value==='string'&&postgameFragments.some(fragment=>fragment.id===value);}
+
+export type ArchiveEpilogue={title:string;body:string;annotation:string;};
+const archiveEpilogue:ArchiveEpilogue={
+ title:'THE RECORD REMAINS OPEN',
+ body:'The 2016 recovery closes this archive, not the incident. The surviving files preserve a sequence of warnings, conflicting instrument records and a return pulse whose origin cannot be established. The crew statuses remain those of the selected fan-created dossier; this recovery cannot turn disputed outcomes into verified facts. Each original record has been kept separate. No single explanation is accepted as proven.',
+ annotation:'FINAL ARCHIVE ANNOTATION // If the return pulse is heard again, preserve the recording. Do not answer it.'
+};
+export function getArchiveEpilogue(state:PostgameState):ArchiveEpilogue|null{return postgameComplete(state)?{...archiveEpilogue}:null;}
