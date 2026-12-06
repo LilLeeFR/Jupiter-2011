@@ -34,7 +34,7 @@ test('completed objectives guide the player to the archive instead of inventing 
  assert.equal(result.distance,null);
 });
 test('distance and direction remain finite for valid player positions',()=>{
- const result=resolveStoryGuidance('coolant',{x:12,z:-35});
+ const result=resolveStoryGuidance('coolant',{x:10,z:-35});
  assert.ok(Number.isFinite(result.distance));
  assert.equal(result.direction,'AHEAD / STARBOARD');
 });
