@@ -67,3 +67,8 @@ No external assets added. The console, three physical switch levers, indicators 
 - Added six compact procedural evidence stations, one per side compartment. Each uses existing cached structural/panel/warning materials and a small interaction hitbox.
 - Stations are static and assigned to their room render chunks; no external image, texture, voice, or audio asset was added.
 - Status: procedural placeholder props; visual legibility and reachability need manual desktop/iPad inspection.
+
+## 2026-12-05 — Dialogue subtitle UI
+- Added one responsive HTML/CSS caption overlay using plain text and an `aria-live` status region; no external image, font, audio or video assets were added.
+- Captions display the same sanitized text sent to browser SpeechSynthesis and are controlled by a persistent settings toggle.
+- Status: implementation and automated tests verified; visual, mobile, voice timing and screen-reader acceptance pending.
