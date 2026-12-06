@@ -7,8 +7,14 @@ const levelFor=(reserve:number):CabinAtmosphereLevel=>reserve<=0?'empty':reserve
 export function initialCabinAtmosphere():CabinAtmosphereState{return {reserve:100,level:'stable',damageAccumulator:0};}
 export function restoreCabinAtmosphere(value:unknown):CabinAtmosphereState{
  if(!value||typeof value!=='object')return initialCabinAtmosphere();
- const raw=value as Partial<CabinAtmosphereState>,reserve=clamp(raw.reserve??100,0,100);
- return {reserve,level:levelFor(reserve),damageAccumulator:clamp(raw.damageAccumulator??0,0,4.999)};
+ const raw=value as Partial<CabinAtmosphereState>,reserve=clamp(raw.reserve??100,0,100),derived=levelFor(reserve);
+ const valid=raw.level==='stable'||raw.level==='low'||raw.level==='critical'||raw.level==='empty';
+ let level=derived;
+ if(valid&&raw.level==='stable'&&reserve>35)level='stable';
+ else if(valid&&raw.level==='low'&&reserve>15&&reserve<=40)level='low';
+ else if(valid&&raw.level==='critical'&&reserve>0&&reserve<=20)level='critical';
+ else if(valid&&raw.level==='empty'&&reserve<=4)level='empty';
+ return {reserve,level,damageAccumulator:clamp(raw.damageAccumulator??0,0,4.999)};
 }
 export function advanceCabinAtmosphere(state:CabinAtmosphereState,dt:number,lifeSupportOnline:boolean):CabinAtmosphereTick{
  const safe=restoreCabinAtmosphere(state),step=Number.isFinite(dt)?clamp(dt,0,.1):0;
