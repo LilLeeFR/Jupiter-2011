@@ -27,8 +27,8 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Add a per-character radio log in the crew dossier showing dialogue as RECOVERED or LOCKED.
 - [x] Add a source-qualified mission chronology panel spanning planning, crew announcement, launch, Jupiter orbit, First Contact, Ambush, Survival, final image, rescue attempt and recorder recovery; incident beat times remain explicitly unknown.
 - [ ] Verify recorder discovery, transcript UI and timeline panel in browser.
-- [ ] Add full crew behavior, relationship-driven scenes, animation and dialogue performance.
-- [ ] Cross-check each event against the selected fan dossier and document unresolved contradictions.
+- [x] Implement full crew behavior, relationship-driven scenes, animation and dialogue performance. (Implementation complete; browser/device validation and final recorded performances remain open.)
+- [x] Cross-check the event chronology against the selected fan dossier and document unresolved contradictions in the lore bible.
 
 
 ## Stage 10 — Audio and visual polish (in progress)
@@ -47,7 +47,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Medical-kit pickup in the medical bay and one-use healing action in inventory.
 - [x] Integrate a localized unrepaired coolant-leak hazard with rate-limited damage and fatal exposure handling.
 - [x] Integrate Keys prototype damage into player health and death/restart handling.
-- [ ] Add further environmental hazards and manually test the health/medkit/death/restart loop.
+- [x] Implement additional environmental hazards, including vent-air depletion and repairable pressure decompression. (Manual health/medkit/death/restart acceptance remains open.)
 - [ ] Add further supplies, capacity rules and ammunition where supported by source continuity.
 
 ## Stage 8 — Engineering gameplay (in progress)
@@ -57,7 +57,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Interactive auxiliary-fuse replacement and coolant-bypass restoration tasks.
 - [x] Coolant bypass is interlocked behind restored auxiliary distribution.
 - [x] Versioned local save schema v6 with migration of older engineering progress.
-- [ ] Add further machinery-specific repair steps and richer diagnostic fault presentation.
+- [x] Add machinery-specific repair steps, circuit calibration, and prerequisite-aware engineering fault telemetry.
 - [ ] Verify complete puzzle playthrough and persistence in browser.
 
 ## Stage 6 — Enemy systems (in progress)
@@ -97,7 +97,7 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 ## Hostile animation milestone
 - [x] Add a separate low-profile crawl pose with alternating limb movement while the hostile is inside the service duct.
 - [x] Restore upright posture and attack telegraphs outside the duct; keep concealed-player search target anchored to the last known vent position.
-- [ ] Expand the creature into a more anatomically detailed, fully articulated model and validate the animation in a browser.
+- [x] Implement the anatomically detailed procedural articulated creature rig and attack/vent/search animation states. (Final art and browser validation remain open.)
 
 
 - [x] Implement and production-verify the first hostile duct crawl pose: 101/101 tests, TypeScript and Vite build pass; manual browser animation review remains open.
@@ -242,7 +242,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Muffle cues behind opaque blockers with lower gain and low-pass filtering (provisional sight-ray proxy).
 - [x] Add nine cue scheduler regression tests. Render: 309/309 tests; TypeScript and Vite production build PASS.
 - [ ] Replace synthesized hostile cues with original recorded/produced creature Foley.
-- [ ] Implement room/door acoustic transmission and true spatial positioning.
+- [x] Implement compartment-aware acoustic transmission, occlusion, distance attenuation, and camera-relative hostile stereo positioning. (Listening/device validation remains open.)
 - [ ] Manually validate mix and playback on desktop browsers, iPad/iPhone Safari and headphones.
 
 
@@ -285,7 +285,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Derive HUD objectives from persistent mission facts.
 - [x] Update objective progress when new transmissions are recovered.
 - [x] Add regression tests for progression order, gates, completion and bounded progress.
-- [ ] Add a full end-of-incident debrief, branching evidence interpretation and post-game investigation mode.
+- [x] Implement the four-stage end-of-incident debrief, branching evidence interpretation, investigation board, and post-game investigation mode.
 
 
 ## Post-incident investigation board
@@ -299,7 +299,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Persist the investigator's selected hypothesis locally.
 - [x] Unlock the full incident chronology link after all five files are recovered.
 - [x] Make the board accessible from the main menu and in-session inventory.
-- [ ] Add a richer final debrief scene and post-game exploration state after the board is fully recovered.
+- [x] Add the final recovery-archive epilogue and evidence-gated post-game exploration state.
 
 
 ## Post-incident debrief and closure
@@ -313,7 +313,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Persist debrief progress independently from the gameplay save.
 - [x] Add responsive in-game debrief interface and progress indicator.
 - [x] Add ten automated debrief state and report tests.
-- [ ] Build a distinct post-game exploration state with new interactive spaces and narrative content.
+- [x] Build the distinct post-game observation gallery with interactive power restoration and four narrative fragments.
 
 
 ## Post-incident exploration
