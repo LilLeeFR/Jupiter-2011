@@ -807,3 +807,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Render deployment verified: 993/993 tests, TypeScript and Vite production build passed.
 - [ ] Manually test all 11 review actions, save/reload persistence, New Recovery reset and debrief progression in browser.
 - [ ] Complete a full campaign playthrough and verify the selected ending.
+
+
+## Stage 5 — Part 5 crew personal logs (implemented; manual acceptance pending)
+- [x] Expand from one to two personal-memory records for each of the six crew members.
+- [x] Add six corresponding physical recovery stations in existing crew compartments.
+- [x] Update archive progress to twelve and preserve compatibility with existing six-record saves.
+- [x] Add tests for per-character coverage, substantive writing, cautious evidence language and old-save compatibility.
+- [x] Render verification: 996/996 tests, TypeScript and Vite production build PASS; deploy `dep-dcad5as63mjs73adg82g` LIVE.
+- [ ] Manually inspect all twelve stations, room clearance, voice playback and save/reload behavior.
