@@ -10,7 +10,7 @@ export function restorePressureBreach(value:unknown):PressureBreachState{
  return {sealed:raw.sealed===true,exposure:typeof raw.exposure==='number'&&Number.isFinite(raw.exposure)?Math.max(0,Math.min(8,raw.exposure)):0,damageCooldown:typeof raw.damageCooldown==='number'&&Number.isFinite(raw.damageCooldown)?Math.max(0,Math.min(2,raw.damageCooldown)):0,warning:raw.warning==='approach'||raw.warning==='exposed'?raw.warning:'clear'};
 }
 
-export function sealPressureBreach(state:PressureBreachState):PressureBreachState{
+export function sealPressureBreach(_state:PressureBreachState):PressureBreachState{
  return {...initialPressureBreach(),sealed:true};
 }
 
