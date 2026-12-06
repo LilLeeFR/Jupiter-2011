@@ -702,5 +702,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Apply rate-limited suit damage only while the player remains in the breach zone.
 - [x] Add a physical pressure-seal control and persist repaired state in save version 11.
 - [x] Reset pressure-seal progress on New Recovery and restore it on Continue.
-- [x] Add 10 automated state-machine regression tests.
+- [x] Add 11 automated state-machine regression tests.
 - [ ] Verify Render build and deployment; manually playtest traversal, repair, persistence, and device controls.
