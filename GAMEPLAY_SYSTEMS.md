@@ -559,3 +559,6 @@ Six physical evidence stations are placed in the crew quarters, navigation, medi
 
 ## Character dialogue subtitles
 Character speech now has an optional live subtitle surface with a speaker label. `AudioManager` emits the active `VoiceLine` as its speech queue starts each utterance and clears the caption on end, error, cancellation, stop, or audio disable. Captions use the same spoken-text sanitizer as SpeechSynthesis, render through `textContent`, and expose an `aria-live` status region. The persistent settings toggle is enabled by default. This captions the existing browser-generated voice output; it does not replace the need for recorded performances or manual audio QA.
+
+## Render-chunk procedural effect gating
+Procedural room effects can query `shouldUpdateChunkEffect(effectVisible, chunkVisible)` before doing CPU-side animation work. The engineering coolant-steam vertex animation uses this gate, so its 24-particle position buffer is not recalculated while the engineering room chunk is hidden. When the player enters or opens the room and the chunk becomes visible, the same effect resumes using current elapsed time. Gameplay state and hazard logic remain active independently of this visual budget.
