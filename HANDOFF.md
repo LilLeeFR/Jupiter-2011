@@ -644,3 +644,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/room-lighting-system.test.mjs` adds eight tests.
 - Latest verified gameplay commit: `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`; Render `dep-dcablb48srqc73bqrr20` LIVE; 907/907 tests, TypeScript, and Vite passed.
 - Manual visual lighting review and device profiling remain outstanding.
+
+## Latest engineering increment — live fault telemetry
+- `src/game/EngineeringDiagnosticsSystem.ts` derives five fault cards and prerequisite-aware next actions from `EngineeringState` and `FaultState`.
+- `src/main.ts`, `index.html`, and `src/style.css` render the cards in the engineering panel and refresh them on state changes only.
+- `tests/engineering-diagnostics-system.test.mjs` adds 10 tests.
+- Latest verified gameplay commit: `a2519d672faf1421cfaa05048c2c7e5fc12ec701`; Render `dep-dcabmjk63mjs73acirag` LIVE; 917/917 tests, TypeScript, and Vite passed.
+- Manual engineering walkthrough and device QA remain outstanding.
