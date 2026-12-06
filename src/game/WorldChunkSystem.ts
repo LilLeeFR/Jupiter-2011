@@ -24,3 +24,6 @@ export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChun
  for(const chunk of chunks){const visible=shouldRenderWorldChunk(chunk.descriptor,playerX,playerZ,doors);if(chunk.group.visible!==visible){chunk.group.visible=visible;changed=true;}}
  return changed;
 }
+
+/** Skip procedural work for an effect whose owning render chunk is hidden. */
+export function shouldUpdateChunkEffect(effectVisible:boolean,chunkVisible:boolean):boolean{return effectVisible===true&&chunkVisible===true;}
