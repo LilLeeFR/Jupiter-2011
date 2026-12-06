@@ -1110,3 +1110,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Initial implementation build caught a TypeScript listener signature mismatch; corrected by wrapping the finish call in the click handler. Final gameplay commit `888f44c6ae83006cd0c82e8b3cddd41ba56d036a` deployed LIVE as `dep-dcae16bbc2fs73ee0m70`.
 - Final production checks: **1,066 tests passed, 0 failed**, TypeScript PASS, Vite build PASS (`1.84s`).
 - Browser reload/skip acceptance not yet performed.
+
+## 2026-12-06 — Part 18 resume pending story cinematics
+- Fixed the reload half of Part 17's interrupted-cinematic behavior. An unseen cinematic whose one-time event trigger already happened could remain unseen but never be triggered again after loading a save.
+- Added deterministic pending-cinematic selection on Continue, based on restored story facts, with chronological priority across the six campaign cinematics. Active cutscenes cannot be replaced by another trigger.
+- Added four tests for replay, order, eligibility and save/history validation.
+- Gameplay commit `bf502d93f3a693b227f32ec9fe5c4ebd03b84dd7` deployed LIVE as `dep-dcae27oae00c73duduu0`: **1,070 tests PASS, 0 failed**, TypeScript PASS, Vite build PASS (`1.51s`).
+- Existing Three.js chunk warning remains; manual browser reload/replay test not run.

@@ -1071,3 +1071,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Gameplay commits: `4437de4d5f06afe2ab5a2c2ca3d6dee24e85ae66` (initial implementation; TypeScript gate failed on listener signature) and `888f44c6ae83006cd0c82e8b3cddd41ba56d036a` (corrected listener; final successful build).
 - Final Render deployment `dep-dcae16bbc2fs73ee0m70` is LIVE for commit `888f44c6ae83006cd0c82e8b3cddd41ba56d036a`. Production gate: **1,066/1,066 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.84s`).
 - Manual browser acceptance for reload during playback, skip behavior, and re-trigger after reload remains NOT RUN.
+
+## Part 18 — Resume pending story cinematics after save reload (implemented and production-verified)
+- Follow-up audit of Part 17 found a second half to the interruption bug: history correctly left an interrupted cutscene unseen, but most triggers existed only in one-time interaction handlers. On reload, already-recovered evidence and already-restored systems did not fire those handlers again, so the unfinished cinematic could remain eligible forever without being shown.
+- Added a deterministic pending-cinematic resolver. On Continue, it inspects saved mission facts and selects the earliest eligible unseen campaign cinematic in story order: recovery opening, maintenance case, life-support stable, relay return, archive reconstruction, incident reconstruction.
+- It uses restored save facts (terminal/session, maintenance case, engineering state, recordings) and restored chronology/debrief state. It does not mark anything seen merely by selecting it. The existing completion/skip rule still records it only after completion or deliberate skip.
+- Added four regression tests covering interrupted opening replay, chronological pending selection, eligibility gates, and non-started/invalid history handling. Also prevented a second cutscene from starting over an active one.
+- Gameplay commit `bf502d93f3a693b227f32ec9fe5c4ebd03b84dd7` deployed LIVE as `dep-dcae27oae00c73duduu0`. Production gate: **1,070/1,070 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.51s`).
+- Existing Three.js bundle-size advisory remains above 500 kB; build succeeded. Browser reload/replay acceptance remains NOT RUN.

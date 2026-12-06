@@ -1296,3 +1296,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcae16bbc2fs73ee0m70` — LIVE.
 - Added coverage: interrupted cinematic remains unseen; completed/skipped cinematic is recorded exactly once.
 - Manual browser reload/skip validation: NOT RUN.
+
+## 2026-12-06 — Part 18 production acceptance gate
+- Gameplay commit: `bf502d93f3a693b227f32ec9fe5c4ebd03b84dd7`.
+- Full automated suite: **1,070 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.51s`).
+- Render deployment: `dep-dcae27oae00c73duduu0` — LIVE.
+- Added tests: pending opening replay, chronological queue, progression gating and restored history validation.
+- Existing bundle-size advisory remains. Browser save/reload acceptance: NOT RUN.

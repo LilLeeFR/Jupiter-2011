@@ -601,3 +601,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 0.3.7 — Cinematic history completion semantics
 - Cinematics are now marked seen after natural completion or deliberate skip, not when playback begins. Interrupted playback can be retried on the next session.
 - Added regression coverage for interruption and completion history.
+
+## 0.3.8 — Resume pending campaign cinematics
+- Added save-aware pending cinematic recovery. If playback is interrupted and the player continues a saved session, the earliest eligible unseen story cinematic is replayed from restored campaign facts.
+- Campaign story order and eligibility are preserved; completed/skipped history behavior remains unchanged.
+- Added four regression tests for replay, ordering and gating.
