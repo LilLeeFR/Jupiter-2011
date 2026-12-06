@@ -1090,3 +1090,8 @@ This milestone completes the reliability foundation for the existing objective g
 ## Part 20 — Final investigation and debrief guidance (implemented and production-verified)
 - Chapter Five now routes completed transmission recovery through the five-file evidence check, all 11 chronology entries, and each of the four debrief steps before the post-incident archive unlocks.
 - Guidance is driven by the existing evidence, chronology and debrief state; no parallel progression state or alternate ending was added. First Render gate exposed two legacy tests that expected the prior no-state archive fallback; the compatibility fallback and explicit debrief-state assertions were corrected in the follow-up. Final production gate pending.
+
+
+## Part 21 — Pending cinematic continuation (production gate pending)
+- Cutscene eligibility was previously re-evaluated only when a saved session began. If another story milestone became eligible while a cinematic was already playing, the direct trigger could be ignored by the active-cutscene guard and the next eligible cinematic would wait until a later reload.
+- The cinematic controller now resolves the next earliest eligible unseen story beat after every natural completion or deliberate skip. This also drains any eligible earlier story beats in order after resuming a save. Regression coverage verifies the complete six-cutscene order and later milestone gating. Production verification pending.

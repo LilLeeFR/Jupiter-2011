@@ -55,3 +55,23 @@ test('pending cinematic resolver waits for a started session and validates saved
  assert.equal(resolvePendingCutscene([],facts),null);
  assert.equal(resolvePendingCutscene(['unknown','recovery-opening'],{...facts,started:true}),'maintenance-case-review');
 });
+
+test('pending cutscenes drain in story order after each completed cinematic',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
+ let history=[];
+ const sequence=[];
+ for(let i=0;i<6;i++){
+  const next=resolvePendingCutscene(history,facts);
+  if(!next)break;
+  sequence.push(next);
+  history=recordCutsceneCompletion(history,next,true);
+ }
+ assert.deepEqual(sequence,['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction']);
+ assert.equal(resolvePendingCutscene(history,facts),null);
+});
+test('pending cinematic chain waits for later story facts rather than skipping ahead',()=>{
+ const history=['recovery-opening','maintenance-case-review'];
+ const early={started:true,maintenanceCaseRecovered:true,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,incidentReviewReady:false};
+ assert.equal(resolvePendingCutscene(history,early),null);
+ assert.equal(resolvePendingCutscene(history,{...early,lifeSupportStable:true}),'life-support-stable');
+});

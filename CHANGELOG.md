@@ -616,3 +616,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 0.3.10 — Final investigation handoff guidance
 - Chapter Five now guides the investigator through evidence preservation, the complete chronology and each debrief step before opening the post-incident archive.
 - Guidance reads the existing persisted investigation and debrief state.
+
+
+## 0.3.11 — Campaign cinematic continuation
+- Eligible unseen story cinematics now continue in authored order after a cinematic completes or is skipped, rather than waiting for another session reload.

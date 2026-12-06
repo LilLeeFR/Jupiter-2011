@@ -1328,3 +1328,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcae670ae00c73dugn40` — LIVE for `d3dea67c1a685bce97c2d096be93046e55192ed4`.
 - Existing Three.js bundle-size advisory remains; build completed successfully.
 - Manual browser walkthrough of chronology/debrief progression, reload, controller and touch support: NOT RUN.
+
+
+## Part 21 — pending production acceptance
+- Added tests that drain all six eligible cutscenes in authored order and verify that future chapter beats remain gated until their story facts are true.
+- Full suite, TypeScript check, Vite build and Render deployment: pending.
