@@ -29,11 +29,26 @@ function chooseVariant(scene:CrewScene,ordered:CrewTaskEvent[]):CrewScene['varia
  if(scene.event==='relay-online')return ordered.indexOf('life-support-online')>=0&&ordered.indexOf('life-support-online')<ordered.indexOf('relay-online')?'life-support-first':'relay-first';
  return 'standard';
 }
+function contextualLines(scene:CrewScene,variant:CrewScene['variant']):CrewScene['lines']{
+ if(scene.event==='coolant-restored'&&variant==='coolant-first')return [
+  {speaker:'darren',text:'Coolant flow returned before the auxiliary load check. I am keeping the pressure trace separate until the bus test is complete.'},
+  {speaker:'case',text:'Then the record needs that order exactly. We will compare the regulator response again after the auxiliary bus is carrying load.'}
+ ];
+ if(scene.event==='life-support-online'&&variant==='relay-first')return [
+  {speaker:'mateo',text:'The relay return was already moving before the regulator stabilized. I have kept those readings in separate files.'},
+  {speaker:'case',text:'Good. Life support is responding now, but the earlier signal remains unexplained. Do not merge the two records.'}
+ ];
+ if(scene.event==='relay-online'&&variant==='life-support-first')return [
+  {speaker:'joseph',text:'Life support was stabilized before this relay test. I have marked the sequence so the return trace cannot be mistaken for a regulator fault.'},
+  {speaker:'forrest',text:'I will compare the raw return against the uncorrected heading and keep the earlier system readings attached.'}
+ ];
+ return scene.lines;
+}
 export function resolveCrewScenes(encountered:readonly string[],value:unknown,newEvent?:unknown):{state:CrewSceneState;scenes:CrewScene[]}{
  const state=restoreCrewSceneState(value);
  if(typeof newEvent==='string'&&validEvents.has(newEvent)&&!state.events.includes(newEvent as CrewTaskEvent))state.events.push(newEvent as CrewTaskEvent);
  const available=catalog.filter(scene=>state.events.includes(scene.event)&&!state.played.includes(scene.id)&&scene.members.every(id=>validIds.has(id)&&encountered.includes(id)));
- const scenes=available.map(scene=>({...scene,variant:chooseVariant(scene,state.events)}));
+ const scenes=available.map(scene=>{const variant=chooseVariant(scene,state.events);return {...scene,variant,lines:contextualLines(scene,variant)};});
  state.played.push(...scenes.map(scene=>scene.id));
  return {state,scenes};
 }
