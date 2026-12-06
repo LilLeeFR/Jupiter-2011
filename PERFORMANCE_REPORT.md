@@ -159,3 +159,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - The effect resumes automatically when the room chunk is visible; no additional loop, timer, geometry, or light was added.
 - Two regression tests cover visibility gating. Render verified 899/899 tests, TypeScript and Vite; deployment LIVE.
 - This removes known CPU/buffer work while the room is hidden, but no numerical FPS/GPU gain is claimed without device measurements.
+
+## Power-state compartment lighting cost
+- Reuses the six existing room point lights; no new light sources, shadow maps, or scene geometry were introduced.
+- Profile resolution and color/intensity updates occur only on load, New Recovery, or engineering state changes, not in the render loop.
+- Eight state tests pass; Render production build is LIVE. No FPS or GPU improvement is claimed without device measurements.
