@@ -136,3 +136,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - The sequence puzzle is a small deterministic state machine with fixed five-element arrays.
 - The interface uses existing engineering overlay DOM and three static buttons; it adds no Three.js geometry, materials, raycasts, animation loops, or per-frame processing.
 - Render build and automated tests passed. The existing Three.js bundle-size warning remains; no performance gain or real-device frame-rate change is claimed.
+
+## Corridor pressure breach cost
+- The hazard is a small deterministic state update inside the existing gameplay frame loop, using squared-distance zone checks and bounded timers.
+- The physical control adds a small static panel and one interaction hitbox; no point lights, particle simulation, new animation loop, or additional room chunk was introduced.
+- No measured FPS/GPU improvement or regression is claimed; device profiling remains outstanding.
