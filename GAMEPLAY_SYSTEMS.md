@@ -550,3 +550,6 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 
 ## Engineering signal calibration
 `src/game/CircuitCalibrationSystem.ts` adds a five-pulse memory challenge to auxiliary, life-support, and communications restoration. Each circuit has its own fixed sequence using A/B/C. The panel first reveals the signal, then hides the answer and accepts player input. An incorrect input clears partial progress and returns to observation; three mistakes lock the sequence until the player resets it. Correct completion calls the existing `activateCircuit` gate, so fuse, coolant, auxiliary, life-support, and relay dependencies are still enforced. The challenge is UI/state logic and adds no scene objects or continuous rendering work.
+
+## Corridor pressure breach
+The transit spine contains a localized decompression fault centered near the forward service section. Entering its bounded zone produces an approach warning, then a suit-strain warning after a 1.8-second grace period. Continued exposure causes 8 health damage no more often than every 1.25 seconds. Leaving clears accumulated exposure. The nearby physical seal control isolates the breach; the repaired state is part of the main save and resets with New Recovery. This is an original gameplay hazard, not a claim about canonical incident events.
