@@ -72,3 +72,12 @@ No external assets added. The console, three physical switch levers, indicators 
 - Added one responsive HTML/CSS caption overlay using plain text and an `aria-live` status region; no external image, font, audio or video assets were added.
 - Captions display the same sanitized text sent to browser SpeechSynthesis and are controlled by a persistent settings toggle.
 - Status: implementation and automated tests verified; visual, mobile, voice timing and screen-reader acceptance pending.
+
+## Aft service wing procedural assets
+- Armory rack banks, secured equipment case, and armory ledger terminal.
+- Cargo container stacks, restraint rails, and manifest terminal.
+- Security console bank and access-buffer terminal.
+- Airlock suit racks, cycle control panel, and pressure vestibule props.
+- Two escape-pod shells, pod control surfaces, and launch-register terminal.
+- Auxiliary distribution cabinets, breaker panels, and power-trace terminal.
+- All are procedural Three.js primitives/materials at this stage; final bespoke models, textures, and authored animations remain outstanding.
