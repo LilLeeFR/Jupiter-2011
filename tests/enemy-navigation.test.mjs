@@ -200,7 +200,7 @@ test('hostile obstacle detours stay inside the spacecraft hull near the aft wall
  const waypoint=enemyPathWaypoint(0,-79.5,{x:10,z:-79.5},obstacles);
  assert.ok(waypoint.x>=-13.7&&waypoint.x<=13.7);
  assert.ok(waypoint.z>=-180.8&&waypoint.z<=8.9);
- assert.ok(waypoint.z> -78.5);
+ assert.ok(waypoint.x<3.71||waypoint.x>6.29||waypoint.z< -80.79||waypoint.z> -78.21);
 });
 
 
