@@ -569,3 +569,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Open the epilogue and verify it preserves unresolved status and does not assert a definitive cause or unsupported crew outcome.
 - [ ] Use Escape to close the epilogue and confirm the gallery remains playable.
 - [ ] Return to title and verify simulation stops, Continue remains available, and the completed archive persists after reload.
+
+## Save backup export/import
+- [ ] Export a save after collecting records and completing partial mission progress; verify a JSON file downloads.
+- [ ] Import the exported file in the same browser and verify progress/settings restore after reload.
+- [ ] Import a backup into a clean browser profile and verify Continue, crew records, exploration, forensic discoveries, gallery, and settings restore.
+- [ ] Reject malformed, unsupported-version, wrong-namespace, and oversized files without changing current progress.
+- [ ] Cancel the replacement confirmation and verify current progress remains untouched.
+- [ ] Simulate localStorage quota/write failure and verify rollback restores the previous key set where possible.
+- [ ] Test Safari desktop and iPad/iPhone file picker/download behavior.
