@@ -868,3 +868,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **932/932 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.66s`). Render deployment `dep-dcabp54ec2ms73a9jjf0` LIVE.
 - Latest verified gameplay commit: `17b4d4adea189963c914725a0a15e9ce9d684f18`.
 - Manual file picker/download, cross-device restore, and quota-failure testing remain outstanding.
+
+## Current verified accessibility increment — environmental sound captions
+- Added separate live captions for key nonverbal sounds, including door, repair, pickup, injury, alarm, radio, vent, and hostile cues. Hostile footsteps include left/right direction when clear.
+- Captions use an independent persistent Settings toggle and accessible live region; audio disable clears active captions.
+- Automated verification: **940/940 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.49s`). Render deployment `dep-dcabqf95gl4c73bddtbg` LIVE.
+- Latest verified gameplay commit: `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`.
+- Manual listening, screen-reader, and mobile acceptance remain outstanding.
