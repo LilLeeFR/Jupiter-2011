@@ -28,8 +28,8 @@ export function buildSpacecraft(){
  for(const x of [-3.9,3.9]){const p=new T.Mesh(new T.CylinderGeometry(.075,.075,80,10),pipe);p.rotation.x=Math.PI/2;p.position.set(x,3.48,-30);scene.add(p);}
  for(let z=7;z>=-67;z-=4){const l=new T.PointLight(0x9dbbc2,14,14,2);l.position.set(0,3.25,z);scene.add(l);corridorLights.push(l);box(2.1,.08,.34,0,3.84,z,cachedMaterial('ceiling-panel',()=>new T.MeshStandardMaterial({color:0xa7babc,emissive:0x9ab9bc,emissiveIntensity:1.1})));for(const s of [-1,1]){box(.14,.12,1.2,s*4.88,3.22,z,trim);box(.16,.16,1.25,s*4.9,-1.05,z,trim);}}
  const rooms=[[-1,-12,'CREW QUARTERS','quarters'],[1,-12,'NAVIGATION','nav'],[-1,-34,'MEDICAL BAY','medical'],[1,-34,'ENGINEERING','engineering'],[-1,-56,'STORAGE','storage'],[1,-56,'SIGNAL LAB','lab']] as const;
- const lowerRooms=[[-1,-124,'ARMORY','armory'],[1,-124,'CARGO BAY','cargo'],[-1,-146,'SECURITY','security'],[1,-146,'AIRLOCK','airlock'],[-1,-168,'ESCAPE POD BAY','escape'],[1,-168,'AUXILIARY POWER','power']] as const;
- const allRooms=[...rooms,...lowerRooms] as const;
+ const aftRooms=[[-1,-124,'ARMORY','armory'],[1,-124,'CARGO BAY','cargo'],[-1,-146,'SECURITY','security'],[1,-146,'AIRLOCK','airlock'],[-1,-168,'ESCAPE POD BAY','escape'],[1,-168,'AUXILIARY POWER','power']] as const;
+ const allRooms=[...rooms,...aftRooms] as const;
  // Segmented corridor bulkheads preserve a physical opening for each pressure door.
  for(const side of [-1,1]){let start=11;for(const [,z] of rooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}const len=start+71;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-71)/2,wall,true);}
  // The lower service deck is a separate door-streamed corridor with six additional compartments.
@@ -37,7 +37,7 @@ export function buildSpacecraft(){
  box(10.3,5.7,.35,0,1.15,-180.2,wall,true);
  for(const side of [-1,1]){
   let start=-110;
-  for(const [,z] of lowerRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}
+  for(const [,z] of aftRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}
   const len=start+180;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-180)/2,wall,true);
   for(let z=-116;z>=-176;z-=12){box(.12,.16,12,side*4.52,3.58,z,pipe);box(.09,.1,12,side*4.38,3.4,z,trim);}
   for(let z=-112;z>=-176;z-=8){box(.22,5.35,.22,side*4.72,1.12,z,trim);box(.22,.18,.22,side*4.72,3.82,z,trim);for(let n=0;n<4;n++)box(.04,.035,1.2,side*4.9,1.9+n*.11,z,pipe);}
@@ -45,8 +45,8 @@ export function buildSpacecraft(){
  for(let z=-110;z>=-180;z-=2)for(let x=-4;x<=4;x+=2){box(1.92,.035,1.92,x,-1.455,z,tile);box(.035,.04,1.9,x+.98,-1.43,z,trim);}
  for(let z=-112;z>=-178;z-=4){const l=new T.PointLight(0x9dbbc2,10,12,2);l.position.set(0,3.25,z);scene.add(l);corridorLights.push(l);box(2.1,.08,.34,0,3.84,z,cachedMaterial('ceiling-panel',()=>new T.MeshStandardMaterial({color:0xa7babc,emissive:0x9ab9bc,emissiveIntensity:1.1})));for(const side of [-1,1]){box(.14,.12,1.2,side*4.88,3.22,z,trim);box(.16,.16,1.25,side*4.9,-1.05,z,trim);}}
  
- function lowerDeckBulkhead(){const g=new T.Group();g.position.set(-4.9,-.15,-109.6);scene.add(g);const leaf=new T.Mesh(new T.BoxGeometry(9.8,2.95,.16),mat(0x344146,.72,.4));leaf.position.set(4.9,1.36,0);leaf.castShadow=true;g.add(leaf);const stripe=new T.Mesh(new T.BoxGeometry(9.4,.12,.18),warn);stripe.position.set(4.9,2.08,0);g.add(stripe);const collider={box:new T.Box3().setFromObject(leaf).expandByScalar(.05),active:true};colliders.push(collider);interactables.push({mesh:leaf,action:'door',name:'LOWER DECK ACCESS',detail:'Restore auxiliary power before cycling the secured lower-deck bulkhead.',door:g,collider,openAngle:Math.PI/2,requiresAuxiliary:true});}
-lowerDeckBulkhead();
+ function aftServiceBulkhead(){const g=new T.Group();g.position.set(-4.9,-.15,-109.6);scene.add(g);const leaf=new T.Mesh(new T.BoxGeometry(9.8,2.95,.16),mat(0x344146,.72,.4));leaf.position.set(4.9,1.36,0);leaf.castShadow=true;g.add(leaf);const stripe=new T.Mesh(new T.BoxGeometry(9.4,.12,.18),warn);stripe.position.set(4.9,2.08,0);g.add(stripe);const collider={box:new T.Box3().setFromObject(leaf).expandByScalar(.05),active:true};colliders.push(collider);interactables.push({mesh:leaf,action:'door',name:'AFT SERVICE ACCESS',detail:'Restore auxiliary power before cycling the secured aft-service bulkhead.',door:g,collider,openAngle:Math.PI/2,requiresAuxiliary:true});}
+aftServiceBulkhead();
  function door(side:number,z:number,name:string){
   const g=new T.Group();g.position.set(side*5,-.15,z-1.36);scene.add(g);
   const leaf=new T.Mesh(new T.BoxGeometry(.16,2.95,2.72),mat(0x344146,.72,.4));leaf.position.z=1.36;leaf.castShadow=true;g.add(leaf);
@@ -177,20 +177,20 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
- const lowerDeckCorridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
- for(let minZ=-182;minZ< -110;minZ+=12){const maxZ=Math.min(-110,minZ+12),entry=minZ===-122,group=attachChunk('lower-deck-corridor-'+String(lowerDeckCorridorGroups.length+1).padStart(2,'0'),entry?'deck':'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},entry?'LOWER DECK ACCESS':undefined,entry?undefined:12,entry?{x:0,z:-108.5,distance:6}:undefined);lowerDeckCorridorGroups.push({minZ,maxZ,group});}
+ const aftServiceCorridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
+ for(let minZ=-182;minZ< -110;minZ+=12){const maxZ=Math.min(-110,minZ+12),entry=minZ===-122,group=attachChunk('aft-service-corridor-'+String(aftServiceCorridorGroups.length+1).padStart(2,'0'),entry?'deck':'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},entry?'AFT SERVICE ACCESS':undefined,entry?undefined:12,entry?{x:0,z:-108.5,distance:6}:undefined);aftServiceCorridorGroups.push({minZ,maxZ,group});}
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
  scene.updateMatrixWorld(true);
  for(const child of [...scene.children]){
-  if(child===deckGroup||child===galleryGroup||lowerDeckCorridorGroups.some(chunk=>chunk.group===child)||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
+  if(child===deckGroup||child===galleryGroup||aftServiceCorridorGroups.some(chunk=>chunk.group===child)||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
   let x=child.position.x,z=child.position.z,depth=0;
   if(child instanceof T.Mesh||child instanceof T.Group){const bounds=new T.Box3().setFromObject(child);if(!bounds.isEmpty()){const center=bounds.getCenter(new T.Vector3());x=center.x;z=center.z;depth=bounds.getSize(new T.Vector3()).z;}}
   const room=roomGroups.find(item=>Math.abs(x)>5.2&&Math.abs(x)<15.6&&Math.abs(z-item.z)<=7.25);
   if(room){scene.remove(child);room.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-81.5&&z<=-70){scene.remove(child);deckGroup.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-104&&z< -81.5){scene.remove(child);galleryGroup.add(child);continue;}
-  const lowerCorridor=lowerDeckCorridorGroups.find(chunk=>z>=chunk.minZ&&z<=chunk.maxZ);if(Math.abs(x)<=5.2&&lowerCorridor&&depth<=24){scene.remove(child);lowerCorridor.group.add(child);continue;}
+  const lowerCorridor=aftServiceCorridorGroups.find(chunk=>z>=chunk.minZ&&z<=chunk.maxZ);if(Math.abs(x)<=5.2&&lowerCorridor&&depth<=24){scene.remove(child);lowerCorridor.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-70&&z<=10&&depth<=18){
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
