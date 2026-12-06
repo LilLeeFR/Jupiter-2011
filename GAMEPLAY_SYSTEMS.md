@@ -583,3 +583,9 @@ The current deck now extends beyond the observation gallery through an auxiliary
 
 ## Inventory loadout
 The inventory panel summarizes an eight-slot carry capacity. Medical kits occupy one slot each; the maintenance key and recovered voice/forensic/crew records are protected, weightless mission items. The capacity system recognizes weapon, ammunition, tool, medical, evidence, document, and mission categories, but weapon and ammunition pickups/fire/reload are not yet implemented. Weapon effects against Keys remain unspecified rather than guessed.
+
+## Aft service forensic archive
+The aft service wing adds six physical forensic stations: an incomplete armory inventory ledger, cargo transfer manifest, security access buffer, airlock cycle recorder, escape-pod launch register, and auxiliary distribution trace. Together with the original six compartment records, the archive contains twelve discoveries. Notes explicitly distinguish surviving evidence from inference; the armory record does not establish weapon use, and the pod register supports only the selected single ending.
+
+## Campaign ending continuity
+The selected campaign has one ending: Case D. Baker escapes in the pod. Forrest and Darren are recorded as presumed dead, Mateo as missing, Joseph as disputed, and Nicholas as ground-side, following the selected dossier. The final archive report repeats that ending and does not branch into alternate outcomes; the return-pulse origin remains unresolved.
