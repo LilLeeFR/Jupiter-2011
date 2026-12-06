@@ -603,3 +603,10 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Use a medical kit while inventory is open and verify health, quantity, and slots refresh without closing the panel.
 - [ ] Confirm malformed inventory entries are ignored and over-capacity states are reported rather than silently deleting items.
 - [ ] Test the eight-slot capacity with future weapon, ammunition, and tool items before enabling those pickups.
+
+## Aft forensic archive
+- [ ] Recover each of the six new records from its physical station and verify the archive counter advances from 6 to 12.
+- [ ] Confirm armory ledger wording does not infer a weapon identity or combat outcome from incomplete entries.
+- [ ] Confirm the escape-pod register states one launch consistent with the selected ending and does not unlock an alternate outcome.
+- [ ] Verify all twelve records persist after Continue, export/import backup, and New Recovery reset.
+- [ ] Verify each station remains hidden behind its room door and is excluded from raycasts while its room chunk is hidden.
