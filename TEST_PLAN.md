@@ -561,3 +561,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Energize the relay and confirm all five cards show nominal states.
 - [ ] Continue from saves at different stages and verify diagnostic cards match restored state.
 - [ ] Check narrow-screen readability, keyboard/touch operation, and screen-reader announcements.
+
+## Final archive ending
+- [ ] Confirm the final-report button remains locked until all four postgame fragments are recovered.
+- [ ] Confirm the fourth fragment is unavailable until gallery-array power is restored.
+- [ ] Recover the fourth fragment and verify the final-report action appears.
+- [ ] Open the epilogue and verify it preserves unresolved status and does not assert a definitive cause or unsupported crew outcome.
+- [ ] Use Escape to close the epilogue and confirm the gallery remains playable.
+- [ ] Return to title and verify simulation stops, Continue remains available, and the completed archive persists after reload.
