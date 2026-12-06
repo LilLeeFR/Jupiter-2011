@@ -510,3 +510,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Confirm reset starts a fresh observation phase for the same circuit.
 - [ ] Confirm unavailable circuits remain disabled by the existing engineering interlocks.
 - [ ] Test mouse, keyboard-accessible buttons, and iPad touch targets; verify panel scrolling and small-screen layout.
+
+## Corridor decompression breach
+- [ ] Approach the breach and confirm the initial pressure warning appears once.
+- [ ] Remain in the breach zone and confirm the suit-strain warning follows the grace period.
+- [ ] Confirm health damage is periodic rather than applied every frame.
+- [ ] Leave the zone and confirm exposure resets and the warning clears.
+- [ ] Interact with the pressure-seal control from a safe position and confirm the breach is isolated.
+- [ ] Confirm the repaired breach remains safe after Continue Recording and resets on New Recovery.
+- [ ] Verify the breach cannot kill the player after the death state is already active; test mouse, keyboard, touch and gamepad interaction.
