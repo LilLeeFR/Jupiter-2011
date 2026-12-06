@@ -1,4 +1,4 @@
-import {missionTimeline} from './MissionTimelineSystem';
+import {missionTimeline} from './MissionTimelineSystem.ts';
 
 export type IncidentReconstructionState={reviewed:string[]};
 const eventIds=new Set<string>(missionTimeline.map(event=>event.id));
