@@ -524,3 +524,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Engineering fault telemetry
 - Added five live engineering diagnostic cards with severity, fault explanation, and prerequisite-aware next actions.
 - Telemetry updates with engineering state changes and does not add per-frame work or scene geometry.
+
+## Unreleased — Final recovery archive ending
+- Added an epilogue report unlocked only after all four optional postgame fragments are recovered.
+- Added a dedicated final-report screen and return-to-title action; the ending deliberately preserves uncertainty rather than asserting a definitive incident cause.
