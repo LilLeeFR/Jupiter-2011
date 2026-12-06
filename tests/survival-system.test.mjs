@@ -103,12 +103,13 @@ test('walking recovers stamina more slowly than standing still after exertion',(
  assert.equal(walking.stamina,50.75);
  assert.equal(resting.stamina,51.8);
 });
-test('stamina becomes sprint-ready only after recovery delay expires',()=>{
- let state={...initialSurvival(),stamina:40,staminaRecoveryDelay:.1};
- assert.equal(canSprint(state,true),false);
- state=advanceSurvival(state,.1,false,false);
- assert.equal(state.staminaRecoveryDelay,0);
- assert.equal(canSprint(state,true),true);
+test('recovery delay slows stamina regeneration without interrupting a held sprint',()=>{
+ const recovering={...initialSurvival(),stamina:40,staminaRecoveryDelay:.7};
+ assert.equal(canSprint(recovering,true),true);
+ assert.equal(canSprint({...recovering,stamina:0},true),false);
+ const after=advanceSurvival(recovering,.1,false,false);
+ assert.equal(after.stamina,40);
+ assert.equal(after.staminaRecoveryDelay,.6);
 });
 test('legacy survival saves default the new recovery timer safely',()=>{
  const legacy=restoreSurvival({health:80,stamina:45,battery:20,medkits:1});
