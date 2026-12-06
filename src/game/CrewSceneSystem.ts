@@ -52,4 +52,9 @@ export function resolveCrewScenes(encountered:readonly string[],value:unknown,ne
  state.played.push(...scenes.map(scene=>scene.id));
  return {state,scenes};
 }
+export function requeueUndeliveredCrewScenes(value:unknown,playedBefore:unknown):CrewSceneState{
+ const current=restoreCrewSceneState(value);
+ const previous=restoreCrewSceneState({events:current.events,played:playedBefore});
+ return {events:current.events,played:previous.played};
+}
 export function crewSceneProgress(value:unknown):number{return restoreCrewSceneState(value).played.length/catalog.length;}
