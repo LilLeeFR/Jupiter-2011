@@ -1,7 +1,7 @@
 import * as T from 'three';import {MaterialCache} from './MaterialCacheSystem';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';import {staticBoxCastsShadow} from './StaticShadowBudgetSystem';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory'|'forensic';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId;forensicId?:'quarters-manifest'|'navigation-buffer'|'medical-inventory'|'engineering-worktag'|'storage-transfer'|'signal-spectrum'};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -54,6 +54,12 @@ export function buildSpacecraft(){
   for(const dz of [-5.5,5.5]){box(1.35,.08,.22,side*10.1,3.78,z+dz,trim);box(1.15,.035,.08,side*10.1,3.84,z+dz,warn);}
   for(let n=0;n<3;n++){const px=side*(13.65-n*.72),pz=z-4.4+n*4.4;box(.48,2.05,1.25,px,-.38,pz,trim,true);box(.035,1.82,1.08,px-side*.25,-.38,pz,pipe);box(.045,.12,.18,px-side*.28,.05,pz,panel);box(.06,.06,.06,px-side*.29,-.88,pz,warn);}
   box(.16,.22,11.2,side*14.62,2.45,z,pipe);for(let n=0;n<5;n++)box(.2,.42,.2,side*14.5,2.1,z-4.5+n*2.2,trim);
+  const forensicId=kind==='quarters'?'quarters-manifest':kind==='nav'?'navigation-buffer':kind==='medical'?'medical-inventory':kind==='engineering'?'engineering-worktag':kind==='storage'?'storage-transfer':'signal-spectrum';
+  const forensicX=side*7.45,forensicZ=z+4.35;
+  box(.62,.24,.58,forensicX,-1.28,forensicZ,trim);
+  box(.34,.035,.28,forensicX,-1.12,forensicZ,panel);
+  box(.07,.07,.07,forensicX+.19,-1.08,forensicZ-.12,warn);
+  interactables.push({mesh:createInteractionHitbox(scene,forensicX,-.12,forensicZ,1.15,1.65,1.1),action:'forensic',name:'Environmental evidence // '+(kind==='quarters'?'Quarter Assignment Strip':kind==='nav'?'Navigation Buffer Cache':kind==='medical'?'Medical Inventory Seal':kind==='engineering'?'Engineering Work Tag':kind==='storage'?'Storage Transfer Receipt':'Signal Spectrum Printout'),detail:'Recover a local forensic record without altering the original evidence.',forensicId});
   box(.12,.9,.68,side*5.42,.25,z+2.05,trim);box(.035,.52,.48,side*5.34,.28,z+2.05,panel);box(.045,.1,.1,side*5.32,.64,z+1.85,warn);
   if(kind==='quarters'){for(const dz of [-4.5,4.5]){box(1.2,1.4,.12,side*6.1,.15,z+dz,trim);box(1.05,.85,.035,side*6.05,.25,z+dz-.08,panel);}box(1.1,.65,1.5,side*11.7,-1.1,z+5.4,trim,true);box(.85,.055,1.2,side*11.7,-.75,z+5.4,pipe);}
   else if(kind==='medical'){for(const dz of [-4.8,0,4.8]){box(.9,.75,.85,side*11.7,-1.0,z+dz,trim,true);box(.72,.48,.05,side*11.7,-.82,z+dz-.45,panel);}const tank=new T.Mesh(new T.CylinderGeometry(.28,.28,1.45,16),cachedMaterial('medical-tank-glass',()=>new T.MeshStandardMaterial({color:0x8aaba7,metalness:.25,roughness:.2,transparent:true,opacity:.58})));tank.position.set(side*7,-.68,z+5.3);scene.add(tank);}
