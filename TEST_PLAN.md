@@ -587,3 +587,19 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Disable game audio and confirm active sound captions clear.
 - [ ] Verify captions clear after their timeout and after audio disposal/restart.
 - [ ] Test `aria-live` announcements, contrast, overlap, and mobile layout with a screen reader.
+
+## Aft service wing
+- [ ] Restore auxiliary power and verify the AFT SERVICE ACCESS bulkhead unlocks; confirm it remains locked before auxiliary power.
+- [ ] Enter the armory, cargo bay, security station, airlock, escape-pod bay, and auxiliary-power room; verify all doors, interactions, collisions, labels, and room ambience.
+- [ ] Close the access bulkhead and verify aft corridor chunks remain hidden from the main deck; approach to verify only the entrance chunk prewarms.
+- [ ] Walk the aft corridor and confirm six 12 m chunks load locally; verify side rooms stay hidden behind their own doors.
+- [ ] Confirm enemy navigation respects the expanded aft hull and cannot bypass the closed bulkhead.
+- [ ] Verify all six new survey records unlock only when their rooms are entered and persist after reload.
+- [ ] Inspect actual FPS, memory, first-open hitching, and lighting on desktop and iPad.
+
+## Inventory loadout
+- [ ] Open inventory with 0, 1, and 2 medical kits and verify slot counts.
+- [ ] Confirm maintenance key, voice recordings, forensic records, and crew memories are protected, weightless archive items.
+- [ ] Use a medical kit while inventory is open and verify health, quantity, and slots refresh without closing the panel.
+- [ ] Confirm malformed inventory entries are ignored and over-capacity states are reported rather than silently deleting items.
+- [ ] Test the eight-slot capacity with future weapon, ammunition, and tool items before enabling those pickups.
