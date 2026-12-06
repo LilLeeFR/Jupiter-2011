@@ -1054,3 +1054,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: 11 tests for the six-record catalog, identifier validation, one-time recovery, immutability, malformed persistence, bounded progress, and note metadata.
 - Gameplay deployment: `dep-dcabif40916s73dg9otg` LIVE at commit `882b32d751041063694ae92d799c7285fe30e139`.
 - Manual traversal, interaction reachability, persistence/reset, and device acceptance have not been performed.
+
+## Live dialogue subtitles — automated verification
+- Render build: **897 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.52s`).
+- New coverage: seven tests for speaker formatting, speech-text sanitation, control characters, empty/cue-only lines, invalid input, and plain-text safety.
+- Deployment: `dep-dcabjkn3idrs738eudd0` LIVE at commit `1775d5e46a205ecea0efb7b44729889f63c192dc`.
+- Manual listening, subtitle timing, mobile readability, and screen-reader testing have not been performed.
