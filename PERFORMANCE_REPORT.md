@@ -164,3 +164,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Reuses the six existing room point lights; no new light sources, shadow maps, or scene geometry were introduced.
 - Profile resolution and color/intensity updates occur only on load, New Recovery, or engineering state changes, not in the render loop.
 - Eight state tests pass; Render production build is LIVE. No FPS or GPU improvement is claimed without device measurements.
+
+## Engineering telemetry cost
+- Five diagnostic cards are built only when `updateEngineeringUI` runs after state changes or session initialization.
+- No new 3D geometry, lights, timers, animation loops, or per-frame DOM polling were added.
+- Automated tests and production build pass. No frame-time or GPU improvement is claimed; manual browser/device inspection remains outstanding.
