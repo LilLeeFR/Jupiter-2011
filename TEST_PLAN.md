@@ -519,3 +519,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Interact with the pressure-seal control from a safe position and confirm the breach is isolated.
 - [ ] Confirm the repaired breach remains safe after Continue Recording and resets on New Recovery.
 - [ ] Verify the breach cannot kill the player after the death state is already active; test mouse, keyboard, touch and gamepad interaction.
+
+## Six room-local forensic discoveries
+- [ ] Open each side-compartment pressure door and verify its evidence station is visible only with the matching room chunk.
+- [ ] Confirm each station is reachable and its prompt names the correct record.
+- [ ] Recover each of the six unique records and verify the survey archive displays its exact note and location.
+- [ ] Re-interact with a recovered station and verify it cannot duplicate the record or spam recovery audio.
+- [ ] Reload/Continue and verify records remain recovered; start New Recovery and verify they reset.
+- [ ] Verify opening/closing the survey archive pauses/resumes the simulation and Escape closes it.
+- [ ] Test keyboard/mouse, touch, and gamepad interaction on supported devices.
