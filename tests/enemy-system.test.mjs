@@ -361,7 +361,7 @@ test('Hunter closes distance faster than Stalker under identical pursuit conditi
  assert.ok(hunter.state.x>stalker.state.x);
 });
 test('Giant archetype applies a heavier hit than Stalker',()=>{
- let state={...createEnemyState(),archetype:'giant',mode:'pursuit' as const,alert:2,x:0,z:-20};
+ let state={...createEnemyState(),archetype:'giant',mode:'pursuit',alert:2,x:0,z:-20};
  let hit;for(let i=0;i<10;i++){hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;if(hit.damage>0)break;}
  assert.ok(hit.damage>18);
 });
