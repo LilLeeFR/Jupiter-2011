@@ -13,7 +13,7 @@ test('auxiliary distribution requires an installed replacement fuse',()=>{
  assert.match(result.reason,/fuse/i);
 });
 test('life support requires auxiliary distribution and restored coolant flow',()=>{
- const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,{fuseInstalled:true,coolantFlow:false}).state;
+ const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,{fuseInstalled:true,coolantFlow:false},true).state;
  assert.equal(activateCircuit(auxiliary,'lifeSupport',true,emptyFaults(),true).ok,false);
  assert.equal(activateCircuit(auxiliary,'lifeSupport',true,{fuseInstalled:true,coolantFlow:true},true).ok,true);
 });
@@ -42,7 +42,7 @@ test('coolant bypass cannot be opened until auxiliary distribution is online',()
  const faults={fuseInstalled:true,coolantFlow:false};
  const blocked=repairFault(faults,'coolant',emptyEngineering(),true);
  assert.equal(blocked.ok,false);
- const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,faults).state;
+ const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,faults,true).state;
  const repaired=repairFault(faults,'coolant',auxiliary,true);
  assert.equal(repaired.ok,true);
  assert.equal(repaired.state.coolantFlow,true);
