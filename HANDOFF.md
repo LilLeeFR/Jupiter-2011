@@ -658,3 +658,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/postgame-system.test.mjs` adds four epilogue tests.
 - Latest verified gameplay commit: `b3065eb592119db0a633da8068eae2f13f952f10`; Render `dep-dcabnp48srqc73bqtbg0` LIVE; 921/921 tests, TypeScript, and Vite passed.
 - Manual full-game completion, ending flow, and save/reload QA remain outstanding.
+
+## Latest reliability increment — local save backup
+- `src/game/SaveBackupSystem.ts` validates a versioned JSON format, game-key namespace, 64-entry cap, and 2 MiB UTF-8 limit.
+- `src/main.ts` adds Settings export/import actions with confirmation, previous-save snapshot, best-effort rollback, and reload after successful import. `index.html` and `src/style.css` add the controls.
+- `tests/save-backup-system.test.mjs` adds 11 tests.
+- Latest verified gameplay commit: `17b4d4adea189963c914725a0a15e9ce9d684f18`; Render `dep-dcabp54ec2ms73a9jjf0` LIVE; 932/932 tests, TypeScript, and Vite passed.
+- Manual file download/import, cross-device restore, and quota rollback QA remain outstanding.
