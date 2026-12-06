@@ -169,3 +169,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Five diagnostic cards are built only when `updateEngineeringUI` runs after state changes or session initialization.
 - No new 3D geometry, lights, timers, animation loops, or per-frame DOM polling were added.
 - Automated tests and production build pass. No frame-time or GPU improvement is claimed; manual browser/device inspection remains outstanding.
+
+## Final archive ending cost
+- The ending uses a single existing-style HTML panel and event-driven text updates; it adds no 3D objects, lights, animation loops, or polling.
+- Returning to title sets the gameplay state inactive and stops the simulation update path.
+- Four new tests and the 921-test production build pass. No measured performance gain is claimed.
