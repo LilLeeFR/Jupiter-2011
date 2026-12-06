@@ -1135,3 +1135,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render logs confirm the Vite production build completed (built in 2.23s).
 - Added coverage for player-camera-relative navigation direction and invalid position/yaw handling.
 - Manual browser/device gameplay validation remains outstanding.
+
+
+## 2026-12-06 — Part 2 campaign and cinematic verification
+
+- Latest source commit: 27475b19e5bd62baf1c581504baad62a61899876.
+- Render deployment: dep-dcacm9463mjs73ad69u0 — LIVE.
+- Render test logs: 980 passed, 0 failed.
+- Production build pipeline: npm test, tsc -b, vite build — PASS.
+- Added 10 focused tests across CampaignDirectorSystem and CinematicDirectorSystem, covering complete unique stage-to-chapter mapping, chapter summaries, cinematic catalog integrity, cue ordering, camera interpolation and malformed time inputs.
+- Manual browser cinematic framing, speech playback, skip behavior, relay/recorder trigger behavior and physical-device acceptance: NOT RUN.
+- Full end-to-end story campaign completion: NOT CLAIMED.
