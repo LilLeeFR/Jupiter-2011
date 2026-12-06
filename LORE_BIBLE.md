@@ -63,3 +63,6 @@ Source summaries: https://jupiter2011incident.com/jupiter-2011-incident-lore/ an
 The in-game mission timeline is generated from the selected Fanon dossier summary and labels the source as fan-created, not official canon. It includes the dated planning, crew announcement, launch, Jupiter orbit, Callisto incident recording, final satellite image, rescue attempt and recorder recovery beats. The incident recording and final-image entries are explicitly marked version-dependent. The timeline does not settle Mateo's recovery or Joseph's disputed status.
 
 The in-game timeline now displays First Contact, Ambush and Survival as separate named incident beats on 2011-08-29. Their exact times are not supplied by the selected summary, so the UI labels each "TIME NOT GIVEN" and "VERSION-DEPENDENT" rather than inventing timestamps.
+
+## Single campaign ending — selected dossier
+The game has one campaign ending, not a branching set of alternate outcomes: Case D. Baker escapes in the pod. The remaining statuses are recorded as the selected dossier states them—Forrest and Darren presumed dead, Mateo missing, Joseph disputed, and Nicholas ground-side. The return-pulse origin remains unresolved; this uncertainty concerns the cause/signal, not the existence of alternate endings.
