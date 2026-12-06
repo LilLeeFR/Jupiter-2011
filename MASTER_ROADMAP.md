@@ -713,3 +713,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Pause gameplay while the survey/crew-memory archives are open.
 - [x] Add 11 regression tests; Render verified 890/890 tests, TypeScript, and Vite; gameplay deployment LIVE.
 - [ ] Manually verify room visibility, station reachability, archive behavior, save/reset, and device controls.
+
+## Live dialogue subtitles
+- [x] Expose token-safe active speech-line and clear callbacks from the existing audio queue.
+- [x] Render speaker-labelled, sanitized dialogue subtitles in the HUD.
+- [x] Add responsive styling, accessible live-region semantics, and a persistent enabled-by-default toggle.
+- [x] Add seven automated regression tests; Render verified 897/897 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Manually verify dialogue timing, readability, mobile layout, and screen-reader announcements.
