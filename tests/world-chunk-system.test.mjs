@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {shouldRenderWorldChunk,updateWorldChunkVisibility} from '../src/game/WorldChunkSystem.ts';
+import {shouldRenderWorldChunk,updateWorldChunkVisibility,shouldUpdateChunkEffect} from '../src/game/WorldChunkSystem.ts';
 const room={id:'engineering',kind:'room',minX:5.2,maxX:15.5,minZ:-41,maxZ:-27,doorName:'ENGINEERING'};
 const corridor={id:'corridor-04',kind:'corridor',minX:-5.2,maxX:5.2,minZ:-34,maxZ:-22,renderDistance:12};
 const deck={id:'command-deck',kind:'deck',minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70,doorName:'COMMAND DECK BULKHEAD'};
@@ -21,3 +21,6 @@ test('visibility updater reports changes only once to avoid rebuilding active ra
 test('preload radius includes an exact diagonal boundary point',()=>{const preload={...room,preloadX:0,preloadZ:0,preloadDistance:5};assert.equal(shouldRenderWorldChunk(preload,3,4,[]),true);});
 test('preload radius excludes points just outside the squared boundary',()=>{const preload={...room,preloadX:0,preloadZ:0,preloadDistance:5};assert.equal(shouldRenderWorldChunk(preload,3,4.01,[]),false);});
 test('negative preload radius is normalized to zero',()=>{const preload={...room,preloadX:0,preloadZ:0,preloadDistance:-5};assert.equal(shouldRenderWorldChunk(preload,0,0,[]),true);assert.equal(shouldRenderWorldChunk(preload,.01,0,[]),false);});
+
+test('hidden chunk effects skip procedural updates',()=>{assert.equal(shouldUpdateChunkEffect(true,false),false);assert.equal(shouldUpdateChunkEffect(false,true),false);assert.equal(shouldUpdateChunkEffect(false,false),false);assert.equal(shouldUpdateChunkEffect(true,true),true);});
+test('malformed visibility flags fail closed for procedural effects',()=>{assert.equal(shouldUpdateChunkEffect(undefined,true),false);assert.equal(shouldUpdateChunkEffect(true,undefined),false);assert.equal(shouldUpdateChunkEffect(1,true),false);});
