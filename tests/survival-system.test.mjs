@@ -77,6 +77,14 @@ test('battery cell capacity and duplicate recovery are explicit',()=>{
  const duplicate=recoverBatteryCell(full.state,true);
  assert.equal(duplicate.ok,false);assert.match(duplicate.reason,/ALREADY/);
 });
+test('battery recovery preserves stamina recovery state',()=>{
+ const recovering={...initialSurvival(),stamina:60,staminaRecoveryDelay:.7};
+ const result=recoverBatteryCell({...recovering,battery:10},false);
+ assert.equal(result.state.stamina,60);
+ assert.equal(result.state.staminaRecoveryDelay,.7);
+ assert.equal(result.state.battery,60);
+});
+
 
 test('sprinting imposes a recovery delay before stamina can return',()=>{
  const tired=advanceSurvival(initialSurvival(),.1,true,false);
