@@ -562,3 +562,6 @@ Character speech now has an optional live subtitle surface with a speaker label.
 
 ## Render-chunk procedural effect gating
 Procedural room effects can query `shouldUpdateChunkEffect(effectVisible, chunkVisible)` before doing CPU-side animation work. The engineering coolant-steam vertex animation uses this gate, so its 24-particle position buffer is not recalculated while the engineering room chunk is hidden. When the player enters or opens the room and the chunk becomes visible, the same effect resumes using current elapsed time. Gameplay state and hazard logic remain active independently of this visual budget.
+
+## Power-state compartment lighting
+The six existing side-compartment point lights reflect the engineering state. With the auxiliary bus offline, rooms use dim red-tinted emergency output. Restoring auxiliary distribution raises them to an intermediate output with only a slight emergency tint. Stabilizing life support restores normal output while preserving each room's authored base color. The profile is applied after Continue/save restoration, on New Recovery, and after circuit activation. Lighting is changed only on mission-state transitions; no extra point lights or per-frame light updates are used.
