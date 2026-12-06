@@ -496,3 +496,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Engineering circuit restoration now includes a five-pulse memory sequence unique to each circuit.
 - Added observation and input phases, mistake tracking, three-error lockout, and a retry control.
 - Added responsive A/B/C controls and audio feedback; existing circuit dependency gates remain authoritative.
+
+## Unreleased — Corridor decompression hazard
+- Added a repairable pressure breach in the transit corridor with staged warnings and a short grace period before suit damage.
+- Added a physical pressure-seal control that permanently isolates the breach for the current recovery; state is saved and restored.
+- Added bounded state restoration and automated tests; deployment verification pending.
