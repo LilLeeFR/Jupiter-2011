@@ -651,3 +651,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/engineering-diagnostics-system.test.mjs` adds 10 tests.
 - Latest verified gameplay commit: `a2519d672faf1421cfaa05048c2c7e5fc12ec701`; Render `dep-dcabmjk63mjs73acirag` LIVE; 917/917 tests, TypeScript, and Vite passed.
 - Manual engineering walkthrough and device QA remain outstanding.
+
+## Latest story increment — final archive epilogue
+- `src/game/PostgameSystem.ts` exports `getArchiveEpilogue`, gated on all four postgame fragments being recovered.
+- `src/main.ts` opens the ending report, handles Escape and return-to-title, and preserves the Continue save. `index.html` and `src/style.css` add the final-report panel.
+- `tests/postgame-system.test.mjs` adds four epilogue tests.
+- Latest verified gameplay commit: `b3065eb592119db0a633da8068eae2f13f952f10`; Render `dep-dcabnp48srqc73bqtbg0` LIVE; 921/921 tests, TypeScript, and Vite passed.
+- Manual full-game completion, ending flow, and save/reload QA remain outstanding.
