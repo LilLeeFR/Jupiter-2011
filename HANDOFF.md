@@ -665,3 +665,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/save-backup-system.test.mjs` adds 11 tests.
 - Latest verified gameplay commit: `17b4d4adea189963c914725a0a15e9ce9d684f18`; Render `dep-dcabp54ec2ms73a9jjf0` LIVE; 932/932 tests, TypeScript, and Vite passed.
 - Manual file download/import, cross-device restore, and quota rollback QA remain outstanding.
+
+## Latest accessibility increment — environmental sound captions
+- `src/game/SoundCaptionSystem.ts` maps nonverbal events to accessible captions and adds left/right hostile footstep direction from stereo pan.
+- `src/game/AudioManager.ts` emits event-driven caption callbacks with timeout/disable/dispose cleanup. `src/main.ts`, `index.html`, and `src/style.css` add a separate persistent sound-caption toggle and `aria-live` display.
+- `tests/sound-caption-system.test.mjs` adds eight tests.
+- Latest verified gameplay commit: `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`; Render `dep-dcabqf95gl4c73bddtbg` LIVE; 940/940 tests, TypeScript, and Vite passed.
+- Manual listening, screen-reader, and device QA remain outstanding.
