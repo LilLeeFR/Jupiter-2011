@@ -49,3 +49,11 @@ test('each story transmission has a physical recorder at the guidance catalog po
   assert.ok(near(guidance.target.x,x)&&near(guidance.target.z,z),recording.id+' guidance must lead to its actual recorder');
  }
 });
+
+test('maintenance evidence prerequisite is wired through the runtime objective and interaction handlers',async()=>{
+ const main=await readSource('../src/main.ts');
+ assert.ok(main.includes('evidenceRecovered:logFound'),'mission-stage resolution must use the recovered maintenance case');
+ assert.ok(main.includes('repairFault(faults,id,engineering,logFound)'),'physical fuse and coolant repair must receive the evidence prerequisite');
+ assert.ok(main.includes('activateCircuit(engineering,circuit,terminalRead,faults,logFound)'),'every circuit activation must receive the evidence prerequisite');
+ assert.ok(main.includes("if(!logFound){toast('ACCESS DENIED — RECOVER THE SEALED MAINTENANCE CASE BEFORE ENGINEERING.')"),'the physical engineering panel must explain the blocked story gate');
+});
