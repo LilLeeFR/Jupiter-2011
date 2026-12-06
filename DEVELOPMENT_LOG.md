@@ -928,3 +928,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added the connector landing between the observation gallery and aft service bulkhead, extended player collision bounds through the wing, and retained six locally streamed corridor chunks plus independent room chunks.
 - Automated verification: **963/963 tests passed**, TypeScript project compilation passed, Vite production build passed (`✓ built in 1.52s`); Render deployment `dep-dcac1l95gl4c73bdi6ng` LIVE at commit `09f3a3d343d294816f36c56db8bd9b62f42583c3`.
 - Manual full traversal, forensic station interaction, door gating, and device performance testing remain outstanding.
+
+
+## Story campaign guidance reliability foundation
+
+- Audited the latest main-branch story campaign implementation and found that a recent player-relative navigation change referenced undefined safePosition and safeYaw identifiers. The resulting Render deployment failed because the story guidance tests threw ReferenceError.
+- Corrected the resolver to use sanitized player coordinates and an explicit, finite-safe yaw parameter.
+- Exposed the player's current camera heading through a read-only PlayerController.facingYaw getter.
+- Connected live story guidance to the actual player heading so directional instructions rotate as the player turns.
+- Added a bounded 5 Hz refresh after player movement, ensuring the HUD destination, direction and distance respond during play without recalculating on every render frame.
+- Added regression tests for camera-relative direction, nearest-recording guidance and malformed coordinate/heading inputs.
+- Verified Render deployment dep-dcacjg4ec2ms73aa33vg is LIVE for commit c0429ab06ae2bb8958c3eac31deeac4ebc9e258d; automated suite: 971 passed, 0 failed; production Vite build completed.
+- Manual browser, controller and touch acceptance has not been performed.
+- Remaining story work: complete chapter-by-chapter narrative, fuller mission sequencing and objectives, story-triggered world events, and a real cinematic cutscene framework. These remain the top development priority.
