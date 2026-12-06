@@ -532,3 +532,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Save backup controls
 - Added versioned JSON save export/import in Settings, covering all `jupiter2011-` progress and settings keys.
 - Import validates the backup, confirms replacement, snapshots existing progress, and attempts rollback on storage failure.
+
+## Unreleased — Environmental sound captions
+- Added optional live captions for important nonverbal audio, including doors, alarms, radio static, repairs, pickups, vent scraping, and hostile cues.
+- Hostile footstep captions include left/right direction when available; sound captions have their own saved setting, independent of dialogue subtitles.
