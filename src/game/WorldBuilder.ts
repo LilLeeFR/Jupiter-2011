@@ -1,7 +1,7 @@
 import * as T from 'three';import {MaterialCache} from './MaterialCacheSystem';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';import {staticBoxCastsShadow} from './StaticShadowBudgetSystem';
 export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -62,6 +62,11 @@ export function buildSpacecraft(){
   else{for(let n=0;n<4;n++){box(.1,2.4,.12,side*(6.7+n*1.7),-.3,z+5.2,pipe);for(let row=0;row<2;row++)box(1.45,.08,1.1,side*(7.4+n*1.7),-.95+row*1.05,z+5.2,trim);}}
 
  }
+ // A localized decompression fault gives the corridor a repairable environmental threat.
+ box(.18,1.15,.72,4.42,-.05,-46.5,trim);
+ box(.055,.82,.48,4.31,-.05,-46.5,warn);
+ box(.06,.12,.12,4.27,.22,-46.5,panel);
+ interactables.push({mesh:createInteractionHitbox(scene,4.05,.15,-46.5,1.25,1.7,1.25),action:'repair',name:'Corridor pressure-seal control',detail:'Isolate the damaged pressure seal before crossing the breach zone.',repairId:'seal'});
  // Command/flight deck at the end of the spine.
  box(3.75,5.7,.35,-3.25,1.15,-71,wall,true);box(3.75,5.7,.35,3.25,1.15,-71,wall,true);
  const hatch=new T.Group();hatch.position.set(-1.36,-.15,-71);scene.add(hatch);
