@@ -1146,3 +1146,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added 9 focused tests across CampaignDirectorSystem and CinematicDirectorSystem, covering complete unique stage-to-chapter mapping, chapter summaries, cinematic catalog integrity, cue ordering, camera interpolation and malformed time inputs.
 - Manual browser cinematic framing, speech playback, skip behavior, relay/recorder trigger behavior and physical-device acceptance: NOT RUN.
 - Full end-to-end story campaign completion: NOT CLAIMED.
+
+
+## 2026-12-06 — Part 3 campaign narrative and cinematic progression
+- Source commit: `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c`.
+- Render deployment: `dep-dcacprc0916s73dhdbqg` — LIVE.
+- Automated Node test suite: **985 passed, 0 failed**.
+- Production pipeline: `npm test`, `tsc -b`, `vite build` — PASS.
+- Added five focused assertions across campaign narrative completeness/briefing isolation and cutscene-history validation/idempotence; cinematic catalog test now expects five scenes.
+- Added two gameplay-triggered cinematic scenes and save schema v13 persistence for one-time playback.
+- Vite output retains the existing non-fatal Three.js chunk-size advisory (Three.js bundle approximately 506.50 kB minified).
+- Manual browser cinematic framing, voice playback, skip behavior, trigger correctness, save/reload and New Recovery reset: NOT RUN.
+- Complete campaign playthrough and physical desktop/iPad/controller acceptance: NOT RUN.

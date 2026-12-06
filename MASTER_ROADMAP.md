@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five-chapter objective mapping and three milestone cinematics are integrated; complete playable chronology, story events, remaining cinematics, recordings, evidence and selected ending still require implementation and acceptance testing.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, nine mission stages, five triggered cinematic sequences, source-qualified chronology, evidence review, selected single ending and post-game archive are integrated; complete playable incident chronology, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -782,3 +782,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Align the final report with the one selected ending: Case D. Baker escapes in the pod.
 - [x] Extend player hull and connect gallery landing to the aft service bulkhead; verify 963/963 tests, TypeScript, and Vite on LIVE Render deployment.
 - [ ] Manually traverse all aft rooms and verify the twelve physical evidence interactions and persistence.
+
+
+## Part 3 — Story chapter and cinematic progression (implemented; acceptance pending)
+- [x] Expand all five existing chapters with location, narrative purpose, objective, interactions, discoveries, trigger, conclusion, transition and source provenance.
+- [x] Show chapter location and narrative purpose in the live story briefing without replacing the current mission objective or navigation guidance.
+- [x] Add a maintenance-case review cinematic triggered by first recovery of the maintenance case.
+- [x] Add a life-support-stable cinematic triggered by successful life-support restoration.
+- [x] Persist validated one-time cinematic history in save schema v13; clear it on New Recovery.
+- [x] Prevent repeat playback of already-seen cinematics, including repeated interaction after Continue.
+- [x] Add focused campaign narrative and cinematic-history tests; Render verified 985/985 tests, TypeScript and Vite production build.
+- [ ] Manually test each cinematic trigger, camera path, skip action, spoken line, save/reload behavior and New Recovery reset.
+- [ ] Complete and manually verify the entire campaign from a fresh save through the selected single ending.

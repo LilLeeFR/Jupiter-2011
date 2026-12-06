@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an early playable Three.js first-person spacecraft slice, not a finished campaign. The foundation, engineering/survival systems and hostile prototype are implemented; manual acceptance and most campaign content remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, nine mission stages, five cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `dc948d06e661e9050914ce49b89370371c81673e` (multi-obstacle visibility-graph routing).
-- Latest verified LIVE deployment: `dep-dc8scm836c3s738f1cvg` (includes the cached obstacle navigation update).
-- Latest verified Render build: **83/83 Node tests passed**, TypeScript compilation passed, Vite production build passed; visibility-graph pathfinding is included.
+- Latest verified source commit: `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c` (five detailed campaign chapters, two additional gameplay-triggered cinematics and persisted one-time cinematic history).
+- Latest verified LIVE deployment: `dep-dcacprc0916s73dhdbqg`.
+- Latest verified Render build: **985/985 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -691,3 +691,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The epilogue now explicitly states the single selected ending: Case D. Baker escapes in the pod; the remaining crew statuses follow the selected dossier without alternate endings.
 - Latest verified gameplay commit: `09f3a3d343d294816f36c56db8bd9b62f42583c3`; Render `dep-dcac1l95gl4c73bdi6ng` LIVE; 963/963 tests, TypeScript, and Vite passed.
 - Manual full traversal and forensic interaction testing remain outstanding.
+
+
+## Latest story campaign increment — Part 3
+- `CampaignDirectorSystem.ts` now defines all five chapters with location, narrative purpose, objective, interactions, discoveries, story trigger, conclusion, transition and source basis.
+- The story HUD briefing now exposes the chapter location and narrative purpose.
+- `CinematicDirectorSystem.ts` now contains five scenes: recovery opening, maintenance-case review, life-support stable, relay return and archive reconstruction.
+- `CinematicHistorySystem.ts` validates, deduplicates and persists the seen-scene IDs in save schema v13. New Recovery clears this history; repeated interactions and Continue do not replay seen scenes.
+- New scene triggers: first maintenance-case recovery and successful life-support restoration. Existing relay and final-recorder triggers remain.
+- Verified source commit: `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c`; Render deploy `dep-dcacprc0916s73dhdbqg` LIVE; 985/985 tests, TypeScript and Vite build PASS.
+- Manual browser/camera/voice/skip/reload and full-campaign acceptance: NOT RUN.
+- Current save schema: v13; previous save data is loaded through the existing defensive partial-save restoration path.

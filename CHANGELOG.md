@@ -548,3 +548,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Aft service forensic archive
 - Added six physical forensic records across the armory, cargo bay, security station, airlock, escape-pod bay, and auxiliary-power room, bringing the archive to 12 discoveries.
 - The escape-pod register reinforces the one selected campaign ending and does not create alternate outcomes.
+
+
+## 2026-12-06 — Story campaign progression
+- Expanded all five campaign chapters with playable objectives, interactions, discoveries, conclusions, transitions and source provenance.
+- Added maintenance-case review and life-support stabilization cinematics triggered by actual campaign events.
+- Added validated, persistent one-time cinematic history to save schema v13.
+- Verified 985 automated tests, TypeScript and Vite production build on Render deployment `dep-dcacprc0916s73dhdbqg`.
+- Manual gameplay and full-campaign acceptance remain outstanding.

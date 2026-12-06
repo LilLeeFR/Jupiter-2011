@@ -20,3 +20,13 @@
 
 ## Verification limits
 The deploy is confirmed live by Render. Interactive gameplay has not yet been manually tested in a browser or on a physical iPad/controller. Keep these checks pending until performed.
+
+## Latest verified campaign deployment — 2026-12-06
+- Source commit: `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c`.
+- Deploy ID: `dep-dcacprc0916s73dhdbqg`.
+- Render status: LIVE.
+- Build pipeline: `npm test && tsc -b && vite build`.
+- Automated tests: 985 passed, 0 failed.
+- TypeScript compilation and Vite production build passed.
+- The existing Three.js chunk-size warning remains non-fatal.
+- The deployment status is confirmed by Render. An interactive browser smoke test and complete gameplay playthrough have not been performed.

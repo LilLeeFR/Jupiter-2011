@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 27475b19e5bd62baf1c581504baad62a61899876 (five-chapter campaign director and three integrated cinematic sequences; 980/980 tests verified).  
-**Latest verified deployment:** dep-dcacm9463mjs73ad69u0 — LIVE (source commit 27475b19e5bd62baf1c581504baad62a61899876; 980/980 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** a898e4eb324d8b5c96450eee2fa9ff7630cfa00c (five detailed campaign chapters, five cinematic sequences, persisted one-time cinematic history; 985/985 tests verified).  
+**Latest verified deployment:** dep-dcacprc0916s73dhdbqg — LIVE (source commit a898e4eb324d8b5c96450eee2fa9ff7630cfa00c; 985/985 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -917,3 +917,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Latest source commit: 27475b19e5bd62baf1c581504baad62a61899876. Render deployment dep-dcacm9463mjs73ad69u0 is LIVE.
 - Manual browser playthrough, cinematic visual review, voice playback review and device acceptance have NOT been performed.
 - Remaining narrative work: expand beyond the three milestone cinematics, implement the complete source-attributed incident chronology as playable missions and story events, connect all relevant crew encounters/recordings to the timeline, and validate the full campaign from a fresh save through the selected single ending. Do not describe the story campaign as complete yet.
+
+
+## Current verified story increment — Part 3: chapter narrative and cinematic progression
+- Expanded the five existing campaign chapters with explicit location, narrative purpose, objective, required interactions, discoveries, story trigger, conclusion, transition and source-basis fields.
+- The live chapter briefing now includes its location and narrative purpose, alongside the current objective and navigation guidance.
+- Added two gameplay-triggered cinematics: maintenance-case review after first evidence recovery, and life-support stabilization after the life-support circuit is restored.
+- Added persistent cutscene history to save schema v13. Known IDs are validated, duplicates removed, and a seen cinematic is not replayed on repeat interaction or after Continue. New Recovery clears the history.
+- Render deployment `dep-dcacprc0916s73dhdbqg` is LIVE for commit `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c`.
+- Automated suite: **985 passed, 0 failed**; TypeScript project compilation and Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser cinematic framing, trigger/skip/reload behavior, speech playback, full campaign completion and device testing remain NOT RUN.
+- Story campaign remains IN PROGRESS. The five-chapter structure and five cinematic definitions are implemented, but the complete source-attributed incident narrative and end-to-end acceptance playthrough are not yet verified.

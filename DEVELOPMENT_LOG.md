@@ -956,3 +956,17 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Automated tests: 980 passed, 0 failed. Render production TypeScript gate and Vite build passed.
 - Source commit 27475b19e5bd62baf1c581504baad62a61899876; Render deployment dep-dcacm9463mjs73ad69u0 LIVE.
 - Manual browser/device gameplay, camera framing, audio playback and full-story playthrough remain NOT RUN.
+
+
+## 2026-12-06 — Part 3: playable chapter narrative and cinematic progression
+- Re-audited the current main branch after Part 2 and preserved the existing mission progression, selected fan-created continuity, evidence archive and one-ending rules.
+- Expanded all five campaign chapter definitions with a location, narrative purpose, chapter objective, required interactions, discoveries, story trigger, conclusion, transition and explicit source basis.
+- Updated the live story briefing to display the current chapter location and narrative purpose while retaining the existing stage objective and player-relative navigation.
+- Added a maintenance-case review cinematic triggered on first recovery of the sealed evidence packet.
+- Added a life-support-stable cinematic triggered after successful life-support restoration.
+- Added a dedicated cinematic-history module. Save schema v13 stores validated seen-scene IDs; duplicate/unknown IDs are removed, scenes are marked seen before playback, repeated interaction does not replay them, and New Recovery clears the history.
+- Added focused tests for chapter narrative completeness, detached briefing data, cinematic catalog IDs and safe one-time history persistence.
+- Render deployment `dep-dcacprc0916s73dhdbqg` is LIVE for source commit `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c`.
+- Automated suite: **985 passed, 0 failed**. TypeScript project compilation and Vite production build passed; the existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser cinematic framing, skip/trigger/reload behavior, voice playback, physical-device checks and complete campaign playthrough remain NOT RUN.
+- The story campaign remains in progress; this part improves actual chapter/cinematic implementation but does not claim the full narrative is finished.
