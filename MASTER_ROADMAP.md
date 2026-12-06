@@ -775,3 +775,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Display carried medical kits and protected mission/archive records; prevent evidence/document/mission items from being discarded.
 - [ ] Add source-consistent weapon and ammunition pickups, firing/reload, and verified enemy interactions; weapon effects on Keys remain unconfirmed.
 - [ ] Manually verify inventory use, persistence, capacity, and device UI.
+
+## Aft forensic archive and single ending
+- [x] Add six physical forensic stations across the aft service wing, bringing the total archive to twelve records.
+- [x] Preserve uncertainty in armory/security/airlock evidence without inventing weapon use, operator identity, or extra escape outcomes.
+- [x] Align the final report with the one selected ending: Case D. Baker escapes in the pod.
+- [x] Extend player hull and connect gallery landing to the aft service bulkhead; verify 963/963 tests, TypeScript, and Vite on LIVE Render deployment.
+- [ ] Manually traverse all aft rooms and verify the twelve physical evidence interactions and persistence.
