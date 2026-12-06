@@ -528,3 +528,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Final recovery archive ending
 - Added an epilogue report unlocked only after all four optional postgame fragments are recovered.
 - Added a dedicated final-report screen and return-to-title action; the ending deliberately preserves uncertainty rather than asserting a definitive incident cause.
+
+## Unreleased — Save backup controls
+- Added versioned JSON save export/import in Settings, covering all `jupiter2011-` progress and settings keys.
+- Import validates the backup, confirms replacement, snapshots existing progress, and attempts rollback on storage failure.
