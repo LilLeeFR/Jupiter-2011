@@ -1078,3 +1078,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: eight tests for emergency/auxiliary/stable tiers, contradictory/invalid inputs, determinism, and bounded outputs.
 - Deployment: `dep-dcablb48srqc73bqrr20` LIVE at commit `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`.
 - Manual lighting and device QA have not been performed.
+
+## Engineering fault telemetry — automated verification
+- Render build: **917 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 2.62s`).
+- New coverage: 10 tests for five diagnostic records, state transitions, prerequisite guidance, fully restored output, immutability, and ordering.
+- Deployment: `dep-dcabmjk63mjs73acirag` LIVE at commit `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
+- Manual repair walkthrough and device acceptance have not been performed.
