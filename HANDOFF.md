@@ -632,3 +632,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/dialogue-subtitle-system.test.mjs` adds seven tests.
 - Latest verified gameplay commit: `1775d5e46a205ecea0efb7b44729889f63c192dc`; Render `dep-dcabjkn3idrs738eudd0` LIVE; 897/897 tests, TypeScript, and Vite passed.
 - Manual voice playback, caption timing, mobile readability, and screen-reader QA remain outstanding.
+
+## Latest performance increment — hidden-room effect gating
+- `src/game/WorldChunkSystem.ts` exports `shouldUpdateChunkEffect`; `src/main.ts` uses it to skip the engineering coolant-steam 24-particle vertex update while the parent engineering chunk is hidden.
+- `tests/world-chunk-system.test.mjs` adds two visibility-gate regression tests.
+- Latest verified gameplay commit: `74b7a83387e887985474a130fc935ec314172bcc`; Render `dep-dcabkb8ic9ks73ff7710` LIVE; 899/899 tests, TypeScript, and Vite passed.
+- No measured FPS gain is claimed; real desktop/iPad profiling and re-entry visual QA remain outstanding.
