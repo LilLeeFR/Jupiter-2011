@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore:** source audit, chronology, chapters, recordings, evidence and canonical ending.
+9. **Narrative and lore (in progress):** source audit, five-chapter objective mapping and three milestone cinematics are integrated; complete playable chronology, story events, remaining cinematics, recordings, evidence and selected ending still require implementation and acceptance testing.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
