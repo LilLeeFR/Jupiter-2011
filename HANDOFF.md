@@ -625,3 +625,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/forensic-evidence-system.test.mjs` adds 11 automated tests.
 - Latest verified gameplay commit: `882b32d751041063694ae92d799c7285fe30e139`; Render `dep-dcabif40916s73dg9otg` LIVE; 890/890 tests, TypeScript, and Vite passed.
 - Manual traversal, station interaction, save/reset, audio, and device QA remain outstanding.
+
+## Latest audio/accessibility increment — live dialogue subtitles
+- `src/game/DialogueSubtitleSystem.ts` sanitizes caption text using the same spoken-text rules as voice playback and formats character labels.
+- `src/game/AudioManager.ts` emits token-safe active-line/clear callbacks. `src/main.ts`, `index.html`, and `src/style.css` render a responsive `aria-live` subtitle surface with a persistent setting enabled by default.
+- `tests/dialogue-subtitle-system.test.mjs` adds seven tests.
+- Latest verified gameplay commit: `1775d5e46a205ecea0efb7b44729889f63c192dc`; Render `dep-dcabjkn3idrs738eudd0` LIVE; 897/897 tests, TypeScript, and Vite passed.
+- Manual voice playback, caption timing, mobile readability, and screen-reader QA remain outstanding.
