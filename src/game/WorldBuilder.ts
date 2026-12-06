@@ -47,6 +47,11 @@ export function buildSpacecraft(){
  
  function aftServiceBulkhead(){const g=new T.Group();g.position.set(-4.9,-.15,-109.6);scene.add(g);const leaf=new T.Mesh(new T.BoxGeometry(9.8,2.95,.16),mat(0x344146,.72,.4));leaf.position.set(4.9,1.36,0);leaf.castShadow=true;g.add(leaf);const stripe=new T.Mesh(new T.BoxGeometry(9.4,.12,.18),warn);stripe.position.set(4.9,2.08,0);g.add(stripe);const collider={box:new T.Box3().setFromObject(leaf).expandByScalar(.05),active:true};colliders.push(collider);interactables.push({mesh:leaf,action:'door',name:'AFT SERVICE ACCESS',detail:'Restore auxiliary power before cycling the secured aft-service bulkhead.',door:g,collider,openAngle:Math.PI/2,requiresAuxiliary:true});}
 aftServiceBulkhead();
+ // Short connector landing joins the gallery floor to the secured aft service bulkhead.
+ box(10.3,.35,6,0,-1.65,-107,floor,true);box(10.3,.35,6,0,4.05,-107,trim);
+ for(const side of [-1,1])box(.35,5.7,6,side*5.12,1.15,-107,wall,true);
+ const aftLandingLight=new T.PointLight(0x9dbbc2,8,10,2);aftLandingLight.position.set(0,3.25,-106.5);scene.add(aftLandingLight);corridorLights.push(aftLandingLight);
+ 
  function door(side:number,z:number,name:string){
   const g=new T.Group();g.position.set(side*5,-.15,z-1.36);scene.add(g);
   const leaf=new T.Mesh(new T.BoxGeometry(.16,2.95,2.72),mat(0x344146,.72,.4));leaf.position.z=1.36;leaf.castShadow=true;g.add(leaf);
@@ -178,7 +183,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const doorRoots=new Set(interactables.filter(target=>target.action==='door'&&target.door).map(target=>target.door!));
  const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
- const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
+ const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-110,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
  const aftServiceCorridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-182;minZ< -110;minZ+=12){const maxZ=Math.min(-110,minZ+12),entry=minZ===-122,group=attachChunk('aft-service-corridor-'+String(aftServiceCorridorGroups.length+1).padStart(2,'0'),entry?'deck':'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},entry?'AFT SERVICE ACCESS':undefined,entry?undefined:12,entry?{x:0,z:-108.5,distance:6}:undefined);aftServiceCorridorGroups.push({minZ,maxZ,group});}
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
@@ -191,7 +196,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
   const room=roomGroups.find(item=>Math.abs(x)>5.2&&Math.abs(x)<15.6&&Math.abs(z-item.z)<=7.25);
   if(room){scene.remove(child);room.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-81.5&&z<=-70){scene.remove(child);deckGroup.add(child);continue;}
-  if(Math.abs(x)<=5.2&&z>=-104&&z< -81.5){scene.remove(child);galleryGroup.add(child);continue;}
+  if(Math.abs(x)<=5.2&&z>=-110&&z< -81.5){scene.remove(child);galleryGroup.add(child);continue;}
   const lowerCorridor=aftServiceCorridorGroups.find(chunk=>z>=chunk.minZ&&z<=chunk.maxZ);if(Math.abs(x)<=5.2&&lowerCorridor&&depth<=24){scene.remove(child);lowerCorridor.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-70&&z<=10&&depth<=18){
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
