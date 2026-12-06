@@ -1110,3 +1110,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: eight tests for nonverbal cue mapping, left/right hostile direction, invalid pan/cue handling, and deterministic output.
 - Deployment: `dep-dcabqf95gl4c73bddtbg` LIVE at commit `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`.
 - Manual listening, timing, screen-reader, and mobile QA have not been performed.
+
+## Aft service wing and inventory — automated verification
+- Latest Render build at gameplay commit `a1215ef02673dc14faa380df7f41f59ba5ca7949`: **959 passed, 0 failed**; Vite production build passed (`✓ built in 2.24s`). TypeScript project compilation passed.
+- Coverage added for six aft-room survey identities, six unique ambience profiles, lower-deck/aft hostile navigation bounds, door-gated entrance prewarm, local corridor streaming, and inventory capacity/protected records.
+- Manual aft-wing traversal, bulkhead gating, room audio, enemy pathing, inventory use, file persistence, and device testing remain outstanding.
+- Inventory display and maintenance-key presentation have subsequent commits queued for their own final Render verification.
