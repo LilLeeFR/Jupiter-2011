@@ -818,3 +818,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added 11 automated tests. Strict TypeScript issue corrected; Render verified **879/879 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.39s`), and deployment `dep-dcabev73idrs738ermhg` is LIVE.
 - Latest gameplay commit: `9822732f01a383b65015a1d41fe8bb645204f8f4`.
 - Manual gameplay, audio, save/reload and device QA remain outstanding.
+
+## Current verified increment — environmental forensic records
+- Added six recoverable physical evidence stations across the six side compartments and a new forensic archive section in the spacecraft survey panel.
+- Recovery is deduplicated, persisted separately, restored on Continue, and reset on New Recovery. Save schema is version 12.
+- Archives pause gameplay and close with Escape; evidence stations are assigned to their matching room render chunks.
+- Automated verification: **890/890 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.99s`). Render deployment `dep-dcabif40916s73dg9otg` LIVE.
+- Latest verified gameplay commit: `882b32d751041063694ae92d799c7285fe30e139`.
+- Manual gameplay/device acceptance remains outstanding.
