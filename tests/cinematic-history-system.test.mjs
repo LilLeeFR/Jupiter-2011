@@ -82,8 +82,9 @@ import {fileURLToPath} from 'node:url';
 test('main cinematic continuation delegates to the pending resolver instead of recursing',async()=>{
  const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
  const start=source.indexOf('function startNextPendingCutscene(){');
- const end=source.indexOf('function startCutscene(',start);
- const helper=start>=0&&end>start?source.slice(start,end):'';
+ const bodyStart=source.indexOf('{',start);
+ const end=source.indexOf('function startCutscene(',bodyStart);
+ const helper=start>=0&&bodyStart>=start&&end>bodyStart?source.slice(bodyStart+1,end):'';
  assert.ok(helper,'pending cinematic continuation helper must exist');
  assert.match(helper,/resolvePendingCutscene\(cutscenesSeen/);
  assert.match(helper,/if\(pending\)startCutscene\(pending\)/);
