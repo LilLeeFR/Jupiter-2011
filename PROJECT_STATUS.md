@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 5c45909e964d42d09d8d35021038babb60f5035f (Part 11 hostile attack-animation input hardening; 1,049/1,049 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcadot3tqb8s73fvhokg — LIVE (commit 5c45909e964d42d09d8d35021038babb60f5035f; 1,049/1,049 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** f87b61c5a6f354d2505c99e5d0f6126bf18b088c (Part 12 story waypoint guidance hardening; 1,051/1,051 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcadq6c9v7es73fn4fag — LIVE (commit f87b61c5a6f354d2505c99e5d0f6126bf18b088c; 1,051/1,051 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1020,3 +1020,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Updated the animation pose resolver to clamp valid windup time to the attack duration and treat malformed values as a fresh windup. This preserves a visible attack telegraph instead of allowing an invalid timer to jump directly to impact.
 - Added regression coverage for NaN and infinite timers, negative/oversized timers, and blending the resulting pose.
 - Render deployment `dep-dcadot3tqb8s73fvhokg` is LIVE for commit `5c45909e964d42d09d8d35021038babb60f5035f`; production build verified **1,049/1,049 tests passed, 0 failed**, TypeScript PASS and Vite production build PASS (`1.57s`). The deployment status is LIVE; an independent HTTP response check and browser visual inspection were not available. Visual/browser animation acceptance remains unperformed.
+
+
+## Part 12 — Story waypoint guidance hardening (implemented and production-verified)
+- Fixed a gap in fixed-objective guidance: the resolver sanitized invalid player coordinates but calculated the distance from the original unsanitized position. A malformed coordinate could therefore leak NaN into the mission HUD distance.
+- All seven fixed mission waypoints now calculate distance from the same sanitized player position already used for direction cues. Transmission guidance already used sanitized coordinates and remains unchanged.
+- Added two regression tests covering all seven fixed stages and verifying invalid positions produce the same finite distance/direction as the safe origin fallback.
+- Render deployment `dep-dcadq6c9v7es73fn4fag` is LIVE for commit `f87b61c5a6f354d2505c99e5d0f6126bf18b088c`; full production gate: **1,051/1,051 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`2.40s`).
+- Browser-level objective HUD walkthrough and manual campaign playthrough remain NOT RUN.

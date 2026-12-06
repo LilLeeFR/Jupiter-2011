@@ -1064,3 +1064,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Invalid windup values now safely restart at the beginning of the attack telegraph. Finite values are clamped to the valid attack duration, so negative or oversized timers cannot create out-of-range animation progress.
 - Added three regression tests for invalid timer values, interval clamping and finite pose blending.
 - Render deployment `dep-dcadot3tqb8s73fvhokg` is LIVE for source commit `5c45909e964d42d09d8d35021038babb60f5035f`. The production build ran `npm test && tsc -b && vite build`: **1,049 tests passed, 0 failed**; TypeScript passed; Vite production build passed (`✓ built in 1.57s`). Browser visual inspection and encounter balance remain NOT RUN.
+
+
+## 2026-12-06 — Part 12 story waypoint guidance hardening
+- Fixed the fixed-waypoint branch in `resolveStoryGuidance` to measure distance from `safePosition`, matching the already-sanitized coordinates used by the directional cue.
+- Before the fix, non-finite player coordinates could make the guidance distance NaN for diagnostics, evidence, fuse, auxiliary, coolant, life-support and relay objectives. This could leak an invalid value into the mission guidance display.
+- Added regression coverage for all seven fixed mission stages and verified that malformed coordinates use the same safe fallback as the origin.
+- Render deployment `dep-dcadq6c9v7es73fn4fag` is LIVE for gameplay commit `f87b61c5a6f354d2505c99e5d0f6126bf18b088c`: 1,051/1,051 tests PASS, TypeScript PASS and Vite production build PASS (`2.40s`). Browser-level objective HUD walkthrough remains NOT RUN.

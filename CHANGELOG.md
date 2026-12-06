@@ -571,3 +571,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Hardened articulated enemy attack animation against malformed/non-finite windup timers.
 - Invalid timers now restart at a safe windup pose; finite timers are clamped to the attack duration.
 - Added regression tests for malformed timers and animation blending.
+
+
+## 0.3.2 — Story guidance reliability
+- Fixed fixed-waypoint mission distance calculations to use sanitized player coordinates.
+- Added regression tests for malformed player positions across all seven fixed story objectives.

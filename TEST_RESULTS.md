@@ -1238,3 +1238,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS (`✓ built in 1.57s`).
 - New regression coverage: malformed attack windup values, timer interval clamping and finite pose blending.
 - Independent browser HTTP/visual acceptance: NOT RUN.
+
+
+## 2026-12-06 — Part 12 story waypoint guidance hardening
+- Source commit: `f87b61c5a6f354d2505c99e5d0f6126bf18b088c`.
+- Full automated suite: **1,051 passed, 0 failed**.
+- TypeScript project build: PASS (production command continued to Vite).
+- Vite production build: PASS (`✓ built in 2.40s`).
+- Render deployment: `dep-dcadq6c9v7es73fn4fag` — LIVE.
+- Regression coverage: malformed player coordinates across all seven fixed waypoint stages; invalid coordinate fallback matches the safe origin.
+- Browser objective HUD/manual campaign acceptance: NOT RUN.
