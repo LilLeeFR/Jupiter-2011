@@ -852,3 +852,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added 11 automated tests for catalog integrity, identifiers, duplicate recovery, immutability, malformed saves, progress, and note completeness.
 - Render verified **890/890 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.99s`); gameplay deployment `dep-dcabif40916s73dg9otg` LIVE.
 - Manual room traversal, station reachability, save/reset behavior, and desktop/iPad/gamepad testing remain outstanding.
+
+## 2026-12-05 — Live character dialogue subtitles
+- Added a safe caption resolver that uses the same spoken-text sanitizer as browser voice playback, retaining speaker labels and preventing markup interpretation.
+- `AudioManager` now exposes a token-safe speech-line lifecycle; captions appear when each utterance begins and clear on completion, errors, cancellation, stop, or audio disable.
+- Added an accessible `aria-live` subtitle surface, responsive styling, and a persistent settings toggle (enabled by default).
+- Added seven regression tests for speaker formatting, sanitization, control characters, empty cues, invalid lines, and plain-text safety.
+- Render verified **897/897 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.52s`); deployment `dep-dcabjkn3idrs738eudd0` LIVE at commit `1775d5e46a205ecea0efb7b44729889f63c192dc`.
+- Manual voice timing, subtitle readability, mobile layout, and screen-reader acceptance remain outstanding.
