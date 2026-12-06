@@ -1070,3 +1070,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: two tests for effect/chunk visibility combinations and malformed visibility values.
 - Deployment: `dep-dcabkb8ic9ks73ff7710` LIVE at commit `74b7a83387e887985474a130fc935ec314172bcc`.
 - No FPS improvement is claimed; browser profiling and visual re-entry QA remain outstanding.
+
+## Power-state compartment lighting — automated verification
+- Render build: **907 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.59s`).
+- New coverage: eight tests for emergency/auxiliary/stable tiers, contradictory/invalid inputs, determinism, and bounded outputs.
+- Deployment: `dep-dcablb48srqc73bqrr20` LIVE at commit `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`.
+- Manual lighting and device QA have not been performed.
