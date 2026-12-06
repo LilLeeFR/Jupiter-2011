@@ -536,3 +536,10 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Disable and re-enable subtitles; verify the setting persists after reload.
 - [ ] Check long dialogue wrapping on desktop and narrow touch screens.
 - [ ] Verify `aria-live` announcements with a screen reader and confirm subtitles do not obscure essential controls.
+
+## Hidden-chunk procedural effect budget
+- [ ] Observe coolant steam while engineering is visible and confirm the effect animates.
+- [ ] Leave engineering with its pressure door closed and confirm the chunk hides without continuing steam-buffer updates (use F3 diagnostics/profiling where available).
+- [ ] Re-enter engineering and confirm the steam resumes without a visible reset or hitch.
+- [ ] Repair coolant and confirm the steam remains hidden regardless of chunk visibility.
+- [ ] Compare desktop/iPad frame-time and GPU behavior before/after on representative hardware.
