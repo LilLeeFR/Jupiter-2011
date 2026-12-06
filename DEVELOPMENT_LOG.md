@@ -908,3 +908,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added eight regression tests for cue coverage, direction, invalid input, and deterministic mapping.
 - Render verified **940/940 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.49s`); deployment `dep-dcabqf95gl4c73bddtbg` LIVE at commit `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`.
 - Manual listening, caption timing, screen-reader, and mobile layout QA remain outstanding.
+
+## 2026-12-05 — Aft service wing and expanded exploration
+- Expanded the spacecraft beyond the observation gallery with six additional rooms: armory, cargo bay, security station, airlock vestibule, escape-pod bay, and auxiliary-power room.
+- Added an auxiliary-power-gated access bulkhead, six independently streamed 12 m corridor chunks, and six door-hidden room chunks. The aft corridor is not pre-rendered from the main deck; its entrance prewarms near the bulkhead and later segments load by local distance.
+- Added distinct room ambience profiles, six environmental survey entries, lower-wing hostile navigation bounds, and stateful room lighting for the additional compartments.
+- Added regression coverage for the new survey/ambience entries, expanded navigation hull, and door/prewarm/local corridor chunk behavior. The area is an aft service wing on the current deck; a true vertically separate deck/lift remains outstanding.
+
+## 2026-12-05 — Inventory loadout and protected records
+- Added an eight-slot inventory summary with per-unit slot costs, weapon/ammunition/tool/medical categories, safe quantity normalization, over-capacity reporting, and protected essential item rules.
+- The inventory panel now lists the maintenance access key, carried medical kits, recovered voice recordings, forensic records, and crew memories. Mission records are weightless and cannot be discarded; medical kits occupy one slot each.
+- The system supports weapon/ammunition slot accounting, but no weapon pickup or ammunition firing loop has been added yet; weapon types and their effect on Keys remain unconfirmed by the selected source continuity.
+- Added 10 inventory tests. Latest verified Render build at commit `a1215ef02673dc14faa380df7f41f59ba5ca7949`: **959/959 tests passed**, TypeScript and Vite production build passed. Later inventory display commits are building/deploying.
+- Manual traversal, armory/cargo/security/airlock/escape-pod interaction, inventory use, and desktop/iPad testing remain outstanding.
