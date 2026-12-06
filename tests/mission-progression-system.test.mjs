@@ -30,8 +30,8 @@ test('malformed engineering and fault containers fail closed at the first unavai
  const f=base();f.terminalRead=true;
  f.faults=null;
  assert.equal(missionStage(f).id,'fuse');
- f.faults.fuseInstalled=true;f.engineering=null;
- assert.equal(missionStage(f).id,'auxiliary');
+ const g=base();g.terminalRead=true;g.faults.fuseInstalled=true;g.engineering=null;
+ assert.equal(missionStage(g).id,'auxiliary');
 });
 
 test('recording progress never exceeds the normalized required count',()=>{
