@@ -841,5 +841,5 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added a physical corridor pressure-seal control; isolating the breach stops exposure and persists through the existing save/Continue flow. New Recovery resets the seal.
 - Added 11 automated regression tests for warning escalation, grace timing, damage cooldown, leaving/re-entering, repair idempotence, fatal damage, and malformed state.
 - Integrated the hazard into the existing frame loop and existing audio/damage feedback; added only a small static control panel and hitbox, with no new render loop or lights.
-- Initial strict TypeScript build exposed an unused function parameter; corrected it in commit `9822732f01a383b65015a1d41fe8bb645204f8f4`. Final Render verification pending.
+- Initial strict TypeScript build exposed an unused function parameter; corrected it. Render verified **879/879 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.39s`), and deployment `dep-dcabev73idrs738ermhg` is LIVE.
 - Manual traversal, repair interaction, save/reload, and desktop/iPad/gamepad testing remain outstanding.
