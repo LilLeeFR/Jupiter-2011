@@ -1041,3 +1041,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed (`✓ built in 1.52s`).
 - New coverage: 10 tests for per-circuit sequences, observation/input phases, successful completion, incorrect-input reset, lockout, retry, invalid input, and progress feedback.
 - Existing engineering dependency gates remain in place; manual puzzle/device/audio QA has not been performed.
+
+## Corridor decompression breach — automated verification
+- Added 10 tests for approach/exposure warnings, grace period, periodic damage, warning recovery, exposure reset, sealing, idempotence, fatal health clamp, and malformed state.
+- Final automated test/build result: pending Render build after the strict TypeScript correction.
+- Manual traversal, save/reload, and device testing have not been performed.
