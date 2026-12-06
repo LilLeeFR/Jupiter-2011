@@ -66,7 +66,7 @@ export function enemyObstacleWaypoint(enemyX:number,enemyZ: number,target:EnemyW
   {x:obstacle.maxX+pad,z:obstacle.minZ-pad},
   {x:obstacle.maxX+pad,z:obstacle.maxZ+pad}
  ];
- const candidates=corners.filter(p=>p.x>=-13.7&&p.x<=13.7&&p.z>=-80.8&&p.z<=8.9&&!obstacles.some(o=>o!==obstacle&&p.x>o.minX-.5&&p.x<o.maxX+.5&&p.z>o.minZ-.5&&p.z<o.maxZ+.5));
+ const candidates=corners.filter(p=>p.x>=-13.7&&p.x<=13.7&&p.z>=-180.8&&p.z<=8.9&&!obstacles.some(o=>o!==obstacle&&p.x>o.minX-.5&&p.x<o.maxX+.5&&p.z>o.minZ-.5&&p.z<o.maxZ+.5));
  if(!candidates.length)return target;
  candidates.sort((a,b)=>{
   const da=Math.hypot(a.x-enemyX,a.z-enemyZ)+Math.hypot(target.x-a.x,target.z-a.z);
@@ -121,12 +121,12 @@ export function enemyPathWaypoint(enemyX:number,enemyZ:number,target:EnemyWaypoi
   const candidates=containing.flatMap(o=>[
    {x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},
    {x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}
-  ]).filter(p=>p.x>=-13.7&&p.x<=13.7&&p.z>=-80.8&&p.z<=8.9&&!relevant.some(q=>p.x>=q.minX-pad*.5&&p.x<=q.maxX+pad*.5&&p.z>=q.minZ-pad*.5&&p.z<=q.maxZ+pad*.5));
+  ]).filter(p=>p.x>=-13.7&&p.x<=13.7&&p.z>=-180.8&&p.z<=8.9&&!relevant.some(q=>p.x>=q.minX-pad*.5&&p.x<=q.maxX+pad*.5&&p.z>=q.minZ-pad*.5&&p.z<=q.maxZ+pad*.5));
   candidates.sort((a,b)=>Math.hypot(a.x-target.x,a.z-target.z)-Math.hypot(b.x-target.x,b.z-target.z));
   if(candidates.length)destination=candidates[0];
  }
  const nodes:EnemyWaypoint[]=[{x:enemyX,z:enemyZ},destination];
- for(const o of relevant)for(const p of [{x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},{x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}])if(p.x>=-13.7&&p.x<=13.7&&p.z>=-80.8&&p.z<=8.9&&!relevant.some(q=>q!==o&&p.x>q.minX-.12&&p.x<q.maxX+.12&&p.z>q.minZ-.12&&p.z<q.maxZ+.12))nodes.push(p);
+ for(const o of relevant)for(const p of [{x:o.minX-pad,z:o.minZ-pad},{x:o.minX-pad,z:o.maxZ+pad},{x:o.maxX+pad,z:o.minZ-pad},{x:o.maxX+pad,z:o.maxZ+pad}])if(p.x>=-13.7&&p.x<=13.7&&p.z>=-180.8&&p.z<=8.9&&!relevant.some(q=>q!==o&&p.x>q.minX-.12&&p.x<q.maxX+.12&&p.z>q.minZ-.12&&p.z<q.maxZ+.12))nodes.push(p);
  const clear=(a:EnemyWaypoint,b:EnemyWaypoint)=>{
   const dx=b.x-a.x,dz=b.z-a.z;
   for(const o of relevant){const minX=o.minX-pad*.72,maxX=o.maxX+pad*.72,minZ=o.minZ-pad*.72,maxZ=o.maxZ+pad*.72;let lo=0,hi=1;
