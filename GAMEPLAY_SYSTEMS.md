@@ -568,3 +568,6 @@ The six existing side-compartment point lights reflect the engineering state. Wi
 
 ## Engineering fault telemetry
 The engineering panel includes five read-only diagnostics for the auxiliary fuse, coolant loop, auxiliary distribution bus, life-support regulator, and communications relay. Each card presents a status reading, severity, plain-language explanation, and next action. The guidance follows actual repair prerequisites: it will not recommend opening the coolant bypass before auxiliary power is restored, or stabilizing life support before coolant flow is normal. Cards refresh when engineering state changes, not per frame.
+
+## Final recovery archive epilogue
+After the four postgame fragments are preserved—and only after gallery-array power enables the final signal trace—the archive panel offers a final report. The report closes the 2016 recovery file while explicitly retaining uncertainty about the return pulse and the selected fan-created continuity's disputed outcomes. The player can close the report and return to the gallery, or return to the title screen; the latter stops the simulation and preserves the Continue save. The epilogue is original adaptation material, not a canonical source statement.
