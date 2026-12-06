@@ -638,3 +638,9 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/world-chunk-system.test.mjs` adds two visibility-gate regression tests.
 - Latest verified gameplay commit: `74b7a83387e887985474a130fc935ec314172bcc`; Render `dep-dcabkb8ic9ks73ff7710` LIVE; 899/899 tests, TypeScript, and Vite passed.
 - No measured FPS gain is claimed; real desktop/iPad profiling and re-entry visual QA remain outstanding.
+
+## Latest environment increment — power-state compartment lighting
+- `src/game/RoomLightingSystem.ts` resolves emergency, auxiliary-only, and stable profiles. `src/game/WorldBuilder.ts` exposes six existing compartment lights with preserved base colors; `src/main.ts` applies the profile after load/reset and circuit activation.
+- `tests/room-lighting-system.test.mjs` adds eight tests.
+- Latest verified gameplay commit: `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`; Render `dep-dcablb48srqc73bqrr20` LIVE; 907/907 tests, TypeScript, and Vite passed.
+- Manual visual lighting review and device profiling remain outstanding.
