@@ -54,8 +54,7 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:3.2,speaker:'nicholas',title:'AMBUSH // VERSION-DEPENDENT',text:'The same dossier describes Joseph J. Bartolozzi and a group of seven Keis, followed by a loss of communications. These details belong to this fan-created branch.'},
   {at:6.2,speaker:'nicholas',title:'SURVIVAL // SELECTED DOSSIER',text:'The selected account places Case D. Baker near the armory, then records an escape-pod departure. This is the ending used by this adaptation.'},
   {at:9.2,speaker:'nicholas',title:'RECORD LIMIT // UNRESOLVED',text:'Forrest and Darren are listed as presumed dead, Mateo as missing, and Joseph as disputed. The dossier contradictions remain unresolved; these are not verified real events.'}
- ]}
-];
+ ]},
  {id:'archive-reconstruction',duration:9,label:'INCIDENT FILE // RECONSTRUCTION',keyframes:[
   {at:0,position:[0,1.8,4.8],lookAt:[0,.2,-4]},
   {at:3,position:[-1.4,1.4,1.6],lookAt:[-2,.2,-7]},
