@@ -15,7 +15,7 @@ export function isPostgameFragmentId(value:unknown):value is PostgameFragmentId{
 export type ArchiveEpilogue={title:string;body:string;annotation:string;};
 const archiveEpilogue:ArchiveEpilogue={
  title:'THE RECORD REMAINS OPEN',
- body:'The 2016 recovery closes this archive, not the incident. The surviving files preserve a sequence of warnings, conflicting instrument records and a return pulse whose origin cannot be established. The crew statuses remain those of the selected fan-created dossier; this recovery cannot turn disputed outcomes into verified facts. Each original record has been kept separate. No single explanation is accepted as proven.',
+ body:'The 2016 recovery closes this archive, not the incident. The selected campaign has one ending: Case D. Baker escapes in the pod. The remaining crew statuses are preserved exactly as the selected dossier records them: Forrest and Darren are presumed dead, Mateo is missing, Joseph remains disputed, and Nicholas remains ground-side. The surviving files cannot establish the origin of the return pulse. This report closes the record without creating alternate outcomes.',
  annotation:'FINAL ARCHIVE ANNOTATION // If the return pulse is heard again, preserve the recording. Do not answer it.'
 };
 export function getArchiveEpilogue(state:PostgameState):ArchiveEpilogue|null{return postgameComplete(state)?{...archiveEpilogue}:null;}
