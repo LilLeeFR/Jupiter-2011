@@ -1124,3 +1124,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: 3 tests for twelve-record catalog, aft discovery identifiers, and uncertainty/single-ending constraints; 1 player-hull test for the aft service boundary.
 - Deployment: `dep-dcac1l95gl4c73bdi6ng` LIVE at commit `09f3a3d343d294816f36c56db8bd9b62f42583c3`.
 - Manual room traversal, physical forensic interactions, and desktop/iPad QA remain outstanding.
+
+
+## Story guidance reliability regression verification
+
+- Deployment: dep-dcacjg4ec2ms73aa33vg — LIVE
+- Source commit: c0429ab06ae2bb8958c3eac31deeac4ebc9e258d
+- Automated test suite: 971 passed, 0 failed.
+- Production command: npm test && tsc -b && vite build.
+- Render logs confirm the Vite production build completed (built in 2.23s).
+- Added coverage for player-camera-relative navigation direction and invalid position/yaw handling.
+- Manual browser/device gameplay validation remains outstanding.
