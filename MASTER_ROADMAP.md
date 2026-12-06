@@ -734,3 +734,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Apply profiles after save restoration, New Recovery, and circuit activation without per-frame work.
 - [x] Add eight regression tests; Render verified 907/907 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Manually review visual readability, transitions, save restoration, and device performance.
+
+## Engineering fault telemetry
+- [x] Add five read-only diagnostics for fuse, coolant, auxiliary bus, life support, and relay.
+- [x] Derive severity, reading, explanation, and prerequisite-aware next action from live engineering/fault state.
+- [x] Render diagnostics in the engineering panel and refresh only on state changes.
+- [x] Add 10 regression tests; Render verified 917/917 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Manually walk the full repair sequence and verify panel readability on desktop and touch devices.
