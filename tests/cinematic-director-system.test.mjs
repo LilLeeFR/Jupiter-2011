@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cutsceneCatalog,getCutscene,isCutsceneId,sampleCutscene} from '../src/game/CinematicDirectorSystem.ts';
+test('cinematic catalog has unique IDs, ordered keyframes and cues within duration',()=>{
+ assert.equal(new Set(cutsceneCatalog.map(x=>x.id)).size,cutsceneCatalog.length);
+ for(const scene of cutsceneCatalog){
+  assert.ok(scene.duration>0);
+  assert.ok(scene.keyframes.length>=2);
+  assert.ok(scene.keyframes.every((frame,i)=>i===0||frame.at>=scene.keyframes[i-1].at));
+  assert.ok(scene.cues.every(cue=>cue.at>=0&&cue.at<=scene.duration));
+ }
+});
+test('cutscene lookup rejects unknown identifiers',()=>assert.equal(isCutsceneId('invented-scene'),false));
+test('camera sample starts at first keyframe and ends at final keyframe',()=>{
+ const scene=getCutscene('recovery-opening');
+ const start=sampleCutscene(scene.id,0),end=sampleCutscene(scene.id,scene.duration);
+ assert.deepEqual(start.position,{x:0,y:2.15,z:5.5});
+ assert.deepEqual(end.position,{x:0,y:.45,z:0});
+ assert.equal(end.progress,1);
+});
+test('cutscene camera interpolation remains finite and bounded for malformed time',()=>{
+ const start=sampleCutscene('relay-return',Number.NaN);
+ const end=sampleCutscene('relay-return',Infinity);
+ assert.ok(Object.values(start.position).every(Number.isFinite));
+ assert.equal(start.progress,0);
+ assert.equal(end.progress,0);
+ const after=sampleCutscene('archive-reconstruction',999);
+ assert.equal(after.progress,1);
+ assert.ok(Object.values(after.lookAt).every(Number.isFinite));
+});
+test('dialogue cue selection follows the cinematic timeline',()=>{
+ const early=sampleCutscene('relay-return',1);
+ const late=sampleCutscene('relay-return',7);
+ assert.equal(early.cue?.speaker,'joseph');
+ assert.equal(late.cue?.speaker,'joseph');
+ assert.notEqual(early.cueIndex,late.cueIndex);
+});
+test('cinematic catalog contains the opening, relay and archive narrative transitions',()=>{
+ assert.deepEqual(cutsceneCatalog.map(x=>x.id),['recovery-opening','relay-return','archive-reconstruction']);
+});
