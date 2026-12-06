@@ -41,7 +41,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
   if(visible&&alert>=1.6)mode='pursuit';
   else if(searchTime<=0){mode='dormant';alert=0;}
  }
- return {state:{x,z,mode,alert,lastKnownX,lastKnownZ,searchTime,searchElapsed,attackCooldown,attackWindup,attackRecovery,hideCheckElapsed,hideCheckDone,searchTravelGrace,attackCount},damage,visible,attacking,attackType};
+ return {state:{x,z,archetype:state.archetype,mode,alert,lastKnownX,lastKnownZ,searchTime,searchElapsed,attackCooldown,attackWindup,attackRecovery,hideCheckElapsed,hideCheckDone,searchTravelGrace,attackCount},damage,visible,attacking,attackType};
 }
 
 export function restoreEnemyState(value:unknown):EnemyState{
