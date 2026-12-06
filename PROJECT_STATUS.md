@@ -1089,4 +1089,4 @@ This milestone completes the reliability foundation for the existing objective g
 
 ## Part 20 — Final investigation and debrief guidance (implementation pending production gate)
 - Chapter Five now routes completed transmission recovery through the five-file evidence check, all 11 chronology entries, and each of the four debrief steps before the post-incident archive unlocks.
-- Guidance is driven by the existing evidence, chronology and debrief state; no parallel progression state or alternate ending was added. Automated and production verification pending.
+- Guidance is driven by the existing evidence, chronology and debrief state; no parallel progression state or alternate ending was added. First Render gate exposed two legacy tests that expected the prior no-state archive fallback; the compatibility fallback and explicit debrief-state assertions were corrected in the follow-up. Final production gate pending.

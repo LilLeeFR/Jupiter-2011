@@ -1320,4 +1320,5 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## Part 20 — pending production acceptance
 - Added story-guidance tests for five-file evidence gating, 11-entry chronology routing and the four debrief stages.
-- Automated suite, TypeScript check, production build and Render deployment: pending.
+- First automated run: 1,076 passed, 2 failed (both legacy tests expected the old archive fallback when no final-review state was supplied). The code now preserves that compatibility behavior and the tests explicitly cover both legacy and fully specified review state.
+- Follow-up automated suite, TypeScript check, production build and Render deployment: pending.

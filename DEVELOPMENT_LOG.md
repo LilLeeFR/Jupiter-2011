@@ -1128,4 +1128,4 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 ## 2026-12-06 — Part 20 final investigation handoff
 - Audited the live Chapter Five flow and found that the HUD continued to display a generic completed-transmissions objective while the player still needed to review all 11 chronology entries and progress through the four-step debrief.
 - Extended the existing story guidance state with live evidence-completion, chronology-completion and debrief-step facts. The HUD now names the exact review step and gives instructions before the observation archive unlocks.
-- Added regression coverage for evidence gating, chronology routing, and all four debrief steps. Production gate pending.
+- Added regression coverage for evidence gating, chronology routing, and all four debrief steps. The first Render run found two pre-existing no-state guidance tests whose expected legacy archive destination had not been updated; the implementation now preserves that fallback for callers that do not supply final-review state, while the main game supplies full live state. Follow-up production gate pending.
