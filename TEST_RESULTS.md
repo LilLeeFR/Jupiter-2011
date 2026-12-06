@@ -1316,3 +1316,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcae485hsj3c738bogqg` — LIVE for `e341f795dfac7d34af89c3272034d2622c742838`.
 - Existing Three.js bundle-size advisory: 506.50 kB minified; build succeeded.
 - Manual browser route, saved-session and touch/controller validation: NOT RUN.
+
+
+## Part 20 — pending production acceptance
+- Added story-guidance tests for five-file evidence gating, 11-entry chronology routing and the four debrief stages.
+- Automated suite, TypeScript check, production build and Render deployment: pending.

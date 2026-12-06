@@ -96,3 +96,26 @@ test('postgame guidance remains sealed until the debrief unlocks it',()=>{
  assert.equal(result.destination,'INCIDENT TIMELINE / CREW ARCHIVE');
  assert.equal(result.target,null);
 });
+
+test('final review guidance directs the player to the chronology until all dossier entries are reviewed',()=>{
+ const result=resolveStoryGuidance('complete',{x:0,z:-70},[],0,{unlocked:false,galleryPowerComplete:false,recovered:[],evidenceComplete:true,chronologyComplete:false,debriefStep:'evidence'});
+ assert.equal(result.destination,'MISSION CHRONOLOGY ARCHIVE');
+ assert.equal(result.direction,'11 ENTRIES REQUIRED');
+ assert.match(result.instruction,/11 source-qualified entries/);
+});
+test('final review guidance directs a chronology-complete player into evidence preservation debrief',()=>{
+ const result=resolveStoryGuidance('complete',{x:0,z:-70},[],0,{unlocked:false,galleryPowerComplete:false,recovered:[],evidenceComplete:true,chronologyComplete:true,debriefStep:'evidence'});
+ assert.equal(result.destination,'FINAL DEBRIEF // EVIDENCE PRESERVATION');
+ assert.equal(result.direction,'DEBRIEF STEP 1 / 4');
+});
+test('final debrief guidance advances through chronology assessment and closing statement',()=>{
+ const base={unlocked:false,galleryPowerComplete:false,recovered:[],evidenceComplete:true,chronologyComplete:true};
+ assert.equal(resolveStoryGuidance('complete',{x:0,z:0},[],0,{...base,debriefStep:'chronology'}).destination,'FINAL DEBRIEF // RECONSTRUCTED CHRONOLOGY');
+ assert.equal(resolveStoryGuidance('complete',{x:0,z:0},[],0,{...base,debriefStep:'assessment'}).destination,'FINAL DEBRIEF // INVESTIGATOR ASSESSMENT');
+ assert.equal(resolveStoryGuidance('complete',{x:0,z:0},[],0,{...base,debriefStep:'closing'}).destination,'FINAL DEBRIEF // SEAL REPORT');
+});
+test('final review guidance prioritizes the evidence board if primary evidence is incomplete',()=>{
+ const result=resolveStoryGuidance('complete',{x:0,z:0},[],0,{unlocked:false,galleryPowerComplete:false,recovered:[],evidenceComplete:false,chronologyComplete:false,debriefStep:'evidence'});
+ assert.equal(result.destination,'INVESTIGATION EVIDENCE BOARD');
+ assert.equal(result.direction,'REVIEW REQUIRED');
+});

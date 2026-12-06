@@ -1085,3 +1085,8 @@ This milestone completes the reliability foundation for the existing objective g
 - The mission HUD previously stopped at “all transmissions recovered” even though Chapter 5's authored goal includes restoring the observation array and preserving the post-incident archive.
 - Story guidance now routes a debrief-unlocked player to the observation-array console, then through the four authored archive fragments in narrative order, and reports archive completion after all four are preserved.
 - The work extends the existing mission guidance path; it does not add a parallel mission tracker. Final gameplay commit `e341f795dfac7d34af89c3272034d2622c742838` is LIVE on Render as `dep-dcae485hsj3c738bogqg`. Production gate: **1,074/1,074 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.64s`). The Three.js chunk remains 506.50 kB and emits the existing advisory. Browser walkthrough of the new gallery route remains NOT RUN.
+
+
+## Part 20 — Final investigation and debrief guidance (implementation pending production gate)
+- Chapter Five now routes completed transmission recovery through the five-file evidence check, all 11 chronology entries, and each of the four debrief steps before the post-incident archive unlocks.
+- Guidance is driven by the existing evidence, chronology and debrief state; no parallel progression state or alternate ending was added. Automated and production verification pending.

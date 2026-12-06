@@ -611,3 +611,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 0.3.9 — Chapter-five archive guidance
 - The final recovery chapter now guides the player from the completed debrief to observation-array restoration and the four post-incident archive fragments.
 - The objective flow reuses the existing gallery interactions and persisted archive state.
+
+
+## 0.3.10 — Final investigation handoff guidance
+- Chapter Five now guides the investigator through evidence preservation, the complete chronology and each debrief step before opening the post-incident archive.
+- Guidance reads the existing persisted investigation and debrief state.

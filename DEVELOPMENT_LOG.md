@@ -1123,3 +1123,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Audited the final campaign handoff and found the active HUD stopped after crew transmissions, leaving the debrief-unlocked observation-array and post-incident archive outside the objective/destination flow.
 - Extended the existing story guidance to direct the player to restore the array, preserve the four fragments in authored narrative order, and recognize completion. The new destination sequence uses the existing WorldBuilder interactables and saved PostgameState/GalleryPowerState.
 - Added regression coverage for unlock gating, array-console routing, archive ordering and completion. The first build exposed a syntax error in the new HUD objective expression; it was corrected in a follow-up commit before the final production gate. Final gameplay commit `e341f795dfac7d34af89c3272034d2622c742838` is LIVE as `dep-dcae485hsj3c738bogqg`: **1,074 tests passed, 0 failed**, TypeScript PASS and Vite build PASS (`1.64s`). The Three.js 506.50 kB chunk advisory remains. Manual browser route validation is still outstanding.
+
+
+## 2026-12-06 — Part 20 final investigation handoff
+- Audited the live Chapter Five flow and found that the HUD continued to display a generic completed-transmissions objective while the player still needed to review all 11 chronology entries and progress through the four-step debrief.
+- Extended the existing story guidance state with live evidence-completion, chronology-completion and debrief-step facts. The HUD now names the exact review step and gives instructions before the observation archive unlocks.
+- Added regression coverage for evidence gating, chronology routing, and all four debrief steps. Production gate pending.
