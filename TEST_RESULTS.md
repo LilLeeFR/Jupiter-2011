@@ -1277,3 +1277,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcadui4s728c738srl8g` — LIVE.
 - New coverage: requeue unspoken scenes, retain newly recorded mission events, preserve previously delivered scenes.
 - Browser audio-disabled, unsupported SpeechSynthesis, subtitle and save/reload acceptance: NOT RUN.
+
+## 2026-12-06 — Part 16 speech completion acceptance gate
+- Gameplay/test commit: `79945b5f690c0a3c93831600d9d0d054cd6268d4`.
+- Full automated suite: **1,064 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.49s`).
+- Render deployment: `dep-dcadvqa9lscs73agvo2g` — LIVE.
+- Added coverage: speech completion success, utterance error and explicit interruption; failed/incomplete crew-scene delivery is requeued.
+- Existing bundle-size advisory: Three.js chunk approximately 506.50 kB minified; build is successful.
+- Browser voice, cancellation and save/reload acceptance: NOT RUN.

@@ -592,3 +592,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Crew scenes are requeued when browser speech playback is unavailable or disabled instead of being permanently marked as heard.
 - Mission event history and previously delivered scenes are preserved during requeue.
 - Added regression tests for scene delivery recovery.
+
+## 0.3.6 — Actual speech delivery confirmation
+- Crew scenes are now considered delivered only after browser speech utterances complete, not merely when queued.
+- Speech errors, watchdog timeouts and explicit cancellation requeue undelivered scenes without erasing mission event history.
+- Added AudioManager regression coverage for completion, error and interruption.

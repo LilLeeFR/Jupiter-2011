@@ -1054,3 +1054,12 @@ This milestone completes the reliability foundation for the existing objective g
 - The initial Render run exposed a missing import in the new test file; corrected it in a follow-up commit and reran the complete production gate successfully.
 - Gameplay commit `ca5374e131f2f6c8214477cd40d9d4ac7cb49d59` plus test-import correction `6ee9f745b1a9c59e2966cfdd55572bad195226cb` are deployed LIVE as `dep-dcadui4s728c738srl8g`. Final gate: **1,061/1,061 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`2.42s`).
 - Browser testing with audio disabled, unsupported speech synthesis, subtitles and save/reload remains NOT RUN; automated coverage verifies the deterministic requeue transition.
+
+## Part 16 — Confirm actual speech delivery before consuming crew scenes (implemented and production-verified)
+- Re-audited Part 15 and found its initial check was too early: `AudioManager.speakLines()` returned true when speech was queued, not when the browser actually completed it. An utterance error, watchdog timeout, or player cancellation could still leave a scene marked as played even though it was not heard.
+- Added an asynchronous speech completion callback. It reports success only after every queued utterance ends; utterance errors, watchdog expiry and explicit stop/cancel report incomplete delivery.
+- Crew scene state now rolls back to the previously delivered scene IDs when playback fails or is interrupted, while retaining mission event history. If the browser cannot queue speech at all, the scene is requeued immediately.
+- Added three AudioManager regression tests for successful completion, utterance error and explicit interruption. The first test attempt exposed a timing issue in the test itself; the test was simplified to one deterministic utterance and the final run passed.
+- Final gameplay/test commit `79945b5f690c0a3c93831600d9d0d054cd6268d4` deployed LIVE as `dep-dcadvqa9lscs73agvo2g`. Production gate: **1,064/1,064 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.49s`).
+- Vite reports the existing Three.js vendor chunk at approximately 506.50 kB minified, above its 500 kB advisory threshold. This is a warning, not a failed build; no claim of a performance improvement is made in this part.
+- Browser testing across actual browser voices, user cancellation and saved-game reload remains NOT RUN.

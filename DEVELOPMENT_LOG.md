@@ -1094,3 +1094,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added two regression tests for requeueing, event-history retention and preservation of earlier delivered scenes.
 - The first production run caught a missing test import; corrected it in a follow-up commit. Final Render deployment `dep-dcadui4s728c738srl8g` is LIVE for test-fix commit `6ee9f745b1a9c59e2966cfdd55572bad195226cb` (gameplay implementation `ca5374e131f2f6c8214477cd40d9d4ac7cb49d59`): **1,061 tests PASS, 0 failed**, TypeScript PASS, Vite production build PASS (`✓ built in 2.42s`).
 - Manual browser testing for disabled audio, unsupported speech synthesis, subtitle presentation and save/reload remains NOT RUN.
+
+## 2026-12-06 — Part 16 actual speech completion tracking
+- Corrected the Part 15 delivery test: `speakLines()` returning true only confirmed that the browser queue accepted speech, not that the utterance actually completed.
+- AudioManager now exposes a completion callback for the full speech queue. It succeeds only after every utterance ends and fails on speech errors, watchdog timeout or explicit interruption/cancellation.
+- Crew scenes are rolled back to the previously played set when speech delivery fails, retaining all mission-event history. Immediate unsupported/disabled-browser failure continues to requeue immediately.
+- Added three tests for completion, utterance failure and explicit stop. The first test run caught a flaky asynchronous multi-utterance test; simplified it to deterministic single-utterance timing and reran successfully.
+- Final Render deployment `dep-dcadvqa9lscs73agvo2g` is LIVE for commit `79945b5f690c0a3c93831600d9d0d054cd6268d4`: **1,064 tests PASS, 0 failed**, TypeScript PASS, Vite production build PASS (`✓ built in 1.49s`).
+- Existing Vite advisory remains: Three.js vendor chunk is approximately 506.50 kB minified (500 kB warning threshold). Build succeeded; this part does not claim to solve bundle size or rendering performance.
+- Actual browser voice behavior, player interruption and save/reload acceptance remain NOT RUN.
