@@ -5,6 +5,13 @@ export const forensicEntries=[
  {id:'engineering-worktag',name:'Engineering Work Tag',location:'Engineering',note:'A handwritten work tag references a bypass inspection and a second verification that is not signed. It documents an unfinished check, not the cause of the equipment failure.'},
  {id:'storage-transfer',name:'Storage Transfer Receipt',location:'Storage',note:'A transfer receipt records a container moved between storage positions. Its destination field is partly unreadable, and no surviving signature confirms who handled it.'},
  {id:'signal-spectrum',name:'Signal Spectrum Printout',location:'Signal Lab',note:'A spectrum printout preserves a narrowband return inside a noisy capture. The instrument notes warn of possible internal interference; the printout alone cannot prove an external source.'}
+,
+ {id:'armory-log',name:'Armory Inventory Ledger',location:'Armory',note:'The armory ledger contains incomplete issue and return marks. The missing entries cannot identify a weapon, user, or use during the incident; no combat outcome can be inferred from this page.'},
+ {id:'cargo-manifest',name:'Cargo Transfer Manifest',location:'Cargo Bay',note:'Several container identifiers appear in the manifest without matching destination receipts. The surviving list does not establish the contents of missing containers or where they were moved.'},
+ {id:'security-access',name:'Security Access Buffer',location:'Security Station',note:'The local access buffer contains door events with inconsistent clock offsets. It preserves activity, but the timing and operator identity cannot be treated as a verified ship-wide sequence.'},
+ {id:'airlock-cycle',name:'Airlock Cycle Recorder',location:'Airlock Vestibule',note:'The cycle recorder retains a partial pressure transition and a missing confirmation field. It does not independently prove who entered, exited, or survived.'},
+ {id:'escape-pod-launch',name:'Escape Pod Launch Register',location:'Escape Pod Bay',note:'The launch register preserves one completed launch marker consistent with the selected campaign ending. The record does not support additional escape outcomes or an alternate ending.'},
+ {id:'aux-power-trace',name:'Auxiliary Distribution Trace',location:'Auxiliary Power',note:'The lower distribution trace shows the current repaired circuit path. Later recovery work may have altered the panel, so its present configuration cannot be assumed to match the incident state.'}
 ] as const;
 export type ForensicId=typeof forensicEntries[number]['id'];
 export type ForensicState={recovered:ForensicId[]};
