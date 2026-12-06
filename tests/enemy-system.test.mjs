@@ -355,33 +355,29 @@ test('enemy archetype can be changed through a validated deterministic state tra
  assert.equal(setEnemyArchetype(changed,'unknown').archetype,'stalker');
 });
 test('Hunter closes distance faster than Stalker under identical pursuit conditions',()=>{
- const base={...createEnemyState(),mode:'pursuit' as const,alert:2,x:0,z:-20};
+ const base={...createEnemyState(),mode:'pursuit',alert:2,x:0,z:-20};
  const stalker=advanceEnemy(base,10,-20,.1,true,false,false,{x:10,z:-20});
  const hunter=advanceEnemy({...base,archetype:'hunter'},10,-20,.1,true,false,false,{x:10,z:-20});
  assert.ok(hunter.state.x>stalker.state.x);
 });
 test('Giant archetype applies a heavier hit than Stalker',()=>{
- let state={...createEnemyState(),archetype:'giant' as const,mode:'pursuit' as const,alert:2,x:0,z:-20};
+ let state={...createEnemyState(),archetype:'giant',mode:'pursuit' as const,alert:2,x:0,z:-20};
  let hit;for(let i=0;i<10;i++){hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;if(hit.damage>0)break;}
- assert.ok(hit!.damage>18);
+ assert.ok(hit.damage>18);
 });
 test('closed bulkheads attenuate sprint hearing while open routes transmit sound',()=>{
  const state={...createEnemyState(),x:0,z:-20};
- const sealed=advanceEnemy(state,0,-10,.1,true,false,true,null,false,true,false,0,null,null,.2);
- const open=advanceEnemy(state,0,-10,.1,true,false,true,null,false,true,false,0,null,null,.88);
- assert.equal(sealed.state.mode,'dormant');
- assert.equal(open.state.mode,'dormant');
- const nearerSealed=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.2);
- const nearerOpen=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.88);
- assert.equal(nearerSealed.state.mode,'dormant');
- assert.equal(nearerOpen.state.mode,'dormant');
+ const sealed=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.2);
+ const open=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.88);
+ assert.equal(sealed.state.alert,0);
+ assert.ok(open.state.alert>0);
 });
-test('strong sprint noise remains audible through an open doorway but not across a sealed bulkhead at equal distance',()=>{
+test('strong sprint noise is reduced by closed bulkheads at equal distance',()=>{
  const state={...createEnemyState(),x:0,z:-20};
  const blocked=advanceEnemy(state,0,-12,.1,true,false,true,null,false,true,false,0,null,null,.2);
  const transmitted=advanceEnemy(state,0,-12,.1,true,false,true,null,false,true,false,0,null,null,.88);
- assert.equal(blocked.state.mode,'dormant');
- assert.equal(transmitted.state.mode,'dormant');
+ assert.equal(blocked.state.alert,0);
+ assert.ok(transmitted.state.alert>blocked.state.alert);
 });
 test('highly muffled footsteps cannot trigger direct hearing at long distance',()=>{
  const state={...createEnemyState(),x:0,z:-20};
