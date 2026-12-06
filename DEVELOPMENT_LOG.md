@@ -875,3 +875,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added eight regression tests for power-state transitions, invalid state handling, deterministic profiles, and bounded values.
 - Render verified **907/907 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.59s`); deployment `dep-dcablb48srqc73bqrr20` LIVE at commit `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`.
 - Manual lighting appearance, readability, and device performance QA remain outstanding.
+
+## 2026-12-05 — Live engineering fault telemetry
+- Added `EngineeringDiagnosticsSystem.ts`, which derives five read-only diagnostic cards from fuse, coolant, auxiliary bus, life-support regulator, and communications relay state.
+- Each card reports a state-specific reading, severity, explanatory detail, and the next valid action; interlock guidance changes as upstream repairs complete.
+- Added a responsive telemetry section to the existing engineering panel. It is refreshed only when engineering UI state changes; no render-loop work or new scene objects were added.
+- Added 10 regression tests for initial faults, fuse/coolant prerequisites, downstream interlocks, fully restored state, read-only behavior, and stable ordering.
+- Render verified **917/917 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 2.62s`); deployment `dep-dcabmjk63mjs73acirag` LIVE at commit `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
+- Manual panel readability, repair walkthrough, and device testing remain outstanding.
