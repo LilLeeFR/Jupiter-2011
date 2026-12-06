@@ -17,4 +17,4 @@ test('discovery preserves prior records without mutation',()=>{const before=disc
 test('room note language preserves uncertainty rather than declaring a cause',()=>{const joined=explorationEntries.map(x=>x.note).join(' ').toLowerCase();assert.ok(joined.includes('does not establish'));assert.ok(joined.includes('uncertain'));});
 test('progress remains zero for an all-invalid restored save',()=>{assert.equal(explorationProgress(restoreExploration({discovered:['x','y']})),0);});
 
-test('lower service deck rooms are included in the exploration catalog',()=>{for(const id of ['armory','cargo-bay','security','airlock','escape-pod-bay','auxiliary-power'])assert.equal(isExplorationId(id),true);});
+test('aft service wing rooms are included in the exploration catalog',()=>{for(const id of ['armory','cargo-bay','security','airlock','escape-pod-bay','auxiliary-power'])assert.equal(isExplorationId(id),true);});
