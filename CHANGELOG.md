@@ -536,3 +536,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Environmental sound captions
 - Added optional live captions for important nonverbal audio, including doors, alarms, radio static, repairs, pickups, vent scraping, and hostile cues.
 - Hostile footstep captions include left/right direction when available; sound captions have their own saved setting, independent of dialogue subtitles.
+
+## Unreleased — Aft service wing
+- Added six new compartments beyond the observation gallery, behind an auxiliary-power-gated access bulkhead.
+- Split the aft corridor into six door-aware render chunks and added room-specific ambience and survey entries.
+
+## Unreleased — Inventory loadout
+- Added an eight-slot carry-capacity display and itemized inventory for the maintenance key, medical kits, voice recordings, forensic records, and crew memories.
+- Protected mission records are weightless and cannot be discarded. Weapon/ammunition slot categories are supported but not yet populated by pickups.
