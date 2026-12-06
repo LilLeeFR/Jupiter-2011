@@ -38,3 +38,18 @@ test('distance and direction remain finite for valid player positions',()=>{
  assert.ok(Number.isFinite(result.distance));
  assert.equal(result.direction,'AHEAD / STARBOARD');
 });
+
+test('direction guidance rotates with the player camera heading',()=>{
+ const targetBearing=Math.atan2(-3.9,3);
+ const facingTarget=resolveStoryGuidance('diagnostics',{x:0,z:0},[],targetBearing);
+ const facingAway=resolveStoryGuidance('diagnostics',{x:0,z:0},[],targetBearing+Math.PI);
+ assert.equal(facingTarget.direction,'AHEAD');
+ assert.equal(facingAway.direction,'BEHIND');
+});
+test('invalid player coordinates and yaw fail safely without NaN guidance',()=>{
+ const result=resolveStoryGuidance('transmissions',{x:Number.NaN,z:Number.POSITIVE_INFINITY},[],Number.NaN);
+ assert.ok(Number.isFinite(result.distance));
+ assert.ok(Number.isFinite(result.target.x));
+ assert.ok(Number.isFinite(result.target.z));
+ assert.ok(result.direction.length>0);
+});
