@@ -1102,3 +1102,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: 11 tests for backup format/version, namespace filtering, round-trip, malformed input, entry and UTF-8 size limits, and immutability.
 - Deployment: `dep-dcabp54ec2ms73a9jjf0` LIVE at commit `17b4d4adea189963c914725a0a15e9ce9d684f18`.
 - Manual download/import, cross-device restore, and quota rollback have not been performed.
+
+## Environmental sound captions — automated verification
+- Render build: **940 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.49s`).
+- New coverage: eight tests for nonverbal cue mapping, left/right hostile direction, invalid pan/cue handling, and deterministic output.
+- Deployment: `dep-dcabqf95gl4c73bddtbg` LIVE at commit `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`.
+- Manual listening, timing, screen-reader, and mobile QA have not been performed.
