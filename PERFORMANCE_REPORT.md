@@ -179,3 +179,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Backup collection and JSON serialization occur only when the player presses Export; parsing and storage replacement occur only on explicit Import.
 - No recurring timers, frame-loop work, network calls, or gameplay geometry were added.
 - The 2 MiB UTF-8 cap and 64-key limit bound memory use. Automated tests and production build pass; real browser storage quota behavior remains untested.
+
+## Environmental sound caption cost
+- Captions are emitted only by selected audio events and clear through one replaceable 1.8-second timeout; there is no polling or render-loop work.
+- The overlay uses plain text and a single DOM node; no scene objects, lights, or audio nodes are added for captions.
+- Eight tests and the 940-test production build pass. Real screen-reader/device and listening checks remain outstanding.
