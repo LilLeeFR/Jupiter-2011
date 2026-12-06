@@ -815,6 +815,6 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 ## Current development increment — corridor decompression hazard
 - Implemented a repairable corridor pressure breach with staged warnings, grace period, periodic damage, and a physical seal control.
 - Integrated save schema version 11; repaired state persists through Continue and resets on New Recovery.
-- Added 10 automated tests. Strict TypeScript issue corrected; final Render verification pending.
-- Latest gameplay commit: `04f61eb1bbce345caae915911c407ab5df9f6c59`.
+- Added 11 automated tests. Strict TypeScript issue corrected; final Render verification pending.
+- Latest gameplay commit: `9822732f01a383b65015a1d41fe8bb645204f8f4`.
 - Manual gameplay, audio, save/reload and device QA remain outstanding.
