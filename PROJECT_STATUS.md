@@ -875,3 +875,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **940/940 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.49s`). Render deployment `dep-dcabqf95gl4c73bddtbg` LIVE.
 - Latest verified gameplay commit: `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`.
 - Manual listening, screen-reader, and mobile acceptance remain outstanding.
+
+## Current world expansion — aft service wing
+- Added armory, cargo bay, security station, airlock vestibule, escape-pod bay, and auxiliary-power room behind an auxiliary-power-gated bulkhead.
+- Aft corridor uses six locally streamed 12 m chunks; six rooms are independently hidden behind doors. New ambience, survey entries, and hostile navigation bounds are integrated.
+- This is an aft service wing on the current floor; a true vertically separate deck and lift remain open.
+
+## Current inventory increment
+- Added an eight-slot capacity model and itemized UI for the maintenance key, medical kits, recovered voice recordings, forensic records, and crew memories.
+- Mission records are weightless/protected; medical kits consume one slot each. Weapon/ammunition categories are supported, but pickups/fire/reload are not implemented yet.
+- Latest verified Render build at commit `a1215ef02673dc14faa380df7f41f59ba5ca7949`: **959/959 tests passed**, TypeScript passed, Vite passed (`✓ built in 2.24s`). Final inventory display commits remain pending deployment verification.
