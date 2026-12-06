@@ -672,3 +672,15 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/sound-caption-system.test.mjs` adds eight tests.
 - Latest verified gameplay commit: `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`; Render `dep-dcabqf95gl4c73bddtbg` LIVE; 940/940 tests, TypeScript, and Vite passed.
 - Manual listening, screen-reader, and device QA remain outstanding.
+
+## Latest world expansion — aft service wing
+- `src/game/WorldBuilder.ts` adds six aft compartments and an auxiliary-power-gated bulkhead. The corridor uses six local chunks; rooms remain independently door-hidden.
+- `src/game/RoomAudioSystem.ts` adds six room profiles; `src/game/ExplorationSystem.ts` adds six survey records; `src/game/EnemyNavigation.ts` extends the navigable hull.
+- `tests/world-chunk-system.test.mjs`, `tests/room-audio-system.test.mjs`, `tests/exploration-system.test.mjs`, and `tests/enemy-navigation.test.mjs` cover the expansion.
+- This is an aft service wing on the current deck; vertical deck/lift traversal is still outstanding.
+
+## Latest inventory increment
+- `src/game/InventorySystem.ts` summarizes an eight-slot loadout, slot costs, safe quantities, over-capacity state, and protected mission items.
+- `src/main.ts`, `index.html`, and `src/style.css` display the maintenance key, medical kits, recovered transmissions, forensic records, and crew memories. Evidence/records are weightless and protected.
+- Weapon/ammunition categories are supported by the inventory model, but weapon pickups and firing/reload behavior remain to be implemented after source-consistent weapon handling is established.
+- Latest verified gameplay commit before the final inventory UI updates: `a1215ef02673dc14faa380df7f41f59ba5ca7949`; 959/959 tests and Vite passed; final display commits are pending Render verification.
