@@ -451,7 +451,7 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - The debrief moves through evidence preservation, cautious chronology reconstruction, selected-theory assessment and a closing statement.
 - Each of the three investigator hypotheses receives distinct findings and explicit counter-indicators; all conclusions remain unresolved rather than inventing definitive canon or crew outcomes.
 - Debrief progress is restored from a separate local browser-storage record, independent of the gameplay save.
-- Added eleven automated tests for gating, stage order, sealing, restoration, progress and report variants. Production verification pending.
+- Added eleven automated tests for gating, stage order, sealing, restoration, progress and report variants. Final gameplay commit `0069bd5cff368136297ade3257631b22ee1b6592` is LIVE as `dep-dcae7hbtqb8s73fvu2sg`. Production gate: **1,081/1,081 tests passed, 0 failed**, TypeScript project check PASS, Vite production build PASS (`1.72s`). Existing Three.js bundle-size advisory remains. Full browser campaign/cinematic acceptance is NOT RUN.
 
 
 ## Final debrief — verified 2026-12-04

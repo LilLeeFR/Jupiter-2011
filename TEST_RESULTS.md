@@ -1332,4 +1332,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## Part 21 — pending production acceptance
 - Added tests that drain all six eligible cutscenes in authored order and verify that future chapter beats remain gated until their story facts are true.
-- Full suite, TypeScript check, Vite build and Render deployment: pending.
+- Automated suite: **1,081 passed, 0 failed**.
+- TypeScript project check: PASS (`npm run build` proceeds through `tsc -b && vite build`).
+- Vite production build: PASS (`✓ built in 1.72s`).
+- Render deployment: `dep-dcae7hbtqb8s73fvu2sg` — LIVE for gameplay commit `0069bd5cff368136297ade3257631b22ee1b6592`.
+- Existing Three.js chunk-size advisory remains; build completed successfully.
+- Manual browser cinematic sequence, overlap, skip and reload acceptance: NOT RUN.
