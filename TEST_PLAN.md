@@ -543,3 +543,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Re-enter engineering and confirm the steam resumes without a visible reset or hitch.
 - [ ] Repair coolant and confirm the steam remains hidden regardless of chunk visibility.
 - [ ] Compare desktop/iPad frame-time and GPU behavior before/after on representative hardware.
+
+## Power-state compartment lighting
+- [ ] Start a New Recovery and confirm compartments use dim emergency lighting.
+- [ ] Restore auxiliary power and confirm the six room lights transition to intermediate output with emergency tint reduced.
+- [ ] Stabilize life support and confirm normal compartment output returns.
+- [ ] Continue a saved game at each power tier and verify the correct lighting is restored immediately.
+- [ ] Start New Recovery from a fully powered save and confirm emergency lighting returns.
+- [ ] Check medical-bay color identity and overall horror readability on desktop and iPad; verify no light flicker or transition hitch.
