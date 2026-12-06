@@ -1,7 +1,7 @@
 import * as T from 'three';import {MaterialCache} from './MaterialCacheSystem';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';import {staticBoxCastsShadow} from './StaticShadowBudgetSystem';
 export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory'|'forensic';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId;forensicId?:'quarters-manifest'|'navigation-buffer'|'medical-inventory'|'engineering-worktag'|'storage-transfer'|'signal-spectrum'};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId;forensicId?:'quarters-manifest'|'navigation-buffer'|'medical-inventory'|'engineering-worktag'|'storage-transfer'|'signal-spectrum';requiresAuxiliary?:boolean};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -28,8 +28,25 @@ export function buildSpacecraft(){
  for(const x of [-3.9,3.9]){const p=new T.Mesh(new T.CylinderGeometry(.075,.075,80,10),pipe);p.rotation.x=Math.PI/2;p.position.set(x,3.48,-30);scene.add(p);}
  for(let z=7;z>=-67;z-=4){const l=new T.PointLight(0x9dbbc2,14,14,2);l.position.set(0,3.25,z);scene.add(l);corridorLights.push(l);box(2.1,.08,.34,0,3.84,z,cachedMaterial('ceiling-panel',()=>new T.MeshStandardMaterial({color:0xa7babc,emissive:0x9ab9bc,emissiveIntensity:1.1})));for(const s of [-1,1]){box(.14,.12,1.2,s*4.88,3.22,z,trim);box(.16,.16,1.25,s*4.9,-1.05,z,trim);}}
  const rooms=[[-1,-12,'CREW QUARTERS','quarters'],[1,-12,'NAVIGATION','nav'],[-1,-34,'MEDICAL BAY','medical'],[1,-34,'ENGINEERING','engineering'],[-1,-56,'STORAGE','storage'],[1,-56,'SIGNAL LAB','lab']] as const;
+ const lowerRooms=[[-1,-124,'ARMORY','armory'],[1,-124,'CARGO BAY','cargo'],[-1,-146,'SECURITY','security'],[1,-146,'AIRLOCK','airlock'],[-1,-168,'ESCAPE POD BAY','escape'],[1,-168,'AUXILIARY POWER','power']] as const;
+ const allRooms=[...rooms,...lowerRooms] as const;
  // Segmented corridor bulkheads preserve a physical opening for each pressure door.
  for(const side of [-1,1]){let start=11;for(const [,z] of rooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}const len=start+71;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-71)/2,wall,true);}
+ // The lower service deck is a separate door-streamed corridor with six additional compartments.
+ box(10.3,.35,70,0,-1.65,-145,floor,true);box(10.3,.35,70,0,4.05,-145,trim);
+ box(10.3,5.7,.35,0,1.15,-180.2,wall,true);
+ for(const side of [-1,1]){
+  let start=-110;
+  for(const [,z] of lowerRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}
+  const len=start+180;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-180)/2,wall,true);
+  box(.12,.16,70,side*4.52,3.58,-145,pipe);box(.09,.1,70,side*4.38,3.4,-145,trim);
+  for(let z=-112;z>=-176;z-=8){box(.22,5.35,.22,side*4.72,1.12,z,trim);box(.22,.18,.22,side*4.72,3.82,z,trim);for(let n=0;n<4;n++)box(.04,.035,1.2,side*4.9,1.9+n*.11,z,pipe);}
+ }
+ for(let z=-110;z>=-180;z-=2)for(let x=-4;x<=4;x+=2){box(1.92,.035,1.92,x,-1.455,z,tile);box(.035,.04,1.9,x+.98,-1.43,z,trim);}
+ for(let z=-112;z>=-178;z-=4){const l=new T.PointLight(0x9dbbc2,10,12,2);l.position.set(0,3.25,z);scene.add(l);corridorLights.push(l);box(2.1,.08,.34,0,3.84,z,cachedMaterial('ceiling-panel',()=>new T.MeshStandardMaterial({color:0xa7babc,emissive:0x9ab9bc,emissiveIntensity:1.1})));for(const side of [-1,1]){box(.14,.12,1.2,side*4.88,3.22,z,trim);box(.16,.16,1.25,side*4.9,-1.05,z,trim);}}
+ 
+ function lowerDeckBulkhead(){const g=new T.Group();g.position.set(-4.9,-.15,-109.6);scene.add(g);const leaf=new T.Mesh(new T.BoxGeometry(9.8,2.95,.16),mat(0x344146,.72,.4));leaf.position.set(4.9,1.36,0);leaf.castShadow=true;g.add(leaf);const stripe=new T.Mesh(new T.BoxGeometry(9.4,.12,.18),warn);stripe.position.set(4.9,2.08,0);g.add(stripe);const collider={box:new T.Box3().setFromObject(leaf).expandByScalar(.05),active:true};colliders.push(collider);interactables.push({mesh:leaf,action:'door',name:'LOWER DECK ACCESS',detail:'Restore auxiliary power before cycling the secured lower-deck bulkhead.',door:g,collider,openAngle:Math.PI/2,requiresAuxiliary:true});}
+lowerDeckBulkhead();
  function door(side:number,z:number,name:string){
   const g=new T.Group();g.position.set(side*5,-.15,z-1.36);scene.add(g);
   const leaf=new T.Mesh(new T.BoxGeometry(.16,2.95,2.72),mat(0x344146,.72,.4));leaf.position.z=1.36;leaf.castShadow=true;g.add(leaf);
@@ -37,7 +54,7 @@ export function buildSpacecraft(){
   const collider={box:new T.Box3().setFromObject(leaf).expandByScalar(.05),active:true};colliders.push(collider);
   interactables.push({mesh:leaf,action:'door',name,detail:'Cycle the pressure-rated access door.',door:g,collider,openAngle:side*Math.PI/2});
  }
- for(const [side,z,name,kind] of rooms){
+ for(const [side,z,name,kind] of allRooms){
   const cx=side*10.05;
   box(9.8,.35,14,cx,-1.65,z,floor,true);box(9.8,.35,14,cx,4.05,z,trim);
   box(.35,5.7,14,side*15,1.15,z,wall,true);box(9.8,5.7,.35,cx,1.15,z+7,wall,true);box(9.8,5.7,.35,cx,1.15,z-7,wall,true);
@@ -46,6 +63,12 @@ export function buildSpacecraft(){
   if(kind==='quarters'){for(const dz of [-3.8,0,3.8]){box(2.5,.38,3.1,side*8,-.9,z+dz,trim,true);box(2.35,.16,2.8,side*8,-.63,z+dz,mat(0x53636a,.15,.95));box(.9,.65,.65,side*11.5,-1.15,z+dz,panel,true);}box(1.4,1.8,.55,side*13.4,-.65,z,wall,true);interactables.push({mesh:createInteractionHitbox(scene,side*13.4,.3,z,1.6,1.9,1.2),action:'hide',name:'Crew locker',detail:'Hide inside the locker and break hostile sight.',hideSpot:{x:side*13.4,z}});}
   else if(kind==='medical'){for(const dz of [-3.5,2.5]){box(2.4,.35,4.1,side*8.2,-.92,z+dz,mat(0x8b9995,.15,.82),true);box(.12,.8,.12,side*7.1,-.45,z+dz,trim);box(.12,.8,.12,side*9.3,-.45,z+dz,trim);}box(1.2,1.4,.6,side*13.4,-.65,z,panel,true);}
   else if(kind==='engineering'){for(let i=0;i<4;i++){box(1.3,2.2,.55,side*13.6,-.45,z-4.5+i*3,trim,true);box(1.05,.85,.08,side*13.55,.05,z-4.8+i*3,panel);for(let j=0;j<3;j++)box(.12,.08,.035,side*(13.15+j*.32),-.65,z-4.82+i*3,warn);}box(2.6,.9,1.2,side*8.5,-1.05,z,warn,true);}
+  else if(kind==='armory'){for(let n=0;n<4;n++){box(1.35,2.3,.7,side*13.2,-.4,z-4.5+n*3,trim,true);box(1.12,1.8,.08,side*13.15,-.2,z-4.5+n*3,panel);box(.08,.08,.08,side*12.55,.45,z-4.5+n*3,warn);}box(2.4,.3,1.1,side*8.1,-1.05,z,trim,true);box(2.2,.05,.85,side*8.1,-.86,z,panel);}
+  else if(kind==='cargo'){for(let n=0;n<5;n++){const x=side*(7.2+(n%2)*3.0),dz=-4.5+Math.floor(n/2)*4.4;box(2.15,1.7,2.1,x,-.8,z+dz,trim,true);box(1.95,.12,2.15,x,-.05,z+dz,warn);box(.12,1.45,.12,x+side*.85,-.75,z+dz,pipe);}}
+  else if(kind==='security'){for(let n=0;n<3;n++){box(2.2,1.15,.65,side*13.15,-.6,z-3.8+n*3.8,trim,true);box(2.05,.75,.05,side*13.1,-.22,z-4+n*3.8,panel);}box(2.8,.22,1.3,side*8.2,-1.1,z,trim,true);}
+  else if(kind==='airlock'){for(let n=0;n<2;n++){const x=side*(8.1+n*3.1);box(1.6,2.65,.5,x,-.3,z-2.8,trim,true);box(1.35,2.2,.05,x,-.2,z-3.08,panel);box(.1,.1,.1,x,-.7,z-3.12,warn);}box(2.2,.25,1.2,side*8.5,-1.1,z+4.2,trim,true);}
+  else if(kind==='escape'){for(let n=0;n<2;n++){const x=side*(8.2+n*3.2);box(2.1,1.8,3.2,x,-.65,z-1.8,trim,true);box(1.75,1.3,.06,x,-.3,z-3.43,panel);box(.08,.08,.08,x,-.05,z-3.48,warn);}box(1.8,.3,1.2,side*8.5,-1.05,z+4.2,trim,true);}
+  else if(kind==='power'){for(let n=0;n<4;n++){box(1.15,2.35,.62,side*13.4,-.4,z-4.5+n*3,trim,true);box(.9,1.5,.05,side*13.35,-.2,z-4.5+n*3,panel);for(let j=0;j<3;j++)box(.09,.09,.05,side*(13.0+j*.25),.4,z-4.5+n*3,warn);}box(2.4,.9,1.15,side*8.4,-1.05,z,warn,true);}
   else if(kind==='nav'||kind==='lab'){for(let i=0;i<3;i++){box(2.4,1.05,.55,side*13.2,-.65,z-3.5+i*3.5,trim,true);box(2.2,.72,.06,side*13.15,-.25,z-3.8+i*3.5,panel);}box(2.6,.25,1.5,side*8.5,-.95,z,trim,true);}
   else{for(let i=0;i<4;i++)box(1.7,2.5,1.2,side*8.4,-.35,z-4.5+i*3,warn,true);box(1.4,1.8,.55,side*13.4,-.65,z,wall,true);interactables.push({mesh:createInteractionHitbox(scene,side*13.4,.3,z,1.6,1.9,1.2),action:'hide',name:'Storage locker',detail:'Hide inside the locker and break hostile sight.',hideSpot:{x:side*13.4,z}});}
   for(const x of [side*6.2,side*14])box(.12,.16,11.5,x,2.9,z,pipe);
@@ -54,12 +77,13 @@ export function buildSpacecraft(){
   for(const dz of [-5.5,5.5]){box(1.35,.08,.22,side*10.1,3.78,z+dz,trim);box(1.15,.035,.08,side*10.1,3.84,z+dz,warn);}
   for(let n=0;n<3;n++){const px=side*(13.65-n*.72),pz=z-4.4+n*4.4;box(.48,2.05,1.25,px,-.38,pz,trim,true);box(.035,1.82,1.08,px-side*.25,-.38,pz,pipe);box(.045,.12,.18,px-side*.28,.05,pz,panel);box(.06,.06,.06,px-side*.29,-.88,pz,warn);}
   box(.16,.22,11.2,side*14.62,2.45,z,pipe);for(let n=0;n<5;n++)box(.2,.42,.2,side*14.5,2.1,z-4.5+n*2.2,trim);
-  const forensicId=kind==='quarters'?'quarters-manifest':kind==='nav'?'navigation-buffer':kind==='medical'?'medical-inventory':kind==='engineering'?'engineering-worktag':kind==='storage'?'storage-transfer':'signal-spectrum';
+  if(rooms.some(r=>r[0]===side&&r[1]===z)){const forensicId=kind==='quarters'?'quarters-manifest':kind==='nav'?'navigation-buffer':kind==='medical'?'medical-inventory':kind==='engineering'?'engineering-worktag':kind==='storage'?'storage-transfer':'signal-spectrum';
   const forensicX=side*7.45,forensicZ=z+4.35;
   box(.62,.24,.58,forensicX,-1.28,forensicZ,trim);
   box(.34,.035,.28,forensicX,-1.12,forensicZ,panel);
   box(.07,.07,.07,forensicX+.19,-1.08,forensicZ-.12,warn);
   interactables.push({mesh:createInteractionHitbox(scene,forensicX,-.12,forensicZ,1.15,1.65,1.1),action:'forensic',name:'Environmental evidence // '+(kind==='quarters'?'Quarter Assignment Strip':kind==='nav'?'Navigation Buffer Cache':kind==='medical'?'Medical Inventory Seal':kind==='engineering'?'Engineering Work Tag':kind==='storage'?'Storage Transfer Receipt':'Signal Spectrum Printout'),detail:'Recover a local forensic record without altering the original evidence.',forensicId});
+  }
   box(.12,.9,.68,side*5.42,.25,z+2.05,trim);box(.035,.52,.48,side*5.34,.28,z+2.05,panel);box(.045,.1,.1,side*5.32,.64,z+1.85,warn);
   if(kind==='quarters'){for(const dz of [-4.5,4.5]){box(1.2,1.4,.12,side*6.1,.15,z+dz,trim);box(1.05,.85,.035,side*6.05,.25,z+dz-.08,panel);}box(1.1,.65,1.5,side*11.7,-1.1,z+5.4,trim,true);box(.85,.055,1.2,side*11.7,-.75,z+5.4,pipe);}
   else if(kind==='medical'){for(const dz of [-4.8,0,4.8]){box(.9,.75,.85,side*11.7,-1.0,z+dz,trim,true);box(.72,.48,.05,side*11.7,-.82,z+dz-.45,panel);}const tank=new T.Mesh(new T.CylinderGeometry(.28,.28,1.45,16),cachedMaterial('medical-tank-glass',()=>new T.MeshStandardMaterial({color:0x8aaba7,metalness:.25,roughness:.2,transparent:true,opacity:.58})));tank.position.set(side*7,-.68,z+5.3);scene.add(tank);}
@@ -150,24 +174,26 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
   worldChunks.push({descriptor:{id,kind,...bounds,...(doorName?{doorName}:{}),...(renderDistance===undefined?{}:{renderDistance}),...(preload?{preloadX:preload.x,preloadZ:preload.z,preloadDistance:preload.distance??5.5}:{})},group});return group;
  };
  const doorRoots=new Set(interactables.filter(target=>target.action==='door'&&target.door).map(target=>target.door!));
- const roomGroups=rooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
+ const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
+ const lowerDeckCorridorGroup=attachChunk('lower-deck-corridor','deck',{minX:-5.2,maxX:5.2,minZ:-180.8,maxZ:-109},'LOWER DECK ACCESS',undefined,{x:0,z:-108.5,distance:6});
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
  scene.updateMatrixWorld(true);
  for(const child of [...scene.children]){
-  if(child===deckGroup||child===galleryGroup||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
+  if(child===deckGroup||child===galleryGroup||child===lowerDeckCorridorGroup||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
   let x=child.position.x,z=child.position.z,depth=0;
   if(child instanceof T.Mesh||child instanceof T.Group){const bounds=new T.Box3().setFromObject(child);if(!bounds.isEmpty()){const center=bounds.getCenter(new T.Vector3());x=center.x;z=center.z;depth=bounds.getSize(new T.Vector3()).z;}}
   const room=roomGroups.find(item=>Math.abs(x)>5.2&&Math.abs(x)<15.6&&Math.abs(z-item.z)<=7.25);
   if(room){scene.remove(child);room.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-81.5&&z<=-70){scene.remove(child);deckGroup.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-104&&z< -81.5){scene.remove(child);galleryGroup.add(child);continue;}
+  if(Math.abs(x)<=5.2&&z>=-180.8&&z< -109&&depth<=72){scene.remove(child);lowerDeckCorridorGroup.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-70&&z<=10&&depth<=18){
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
  }
  const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
- return {scene,colliders,interactables,roomLights,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...rooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ return {scene,colliders,interactables,roomLights,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...allRooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
