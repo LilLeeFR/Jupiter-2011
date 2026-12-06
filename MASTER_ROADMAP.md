@@ -748,3 +748,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add Escape and return-to-title flow while preserving the Continue save.
 - [x] Add four regression tests; Render verified 921/921 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Manually complete the full story, verify the final report, and test return/reload flow.
+
+## Save backup reliability
+- [x] Add a versioned JSON backup format for all `jupiter2011-` local progress/settings keys.
+- [x] Validate namespace, entry count, version, malformed JSON, and 2 MiB UTF-8 limit before import.
+- [x] Add export/import controls, explicit replacement confirmation, previous-state snapshot, best-effort rollback, and reload.
+- [x] Add 11 regression tests; Render verified 932/932 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Manually test download, file picker, cross-device restore, and storage quota rollback in desktop and mobile browsers.
