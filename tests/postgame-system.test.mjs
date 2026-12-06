@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId,isPostgameFragmentAvailable} from '../src/game/PostgameSystem.ts';
+import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId,isPostgameFragmentAvailable,getArchiveEpilogue} from '../src/game/PostgameSystem.ts';
 test('postgame starts locked with no recovered fragments',()=>assert.deepEqual(initialPostgame(),{unlocked:false,recovered:[]}));
 test('cannot unlock the gallery before the debrief is sealed',()=>assert.deepEqual(unlockPostgame(initialPostgame(),false),initialPostgame()));
 test('sealed debrief unlocks the gallery',()=>assert.equal(unlockPostgame(initialPostgame(),true).unlocked,true));
