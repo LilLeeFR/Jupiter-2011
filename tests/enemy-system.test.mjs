@@ -365,6 +365,19 @@ test('Giant archetype applies a heavier hit than Stalker',()=>{
  let hit;for(let i=0;i<10;i++){hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;if(hit.damage>0)break;}
  assert.ok(hit.damage>18);
 });
+test('Giant completes its longer hiding-place inspection without timer clamping',()=>{
+ let state={...createEnemyState(),archetype:'giant',mode:'search',x:0,z:-20,searchTime:10};
+ const spot={x:0,z:-20},route={x:0,z:-25};
+ for(let i=0;i<18;i++){state=advanceEnemy(state,0,-20,.1,true,false,true,route,false,false,true,0,spot).state;}
+ assert.equal(state.hideCheckDone,false);
+ for(let i=0;i<5;i++)state=advanceEnemy(state,0,-20,.1,true,false,true,route,false,false,true,0,spot).state;
+ assert.equal(state.hideCheckDone,true);
+});
+test('save restoration preserves the longer Giant hiding inspection timer',()=>{
+ const restored=restoreEnemyState({...createEnemyState(),archetype:'giant',hideCheckElapsed:2});
+ assert.equal(restored.hideCheckElapsed,2);
+});
+
 test('closed bulkheads attenuate sprint hearing while open routes transmit sound',()=>{
  const state={...createEnemyState(),x:0,z:-20};
  const sealed=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.2);
