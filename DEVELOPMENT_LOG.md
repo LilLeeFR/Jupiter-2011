@@ -996,3 +996,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Automated suite: **996 passed, 0 failed**; TypeScript compilation and Vite production build passed.
 - Gameplay commit: `d6c20b8e8cb275a899ed2750f8f1836dec50b980`; Render deploy `dep-dcad5as63mjs73adg82g` LIVE.
 - Manual browser station interaction, room clearance, voice playback and save/reload QA remain NOT RUN.
+
+
+## 2026-12-06 — Part 6: event-driven crew relationship milestones
+- Re-audited existing crew exchanges, task responses, paired scenes, persistence and New Recovery reset before adding another character layer.
+- Added pair-specific relationship progression driven only by existing authored crew events. Case–Darren, Forrest–Joseph and Mateo–Case receive recognition and trust milestones; Nicholas–Forrest receive remote-channel recognition.
+- Added original two-person dialogue for each milestone and connected it to the existing voice/subtitle queue when its shared evidence or repair events become available.
+- Relationship history is sanitized and persisted in a dedicated local-storage key; duplicate signals and already-delivered beats are idempotent; New Recovery clears the relationship history.
+- No new 3D assets, geometry, chunk loading, always-on AI or per-frame relationship calculations were introduced.
+- First test run exposed one incorrect expectation in the malformed-input test; corrected the test to assert that a non-array signal payload is ignored. Final Render run: **1,013 passed, 0 failed**.
+- TypeScript compilation and Vite production build passed. Final Render deployment `dep-dcad7bcipgvc73a9aomg` is LIVE for commit `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
+- Manual browser dialogue playback/subtitle order, save/reload and New Recovery QA remain NOT RUN.

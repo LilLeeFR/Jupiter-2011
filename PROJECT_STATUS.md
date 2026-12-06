@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** d6c20b8e8cb275a899ed2750f8f1836dec50b980 (12 physical crew personal-memory stations, two original logs per crew member; 996/996 tests verified).  
-**Latest verified deployment:** dep-dcad5as63mjs73adg82g — LIVE (source commit d6c20b8e8cb275a899ed2750f8f1836dec50b980; 996/996 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 878de9ecd3b494ed29f2b1a7730dd13659b538c4 (Part 6 persistent crew relationship milestones and contextual two-person dialogue; 1,013/1,013 tests verified).  
+**Latest verified deployment:** dep-dcad7bcipgvc73a9aomg — LIVE (source commit 878de9ecd3b494ed29f2b1a7730dd13659b538c4; 1,013/1,013 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -948,3 +948,15 @@ This milestone completes the reliability foundation for the existing objective g
 - Tests: **996 passed, 0 failed**; TypeScript and Vite production build passed.
 - Render deployment `dep-dcad5as63mjs73adg82g` is LIVE for commit `d6c20b8e8cb275a899ed2750f8f1836dec50b980`.
 - Manual station reachability, room collision, voice playback and save/reload testing remain NOT RUN.
+
+
+## Part 6 — Dynamic crew relationships (verified)
+- Added `src/game/CrewRelationshipSystem.ts`: validated, deterministic relationship progression driven by already-authored crew exchanges, crew scenes and task-response events.
+- Added recognition/trust milestones for Case–Darren, Forrest–Joseph and Mateo–Case, plus a remote-channel recognition beat for Nicholas–Forrest.
+- Milestone dialogue is original, pair-specific and delivered once when qualifying shared events occur; it is not a per-frame or proximity polling system.
+- Relationship signals and delivered milestones persist in local storage, reject unknown values, survive reload and reset on New Recovery.
+- Integrated milestone dialogue into existing crew encounter and repair-event voice/subtitle flow. No additional meshes, room chunks, animation loops or always-running background work were added.
+- Tests: **1,013 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Feature implementation commit: `e005ec7b8a4a046e64e120bf968c3c159dbc4267`; final regression-test correction commit: `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
+- Render deployment: `dep-dcad7bcipgvc73a9aomg` LIVE.
+- Manual browser dialogue playback/subtitle order, save/reload and New Recovery acceptance remain NOT RUN.

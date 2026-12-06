@@ -1179,3 +1179,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render verification: **996/996 tests passed, 0 failed**; TypeScript compilation and Vite production build passed.
 - Deployment `dep-dcad5as63mjs73adg82g` LIVE for gameplay commit `d6c20b8e8cb275a899ed2750f8f1836dec50b980`.
 - Manual browser station interaction, room collision, voice playback and save/reload QA: NOT RUN.
+
+
+## 2026-12-06 — Part 6 dynamic crew relationships
+- Added deterministic relationship progression for four crew pairs, based on existing crew exchange, shared scene and task-response events.
+- Added one-time recognition/trust dialogue milestones for Case–Darren, Forrest–Joseph and Mateo–Case, plus Nicholas–Forrest remote-channel recognition.
+- Added malformed-state, unknown-signal, duplicate-event, milestone ordering, persistence round-trip, pair-coverage and idempotence tests.
+- Initial test run caught an incorrect test expectation for non-array input; corrected it, then verified the final run.
+- Render verification: **1,013/1,013 tests passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Deployment `dep-dcad7bcipgvc73a9aomg` LIVE for commit `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
+- Manual browser dialogue playback/subtitle order, save/reload and New Recovery QA: NOT RUN.

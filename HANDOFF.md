@@ -723,3 +723,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Verified gameplay commit: `d6c20b8e8cb275a899ed2750f8f1836dec50b980`.
 - Render deployment: `dep-dcad5as63mjs73adg82g` LIVE; **996/996 tests**, TypeScript and Vite production build PASS.
 - Manual browser station reachability, collision, voice playback and save/reload acceptance remain NOT RUN.
+
+
+## Part 6 — dynamic crew relationships (verified)
+- Added `src/game/CrewRelationshipSystem.ts`, a deterministic event-driven relationship progression module. It does not run in the render/update loop.
+- Shared crew exchanges, scene unlocks and task responses advance relationship signals for Case–Darren, Forrest–Joseph, Mateo–Case and Nicholas–Forrest.
+- Three pairs receive recognition and trust milestones; Nicholas–Forrest receive a remote-channel recognition milestone. Every beat is original, pair-specific and one-time.
+- Relationship history persists under `jupiter2011-crew-relationships-v1`, is sanitized on restore, and is cleared on New Recovery.
+- `src/main.ts` routes new milestone lines through existing voice/subtitle playback; no new meshes, chunks, always-on AI or per-frame work were introduced.
+- Feature implementation commit: `e005ec7b8a4a046e64e120bf968c3c159dbc4267`; test correction commit: `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
+- Render deployment: `dep-dcad7bcipgvc73a9aomg` LIVE; **1,013/1,013 tests**, TypeScript and Vite production build PASS.
+- Manual browser voice/subtitle order, persistence and New Recovery acceptance remain NOT RUN.

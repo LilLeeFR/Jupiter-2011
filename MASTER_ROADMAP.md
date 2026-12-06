@@ -816,3 +816,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add tests for per-character coverage, substantive writing, cautious evidence language and old-save compatibility.
 - [x] Render verification: 996/996 tests, TypeScript and Vite production build PASS; deploy `dep-dcad5as63mjs73adg82g` LIVE.
 - [ ] Manually inspect all twelve stations, room clearance, voice playback and save/reload behavior.
+
+
+## Stage 6 — Part 6 dynamic crew relationships (implemented; manual acceptance pending)
+- [x] Add deterministic pair-specific relationship progression based on already-authored crew encounters, shared scenes and repair responses.
+- [x] Add recognition and trust dialogue milestones for three onboard pairs and remote-channel recognition for Nicholas and Forrest.
+- [x] Persist validated relationship event history and one-time delivered milestones; preserve state across reload and reset on New Recovery.
+- [x] Integrate new lines into the existing crew voice/subtitle queue without adding per-frame relationship processing or scene geometry.
+- [x] Render verification: **1,013/1,013 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcad7bcipgvc73a9aomg` LIVE.
+- [ ] Manually verify dialogue ordering, subtitles, voice playback, save/reload and New Recovery in browser.
