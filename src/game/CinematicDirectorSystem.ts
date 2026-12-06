@@ -6,10 +6,10 @@ export type CutsceneDefinition={id:CutsceneId;duration:number;label:string;keyfr
 export type CutsceneSample={progress:number;position:{x:number;y:number;z:number};lookAt:{x:number;y:number;z:number};cue:CutsceneCue|null;cueIndex:number};
 export const cutsceneCatalog:readonly CutsceneDefinition[]=[
  {id:'recovery-opening',duration:10,label:'RECOVERED FLIGHT RECORD // 2016',keyframes:[
-  {at:0,position:[0,2.15,5.5],lookAt:[0,.1,-4]},
-  {at:4,position:[-1.1,1.7,1.8],lookAt:[-2.4,.2,-5.5]},
-  {at:7,position:[-2.2,1.1,-1.2],lookAt:[-3.9,.2,-3]},
-  {at:10,position:[0,.45,0],lookAt:[-3.9,.2,-3]}
+  {at:0,position:[0,1.6,1.2],lookAt:[0,.1,-4]},
+  {at:4,position:[-1.1,1.2,-2],lookAt:[-2.4,.2,-5.5]},
+  {at:7,position:[-2.2,.65,-4],lookAt:[-3.9,.2,-3]},
+  {at:10,position:[0,0,0],lookAt:[-3.9,.2,-3]}
  ],cues:[
   {at:.25,speaker:'nicholas',title:'RECOVERY FILE // JT-2011-01',text:'This is the recovered Odyssey Nine flight record. The source file is incomplete. Preserve the original sequence.'},
   {at:3.7,speaker:'nicholas',title:'RECORDER STATUS // PARTIAL',text:'The surviving diagnostics do not establish what happened to every crew member. Do not treat an unanswered signal as proof.'},
@@ -19,7 +19,7 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:0,position:[0,1.5,4.5],lookAt:[0,1,-3]},
   {at:3,position:[1.6,1.35,1.5],lookAt:[-1,1,-5]},
   {at:5.5,position:[-.8,1.05,-1.2],lookAt:[1,1,-7]},
-  {at:8,position:[0,.45,0],lookAt:[0,1,-4]}
+  {at:8,position:[0,0,0],lookAt:[0,1,-4]}
  ],cues:[
   {at:.25,speaker:'joseph',title:'SCIENCE // RAW RETURN',text:'The relay is receiving a second return. Keep it separate from the outbound test.'},
   {at:3.8,speaker:'forrest',title:'FLIGHT // NAVIGATION',text:'The filtered heading is moving. I am preserving the uncorrected reference.'},
@@ -29,7 +29,7 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:0,position:[0,1.8,4.8],lookAt:[0,.2,-4]},
   {at:3,position:[-1.4,1.4,1.6],lookAt:[-2,.2,-7]},
   {at:6,position:[1.3,1.1,-1],lookAt:[2,.2,-9]},
-  {at:9,position:[0,.45,0],lookAt:[0,.2,-5]}
+  {at:9,position:[0,0,0],lookAt:[0,.2,-5]}
  ],cues:[
   {at:.2,speaker:'case',title:'COMMAND // SURVIVING RECORD',text:'Keep the original logs together. A missing entry is not an answer.'},
   {at:3.7,speaker:'nicholas',title:'GROUND CONTROL // FILE REVIEW',text:'The dossier records First Contact, Ambush and Survival as separate beats. Exact times are not supplied.'},
