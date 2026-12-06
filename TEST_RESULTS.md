@@ -1343,3 +1343,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 ## Part 22 — cinematic runtime wiring correction (pending production acceptance)
 - Added an integration regression that reads the main runtime source and asserts the cinematic continuation helper calls the pending resolver, starts the returned cinematic, does not call itself, and is reused on saved-session resume.
 - Full test suite, TypeScript, Vite and Render deployment: pending.
+
+
+## Part 22 — cinematic and mission/objective integration production result
+- Added a main-runtime regression proving pending cinematic continuation calls resolvePendingCutscene, starts the next eligible cinematic, does not recurse, and shares the same resolver with saved-session Continue.
+- Added source integration checks matching the seven fixed objective stages to actual WorldBuilder interaction locations and all four transmission guidance coordinates to the physical recorder catalog.
+- Added evidence gate tests proving fuse replacement, coolant repair and every engineering circuit remain blocked until the maintenance case is recovered. Runtime integration verifies main.ts passes persisted logFound into both repair/circuit APIs and blocks engineering-panel access.
+- Final automated suite: **1,088 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 2.05s`).
+- Render deployment `dep-dcaed0u8bjmc7396r110`: LIVE for commit `0400161e9ca6d4ac41f7de5520784d5f2ae8ed52`.
+- Existing Three.js chunk-size advisory remains; production build succeeded.
+- Manual browser testing of chapter navigation, interaction sequence, cinematic playback/skip/reload and saved-session continuation: NOT RUN.

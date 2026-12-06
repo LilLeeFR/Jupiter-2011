@@ -1141,3 +1141,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Part 21's pure pending-cinematic resolver and sequence tests passed, but the main runtime wiring was not covered: the helper body had become a self-call, creating infinite recursion after cinematic completion/skip. The saved-session branch also retained a duplicate inline resolver.
 - Replaced the recursive helper with the actual resolver call using live restored story facts, and routed Continue through the same helper to keep both entry paths consistent.
 - Added a source-level integration regression test for resolver delegation, returned cinematic startup, absence of self-recursion and saved-session helper reuse. Production gate pending.
+
+
+## 2026-12-06 — Part 22 mission/objective integration and cinematic correction
+- Re-audited the main-branch runtime. Found the Part 21 pending-cinematic helper had remained a recursive self-call due to a broad source replacement; corrected it to call resolvePendingCutscene with current saved campaign facts and routed saved-session Continue through the shared helper.
+- Added integration coverage to ensure the helper resolves and starts the next eligible beat, does not recurse, runs after natural completion/skip and is reused on Continue.
+- Compared StoryCampaignSystem fixed waypoint coordinates and the four recording guidance points with WorldBuilder authored interaction locations. Added regression coverage for the communications terminal, sealed maintenance case, fuse rack, engineering power panel, coolant bypass and all four recorders.
+- Found a progression loophole: the mission stage required the sealed maintenance case before engineering, but fuse/coolant repairs and circuit activation only checked diagnostics/fault dependencies. The player could reach Engineering and restore systems before recovering mandatory evidence.
+- Added explicit evidenceRecovered requirements to repairFault and activateCircuit, wired both to persisted logFound state, and blocked engineering-panel access until the maintenance case is recovered. Existing diagnostic and dependency gates remain intact.
+- Expanded engineering tests for evidence prerequisites and source-level runtime wiring. Intermediate production runs exposed test fixture and source matcher mistakes; corrected them before final verification.
+- Final commit `0400161e9ca6d4ac41f7de5520784d5f2ae8ed52`: **1,088/1,088 tests passed, 0 failed**; TypeScript project check PASS; Vite production build PASS (`2.05s`). Render deployment `dep-dcaed0u8bjmc7396r110` LIVE. Existing Three.js 506.50 kB advisory remains.
+- Manual browser playthrough, cinematic audio/skip/reload, engineering puzzle sequence, and desktop/touch/controller acceptance remain NOT RUN.

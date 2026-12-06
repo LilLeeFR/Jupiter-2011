@@ -626,3 +626,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Fixed the pending-cinematic continuation helper to invoke the story eligibility resolver instead of recursively calling itself.
 - Saved-session resume now shares the same resolver path as post-cinematic continuation.
 - Added an integration regression to guard against recursive wiring.
+
+
+## 0.3.13 — Campaign objective and evidence gate integration
+- Fixed pending cinematic continuation to use the story eligibility resolver without recursion and share the same path on saved-session resume.
+- Enforced recovery of the sealed maintenance case before engineering repairs, circuit activation or opening the engineering panel.
+- Added integration regression coverage for story waypoints, physical world interactions, all four recording guidance points and the evidence gate.

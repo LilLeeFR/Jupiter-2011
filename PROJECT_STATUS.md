@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 85ebf417a63f55a84d749a8d708f712ffdc9ac6f (Part 13 campaign progression integrity; 1,056/1,056 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcadrl68bjmc7396bleg — LIVE (commit 85ebf417a63f55a84d749a8d708f712ffdc9ac6f; 1,056/1,056 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 0400161e9ca6d4ac41f7de5520784d5f2ae8ed52 (Part 22 mission/objective integration and engineering evidence gate; 1,088/1,088 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcaed0u8bjmc7396r110 — LIVE (commit 0400161e9ca6d4ac41f7de5520784d5f2ae8ed52; 1,088/1,088 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1092,12 +1092,25 @@ This milestone completes the reliability foundation for the existing objective g
 - Guidance is driven by the existing evidence, chronology and debrief state; no parallel progression state or alternate ending was added. First Render gate exposed two legacy tests that expected the prior no-state archive fallback; the compatibility fallback and explicit debrief-state assertions were corrected in the follow-up. Final production gate pending.
 
 
-## Part 21 — Pending cinematic continuation (production gate pending)
+## Part 21 — Pending cinematic continuation (implemented and production-verified)
 - Cutscene eligibility was previously re-evaluated only when a saved session began. If another story milestone became eligible while a cinematic was already playing, the direct trigger could be ignored by the active-cutscene guard and the next eligible cinematic would wait until a later reload.
-- The cinematic controller now resolves the next earliest eligible unseen story beat after every natural completion or deliberate skip. This also drains any eligible earlier story beats in order after resuming a save. Regression coverage verifies the complete six-cutscene order and later milestone gating. Production verification pending.
+- The cinematic controller now resolves the next earliest eligible unseen story beat after every natural completion or deliberate skip. This also drains any eligible earlier story beats in order after resuming a save. Regression coverage verifies the complete six-cutscene order and later milestone gating. Part 22 corrected the runtime helper wiring. The corrected resolver is live as `dep-dcaeat3tqb8s73800r00` (1,082/1,082 tests, TypeScript and Vite PASS). Browser playback acceptance remains NOT RUN.
 
 
-## Part 22 — Cinematic continuation wiring correction (production verification pending)
+## Part 22 — Cinematic and mission-objective integration (implemented and production-verified)
 - The Part 21 resolver tests passed, but a main-runtime integration review found that the helper itself had accidentally been replaced with a self-call. This caused unbounded recursion after a completed/skipped cinematic; the saved-session path still contained the original inline resolver.
 - Corrected the helper to resolve the next eligible cinematic from the current saved mission facts and routed saved-session resume through that same helper.
-- Added a source-integration regression test that checks the runtime helper delegates to resolvePendingCutscene, starts the returned cinematic, contains no self-recursion, and is reused on Continue. Production gate pending.
+- Added integration coverage for resolver delegation, no self-recursion, completion/skip continuation and shared Continue handling. The mission audit also found that the sealed maintenance case was described as mandatory before Engineering but physical repairs and circuit interactions did not enforce it. Engineering repair and circuit APIs now require explicit evidence recovery; the panel refuses access until the case is recovered. Added tests matching fixed objective waypoints and all four recorder guidance locations to authored world positions, plus runtime evidence-gate wiring. Final production gate: **1,088/1,088 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`2.05s`); deployment `dep-dcaed0u8bjmc7396r110` LIVE for commit `0400161e9ca6d4ac41f7de5520784d5f2ae8ed52`. Three.js chunk-size advisory remains. Browser campaign walkthrough and save/reload acceptance remain NOT RUN.
+
+
+## Part 22 — ten-step mission and objective integration pass
+1. Rechecked the actual main-branch runtime and found the Part 21 pending-cinematic helper was still recursively calling itself.
+2. Replaced recursion with the real eligibility resolver using restored story facts.
+3. Routed Continue/resume through the same helper and added runtime integration assertions.
+4. Mapped every fixed objective destination to the corresponding authored world interaction.
+5. Added world-source checks for terminal, evidence case, fuse rack, power panel and coolant valve.
+6. Matched all four recording catalog entries to their physical recorder locations and guidance positions.
+7. Found that maintenance evidence was mandatory in the mission stage but not in engineering interaction logic.
+8. Added an explicit evidence prerequisite to fuse/coolant repair and all circuit activations; the physical panel now explains the block.
+9. Added regression tests for pure engineering gates and main-runtime wiring.
+10. Ran the complete production gate and updated project records. Final: 1,088/1,088 tests, TypeScript PASS, Vite PASS; Render LIVE. Manual browser/device testing remains NOT RUN.
