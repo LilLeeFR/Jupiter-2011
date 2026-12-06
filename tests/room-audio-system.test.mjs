@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ambientProfile,resolveAmbientRoom} from '../src/game/RoomAudioSystem.ts';
-test('all fifteen authored compartments have distinct room profiles',()=>{const rooms=['transit-spine','crew-quarters','navigation','medical-bay','engineering','storage','signal-lab','command-deck','maintenance-vent','armory','cargo-bay','security','airlock','escape-pod-bay','auxiliary-power'];const profiles=rooms.map(r=>ambientProfile(r));assert.equal(profiles.length,15);assert.equal(new Set(profiles.map(p=>p.toneHz)).size,9);});
+test('all fifteen authored compartments have distinct room profiles',()=>{const rooms=['transit-spine','crew-quarters','navigation','medical-bay','engineering','storage','signal-lab','command-deck','maintenance-vent','armory','cargo-bay','security','airlock','escape-pod-bay','auxiliary-power'];const profiles=rooms.map(r=>ambientProfile(r));assert.equal(profiles.length,15);assert.equal(new Set(profiles.map(p=>p.toneHz)).size,15);});
 test('transit spine is selected in the central corridor',()=>assert.equal(resolveAmbientRoom(0,-30),'transit-spine'));
 test('port quarters and starboard navigation have distinct identities',()=>{assert.equal(resolveAmbientRoom(-9,-12),'crew-quarters');assert.equal(resolveAmbientRoom(9,-12),'navigation');});
 test('medical bay and engineering are split by deck side',()=>{assert.equal(resolveAmbientRoom(-9,-34),'medical-bay');assert.equal(resolveAmbientRoom(9,-34),'engineering');});
