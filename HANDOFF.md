@@ -713,3 +713,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Gameplay commit: `c55bd9155c24fbe2f834176a051f518dff179bb5`; Node test import correction: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`.
 - Render deploy `dep-dcad2o49v7es73fmitvg` LIVE; **993/993 tests**, TypeScript and Vite production build PASS.
 - Manual browser validation and full-campaign playthrough remain NOT RUN.
+
+
+## Part 5 — crew personal-log expansion (verified)
+- Crew memory catalog expanded from six to twelve original adaptation records, two for each crew member, in `src/game/CrewMemorySystem.ts`.
+- Six additional physical stations are placed beside the existing stations in the same compartments in `src/game/WorldBuilder.ts`; no additional room chunks or asset downloads.
+- Memory archive counter reports 12. Persisted IDs remain compatible with old six-entry saves; previous recovered records are retained and represent 50% of the expanded catalog.
+- New entries distinguish observation from interpretation and do not resolve disputed crew outcomes. All dialogue is original adaptation writing, not source quotations.
+- Verified gameplay commit: `d6c20b8e8cb275a899ed2750f8f1836dec50b980`.
+- Render deployment: `dep-dcad5as63mjs73adg82g` LIVE; **996/996 tests**, TypeScript and Vite production build PASS.
+- Manual browser station reachability, collision, voice playback and save/reload acceptance remain NOT RUN.
