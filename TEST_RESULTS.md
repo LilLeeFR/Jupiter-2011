@@ -918,7 +918,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 
 ## 2026-12-04 — Runtime performance diagnostics
-- Added 10 tests in `tests/performance-diagnostics.test.mjs`.
+- Added 11 tests in `tests/performance-diagnostics.test.mjs`.
 - Production verification: 723 tests, 723 passed, 0 failed; TypeScript build passed; Vite production build passed in 1.78s.
 - Render deployment `dep-dc9fdblf04nc73bs84h0` is LIVE at commit `c819a07fe89674ccb2f115b224946cea8205e5e3`.
 - Manual browser/device performance measurements remain outstanding.
@@ -1043,6 +1043,6 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Existing engineering dependency gates remain in place; manual puzzle/device/audio QA has not been performed.
 
 ## Corridor decompression breach — automated verification
-- Added 10 tests for approach/exposure warnings, grace period, periodic damage, warning recovery, exposure reset, sealing, idempotence, fatal health clamp, and malformed state.
+- Added 11 tests for approach/exposure warnings, grace period, periodic damage, warning recovery, exposure reset, sealing, idempotence, fatal health clamp, and malformed state.
 - Final automated test/build result: pending Render build after the strict TypeScript correction.
 - Manual traversal, save/reload, and device testing have not been performed.
