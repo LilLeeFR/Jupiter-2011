@@ -40,11 +40,26 @@ function directionCue(dx:number,dz:number,yaw:number):string{
 function distanceTo(position:StoryPosition,target:StoryPosition):number{
  return Math.hypot(target.x-position.x,target.z-position.z);
 }
-export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,recoveredRecordingIds:readonly string[]=[],yaw=0):StoryGuidance{
+export type PostgameGuidanceState={unlocked:boolean;galleryPowerComplete:boolean;recovered:readonly string[]};
+const postgameDestinations=[
+ {id:'window-log',name:'OBSERVATION JOURNAL',room:'FORWARD OBSERVATION GALLERY',x:-3.35,z:-90,instruction:'Preserve the observation journal and compare it with the recovered flight record.'},
+ {id:'flight-recorder',name:'FORWARD FLIGHT RECORDER',room:'FORWARD OBSERVATION GALLERY',x:3.25,z:-93,instruction:'Recover the surviving flight-recorder buffer and preserve its missing interval.'},
+ {id:'crew-memorial',name:'UNSENT CREW MEMORIAL',room:'FORWARD OBSERVATION GALLERY',x:0,z:-86.5,instruction:'Review and preserve the unfinished crew memorial without assigning unverified outcomes.'},
+ {id:'signal-echo',name:'CACHED RETURN-PULSE TRACE',room:'FORWARD OBSERVATION GALLERY',x:3.25,z:-99,instruction:'Recover the cached return-pulse trace. Its origin remains unverified.'}
+] as const;
+export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,recoveredRecordingIds:readonly string[]=[],yaw=0,postgame?:PostgameGuidanceState):StoryGuidance{
  const safePosition={x:Number.isFinite(position?.x)?position.x:0,z:Number.isFinite(position?.z)?position.z:0};
  const safeYaw=Number.isFinite(yaw)?yaw:0;
  const chapter=chapters[stage];
- if(stage==='complete')return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'The current recovery objectives are complete. Review the incident timeline and recovered crew archive to reconstruct the record.',direction:'ARCHIVE ACCESS',distance:null,target:null};
+ if(stage==='complete'){
+  if(postgame?.unlocked===true){
+   if(postgame.galleryPowerComplete!==true){const target={x:-3.25,z:-97},distance=distanceTo(safePosition,target);return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'OBSERVATION ARRAY POWER CONSOLE',instruction:'Proceed to the forward observation gallery. Isolate, route and stabilize the array before recovering its final cached trace.',direction:directionCue(target.x-safePosition.x,target.z-safePosition.z,safeYaw),distance,target};}
+   const next=postgameDestinations.find(item=>!postgame.recovered.includes(item.id));
+   if(next){const target={x:next.x,z:next.z},distance=distanceTo(safePosition,target);return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:next.name,instruction:'Preserve the remaining post-incident archive fragment in the '+next.room+'. '+next.instruction,direction:directionCue(target.x-safePosition.x,target.z-safePosition.z,safeYaw),distance,target};}
+   return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'FINAL RECOVERY ARCHIVE',instruction:'All four post-incident fragments are preserved. The selected campaign record is complete; the final epilogue is available from the last archive entry.',direction:'ARCHIVE COMPLETE',distance:null,target:null};
+  }
+  return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'The recovery systems and crew transmissions are complete. Finish the evidence review, chronology and final debrief to unlock the post-incident archive.',direction:'ARCHIVE ACCESS',distance:null,target:null};
+ }
  if(stage==='transmissions'){
   const next=recordings.filter(record=>!recoveredRecordingIds.includes(record.id)).map(record=>({...record,distance:distanceTo(safePosition,record)})).sort((a,b)=>a.distance-b.distance)[0];
   if(!next)return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'All listed transmissions are recovered. Review the incident timeline and crew archive.',direction:'ARCHIVE ACCESS',distance:null,target:null};

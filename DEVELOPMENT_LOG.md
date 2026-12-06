@@ -1117,3 +1117,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added four tests for replay, order, eligibility and save/history validation.
 - Gameplay commit `bf502d93f3a693b227f32ec9fe5c4ebd03b84dd7` deployed LIVE as `dep-dcae27oae00c73duduu0`: **1,070 tests PASS, 0 failed**, TypeScript PASS, Vite build PASS (`1.51s`).
 - Existing Three.js chunk warning remains; manual browser reload/replay test not run.
+
+
+## 2026-12-06 — Part 19 chapter-five post-game guidance
+- Audited the final campaign handoff and found the active HUD stopped after crew transmissions, leaving the debrief-unlocked observation-array and post-incident archive outside the objective/destination flow.
+- Extended the existing story guidance to direct the player to restore the array, preserve the four fragments in authored narrative order, and recognize completion. The new destination sequence uses the existing WorldBuilder interactables and saved PostgameState/GalleryPowerState.
+- Added regression coverage for unlock gating, array-console routing, archive ordering and completion. Production gate pending.

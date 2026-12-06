@@ -1305,3 +1305,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcae27oae00c73duduu0` — LIVE.
 - Added tests: pending opening replay, chronological queue, progression gating and restored history validation.
 - Existing bundle-size advisory remains. Browser save/reload acceptance: NOT RUN.
+
+
+## Part 19 — pending production acceptance
+- Added story-guidance regression coverage for post-debrief archive routing, fragment order, gating and completion.
+- Automated suite, TypeScript check, production build and Render deployment: pending.

@@ -606,3 +606,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added save-aware pending cinematic recovery. If playback is interrupted and the player continues a saved session, the earliest eligible unseen story cinematic is replayed from restored campaign facts.
 - Campaign story order and eligibility are preserved; completed/skipped history behavior remains unchanged.
 - Added four regression tests for replay, ordering and gating.
+
+
+## 0.3.9 — Chapter-five archive guidance
+- The final recovery chapter now guides the player from the completed debrief to observation-array restoration and the four post-incident archive fragments.
+- The objective flow reuses the existing gallery interactions and persisted archive state.

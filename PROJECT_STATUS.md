@@ -1079,3 +1079,9 @@ This milestone completes the reliability foundation for the existing objective g
 - Added four regression tests covering interrupted opening replay, chronological pending selection, eligibility gates, and non-started/invalid history handling. Also prevented a second cutscene from starting over an active one.
 - Gameplay commit `bf502d93f3a693b227f32ec9fe5c4ebd03b84dd7` deployed LIVE as `dep-dcae27oae00c73duduu0`. Production gate: **1,070/1,070 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.51s`).
 - Existing Three.js bundle-size advisory remains above 500 kB; build succeeded. Browser reload/replay acceptance remains NOT RUN.
+
+
+## Part 19 — Complete chapter-five post-game objective guidance (implementation pending production gate)
+- The mission HUD previously stopped at “all transmissions recovered” even though Chapter 5's authored goal includes restoring the observation array and preserving the post-incident archive.
+- Story guidance now routes a debrief-unlocked player to the observation-array console, then through the four authored archive fragments in narrative order, and reports archive completion after all four are preserved.
+- The work extends the existing mission guidance path; it does not add a parallel mission tracker. Automated and production verification are pending.

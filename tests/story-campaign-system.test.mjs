@@ -71,3 +71,28 @@ test('fixed waypoint guidance uses the same sanitized position for distance and 
  assert.equal(invalid.distance,origin.distance);
  assert.equal(invalid.direction,origin.direction);
 });
+
+test('chapter five directs a debrief-complete player to restore the observation array',()=>{
+ const result=resolveStoryGuidance('complete',{x:0,z:-70},[],0,{unlocked:true,galleryPowerComplete:false,recovered:[]});
+ assert.equal(result.destination,'OBSERVATION ARRAY POWER CONSOLE');
+ assert.equal(result.target.x,-3.25);
+ assert.equal(result.target.z,-97);
+});
+test('postgame guidance advances through the remaining archive in authored story order',()=>{
+ const result=resolveStoryGuidance('complete',{x:0,z:-97},[],0,{unlocked:true,galleryPowerComplete:true,recovered:['window-log']});
+ assert.equal(result.destination,'FORWARD FLIGHT RECORDER');
+ assert.match(result.instruction,/Preserve the remaining post-incident archive fragment/);
+});
+test('postgame signal trace remains in the sequence and final archive closes only after all fragments',()=>{
+ const partial=resolveStoryGuidance('complete',{x:0,z:-90},[],0,{unlocked:true,galleryPowerComplete:true,recovered:['window-log','flight-recorder','crew-memorial']});
+ assert.equal(partial.destination,'CACHED RETURN-PULSE TRACE');
+ const done=resolveStoryGuidance('complete',{x:0,z:-99},[],0,{unlocked:true,galleryPowerComplete:true,recovered:['window-log','flight-recorder','crew-memorial','signal-echo']});
+ assert.equal(done.destination,'FINAL RECOVERY ARCHIVE');
+ assert.equal(done.target,null);
+ assert.equal(done.distance,null);
+});
+test('postgame guidance remains sealed until the debrief unlocks it',()=>{
+ const result=resolveStoryGuidance('complete',{x:0,z:-70});
+ assert.equal(result.destination,'INCIDENT TIMELINE / CREW ARCHIVE');
+ assert.equal(result.target,null);
+});
