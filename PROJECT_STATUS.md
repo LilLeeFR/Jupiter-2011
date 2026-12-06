@@ -811,3 +811,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **868/868 tests passed**; TypeScript compilation passed; Vite production build passed.
 - Gameplay commits: `e868640344b337fdb5f270ee07a73d11c0fea828`, `8a0d4cbb467aa0aca4d9867a608a7387e11d6fc5`, `8a6f0c29165908c0903f13fb49e26c0a1093ac12`, `baf0ed4c1fda518949bcc7c4583b4d3b65e56aac`.
 - Manual desktop/iPad puzzle testing, audio listening, and real frame-rate profiling remain outstanding.
+
+## Current development increment — corridor decompression hazard
+- Implemented a repairable corridor pressure breach with staged warnings, grace period, periodic damage, and a physical seal control.
+- Integrated save schema version 11; repaired state persists through Continue and resets on New Recovery.
+- Added 10 automated tests. Strict TypeScript issue corrected; final Render verification pending.
+- Latest gameplay commit: `04f61eb1bbce345caae915911c407ab5df9f6c59`.
+- Manual gameplay, audio, save/reload and device QA remain outstanding.
