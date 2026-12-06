@@ -1229,3 +1229,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS (`✓ built in 1.49s`).
 - Deployment `dep-dcadlcoae00c73du3su0` LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`.
 - Browser cinematic playback, voice/subtitle timing, skip, chronology/debrief sequencing and save/reload acceptance: NOT RUN.
+
+
+## 2026-12-06 — Part 11 hostile animation input hardening
+- Render deployment: `dep-dcadot3tqb8s73fvhokg` (LIVE), source commit: `5c45909e964d42d09d8d35021038babb60f5035f`.
+- Full automated suite: **1,049 passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS (`✓ built in 1.57s`).
+- New regression coverage: malformed attack windup values, timer interval clamping and finite pose blending.
+- Independent browser HTTP/visual acceptance: NOT RUN.

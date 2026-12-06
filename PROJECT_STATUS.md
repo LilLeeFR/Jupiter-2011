@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 23d2e753a4f5f507d79f33c6a419462ccc298c90 (Part 10 source-qualified incident reconstruction documentation; latest main HEAD).  
-**Latest verified deployment:** dep-dcadm24s728c738sk9g0 — LIVE (main HEAD 23d2e753a4f5f507d79f33c6a419462ccc298c90). The previous gameplay verification recorded 1,046/1,046 tests, TypeScript and Vite production build passed on commit 7d644b1661e237400f87f909aa990ef05220941c; the later documentation-only commit is live.
+**Latest verified gameplay/source revision:** 5c45909e964d42d09d8d35021038babb60f5035f (Part 11 hostile attack-animation input hardening; 1,049/1,049 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcadot3tqb8s73fvhokg — LIVE (commit 5c45909e964d42d09d8d35021038babb60f5035f; 1,049/1,049 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1014,9 +1014,9 @@ This milestone completes the reliability foundation for the existing objective g
 - Browser cinematic playback, voice/subtitle timing, skip behavior and save/reload acceptance remain NOT RUN.
 
 
-## Part 11 — Hostile animation input hardening (in progress)
+## Part 11 — Hostile animation input hardening (implemented and production-verified)
 - Continued from the latest main-branch enemy animation implementation; no creature model, AI, pathfinding or animation timing was replaced.
 - Found a concrete robustness gap: a non-finite attack windup timer could propagate NaN values into the articulated pose, potentially contaminating joint transforms.
 - Updated the animation pose resolver to clamp valid windup time to the attack duration and treat malformed values as a fresh windup. This preserves a visible attack telegraph instead of allowing an invalid timer to jump directly to impact.
 - Added regression coverage for NaN and infinite timers, negative/oversized timers, and blending the resulting pose.
-- Pending verification: full Node test suite, TypeScript build, Vite production build, Render deployment and live health check. Visual/browser animation acceptance remains unperformed.
+- Render deployment `dep-dcadot3tqb8s73fvhokg` is LIVE for commit `5c45909e964d42d09d8d35021038babb60f5035f`; production build verified **1,049/1,049 tests passed, 0 failed**, TypeScript PASS and Vite production build PASS (`1.57s`). The deployment status is LIVE; an independent HTTP response check and browser visual inspection were not available. Visual/browser animation acceptance remains unperformed.

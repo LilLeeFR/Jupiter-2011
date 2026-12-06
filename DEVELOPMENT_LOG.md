@@ -1063,4 +1063,4 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Fixed a malformed-timer edge case in `enemyPose`: NaN or infinite attack windup time previously propagated through the windup progress calculation and could produce non-finite joint values.
 - Invalid windup values now safely restart at the beginning of the attack telegraph. Finite values are clamped to the valid attack duration, so negative or oversized timers cannot create out-of-range animation progress.
 - Added three regression tests for invalid timer values, interval clamping and finite pose blending.
-- Full test/build and deployment verification are pending the automatic Render build for this commit. Browser visual inspection and encounter balance remain NOT RUN.
+- Render deployment `dep-dcadot3tqb8s73fvhokg` is LIVE for source commit `5c45909e964d42d09d8d35021038babb60f5035f`. The production build ran `npm test && tsc -b && vite build`: **1,049 tests passed, 0 failed**; TypeScript passed; Vite production build passed (`✓ built in 1.57s`). Browser visual inspection and encounter balance remain NOT RUN.
