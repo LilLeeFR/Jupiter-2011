@@ -556,3 +556,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added validated, persistent one-time cinematic history to save schema v13.
 - Verified 985 automated tests, TypeScript and Vite production build on Render deployment `dep-dcacprc0916s73dhdbqg`.
 - Manual gameplay and full-campaign acceptance remain outstanding.
+
+
+## 2026-12-06 — Playable incident chronology
+- Added an interactive review action to each of the 11 source-qualified incident timeline entries.
+- Gated entry review until all five primary evidence files are recovered.
+- Persisted validated review progress across reloads and reset it on New Recovery.
+- Required all 11 chronology entries to be reviewed before advancing the chronology stage of the final debrief.
+- Verified 993 automated tests, TypeScript and Vite production build on Render deployment `dep-dcad2o49v7es73fmitvg`.
+- Manual browser and full-campaign acceptance remain outstanding.

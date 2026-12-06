@@ -30,3 +30,14 @@ The deploy is confirmed live by Render. Interactive gameplay has not yet been ma
 - TypeScript compilation and Vite production build passed.
 - The existing Three.js chunk-size warning remains non-fatal.
 - The deployment status is confirmed by Render. An interactive browser smoke test and complete gameplay playthrough have not been performed.
+
+
+## Latest verified playable chronology deployment — 2026-12-06
+- Gameplay commit: `c55bd9155c24fbe2f834176a051f518dff179bb5`.
+- Import correction / latest source commit: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`.
+- Deploy ID: `dep-dcad2o49v7es73fmitvg`.
+- Render status: LIVE.
+- Automated tests: 993 passed, 0 failed.
+- TypeScript compilation and Vite production build passed.
+- Existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser interaction and full campaign playthrough have not been performed.

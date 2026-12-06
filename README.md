@@ -15,6 +15,6 @@ Touch: left virtual joystick, drag right side to look, on-screen action buttons.
 ## Current slice
 Three.js renderer, tiled corridor, first-person movement and collision, flashlight, touch controls, communications terminal, evidence pickup, local save flags and analog/VHS styling.
 
-**Narrative caution:** Current terminal and objective text are technical placeholder content, not verified canon. No original character identities, canonical deaths, chronology, or spacecraft layout are asserted yet.
+**Narrative caution:** The game uses a selected fan-created dossier continuity, not official canon. The source-qualified timeline preserves version-dependent incident beats, unknown timestamps and disputed crew outcomes. Original recorder dialogue and added connective story material are clearly identified as game adaptation text.
 
-See PROJECT_STATUS.md, MASTER_ROADMAP.md, and HANDOFF.md before continuing. The latest verified main-branch revision is `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c` (985 automated tests; TypeScript and Vite production build passed).
+See PROJECT_STATUS.md, MASTER_ROADMAP.md, and HANDOFF.md before continuing. The latest verified main-branch revision is `369bf8d75e69d433d1a4f607ec7ae0191200ba9e` (993 automated tests; TypeScript and Vite production build passed).

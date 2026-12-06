@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five detailed chapter records, nine mission stages, five triggered cinematic sequences, source-qualified chronology, evidence review, selected single ending and post-game archive are integrated; complete playable incident chronology, remaining story events and full-campaign acceptance testing remain open.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, nine mission stages, five triggered cinematic sequences, source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -794,3 +794,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add focused campaign narrative and cinematic-history tests; Render verified 985/985 tests, TypeScript and Vite production build.
 - [ ] Manually test each cinematic trigger, camera path, skip action, spoken line, save/reload behavior and New Recovery reset.
 - [ ] Complete and manually verify the entire campaign from a fresh save through the selected single ending.
+
+
+## Part 4 — Playable incident chronology (implemented; acceptance pending)
+- [x] Add a dedicated incident-reconstruction state module referencing the existing source-qualified dossier timeline.
+- [x] Add per-entry review actions for all 11 chronology records.
+- [x] Gate review actions until all five primary investigation files are recovered.
+- [x] Persist reviewed entry IDs, sanitize unknown/duplicate values and preserve canonical dossier ordering.
+- [x] Reset chronology review progress on New Recovery.
+- [x] Require all 11 chronology entries to be reviewed before advancing the chronology debrief section.
+- [x] Add regression tests for evidence gates, invalid IDs, idempotence, persistence sanitation, progress and completion.
+- [x] Render deployment verified: 993/993 tests, TypeScript and Vite production build passed.
+- [ ] Manually test all 11 review actions, save/reload persistence, New Recovery reset and debrief progression in browser.
+- [ ] Complete a full campaign playthrough and verify the selected ending.

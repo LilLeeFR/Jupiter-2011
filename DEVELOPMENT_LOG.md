@@ -970,3 +970,17 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Automated suite: **985 passed, 0 failed**. TypeScript project compilation and Vite production build passed; the existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser cinematic framing, skip/trigger/reload behavior, voice playback, physical-device checks and complete campaign playthrough remain NOT RUN.
 - The story campaign remains in progress; this part improves actual chapter/cinematic implementation but does not claim the full narrative is finished.
+
+
+## 2026-12-06 — Part 4: playable incident chronology and debrief gate
+- Re-audited the source timeline and investigation/debrief flow before changing the campaign.
+- Added `IncidentReconstructionSystem.ts`, using the existing 11 dossier entries rather than duplicating or rewriting chronology facts.
+- Added individual MARK ENTRY REVIEWED controls to the timeline. These remain locked until the player has recovered the maintenance case and all four crew transmissions.
+- Added safe restoration, duplicate filtering, canonical ordering, progress reporting and completion checks.
+- Persisted chronology review progress in its own local-storage record; Continue/reload restores it and New Recovery clears it.
+- The debrief's chronology section now requires all 11 entries to be reviewed before progression. Evidence preservation, chronology review, theory assessment and closing statement remain separate steps.
+- Added regression tests for evidence gating, invalid IDs, one-time review, restoration sanitation, progress and debrief gate behavior.
+- Initial Render build exposed a Node test-runner extension-resolution issue in the new module import; corrected it to an explicit `.ts` import before the successful build.
+- Source commit: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`; Render deploy `dep-dcad2o49v7es73fmitvg` LIVE.
+- Automated tests: **993 passed, 0 failed**; TypeScript and Vite production build passed. Existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser review actions, reload persistence, New Recovery reset and full campaign acceptance remain NOT RUN.

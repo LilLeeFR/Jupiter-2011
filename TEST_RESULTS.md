@@ -1158,3 +1158,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite output retains the existing non-fatal Three.js chunk-size advisory (Three.js bundle approximately 506.50 kB minified).
 - Manual browser cinematic framing, voice playback, skip behavior, trigger correctness, save/reload and New Recovery reset: NOT RUN.
 - Complete campaign playthrough and physical desktop/iPad/controller acceptance: NOT RUN.
+
+
+## 2026-12-06 — Part 4 playable incident chronology
+- Gameplay commit: `c55bd9155c24fbe2f834176a051f518dff179bb5`; import-fix commit: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`.
+- Render deployment: `dep-dcad2o49v7es73fmitvg` — LIVE.
+- Automated Node test suite: **993 passed, 0 failed**.
+- Production pipeline: `npm test`, `tsc -b`, `vite build` — PASS.
+- Added regression coverage for incident reconstruction state and the debrief chronology progression gate.
+- Timeline has 11 source-attributed entries with individual review controls. Review requires all five primary evidence files; review progress persists and resets on New Recovery.
+- Manual browser UI, persistence/reload, debrief gate, complete campaign, and physical-device acceptance: NOT RUN.
+- Vite still reports the existing non-fatal Three.js chunk-size advisory (approximately 506.50 kB minified).

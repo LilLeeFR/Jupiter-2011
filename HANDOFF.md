@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c` (five detailed campaign chapters, two additional gameplay-triggered cinematics and persisted one-time cinematic history).
-- Latest verified LIVE deployment: `dep-dcacprc0916s73dhdbqg`.
-- Latest verified Render build: **985/985 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified source commit: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e` (interactive 11-entry chronology review, evidence gate, persisted review progress and debrief chronology gate).
+- Latest verified LIVE deployment: `dep-dcad2o49v7es73fmitvg`.
+- Latest verified Render build: **993/993 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -702,3 +702,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Verified source commit: `a898e4eb324d8b5c96450eee2fa9ff7630cfa00c`; Render deploy `dep-dcacprc0916s73dhdbqg` LIVE; 985/985 tests, TypeScript and Vite build PASS.
 - Manual browser/camera/voice/skip/reload and full-campaign acceptance: NOT RUN.
 - Current save schema: v13; previous save data is loaded through the existing defensive partial-save restoration path.
+
+
+## Latest story increment — Part 4: interactive chronology
+- `IncidentReconstructionSystem.ts` tracks reviewed IDs for the 11 entries in `MissionTimelineSystem.ts`.
+- The timeline now presents per-entry review controls. Controls are locked until the maintenance case and all four crew recordings have been recovered.
+- Review progress is saved under `jupiter2011-incident-reconstruction-v1`, restored with ID validation/deduplication, and cleared on New Recovery.
+- The chronology debrief stage requires all 11 records to be reviewed before it can advance.
+- Existing source order and uncertainty are preserved; no missing incident timestamps or disputed crew outcomes are filled in.
+- Gameplay commit: `c55bd9155c24fbe2f834176a051f518dff179bb5`; Node test import correction: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`.
+- Render deploy `dep-dcad2o49v7es73fmitvg` LIVE; **993/993 tests**, TypeScript and Vite production build PASS.
+- Manual browser validation and full-campaign playthrough remain NOT RUN.

@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** a898e4eb324d8b5c96450eee2fa9ff7630cfa00c (five detailed campaign chapters, five cinematic sequences, persisted one-time cinematic history; 985/985 tests verified).  
-**Latest verified deployment:** dep-dcacprc0916s73dhdbqg — LIVE (source commit a898e4eb324d8b5c96450eee2fa9ff7630cfa00c; 985/985 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 369bf8d75e69d433d1a4f607ec7ae0191200ba9e (interactive 11-entry chronology review, evidence-gated progression and chronology-gated debrief; 993/993 tests verified).  
+**Latest verified deployment:** dep-dcad2o49v7es73fmitvg — LIVE (source commit 369bf8d75e69d433d1a4f607ec7ae0191200ba9e; 993/993 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -928,3 +928,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Automated suite: **985 passed, 0 failed**; TypeScript project compilation and Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser cinematic framing, trigger/skip/reload behavior, speech playback, full campaign completion and device testing remain NOT RUN.
 - Story campaign remains IN PROGRESS. The five-chapter structure and five cinematic definitions are implemented, but the complete source-attributed incident narrative and end-to-end acceptance playthrough are not yet verified.
+
+
+## Current verified story increment — Part 4: playable incident chronology
+- Added `IncidentReconstructionSystem.ts` with validated, deduplicated, ordered review state for the 11 existing dossier timeline entries.
+- Each chronology entry now has a review action. Review actions remain locked until the maintenance case and all four crew transmissions are recovered.
+- Reviewed-entry progress is persisted separately in local storage and survives Continue/reload. New Recovery resets the review state.
+- The chronology section of the four-part debrief cannot advance until all 11 entries have been reviewed.
+- Source ordering, exact dates, version-dependent incident beats and disputed outcomes are preserved; no missing incident timestamps are invented.
+- Source commit `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`; Render deployment `dep-dcad2o49v7es73fmitvg` is LIVE.
+- Automated suite: **993 passed, 0 failed**; TypeScript and Vite production build passed. Existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser interaction, save/reload, New Recovery and full-campaign acceptance remain NOT RUN.
