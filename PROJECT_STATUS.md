@@ -705,7 +705,7 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added `AnimationBudgetSystem.ts` with four distance tiers: near updates every frame, mid targets 30 Hz, far targets 15 Hz, and culled rigs stop visual updates. Tier boundaries use hysteresis; a culled rig updates immediately when it re-enters range.
 - Crew apparitions use accumulated elapsed time for their lower-frequency behavior/pose updates. Distant crew meshes are hidden, but encounter ages continue advancing so one-shot/replay progression is not frozen.
 - The creature's visual rig uses the same budget, while enemy AI, pathing, collision resolution, attacks/damage, and enemy audio continue to run on the normal simulation tick.
-- Added 12 deterministic scheduler tests. Production verification pending. No measured FPS improvement is claimed; browser/device profiling and animation re-entry visual QA remain outstanding.
+- Added 12 deterministic scheduler tests. Final gameplay commit `0069bd5cff368136297ade3257631b22ee1b6592` is LIVE as `dep-dcae7hbtqb8s73fvu2sg`. Production gate: **1,081/1,081 tests passed, 0 failed**, TypeScript project check PASS, Vite production build PASS (`1.72s`). Existing Three.js bundle-size advisory remains. Full browser campaign/cinematic acceptance is NOT RUN. No measured FPS improvement is claimed; browser/device profiling and animation re-entry visual QA remain outstanding.
 
 ### Distance-tiered animation — production verification
 - Render deployment `dep-dc9ftjsipgvc739ni5ug` is LIVE at code commit `a12c8668a97b744f9592e369c55b09a7950d11aa`.
