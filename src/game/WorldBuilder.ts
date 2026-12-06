@@ -177,7 +177,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
- const lowerDeckCorridorGroup=attachChunk('lower-deck-corridor','deck',{minX:-5.2,maxX:5.2,minZ:-180.8,maxZ:-109},'LOWER DECK ACCESS',undefined,{x:0,z:-108.5,distance:6});
+ const lowerDeckCorridorGroup=attachChunk('lower-deck-corridor','deck',{minX:-15.5,maxX:15.5,minZ:-180.8,maxZ:-109},'LOWER DECK ACCESS',undefined,{x:0,z:-108.5,distance:6});
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
  scene.updateMatrixWorld(true);
