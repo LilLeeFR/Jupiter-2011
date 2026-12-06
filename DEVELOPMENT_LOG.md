@@ -843,3 +843,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Integrated the hazard into the existing frame loop and existing audio/damage feedback; added only a small static control panel and hitbox, with no new render loop or lights.
 - Initial strict TypeScript build exposed an unused function parameter; corrected it. Render verified **879/879 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.39s`), and deployment `dep-dcabev73idrs738ermhg` is LIVE.
 - Manual traversal, repair interaction, save/reload, and desktop/iPad/gamepad testing remain outstanding.
+
+## 2026-12-05 — Six physical environmental forensic discoveries
+- Added `ForensicEvidenceSystem.ts` with six distinct, room-specific recoverable records: quarters assignment strip, navigation buffer cache, medical inventory seal, engineering work tag, storage transfer receipt, and signal spectrum printout.
+- Placed a small physical evidence station in each of the six side compartments; each target is parented into its matching room render chunk, so closed doors continue to hide the station and its room geometry.
+- Integrated one-time recovery, separate local persistence, New Recovery reset, static survey archive display, and save schema version 12.
+- Opening the survey or crew-memory archive now pauses gameplay; Escape closes these archives consistently.
+- Added 11 automated tests for catalog integrity, identifiers, duplicate recovery, immutability, malformed saves, progress, and note completeness.
+- Render verified **890/890 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.99s`); gameplay deployment `dep-dcabif40916s73dg9otg` LIVE.
+- Manual room traversal, station reachability, save/reset behavior, and desktop/iPad/gamepad testing remain outstanding.
