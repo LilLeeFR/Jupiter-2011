@@ -152,3 +152,10 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - One existing HUD overlay is updated only on speech-line lifecycle events; there is no polling timer, animation loop, or per-frame DOM update.
 - The subtitle surface uses text content rather than HTML parsing and is hidden when no speech line is active or when the setting is disabled.
 - No performance improvement is claimed; the Render production build passed, while real-device frame-time and accessibility profiling remain outstanding.
+
+## Hidden-room procedural effect budget
+- Engineering coolant steam previously updated 24 particle positions and marked its vertex buffer dirty every frame even while its owning room chunk was hidden.
+- The frame loop now checks both the effect's own visibility and its parent room chunk's visibility before calculating particle positions or setting `needsUpdate`.
+- The effect resumes automatically when the room chunk is visible; no additional loop, timer, geometry, or light was added.
+- Two regression tests cover visibility gating. Render verified 899/899 tests, TypeScript and Vite; deployment LIVE.
+- This removes known CPU/buffer work while the room is hidden, but no numerical FPS/GPU gain is claimed without device measurements.
