@@ -1,0 +1,48 @@
+export type CutsceneId='recovery-opening'|'relay-return'|'archive-reconstruction';
+export type CutsceneSpeaker='nicholas'|'case'|'joseph'|'forrest';
+export type CutsceneKeyframe={at:number;position:readonly [number,number,number];lookAt:readonly [number,number,number]};
+export type CutsceneCue={at:number;speaker:CutsceneSpeaker;title:string;text:string};
+export type CutsceneDefinition={id:CutsceneId;duration:number;label:string;keyframes:readonly CutsceneKeyframe[];cues:readonly CutsceneCue[]};
+export type CutsceneSample={progress:number;position:{x:number;y:number;z:number};lookAt:{x:number;y:number;z:number};cue:CutsceneCue|null;cueIndex:number};
+export const cutsceneCatalog:readonly CutsceneDefinition[]=[
+ {id:'recovery-opening',duration:10,label:'RECOVERED FLIGHT RECORD // 2016',keyframes:[
+  {at:0,position:[0,2.15,5.5],lookAt:[0,.1,-4]},
+  {at:4,position:[-1.1,1.7,1.8],lookAt:[-2.4,.2,-5.5]},
+  {at:7,position:[-2.2,1.1,-1.2],lookAt:[-3.9,.2,-3]},
+  {at:10,position:[0,.45,0],lookAt:[-3.9,.2,-3]}
+ ],cues:[
+  {at:.25,speaker:'nicholas',title:'RECOVERY FILE // JT-2011-01',text:'This is the recovered Odyssey Nine flight record. The source file is incomplete. Preserve the original sequence.'},
+  {at:3.7,speaker:'nicholas',title:'RECORDER STATUS // PARTIAL',text:'The surviving diagnostics do not establish what happened to every crew member. Do not treat an unanswered signal as proof.'},
+  {at:7.1,speaker:'nicholas',title:'RECOVERY OPERATOR // BEGIN',text:'Start with the local communications terminal. Record what the ship can verify.'}
+ ]},
+ {id:'relay-return',duration:8,label:'OUTBOUND ARRAY // RETURN TRACE',keyframes:[
+  {at:0,position:[0,1.5,4.5],lookAt:[0,1,-3]},
+  {at:3,position:[1.6,1.35,1.5],lookAt:[-1,1,-5]},
+  {at:5.5,position:[-.8,1.05,-1.2],lookAt:[1,1,-7]},
+  {at:8,position:[0,.45,0],lookAt:[0,1,-4]}
+ ],cues:[
+  {at:.25,speaker:'joseph',title:'SCIENCE // RAW RETURN',text:'The relay is receiving a second return. Keep it separate from the outbound test.'},
+  {at:3.8,speaker:'forrest',title:'FLIGHT // NAVIGATION',text:'The filtered heading is moving. I am preserving the uncorrected reference.'},
+  {at:6.4,speaker:'joseph',title:'UNRESOLVED SIGNAL',text:'We have a repeatable trace. We do not have a confirmed source.'}
+ ]},
+ {id:'archive-reconstruction',duration:9,label:'INCIDENT FILE // RECONSTRUCTION',keyframes:[
+  {at:0,position:[0,1.8,4.8],lookAt:[0,.2,-4]},
+  {at:3,position:[-1.4,1.4,1.6],lookAt:[-2,.2,-7]},
+  {at:6,position:[1.3,1.1,-1],lookAt:[2,.2,-9]},
+  {at:9,position:[0,.45,0],lookAt:[0,.2,-5]}
+ ],cues:[
+  {at:.2,speaker:'case',title:'COMMAND // SURVIVING RECORD',text:'Keep the original logs together. A missing entry is not an answer.'},
+  {at:3.7,speaker:'nicholas',title:'GROUND CONTROL // FILE REVIEW',text:'The dossier records First Contact, Ambush and Survival as separate beats. Exact times are not supplied.'},
+  {at:6.8,speaker:'nicholas',title:'FINAL REVIEW // UNCERTAINTY PRESERVED',text:'One ending is selected for this adaptation. The disputed details remain disputed.'}
+ ]}
+];
+export function isCutsceneId(value:unknown):value is CutsceneId{return typeof value==='string'&&cutsceneCatalog.some(item=>item.id===value);}
+export function getCutscene(id:CutsceneId):CutsceneDefinition{return cutsceneCatalog.find(item=>item.id===id)!;}
+export function sampleCutscene(id:CutsceneId,elapsed:number):CutsceneSample{
+ const scene=getCutscene(id),time=Number.isFinite(elapsed)?Math.max(0,Math.min(scene.duration,elapsed)):0;
+ let index=0;while(index<scene.keyframes.length-2&&scene.keyframes[index+1].at<time)index++;
+ const a=scene.keyframes[index],b=scene.keyframes[Math.min(index+1,scene.keyframes.length-1)],span=Math.max(.0001,b.at-a.at),raw=Math.max(0,Math.min(1,(time-a.at)/span)),t=raw*raw*(3-2*raw);
+ const mix=(x:number,y:number)=>x+(y-x)*t,position={x:mix(a.position[0],b.position[0]),y:mix(a.position[1],b.position[1]),z:mix(a.position[2],b.position[2])},lookAt={x:mix(a.lookAt[0],b.lookAt[0]),y:mix(a.lookAt[1],b.lookAt[1]),z:mix(a.lookAt[2],b.lookAt[2])};
+ let cueIndex=-1;for(let i=0;i<scene.cues.length;i++)if(scene.cues[i].at<=time)cueIndex=i;
+ return {progress:time/scene.duration,position,lookAt,cue:cueIndex>=0?scene.cues[cueIndex]:null,cueIndex};
+}
