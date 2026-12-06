@@ -755,3 +755,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add export/import controls, explicit replacement confirmation, previous-state snapshot, best-effort rollback, and reload.
 - [x] Add 11 regression tests; Render verified 932/932 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Manually test download, file picker, cross-device restore, and storage quota rollback in desktop and mobile browsers.
+
+## Environmental sound captions
+- [x] Caption important nonverbal audio events, including doors, repair, pickup, injury, alarms, radio, vent, and hostile cues.
+- [x] Add camera-relative left/right labels for hostile footsteps when direction is clear.
+- [x] Add separate persistent sound-caption setting, accessible live region, timeout, and audio-disable cleanup.
+- [x] Add eight regression tests; Render verified 940/940 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Manually test listening, caption timing, screen-reader announcements, and mobile readability.
