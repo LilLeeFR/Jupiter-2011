@@ -847,3 +847,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **907/907 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.59s`). Render deployment `dep-dcablb48srqc73bqrr20` LIVE.
 - Latest verified gameplay commit: `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`.
 - Manual lighting and device acceptance remain outstanding.
+
+## Current verified gameplay increment — engineering fault telemetry
+- Added five prerequisite-aware diagnostic cards for the fuse, coolant loop, auxiliary bus, life-support regulator, and communications relay.
+- Cards report severity, current reading, explanatory detail, and the next valid action; refresh is event-driven rather than per-frame.
+- Automated verification: **917/917 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 2.62s`). Render deployment `dep-dcabmjk63mjs73acirag` LIVE.
+- Latest verified gameplay commit: `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
+- Manual engineering playthrough and device acceptance remain outstanding.
