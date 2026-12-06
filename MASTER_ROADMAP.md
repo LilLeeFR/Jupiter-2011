@@ -762,3 +762,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add separate persistent sound-caption setting, accessible live region, timeout, and audio-disable cleanup.
 - [x] Add eight regression tests; Render verified 940/940 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Manually test listening, caption timing, screen-reader announcements, and mobile readability.
+
+## Aft service wing expansion
+- [x] Add armory, cargo bay, security, airlock, escape-pod, and auxiliary-power compartments.
+- [x] Gate access behind auxiliary power and stream the aft corridor in six 12 m chunks with independent room-door chunks.
+- [x] Add six exploration records, six distinct ambience profiles, and extended hostile navigation bounds.
+- [ ] Manually verify all rooms, interactions, audio, hostile traversal, and device performance.
+- [ ] Add a true vertically separate deck and lift/elevator transition; current wing is on the existing floor.
+
+## Inventory capacity
+- [x] Add eight-slot capacity accounting and weapon/ammunition/tool/medical/evidence/document/mission categories.
+- [x] Display carried medical kits and protected mission/archive records; prevent evidence/document/mission items from being discarded.
+- [ ] Add source-consistent weapon and ammunition pickups, firing/reload, and verified enemy interactions; weapon effects on Keys remain unconfirmed.
+- [ ] Manually verify inventory use, persistence, capacity, and device UI.
