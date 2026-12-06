@@ -51,6 +51,6 @@ export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,r
   return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:next.name,instruction:'Recover the remaining crew transmissions. The next recorder is in '+next.room+'.',direction:directionCue(next.x-safePosition.x,next.z-safePosition.z,safeYaw),distance:next.distance,target:{x:next.x,z:next.z}};
  }
  const target=destinations[stage];
- const distance=distanceTo(position,target);
+ const distance=distanceTo(safePosition,target);
  return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:target.name,instruction:target.instruction,direction:directionCue(target.x-safePosition.x,target.z-safePosition.z,safeYaw),distance,target:{x:target.x,z:target.z}};
 }

@@ -53,3 +53,21 @@ test('invalid player coordinates and yaw fail safely without NaN guidance',()=>{
  assert.ok(Number.isFinite(result.target.z));
  assert.ok(result.direction.length>0);
 });
+
+
+test('fixed mission waypoints sanitize non-finite player coordinates before measuring distance',()=>{
+ for(const stage of ['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay']){
+  const result=resolveStoryGuidance(stage,{x:Number.NaN,z:Number.POSITIVE_INFINITY},[],Number.NaN);
+  assert.ok(Number.isFinite(result.distance),stage+' distance must remain finite');
+  assert.ok(Number.isFinite(result.target?.x),stage+' target x must remain finite');
+  assert.ok(Number.isFinite(result.target?.z),stage+' target z must remain finite');
+  assert.ok(result.direction.length>0,stage+' direction must remain readable');
+ }
+});
+
+test('fixed waypoint guidance uses the same sanitized position for distance and direction',()=>{
+ const invalid=resolveStoryGuidance('diagnostics',{x:Number.NaN,z:Number.NEGATIVE_INFINITY},[],0);
+ const origin=resolveStoryGuidance('diagnostics',{x:0,z:0},[],0);
+ assert.equal(invalid.distance,origin.distance);
+ assert.equal(invalid.direction,origin.direction);
+});
