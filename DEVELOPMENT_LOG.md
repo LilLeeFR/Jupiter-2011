@@ -1031,5 +1031,5 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Persisted `staminaRecoveryDelay` in save schema v14. Legacy saves safely default to zero; battery-cell pickup now preserves the full survival object.
 - Avoided extra per-frame normalized-state allocation in sprint eligibility checks. No new meshes, lights, continuously running systems or background processes were introduced.
 - Corrected regression tests discovered in intermediate Render builds (zero-delta state mutation and outdated sprint-eligibility expectations) before final verification.
-- Final Render verification: **1,032 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS. Deployment `dep-dcaddl73idrs738g306g` LIVE at gameplay commit `f395fd1793445d8fd165c13f4483d7767d7cc230`.
+- Final Render verification: **1,032 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS. Deployment `dep-dcadf48ae00c73dtu930` LIVE at gameplay commit `f1bc345e35aae5ac46cd82c032c976cc5cb519bf`.
 - Manual sprint feel, stamina balance, inventory display, save/reload and device performance QA remain NOT RUN.

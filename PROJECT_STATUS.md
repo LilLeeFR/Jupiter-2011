@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** f395fd1793445d8fd165c13f4483d7767d7cc230 (Part 8 stamina endurance pacing, post-sprint recovery delay, movement-sensitive regeneration and save-compatible recovery state; 1,032/1,032 tests verified).  
-**Latest verified deployment:** dep-dcaddl73idrs738g306g — LIVE (source commit f395fd1793445d8fd165c13f4483d7767d7cc230; 1,032/1,032 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** f1bc345e35aae5ac46cd82c032c976cc5cb519bf (Part 8 stamina endurance pacing, post-sprint recovery delay, movement-sensitive regeneration and save-compatible recovery state; 1,032/1,032 tests verified).  
+**Latest verified deployment:** dep-dcadf48ae00c73dtu930 — LIVE (source commit f1bc345e35aae5ac46cd82c032c976cc5cb519bf; 1,032/1,032 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -977,9 +977,9 @@ This milestone completes the reliability foundation for the existing objective g
 ## Part 8 — Survival endurance pacing (implemented; manual balance acceptance pending)
 - Sprinting drains stamina at the existing 22 points/second rate. Releasing sprint starts a 0.9-second recovery delay; stamina does not regenerate during that delay.
 - After the delay, moving recovery is 7.5 points/second and stationary recovery is 18 points/second. Holding sprint continuously is not interrupted by the recovery timer; sprint is blocked only when stamina is depleted.
-- HUD and inventory stamina readouts distinguish EXHAUSTED and RECOVERING states.
+- HUD and inventory stamina readouts distinguish EXHAUSTED and RECOVERING states only after sprinting stops.
 - Added a bounded `staminaRecoveryDelay` field to survival state. Save schema is now v14; older saves without the field safely restore a zero delay.
 - Battery-cell recovery now preserves the complete survival state, including endurance recovery timing.
 - `canSprint` uses direct finite-value checks without creating a normalized state object each frame; no new geometry, animation loops, or background processes were introduced.
-- Render verification: **1,032/1,032 tests passed, 0 failed**; TypeScript and Vite production build passed. Deployment `dep-dcaddl73idrs738g306g` LIVE for gameplay commit `f395fd1793445d8fd165c13f4483d7767d7cc230`.
+- Render verification: **1,032/1,032 tests passed, 0 failed**; TypeScript and Vite production build passed. Deployment `dep-dcadf48ae00c73dtu930` LIVE for gameplay commit `f1bc345e35aae5ac46cd82c032c976cc5cb519bf`.
 - Manual controller/keyboard stamina feel, inventory display, save/reload and target-device performance checks remain NOT RUN.

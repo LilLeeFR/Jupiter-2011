@@ -1208,5 +1208,5 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Final Render run: **1,032 tests passed, 0 failed**.
 - TypeScript compilation: PASS.
 - Vite production build: PASS (`✓ built in 1.68s`).
-- Deployment: `dep-dcaddl73idrs738g306g` LIVE at gameplay commit `f395fd1793445d8fd165c13f4483d7767d7cc230`.
+- Deployment: `dep-dcadf48ae00c73dtu930` LIVE at gameplay commit `f1bc345e35aae5ac46cd82c032c976cc5cb519bf`.
 - Manual browser/controller/touch balance, save/reload and performance acceptance: NOT RUN.

@@ -842,9 +842,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Preserve existing health, medical kit, flashlight battery, vent air and environmental hazard systems.
 - [x] Add a 0.9-second post-sprint recovery delay without interrupting continuous sprint input.
 - [x] Recover stamina more slowly while moving (7.5 points/second) than while stationary (18 points/second).
-- [x] Display EXHAUSTED and RECOVERING states in HUD and inventory.
+- [x] Display EXHAUSTED and RECOVERING states only after sprinting stops in HUD and inventory.
 - [x] Persist stamina recovery timing in save schema v14; legacy saves default safely.
 - [x] Ensure battery-cell recovery preserves the entire endurance state.
-- [x] Render verification: **1,032/1,032 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcaddl73idrs738g306g` LIVE.
+- [x] Render verification: **1,032/1,032 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadf48ae00c73dtu930` LIVE.
 - [ ] Manually balance sprint/recovery feel across keyboard, controller and touch; verify save/reload, inventory presentation and target-device performance.
 - [ ] Continue expanding authored resource placements and survival encounters where supported by the story.
