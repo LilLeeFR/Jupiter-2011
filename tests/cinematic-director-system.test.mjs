@@ -36,5 +36,17 @@ test('dialogue cue selection follows the cinematic timeline',()=>{
  assert.notEqual(early.cueIndex,late.cueIndex);
 });
 test('cinematic catalog contains the opening, relay and archive narrative transitions',()=>{
- assert.deepEqual(cutsceneCatalog.map(x=>x.id),['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction']);
+ assert.deepEqual(cutsceneCatalog.map(x=>x.id),['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction']);
+});
+
+test('incident reconstruction preserves the selected dossier beats and uncertainty',()=>{
+ const scene=getCutscene('incident-reconstruction');
+ assert.equal(scene.duration,12);
+ assert.equal(scene.cues.length,4);
+ assert.match(scene.cues[0].text,/Darren Watkins Jr\..*Camera Room/);
+ assert.match(scene.cues[1].text,/group of seven Keis.*loss of communications/);
+ assert.match(scene.cues[2].text,/Case D\. Baker.*escape-pod departure/);
+ assert.match(scene.cues[3].text,/presumed dead.*missing.*disputed/);
+ assert.ok(scene.cues.every(cue=>cue.speaker==='nicholas'));
+ assert.equal(sampleCutscene('incident-reconstruction',10).cue?.title,'RECORD LIMIT // UNRESOLVED');
 });

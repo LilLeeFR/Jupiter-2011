@@ -1,4 +1,4 @@
-export type CutsceneId='recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction';
+export type CutsceneId='recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction'|'incident-reconstruction';
 export type CutsceneSpeaker='nicholas'|'case'|'joseph'|'forrest';
 export type CutsceneKeyframe={at:number;position:readonly [number,number,number];lookAt:readonly [number,number,number]};
 export type CutsceneCue={at:number;speaker:CutsceneSpeaker;title:string;text:string};
@@ -43,6 +43,19 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:3.8,speaker:'forrest',title:'FLIGHT // NAVIGATION',text:'The filtered heading is moving. I am preserving the uncorrected reference.'},
   {at:6.4,speaker:'joseph',title:'UNRESOLVED SIGNAL',text:'We have a repeatable trace. We do not have a confirmed source.'}
  ]},
+ {id:'incident-reconstruction',duration:12,label:'SELECTED FANON DOSSIER // INCIDENT REVIEW',keyframes:[
+  {at:0,position:[0,1.7,4.6],lookAt:[0,.2,-4]},
+  {at:3,position:[-1.5,1.35,1.7],lookAt:[-2,.2,-7]},
+  {at:6,position:[1.4,1.15,-1.2],lookAt:[2,.2,-9]},
+  {at:9,position:[-.7,.9,-3.4],lookAt:[-1,.2,-8]},
+  {at:12,position:[0,0,0],lookAt:[0,.2,-5]}
+ ],cues:[
+  {at:.2,speaker:'nicholas',title:'FIRST CONTACT // TIME NOT GIVEN',text:'The selected Fanon dossier places Darren Watkins Jr. outside the Camera Room during First Contact. It does not supply an exact time or a complete sequence.'},
+  {at:3.2,speaker:'nicholas',title:'AMBUSH // VERSION-DEPENDENT',text:'The same dossier describes Joseph J. Bartolozzi and a group of seven Keis, followed by a loss of communications. These details belong to this fan-created branch.'},
+  {at:6.2,speaker:'nicholas',title:'SURVIVAL // SELECTED DOSSIER',text:'The selected account places Case D. Baker near the armory, then records an escape-pod departure. This is the ending used by this adaptation.'},
+  {at:9.2,speaker:'nicholas',title:'RECORD LIMIT // UNRESOLVED',text:'Forrest and Darren are listed as presumed dead, Mateo as missing, and Joseph as disputed. The dossier contradictions remain unresolved; these are not verified real events.'}
+ ]}
+];
  {id:'archive-reconstruction',duration:9,label:'INCIDENT FILE // RECONSTRUCTION',keyframes:[
   {at:0,position:[0,1.8,4.8],lookAt:[0,.2,-4]},
   {at:3,position:[-1.4,1.4,1.6],lookAt:[-2,.2,-7]},

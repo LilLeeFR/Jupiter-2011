@@ -16,3 +16,9 @@ test('corrupt history never makes an unknown cutscene appear played',()=>{
  assert.equal(hasSeenCutscene(['bad',{},'archive-reconstruction'],'maintenance-case-review'),false);
  assert.deepEqual(markCutsceneSeen(['bad'],'maintenance-case-review'),['maintenance-case-review']);
 });
+
+test('incident reconstruction cinematic is recognized by persistent history',()=>{
+ const seen=markCutsceneSeen([],'incident-reconstruction');
+ assert.equal(hasSeenCutscene(seen,'incident-reconstruction'),true);
+ assert.deepEqual(restoreCutsceneHistory(['incident-reconstruction','unknown']),['incident-reconstruction']);
+});
