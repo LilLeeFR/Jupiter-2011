@@ -62,3 +62,8 @@ No external assets added. The console, three physical switch levers, indicators 
 - No new audio assets were added. Existing six character voice profiles continue to use browser SpeechSynthesis, with preferred voice hints and fallback selection.
 - Playback now sanitizes transcript text, chunks long lines, preserves speaker identity and has watchdog recovery for stalled utterances.
 - Status: procedural/browser-generated voices only; no professional cast recordings. Voice playback hardening verified with 824/824 tests, TypeScript and Vite passed, Render gameplay deployment LIVE. Manual listening and browser/device QA pending.
+
+## 2026-12-05 — Environmental forensic station props
+- Added six compact procedural evidence stations, one per side compartment. Each uses existing cached structural/panel/warning materials and a small interaction hitbox.
+- Stations are static and assigned to their room render chunks; no external image, texture, voice, or audio asset was added.
+- Status: procedural placeholder props; visual legibility and reachability need manual desktop/iPad inspection.
