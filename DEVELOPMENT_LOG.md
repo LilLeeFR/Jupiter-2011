@@ -941,3 +941,18 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Verified Render deployment dep-dcacjg4ec2ms73aa33vg is LIVE for commit c0429ab06ae2bb8958c3eac31deeac4ebc9e258d; automated suite: 971 passed, 0 failed; production Vite build completed.
 - Manual browser, controller and touch acceptance has not been performed.
 - Remaining story work: complete chapter-by-chapter narrative, fuller mission sequencing and objectives, story-triggered world events, and a real cinematic cutscene framework. These remain the top development priority.
+
+
+## 2026-12-06 — Part 2: campaign director and cinematic story sequences
+
+- Re-audited the live main branch before implementation and preserved the existing mission-stage and source-continuity systems.
+- Added CampaignDirectorSystem.ts: five ordered chapters map all nine current StoryStageId values without gaps or duplicate ownership. Each chapter supplies a story summary and an archive goal.
+- Added CinematicDirectorSystem.ts: three deterministic cinematic definitions with timed camera keyframes, eased interpolation and speaker dialogue cues.
+- Integrated chapter summaries and archive goals into the live objective HUD.
+- Added a cinematic overlay with title, dialogue text, progress bar and skip action. Three.js camera choreography uses relative positions so the shots remain anchored to the current in-world location.
+- New game plays the recovery opening; relay activation plays the return-trace scene; recovery of the final listed recorder plays the archive reconstruction. Continue-session does not replay the opening.
+- Integrated voice delivery through the existing browser voice engine. The script is original adaptation dialogue, not a real person's voice or a verbatim recovered recording.
+- Adjusted the opening shot path to remain inside the spacecraft rather than crossing the forward hull boundary.
+- Automated tests: 980 passed, 0 failed. Render production TypeScript gate and Vite build passed.
+- Source commit 27475b19e5bd62baf1c581504baad62a61899876; Render deployment dep-dcacm9463mjs73ad69u0 LIVE.
+- Manual browser/device gameplay, camera framing, audio playback and full-story playthrough remain NOT RUN.
