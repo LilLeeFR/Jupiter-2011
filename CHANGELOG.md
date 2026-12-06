@@ -507,3 +507,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added persistent one-time recovery and a forensic archive section in the spacecraft survey panel.
 - Kept records explicitly uncertain and non-canonical; the archive distinguishes observations from proof.
 - Added automated regression tests and verified the gameplay build; manual playtesting remains outstanding.
+
+## Unreleased — Live dialogue subtitles
+- Added optional on-screen subtitles for all character voice lines, including speaker labels.
+- Subtitles follow the actual speech queue and clear on stop/cancel/end; the setting is saved and enabled by default.
+- Added responsive layout and accessible live-region semantics; browser voice and device testing remains outstanding.
