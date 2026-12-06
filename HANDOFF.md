@@ -615,5 +615,5 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `src/game/PressureBreachSystem.ts` implements staged pressure warnings, grace timing, rate-limited health damage, safe restoration, and a seal operation.
 - `src/game/WorldBuilder.ts` adds a physical corridor pressure-seal control; `src/main.ts` integrates repair interaction, save version 11, Continue restoration, New Recovery reset, audio and damage feedback.
 - `tests/pressure-breach-system.test.mjs` adds 11 state-machine regression tests.
-- Latest gameplay code commit: `9822732f01a383b65015a1d41fe8bb645204f8f4`. Render build verification pending.
+- Latest gameplay code commit: `9822732f01a383b65015a1d41fe8bb645204f8f4`. Render verified 879/879 tests, TypeScript compilation, and Vite production build (`✓ built in 1.39s`); deployment `dep-dcabev73idrs738ermhg` LIVE.
 - Manual gameplay/device testing remains outstanding.
