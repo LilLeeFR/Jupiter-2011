@@ -1094,3 +1094,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: four tests for fragment-completion gating, all-fragment unlock, uncertainty language, and immutable epilogue retrieval.
 - Deployment: `dep-dcabnp48srqc73bqtbg0` LIVE at commit `b3065eb592119db0a633da8068eae2f13f952f10`.
 - Manual full completion, ending screen, return-to-title, and save/reload testing have not been performed.
+
+## Save backup export/import — automated verification
+- Render build: **932 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.66s`).
+- New coverage: 11 tests for backup format/version, namespace filtering, round-trip, malformed input, entry and UTF-8 size limits, and immutability.
+- Deployment: `dep-dcabp54ec2ms73a9jjf0` LIVE at commit `17b4d4adea189963c914725a0a15e9ce9d684f18`.
+- Manual download/import, cross-device restore, and quota rollback have not been performed.
