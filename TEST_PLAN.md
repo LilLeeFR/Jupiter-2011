@@ -528,3 +528,11 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Reload/Continue and verify records remain recovered; start New Recovery and verify they reset.
 - [ ] Verify opening/closing the survey archive pauses/resumes the simulation and Escape closes it.
 - [ ] Test keyboard/mouse, touch, and gamepad interaction on supported devices.
+
+## Live dialogue subtitles
+- [ ] Play a single character voice line and confirm the matching speaker label and spoken words appear.
+- [ ] Play multi-line dialogue and verify captions follow the actual speech order without overlap.
+- [ ] Stop playback, disable audio, or close a voice panel and verify captions clear immediately.
+- [ ] Disable and re-enable subtitles; verify the setting persists after reload.
+- [ ] Check long dialogue wrapping on desktop and narrow touch screens.
+- [ ] Verify `aria-live` announcements with a screen reader and confirm subtitles do not obscure essential controls.
