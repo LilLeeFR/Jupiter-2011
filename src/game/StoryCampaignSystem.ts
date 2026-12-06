@@ -29,15 +29,13 @@ const chapters:Record<StoryStageId,{chapter:number;title:string}>={
  transmissions:{chapter:4,title:'CREW RECORDS'},
  complete:{chapter:5,title:'INCIDENT RECONSTRUCTION'}
 };
-function directionCue(dx:number,dz:number):string{
- const horizontal=Math.abs(dx),forward=Math.abs(dz);
- if(horizontal<1.25&&dz< -1.25)return 'AHEAD';
- if(horizontal<1.25&&dz>1.25)return 'BEHIND';
- if(forward<1.25&&dx< -1.25)return 'PORT';
- if(forward<1.25&&dx>1.25)return 'STARBOARD';
- if(dz<0)return dx<0?'AHEAD / PORT':'AHEAD / STARBOARD';
- if(dz>0)return dx<0?'BEHIND / PORT':'BEHIND / STARBOARD';
- return 'NEARBY';
+function directionCue(dx:number,dz:number,yaw:number):string{
+ const raw=Math.atan2(dx,-dz)-yaw,angle=Math.atan2(Math.sin(raw),Math.cos(raw)),degrees=angle*180/Math.PI,absolute=Math.abs(degrees);
+ if(absolute<22.5)return 'AHEAD';
+ if(absolute<67.5)return degrees<0?'AHEAD / PORT':'AHEAD / STARBOARD';
+ if(absolute<112.5)return degrees<0?'PORT':'STARBOARD';
+ if(absolute<157.5)return degrees<0?'BEHIND / PORT':'BEHIND / STARBOARD';
+ return 'BEHIND';
 }
 function distanceTo(position:StoryPosition,target:StoryPosition):number{
  return Math.hypot(target.x-position.x,target.z-position.z);
@@ -46,11 +44,11 @@ export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,r
  const chapter=chapters[stage];
  if(stage==='complete')return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'The current recovery objectives are complete. Review the incident timeline and recovered crew archive to reconstruct the record.',direction:'ARCHIVE ACCESS',distance:null,target:null};
  if(stage==='transmissions'){
-  const next=recordings.filter(record=>!recoveredRecordingIds.includes(record.id)).map(record=>({...record,distance:distanceTo(position,record)})).sort((a,b)=>a.distance-b.distance)[0];
+  const next=recordings.filter(record=>!recoveredRecordingIds.includes(record.id)).map(record=>({...record,distance:distanceTo(safePosition,record)})).sort((a,b)=>a.distance-b.distance)[0];
   if(!next)return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'All listed transmissions are recovered. Review the incident timeline and crew archive.',direction:'ARCHIVE ACCESS',distance:null,target:null};
-  return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:next.name,instruction:'Recover the remaining crew transmissions. The next recorder is in '+next.room+'.',direction:directionCue(next.x-position.x,next.z-position.z),distance:next.distance,target:{x:next.x,z:next.z}};
+  return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:next.name,instruction:'Recover the remaining crew transmissions. The next recorder is in '+next.room+'.',direction:directionCue(next.x-safePosition.x,next.z-safePosition.z,safeYaw),distance:next.distance,target:{x:next.x,z:next.z}};
  }
  const target=destinations[stage];
  const distance=distanceTo(position,target);
- return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:target.name,instruction:target.instruction,direction:directionCue(target.x-position.x,target.z-position.z),distance,target:{x:target.x,z:target.z}};
+ return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:target.name,instruction:target.instruction,direction:directionCue(target.x-safePosition.x,target.z-safePosition.z,safeYaw),distance,target:{x:target.x,z:target.z}};
 }
