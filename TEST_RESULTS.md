@@ -1116,3 +1116,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Coverage added for six aft-room survey identities, six unique ambience profiles, lower-deck/aft hostile navigation bounds, door-gated entrance prewarm, local corridor streaming, and inventory capacity/protected records.
 - Manual aft-wing traversal, bulkhead gating, room audio, enemy pathing, inventory use, file persistence, and device testing remain outstanding.
 - Inventory display and maintenance-key presentation have subsequent commits queued for their own final Render verification.
+
+## Aft service forensic stations — automated verification
+- Render build: **963 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.52s`).
+- New coverage: 3 tests for twelve-record catalog, aft discovery identifiers, and uncertainty/single-ending constraints; 1 player-hull test for the aft service boundary.
+- Deployment: `dep-dcac1l95gl4c73bdi6ng` LIVE at commit `09f3a3d343d294816f36c56db8bd9b62f42583c3`.
+- Manual room traversal, physical forensic interactions, and desktop/iPad QA remain outstanding.
