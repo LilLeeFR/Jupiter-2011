@@ -81,10 +81,12 @@ import {fileURLToPath} from 'node:url';
 
 test('main cinematic continuation delegates to the pending resolver instead of recursing',async()=>{
  const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
- const helper=source.match(/function startNextPendingCutscene\(\)\{([\\s\\S]*?)\}\\nfunction startCutscene/);
+ const start=source.indexOf('function startNextPendingCutscene(){');
+ const end=source.indexOf('function startCutscene(',start);
+ const helper=start>=0&&end>start?source.slice(start,end):'';
  assert.ok(helper,'pending cinematic continuation helper must exist');
- assert.match(helper[1],/resolvePendingCutscene\(cutscenesSeen/);
- assert.match(helper[1],/if\(pending\)startCutscene\(pending\)/);
- assert.doesNotMatch(helper[1],/startNextPendingCutscene\(\)/);
+ assert.match(helper,/resolvePendingCutscene\(cutscenesSeen/);
+ assert.match(helper,/if\(pending\)startCutscene\(pending\)/);
+ assert.doesNotMatch(helper,/startNextPendingCutscene\(\)/);
  assert.match(source,/else\{startNextPendingCutscene\(\);\}/,'saved-session resume must use the same resolver helper');
 });
