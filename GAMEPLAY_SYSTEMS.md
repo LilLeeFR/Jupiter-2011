@@ -565,3 +565,6 @@ Procedural room effects can query `shouldUpdateChunkEffect(effectVisible, chunkV
 
 ## Power-state compartment lighting
 The six existing side-compartment point lights reflect the engineering state. With the auxiliary bus offline, rooms use dim red-tinted emergency output. Restoring auxiliary distribution raises them to an intermediate output with only a slight emergency tint. Stabilizing life support restores normal output while preserving each room's authored base color. The profile is applied after Continue/save restoration, on New Recovery, and after circuit activation. Lighting is changed only on mission-state transitions; no extra point lights or per-frame light updates are used.
+
+## Engineering fault telemetry
+The engineering panel includes five read-only diagnostics for the auxiliary fuse, coolant loop, auxiliary distribution bus, life-support regulator, and communications relay. Each card presents a status reading, severity, plain-language explanation, and next action. The guidance follows actual repair prerequisites: it will not recommend opening the coolant bypass before auxiliary power is restored, or stabilizing life support before coolant flow is normal. Cards refresh when engineering state changes, not per frame.
