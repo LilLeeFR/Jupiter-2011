@@ -12,3 +12,5 @@ test('backup parser rejects non-string and oversized values',()=>{const bad={for
 test('backup parser rejects oversized files',()=>{assert.equal(parseSaveBackup(' '.repeat(SAVE_BACKUP_MAX_BYTES+1)),null);});
 test('backup caps entry count and key length',()=>{const many={};for(let i=0;i<65;i++)many['jupiter2011-key-'+i]='x';assert.equal(createSaveBackup(many),null);const longKey='jupiter2011-'+ 'x'.repeat(130);assert.equal(createSaveBackup({[longKey]:'x'}),null);});
 test('backup creation never mutates source entries',()=>{const source={'jupiter2011-save-v1':'{}',other:'x'};const before={...source};createSaveBackup(source);assert.deepEqual(source,before);});
+
+test('backup size limits count UTF-8 bytes rather than JavaScript characters',()=>{assert.equal(createSaveBackup({'jupiter2011-save-v1':'€'.repeat(Math.ceil(SAVE_BACKUP_MAX_BYTES/3))}),null);});
