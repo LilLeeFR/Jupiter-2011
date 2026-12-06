@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** d49985247619e96c4ae71db750c2c8194269c876 (Part 7 Key archetype tactics, save-compatible enemy identity and bulkhead-aware sound perception; 1,025/1,025 tests verified).  
-**Latest verified deployment:** dep-dcadanojp5vs73a66s0g — LIVE (source commit d49985247619e96c4ae71db750c2c8194269c876; 1,025/1,025 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** f395fd1793445d8fd165c13f4483d7767d7cc230 (Part 8 stamina endurance pacing, post-sprint recovery delay, movement-sensitive regeneration and save-compatible recovery state; 1,032/1,032 tests verified).  
+**Latest verified deployment:** dep-dcaddl73idrs738g306g — LIVE (source commit f395fd1793445d8fd165c13f4483d7767d7cc230; 1,032/1,032 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -20,7 +20,7 @@
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
-| 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
+| 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
@@ -972,3 +972,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Tests: **1,023 passed, 0 failed**; TypeScript compilation and Vite production build passed.
 - Source commit: `d49985247619e96c4ae71db750c2c8194269c876`; Render deployment: `dep-dcadanojp5vs73a66s0g` LIVE.
 - Manual browser stealth, closed/open-door hearing, archetype encounter balance, save/reload and performance profiling remain NOT RUN.
+
+
+## Part 8 — Survival endurance pacing (implemented; manual balance acceptance pending)
+- Sprinting drains stamina at the existing 22 points/second rate. Releasing sprint starts a 0.9-second recovery delay; stamina does not regenerate during that delay.
+- After the delay, moving recovery is 7.5 points/second and stationary recovery is 18 points/second. Holding sprint continuously is not interrupted by the recovery timer; sprint is blocked only when stamina is depleted.
+- HUD and inventory stamina readouts distinguish EXHAUSTED and RECOVERING states.
+- Added a bounded `staminaRecoveryDelay` field to survival state. Save schema is now v14; older saves without the field safely restore a zero delay.
+- Battery-cell recovery now preserves the complete survival state, including endurance recovery timing.
+- `canSprint` uses direct finite-value checks without creating a normalized state object each frame; no new geometry, animation loops, or background processes were introduced.
+- Render verification: **1,032/1,032 tests passed, 0 failed**; TypeScript and Vite production build passed. Deployment `dep-dcaddl73idrs738g306g` LIVE for gameplay commit `f395fd1793445d8fd165c13f4483d7767d7cc230`.
+- Manual controller/keyboard stamina feel, inventory display, save/reload and target-device performance checks remain NOT RUN.

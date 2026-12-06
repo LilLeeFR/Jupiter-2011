@@ -9,16 +9,16 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `d49985247619e96c4ae71db750c2c8194269c876` (Part 7 Key archetype profiles and bulkhead-aware hearing).
-- Latest verified LIVE deployment: `dep-dcadanojp5vs73a66s0g`.
-- Latest verified Render build: **1,025/1,025 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified source commit: `f395fd1793445d8fd165c13f4483d7767d7cc230` (Part 8 stamina endurance pacing and legacy-safe save persistence).
+- Latest verified LIVE deployment: `dep-dcaddl73idrs738g306g`.
+- Latest verified Render build: **1,032/1,032 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
 - Keyboard/mouse, touch joystick/look/actions and Gamepad API controls; rebindable keys, sensitivity and invert-Y settings.
 - Flashlight, raycast interactions, pressure doors, communications terminal and a gated engineering restoration sequence.
 - Four recoverable crew transmission records, a dossier archive and evidence pickup. Adaptation dialogue is original game text, not canon quotations.
-- Survival schema v7: bounded health, stamina, flashlight battery and medical-kit inventory; coolant exposure hazard, damage, death screen and safe-point restart.
+- Survival/save schema v14: bounded health, stamina, flashlight battery and medical-kit inventory; coolant/pressure hazards, vent air reserve, damage, death screen and safe-point restart. Sprinting drains stamina; after sprint release, recovery pauses for 0.9 seconds, then regenerates more slowly while moving (7.5/s) than while stationary (18/s). HUD and inventory show EXHAUSTED/RECOVERING. Legacy saves without the recovery timer default safely; battery-cell pickups preserve the complete survival state.
 - Procedural Web Audio ambience, radio static, door motors and confirmation tones with a persistent audio toggle.
 - Hostile prototype: relay-gated activation, flashlight-sensitive visual range, geometry-raycast sight occlusion (including closed doors), corridor/room perception, door-aware waypoints, multi-room exit routing, distance-scaled search, crouch stealth, sprint-noise hearing and 10 Hz sightline checks.
 - Hostile animation: procedural gait, state-dependent eye glow and alternating telegraphed attacks: quick slash (0.35 s, 18 damage, 1.4 s cooldown) and heavy lunge (0.6 s, 24 damage, 2.2 s cooldown). Leaving contact range cancels the windup. Attack-pattern revision is Render-verified; browser visual acceptance remains NOT RUN.
@@ -744,3 +744,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Existing path refresh remains at 5 Hz; no new 3D assets or continuous background processes were added.
 - Automated verification: **1,025/1,025 tests passed**, TypeScript and Vite production build passed. Deployment `dep-dcadanojp5vs73a66s0g` is LIVE.
 - Remaining: true Swarm coordination, Mimic voice deception, Ceiling traversal, Giant encounter implementation, and manual browser/performance acceptance.
+
+
+## Part 8 — Endurance pacing notes
+- `src/game/SurvivalSystem.ts` owns stamina recovery timing and sprint eligibility.
+- Sprint drain remains 22 stamina points/second. A 0.9-second delay begins after sprint stops; it does not interrupt a continuously held sprint.
+- After the delay, stamina restores at 7.5/s while moving and 18/s while stationary. Sprint is unavailable at zero stamina.
+- Save schema v14 persists `staminaRecoveryDelay`; old saves restore the field as zero.
+- `src/game/BatterySupplySystem.ts` restores battery without dropping other survival-state fields.
+- Automated verification: 1,032/1,032 tests PASS; TypeScript and Vite production build PASS. Manual browser/controller balance QA remains NOT RUN.

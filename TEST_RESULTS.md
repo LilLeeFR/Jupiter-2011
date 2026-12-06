@@ -1201,3 +1201,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - LIVE deployment: `dep-dcadanojp5vs73a66s0g`, source commit `d49985247619e96c4ae71db750c2c8194269c876`.
 - Manual browser acoustic/stealth checks, save/reload acceptance and performance profiling: NOT RUN.
 - Added Giant-specific regression coverage for longer hiding inspection and save/restore timer bounds.
+
+
+## 2026-12-06 — Part 8 survival endurance pacing
+- Added tests for stamina drain, post-sprint recovery delay, slower moving recovery, faster stationary recovery, uninterrupted held sprint, zero-stamina sprint rejection, invalid stamina values, legacy save fallback, bounded recovery timer and battery pickup state preservation.
+- Final Render run: **1,032 tests passed, 0 failed**.
+- TypeScript compilation: PASS.
+- Vite production build: PASS (`✓ built in 1.68s`).
+- Deployment: `dep-dcaddl73idrs738g306g` LIVE at gameplay commit `f395fd1793445d8fd165c13f4483d7767d7cc230`.
+- Manual browser/controller/touch balance, save/reload and performance acceptance: NOT RUN.

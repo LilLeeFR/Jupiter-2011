@@ -1021,3 +1021,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Manual browser acoustic/stealth checks, archetype encounter balance and performance profiling remain NOT RUN.
 
 - Added a regression for the Giant's longer hiding-place inspection and expanded save restoration bounds so the heavy archetype can finish its deliberate search without being clamped to the Stalker timer.
+
+
+## 2026-12-06 — Part 8 survival endurance pacing
+- Re-inspected existing survival, inventory, battery pickup, vent-air, hazard, save/load and player movement paths before changing the system. Kept the existing health, medkit, flashlight, air and hazard behavior intact.
+- Added a 0.9-second post-sprint recovery delay. Continuous sprint remains continuous; the delay applies only after sprinting stops.
+- Stamina regenerates at 7.5 points/second while moving and 18 points/second while stationary. Zero stamina prevents sprint until recovery begins.
+- Added EXHAUSTED/RECOVERING indicators to the HUD and inventory stamina readouts.
+- Persisted `staminaRecoveryDelay` in save schema v14. Legacy saves safely default to zero; battery-cell pickup now preserves the full survival object.
+- Avoided extra per-frame normalized-state allocation in sprint eligibility checks. No new meshes, lights, continuously running systems or background processes were introduced.
+- Corrected regression tests discovered in intermediate Render builds (zero-delta state mutation and outdated sprint-eligibility expectations) before final verification.
+- Final Render verification: **1,032 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS. Deployment `dep-dcaddl73idrs738g306g` LIVE at gameplay commit `f395fd1793445d8fd165c13f4483d7767d7cc230`.
+- Manual sprint feel, stamina balance, inventory display, save/reload and device performance QA remain NOT RUN.
