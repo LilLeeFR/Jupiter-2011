@@ -860,3 +860,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added seven regression tests for speaker formatting, sanitization, control characters, empty cues, invalid lines, and plain-text safety.
 - Render verified **897/897 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.52s`); deployment `dep-dcabjkn3idrs738eudd0` LIVE at commit `1775d5e46a205ecea0efb7b44729889f63c192dc`.
 - Manual voice timing, subtitle readability, mobile layout, and screen-reader acceptance remain outstanding.
+
+## 2026-12-05 — Hidden-chunk procedural effect budget
+- Added `shouldUpdateChunkEffect` to the world chunk system and gated the engineering coolant steam vertex animation on both the effect's own visibility and its owning room chunk visibility.
+- When engineering is hidden behind its pressure door, the 24-particle position update and buffer dirty flag are skipped; the animation resumes automatically when the room becomes visible. No new timers, loops, lights, or geometry were added.
+- Added two regression tests for visible/hidden combinations and malformed flags.
+- Render verified **899/899 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.41s`); deployment `dep-dcabkb8ic9ks73ff7710` LIVE at commit `74b7a83387e887985474a130fc935ec314172bcc`.
+- No measured FPS gain is claimed; real-device profiling remains outstanding.
