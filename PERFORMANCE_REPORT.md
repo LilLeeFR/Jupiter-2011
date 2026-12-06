@@ -174,3 +174,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - The ending uses a single existing-style HTML panel and event-driven text updates; it adds no 3D objects, lights, animation loops, or polling.
 - Returning to title sets the gameplay state inactive and stops the simulation update path.
 - Four new tests and the 921-test production build pass. No measured performance gain is claimed.
+
+## Save backup implementation cost
+- Backup collection and JSON serialization occur only when the player presses Export; parsing and storage replacement occur only on explicit Import.
+- No recurring timers, frame-loop work, network calls, or gameplay geometry were added.
+- The 2 MiB UTF-8 cap and 64-key limit bound memory use. Automated tests and production build pass; real browser storage quota behavior remains untested.
