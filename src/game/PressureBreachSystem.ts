@@ -7,7 +7,7 @@ export type PressureBreachTick={state:PressureBreachState;survival:SurvivalState
 export function restorePressureBreach(value:unknown):PressureBreachState{
  if(!value||typeof value!=='object')return initialPressureBreach();
  const raw=value as Partial<PressureBreachState>;
- return {sealed:raw.sealed===true,exposure:typeof raw.exposure==='number'&&Number.isFinite(raw.exposure)?Math.max(0,Math.min(8,raw.exposure)):0,damageCooldown:typeof raw.damageCooldown==='number'&&Number.isFinite(raw.damageCooldown)?Math.max(0,Math.min(2,raw.damageCooldown)):0,warning:raw.warning==='approach'||raw.warning==='exposed'?'clear': 'clear'};
+ return {sealed:raw.sealed===true,exposure:typeof raw.exposure==='number'&&Number.isFinite(raw.exposure)?Math.max(0,Math.min(8,raw.exposure)):0,damageCooldown:typeof raw.damageCooldown==='number'&&Number.isFinite(raw.damageCooldown)?Math.max(0,Math.min(2,raw.damageCooldown)):0,warning:raw.warning==='approach'||raw.warning==='exposed'?raw.warning:'clear'};
 }
 
 export function sealPressureBreach(state:PressureBreachState):PressureBreachState{
