@@ -3,7 +3,8 @@ export type EngineeringState={auxiliary:boolean;lifeSupport:boolean;relay:boolea
 export type FaultState={fuseInstalled:boolean;coolantFlow:boolean};
 export type EngineeringResult={ok:boolean;state:EngineeringState;reason?:string};
 export type FaultResult={ok:boolean;state:FaultState;reason?:string};
-export function repairFault(state:FaultState,fault:'fuse'|'coolant',engineering:EngineeringState):FaultResult{
+export function repairFault(state:FaultState,fault:'fuse'|'coolant',engineering:EngineeringState,evidenceRecovered:boolean):FaultResult{
+ if(evidenceRecovered!==true)return {ok:false,state,reason:'RECOVER THE SEALED MAINTENANCE CASE BEFORE ENGINEERING REPAIRS.'};
  if(fault==='fuse'){if(state.fuseInstalled)return {ok:false,state,reason:'REPLACEMENT FUSE IS ALREADY INSTALLED.'};return {ok:true,state:{...state,fuseInstalled:true}};}
  if(state.coolantFlow)return {ok:false,state,reason:'COOLANT BYPASS IS ALREADY OPEN.'};
  if(!engineering.auxiliary)return {ok:false,state,reason:'RESTORE AUXILIARY DISTRIBUTION BEFORE OPENING THE COOLANT BYPASS.'};
@@ -24,8 +25,9 @@ export function restoreEngineering(value:unknown,legacyPower=false):EngineeringS
  const relay=lifeSupport&&raw.relay===true;
  return {auxiliary,lifeSupport,relay};
 }
-export function activateCircuit(state:EngineeringState,circuit:Circuit,terminalRead:boolean,faults:FaultState=emptyFaults()):EngineeringResult{
+export function activateCircuit(state:EngineeringState,circuit:Circuit,terminalRead:boolean,faults:FaultState,evidenceRecovered:boolean):EngineeringResult{
  if(!terminalRead)return {ok:false,state,reason:'READ THE COMMUNICATIONS DIAGNOSTICS FIRST.'};
+ if(evidenceRecovered!==true)return {ok:false,state,reason:'RECOVER THE SEALED MAINTENANCE CASE BEFORE RESTORING ENGINEERING SYSTEMS.'};
  if(circuit==='auxiliary'&&!faults.fuseInstalled)return {ok:false,state,reason:'ISOLATE THE FAILED AUXILIARY FUSE AND INSTALL A REPLACEMENT.'};
  if(circuit==='lifeSupport'&&!state.auxiliary)return {ok:false,state,reason:'AUXILIARY DISTRIBUTION MUST BE RESTORED FIRST.'};
  if(circuit==='lifeSupport'&&!faults.coolantFlow)return {ok:false,state,reason:'RESTORE COOLANT FLOW BEFORE STABILIZING THE REGULATOR.'};
