@@ -571,3 +571,6 @@ The engineering panel includes five read-only diagnostics for the auxiliary fuse
 
 ## Final recovery archive epilogue
 After the four postgame fragments are preserved—and only after gallery-array power enables the final signal trace—the archive panel offers a final report. The report closes the 2016 recovery file while explicitly retaining uncertainty about the return pulse and the selected fan-created continuity's disputed outcomes. The player can close the report and return to the gallery, or return to the title screen; the latter stops the simulation and preserves the Continue save. The epilogue is original adaptation material, not a canonical source statement.
+
+## Local save backup
+Settings provides JSON export/import for every localStorage key in the `jupiter2011-` namespace, including mission, archive, crew-memory, exploration, postgame, and preferences. Backups use an explicit format/version, validate namespaced string entries, and are limited to 2 MiB UTF-8 and 64 keys. Import requires user confirmation, snapshots the current namespaced keys, replaces them with the validated backup, and reloads the page; if writes fail, it attempts to restore the previous key set. Manual browser/file-picker and quota-failure testing remains required.
