@@ -36,7 +36,7 @@ export function advanceEnemy(state:EnemyState,playerX:number,playerZ:number,dt:n
   if(sd<=.65){searchElapsed=Math.min(65,searchElapsed+step);searchTravelGrace=false;}
   else if(!searchTravelGrace){searchTime=Math.max(searchTime,Math.min(65,sd/1.25+8));searchTravelGrace=true;} // One bounded travel allowance per inspection waypoint prevents both premature expiry and infinite retries.
   const checkingHide=!!hidden&&!!hiddenSpot&&!hideCheckDone&&Math.hypot(hiddenSpot.x-x,hiddenSpot.z-z)<=1.65;
-  if(checkingHide){hideCheckElapsed=Math.min(1.5,hideCheckElapsed+step);if(hideCheckElapsed>=profile.hideInspectionSeconds)hideCheckDone=true;}
+  if(checkingHide){hideCheckElapsed=Math.min(profile.hideInspectionSeconds,hideCheckElapsed+step);if(hideCheckElapsed>=profile.hideInspectionSeconds)hideCheckDone=true;}
   else if(sd>.65){const travel=Math.min(sd,profile.searchSpeed*step);x+=sx/sd*travel;z+=sz/sd*travel;}
   if(visible&&alert>=1.6)mode='pursuit';
   else if(searchTime<=0){mode='dormant';alert=0;}
@@ -63,7 +63,7 @@ export function restoreEnemyState(value:unknown):EnemyState{
   attackCooldown:number(data.attackCooldown,0,0,2.2),
   attackWindup:number(data.attackWindup,0,0,.6),
   attackRecovery:number(data.attackRecovery,0,0,.55),
-  hideCheckElapsed:number(data.hideCheckElapsed,0,0,1.5),
+  hideCheckElapsed:number(data.hideCheckElapsed,0,0,2.25),
   hideCheckDone:typeof data.hideCheckDone==='boolean'?data.hideCheckDone:false,
   searchTravelGrace:typeof data.searchTravelGrace==='boolean'?data.searchTravelGrace:false,
   attackCount:number(data.attackCount,0,0,1000000)
