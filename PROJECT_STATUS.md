@@ -826,3 +826,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **890/890 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.99s`). Render deployment `dep-dcabif40916s73dg9otg` LIVE.
 - Latest verified gameplay commit: `882b32d751041063694ae92d799c7285fe30e139`.
 - Manual gameplay/device acceptance remains outstanding.
+
+## Current verified increment — live dialogue subtitles
+- Added speaker-labelled on-screen subtitles synchronized to the existing SpeechSynthesis queue, with safe plain-text sanitization and clearing on stop/end/cancel.
+- Added a persistent subtitle toggle, enabled by default, and an accessible `aria-live` caption region.
+- Automated verification: **897/897 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.52s`). Render deployment `dep-dcabjkn3idrs738eudd0` LIVE.
+- Latest verified gameplay commit: `1775d5e46a205ecea0efb7b44729889f63c192dc`.
+- Manual audio, mobile, and screen-reader acceptance remains outstanding.
