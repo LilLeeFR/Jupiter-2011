@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveStoryGuidance} from '../src/game/StoryCampaignSystem.ts';
+
+test('story guidance maps every playable mission stage to a destination or archive action',()=>{
+ for(const stage of ['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','complete']){
+  const result=resolveStoryGuidance(stage,{x:0,z:0});
+  assert.ok(result.chapter>=1&&result.chapter<=5);
+  assert.ok(result.chapterTitle.length>0);
+  assert.ok(result.destination.length>0);
+  assert.ok(result.instruction.length>0);
+  assert.ok(result.direction.length>0);
+ }
+});
+test('guidance reports the communications terminal as the opening destination',()=>{
+ const result=resolveStoryGuidance('diagnostics',{x:0,z:0});
+ assert.equal(result.destination,'COMMUNICATIONS TERMINAL');
+ assert.equal(result.chapterTitle,'RECOVERY SIGNAL');
+ assert.equal(result.direction,'AHEAD / PORT');
+});
+test('recording guidance chooses the nearest unrecovered recorder',()=>{
+ const result=resolveStoryGuidance('transmissions',{x:0,z:-10},['quarters-01']);
+ assert.equal(result.destination,'NAVIGATION MAINTENANCE NOTE');
+ assert.equal(result.direction,'STARBOARD');
+});
+test('recording guidance advances when additional recordings are recovered',()=>{
+ const result=resolveStoryGuidance('transmissions',{x:0,z:-10},['quarters-01','navigation-01','medical-01']);
+ assert.equal(result.destination,'UNSENT ENGINEERING TRANSMISSION');
+});
+test('completed objectives guide the player to the archive instead of inventing a physical waypoint',()=>{
+ const result=resolveStoryGuidance('complete',{x:4,z:-20});
+ assert.equal(result.destination,'INCIDENT TIMELINE / CREW ARCHIVE');
+ assert.equal(result.target,null);
+ assert.equal(result.distance,null);
+});
+test('distance and direction remain finite for valid player positions',()=>{
+ const result=resolveStoryGuidance('coolant',{x:12,z:-35});
+ assert.ok(Number.isFinite(result.distance));
+ assert.equal(result.direction,'AHEAD / STARBOARD');
+});
