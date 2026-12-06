@@ -839,7 +839,7 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 ## 2026-12-05 — Repairable corridor decompression breach
 - Added a bounded pressure-breach state machine with approach/exposure warnings, a 1.8-second grace period, rate-limited suit damage, fatal-state reporting, and safe coordinate/frame-delta handling.
 - Added a physical corridor pressure-seal control; isolating the breach stops exposure and persists through the existing save/Continue flow. New Recovery resets the seal.
-- Added 10 automated regression tests for warning escalation, grace timing, damage cooldown, leaving/re-entering, repair idempotence, fatal damage, and malformed state.
+- Added 11 automated regression tests for warning escalation, grace timing, damage cooldown, leaving/re-entering, repair idempotence, fatal damage, and malformed state.
 - Integrated the hazard into the existing frame loop and existing audio/damage feedback; added only a small static control panel and hitbox, with no new render loop or lights.
-- Initial strict TypeScript build exposed an unused function parameter; corrected it in commit `04f61eb1bbce345caae915911c407ab5df9f6c59`. Final Render verification pending.
+- Initial strict TypeScript build exposed an unused function parameter; corrected it in commit `9822732f01a383b65015a1d41fe8bb645204f8f4`. Final Render verification pending.
 - Manual traversal, repair interaction, save/reload, and desktop/iPad/gamepad testing remain outstanding.
