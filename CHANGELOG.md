@@ -501,3 +501,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added a repairable pressure breach in the transit corridor with staged warnings and a short grace period before suit damage.
 - Added a physical pressure-seal control that permanently isolates the breach for the current recovery; state is saved and restored.
 - Added bounded state restoration and automated tests; deployment verification pending.
+
+## Unreleased — Environmental forensic records
+- Added six physical evidence stations, one in each side compartment, with distinct recoverable environmental records.
+- Added persistent one-time recovery and a forensic archive section in the spacecraft survey panel.
+- Kept records explicitly uncertain and non-canonical; the archive distinguishes observations from proof.
+- Added automated regression tests and verified the gameplay build; manual playtesting remains outstanding.
