@@ -111,6 +111,12 @@ test('recovery delay slows stamina regeneration without interrupting a held spri
  assert.equal(after.stamina,40);
  assert.equal(after.staminaRecoveryDelay,.6);
 });
+test('sprint eligibility safely rejects invalid stamina values',()=>{
+ assert.equal(canSprint({...initialSurvival(),stamina:NaN},true),false);
+ assert.equal(canSprint({...initialSurvival(),stamina:Infinity},true),false);
+ assert.equal(canSprint(initialSurvival(),false),false);
+});
+
 test('legacy survival saves default the new recovery timer safely',()=>{
  const legacy=restoreSurvival({health:80,stamina:45,battery:20,medkits:1});
  assert.equal(legacy.staminaRecoveryDelay,0);
