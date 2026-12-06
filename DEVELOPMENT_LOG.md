@@ -921,3 +921,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - The system supports weapon/ammunition slot accounting, but no weapon pickup or ammunition firing loop has been added yet; weapon types and their effect on Keys remain unconfirmed by the selected source continuity.
 - Added 10 inventory tests. Latest verified Render build at commit `a1215ef02673dc14faa380df7f41f59ba5ca7949`: **959/959 tests passed**, TypeScript and Vite production build passed. Later inventory display commits are building/deploying.
 - Manual traversal, armory/cargo/security/airlock/escape-pod interaction, inventory use, and desktop/iPad testing remain outstanding.
+
+## 2026-12-05 — Aft service forensic stations and single-ending continuity
+- Added six physical forensic stations to the aft service wing: armory inventory ledger, cargo transfer manifest, security access buffer, airlock cycle recorder, escape-pod launch register, and auxiliary distribution trace. The original six compartments retain their original six records; total forensic records are now 12.
+- New records explicitly preserve gaps and uncertainty: no weapon identity/use is inferred from incomplete armory marks, no additional escape outcome is created, and the selected campaign remains single-ending with Case D. Baker escaping in the pod.
+- Added the connector landing between the observation gallery and aft service bulkhead, extended player collision bounds through the wing, and retained six locally streamed corridor chunks plus independent room chunks.
+- Automated verification: **963/963 tests passed**, TypeScript project compilation passed, Vite production build passed (`✓ built in 1.52s`); Render deployment `dep-dcac1l95gl4c73bdi6ng` LIVE at commit `09f3a3d343d294816f36c56db8bd9b62f42583c3`.
+- Manual full traversal, forensic station interaction, door gating, and device performance testing remain outstanding.
