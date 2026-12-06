@@ -617,3 +617,11 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `tests/pressure-breach-system.test.mjs` adds 11 state-machine regression tests.
 - Latest gameplay code commit: `9822732f01a383b65015a1d41fe8bb645204f8f4`. Render verified 879/879 tests, TypeScript compilation, and Vite production build (`✓ built in 1.39s`); deployment `dep-dcabev73idrs738ermhg` LIVE.
 - Manual gameplay/device testing remains outstanding.
+
+## Latest gameplay increment — six environmental forensic records
+- `src/game/ForensicEvidenceSystem.ts` defines six room-specific records, defensive persistence restoration, deduplicated recovery, and progress.
+- `src/game/WorldBuilder.ts` places one small static station and hitbox in each of the six side rooms; existing chunk grouping keeps stations hidden behind closed doors.
+- `src/main.ts` adds separate local persistence, New Recovery reset, survey archive rendering, archive pause behavior, and save schema version 12.
+- `tests/forensic-evidence-system.test.mjs` adds 11 automated tests.
+- Latest verified gameplay commit: `882b32d751041063694ae92d799c7285fe30e139`; Render `dep-dcabif40916s73dg9otg` LIVE; 890/890 tests, TypeScript, and Vite passed.
+- Manual traversal, station interaction, save/reset, audio, and device QA remain outstanding.
