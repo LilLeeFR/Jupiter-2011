@@ -893,3 +893,12 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **963/963 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.52s`). Render deployment `dep-dcac1l95gl4c73bdi6ng` LIVE.
 - Latest verified gameplay commit: `09f3a3d343d294816f36c56db8bd9b62f42583c3`.
 - Manual full playthrough, forensic interaction, and device QA remain outstanding.
+
+
+## Story campaign guidance reliability — completed implementation
+
+The live campaign HUD now refreshes its chapter, objective, destination, distance and directional cue during active gameplay at a bounded 5 Hz interval. Direction is calculated relative to the player's actual camera heading through a read-only PlayerController facingYaw getter. The story-guidance resolver now sanitizes malformed player coordinates and heading values before calculating destinations.
+
+The previous main-branch story-guidance revision referenced undefined safePosition/safeYaw variables and caused the Render build to fail its test suite. That regression has been corrected. The newest verified deployment is commit c0429ab06ae2bb8958c3eac31deeac4ebc9e258d, deployment dep-dcacjg4ec2ms73aa33vg, status LIVE. Render build logs show 971 tests passed, 0 failed, and the Vite production build completed. This verifies automated tests and production compilation, not manual gameplay/device acceptance.
+
+This milestone completes the reliability foundation for the existing objective guidance HUD. It does NOT complete the full campaign narrative, mission chapter content, or cinematic cutscene system. Those remain open work and retain highest priority.
