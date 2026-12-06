@@ -14,6 +14,7 @@ export function canSprint(state:SurvivalState,requested:boolean):boolean{
 export function advanceSurvival(state:SurvivalState,dt:number,sprinting:boolean,flashlightOn:boolean,moving=false):SurvivalState{
  const step=Number.isFinite(dt)?Math.max(0,Math.min(dt,.1)):0;
  const safe=restoreSurvival(state);
+ if(step===0)return safe;
  let stamina=safe.stamina,staminaRecoveryDelay=safe.staminaRecoveryDelay;
  if(sprinting&&stamina>0){
   stamina=Math.max(0,stamina-22*step);
