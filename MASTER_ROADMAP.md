@@ -830,9 +830,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Part 7 — The Key AI and psychological horror foundation (implemented; encounter expansion remains open)
 - [x] Add validated, distinct tactical profiles for Stalker, Swarm, Mimic, Ceiling, Hunter, Giant and Dormant.
 - [x] Persist the active enemy archetype in the existing enemy save object; safely default legacy and invalid values to Stalker.
-- [x] Apply archetype-specific perception, alert gain, pursuit/search speed, attack damage and hiding-place inspection tuning.
+- [x] Apply archetype-specific perception, alert gain, pursuit/search speed, attack damage and hiding-place inspection tuning, including extended Giant inspection timers and safe save restoration.
 - [x] Attenuate direct player-noise hearing through closed pressure doors using the shared acoustic transmission model.
 - [x] Keep expensive path calculation throttled to the existing 5 Hz refresh and avoid new geometry or always-running systems.
-- [x] Render verification: **1,023/1,023 tests passed**, TypeScript compilation and Vite production build PASS; deployment `dep-dcada0oae00c73dtqe0g` LIVE.
+- [x] Render verification: **1,025/1,025 tests passed**, TypeScript compilation and Vite production build PASS; deployment `dep-dcadanojp5vs73a66s0g` LIVE.
 - [ ] Implement/author true multi-entity Swarm coordination, Mimic voice deception, Ceiling traversal and a Giant encounter as distinct gameplay entities/abilities.
 - [ ] Manually verify acoustic behavior, stealth, archetype balance, save/reload and browser performance.

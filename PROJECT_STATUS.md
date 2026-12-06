@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 6667c7aff9c65f01f6f0947b3459a77c5c0471c8 (Part 7 Key archetype tactics, save-compatible enemy identity and bulkhead-aware sound perception; 1,023/1,023 tests verified).  
-**Latest verified deployment:** dep-dcada0oae00c73dtqe0g — LIVE (source commit 6667c7aff9c65f01f6f0947b3459a77c5c0471c8; 1,023/1,023 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** d49985247619e96c4ae71db750c2c8194269c876 (Part 7 Key archetype tactics, save-compatible enemy identity and bulkhead-aware sound perception; 1,025/1,025 tests verified).  
+**Latest verified deployment:** dep-dcadanojp5vs73a66s0g — LIVE (source commit d49985247619e96c4ae71db750c2c8194269c876; 1,025/1,025 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection. Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
+| 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
@@ -970,5 +970,5 @@ This milestone completes the reliability foundation for the existing objective g
 - Profile tuning currently affects visual range, hearing range, alert gain, pursuit/search speed, contact damage and hiding-place inspection duration.
 - Performance: no new meshes, lights, particles, background workers or per-frame path searches; existing path refresh remains throttled to 5 Hz and chunk visibility remains unchanged.
 - Tests: **1,023 passed, 0 failed**; TypeScript compilation and Vite production build passed.
-- Source commit: `6667c7aff9c65f01f6f0947b3459a77c5c0471c8`; Render deployment: `dep-dcada0oae00c73dtqe0g` LIVE.
+- Source commit: `d49985247619e96c4ae71db750c2c8194269c876`; Render deployment: `dep-dcadanojp5vs73a66s0g` LIVE.
 - Manual browser stealth, closed/open-door hearing, archetype encounter balance, save/reload and performance profiling remain NOT RUN.

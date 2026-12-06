@@ -1016,6 +1016,8 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Persisted archetype identity in the existing enemy state. Archetype is retained across every simulation tick; old saves and invalid IDs safely restore as Stalker.
 - Direct player-noise hearing now uses the shared pressure-door acoustic transmission model. Closed bulkheads attenuate direct footsteps/sprinting; open doorways transmit more sound.
 - No new geometry, lights, particles, background workers or pathfinding frequency increase. Existing route refresh remains throttled to 5 Hz and room chunk loading remains untouched.
-- Two intermediate Render builds caught test/module integration issues: Node needed an explicit TypeScript module extension, and the archetype had to be preserved in returned simulation state. Both were corrected; the final run passed **1,023/1,023 tests**.
-- TypeScript compilation and Vite production build passed. Deployment `dep-dcada0oae00c73dtqe0g` is LIVE for source commit `6667c7aff9c65f01f6f0947b3459a77c5c0471c8`.
+- Two intermediate Render builds caught test/module integration issues: Node needed an explicit TypeScript module extension, and the archetype had to be preserved in returned simulation state. Both were corrected; the final run passed **1,025/1,025 tests**.
+- TypeScript compilation and Vite production build passed. Deployment `dep-dcadanojp5vs73a66s0g` is LIVE for source commit `d49985247619e96c4ae71db750c2c8194269c876`.
 - Manual browser acoustic/stealth checks, archetype encounter balance and performance profiling remain NOT RUN.
+
+- Added a regression for the Giant's longer hiding-place inspection and expanded save restoration bounds so the heavy archetype can finish its deliberate search without being clamped to the Stalker timer.

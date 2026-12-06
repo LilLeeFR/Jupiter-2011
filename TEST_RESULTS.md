@@ -1197,6 +1197,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Verified Hunter moves faster than Stalker, Giant inflicts a heavier hit, and Swarm/Mimic have distinct hearing/alert/search tuning.
 - Verified closed pressure-door acoustic attenuation and increased transmission through open doorways for direct player noise.
 - Fixed an archetype-state retention regression found by the Giant damage test before final verification.
-- Final Render run: **1,023 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS.
-- LIVE deployment: `dep-dcada0oae00c73dtqe0g`, source commit `6667c7aff9c65f01f6f0947b3459a77c5c0471c8`.
+- Final Render run: **1,025 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS.
+- LIVE deployment: `dep-dcadanojp5vs73a66s0g`, source commit `d49985247619e96c4ae71db750c2c8194269c876`.
 - Manual browser acoustic/stealth checks, save/reload acceptance and performance profiling: NOT RUN.
+- Added Giant-specific regression coverage for longer hiding inspection and save/restore timer bounds.
