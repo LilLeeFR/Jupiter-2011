@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003` (Part 9 persistent cabin atmosphere, life-support consequences and save schema v15).
-- Latest verified LIVE deployment: `dep-dcadip29lscs73agk52g`.
-- Latest verified Render build: **1,044/1,044 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified gameplay commit: `7d644b1661e237400f87f909aa990ef05220941c` (Part 10 source-qualified incident reconstruction cinematic).
+- Latest verified LIVE deployment: `dep-dcadlcoae00c73du3su0`.
+- Latest verified Render build: **1,046/1,046 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.49s`). The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -764,3 +764,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - HUD and inventory show CABIN AIR; the engineering panel reports SHIP ATMOSPHERE. The main HUD status reflects backup, low, critical, depleted and stable conditions.
 - Render verification: 1,044/1,044 tests PASS; TypeScript and Vite production build PASS; deployment `dep-dcadip29lscs73agk52g` LIVE at source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
 - Manual browser, save/reload and target-device acceptance remain NOT RUN.
+
+
+## Part 10 — Source-qualified incident reconstruction
+- Added `incident-reconstruction` to `CinematicDirectorSystem.ts`: a 12-second camera-led archive playback with four original Nicholas Stewart cues.
+- The cues cover First Contact (Darren outside the Camera Room), Ambush (Joseph and seven Keis; communications loss), Survival (Case near the armory and the selected escape-pod ending), then the dossier's unresolved statuses.
+- Each cue preserves provenance and uncertainty. Exact times are not invented, the fan-created branch is not presented as official canon, and the sequence does not depict an unsupported action-by-action reenactment.
+- Playback starts once when the player advances from the chronology section after all 11 timeline entries are reviewed. Existing validated cutscene history persists the new ID.
+- Render deployment `dep-dcadlcoae00c73du3su0` is LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`; 1,046/1,046 tests passed, TypeScript and Vite passed.
+- Manual browser camera/narration/subtitle/skip/save acceptance remains NOT RUN.

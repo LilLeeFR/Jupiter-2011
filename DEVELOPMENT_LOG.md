@@ -1046,3 +1046,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Final Render verification: **1,044 tests passed, 0 failed**; TypeScript compilation PASS; Vite production build PASS (1.66s). Deployment `dep-dcadip29lscs73agk52g` LIVE at source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
 - Existing Three.js chunk-size advisory remains non-fatal. No new meshes, lights, particle systems or background timers were added.
 - Manual browser pacing, save/reload, controller/touch and target-device performance checks remain NOT RUN.
+
+
+## 2026-12-06 — Part 10 source-qualified incident reconstruction cinematic
+- Re-inspected the selected Fanon dossier summary, mission timeline, chronology review gate, debrief step order, cinematic history and existing camera playback path.
+- Added a 12-second archive reconstruction cinematic with four original recovery-record cues: First Contact, Ambush, Survival and the limits of the selected record.
+- Used only the selected dossier's supported summary details; kept incident times unknown, statuses qualified and contradictions unresolved. The sequence is explicitly a fan-created branch, not official canon or a real event.
+- Triggered playback once when the player advances from the chronology debrief section after all 11 timeline entries are reviewed. The new ID uses the existing validated, saved cutscene-history system.
+- Two intermediate Render builds caught a malformed cinematic catalog boundary and an outdated catalog-order test expectation; both were corrected before the final build.
+- Final Render verification: **1,046 tests passed, 0 failed**; TypeScript compilation PASS; Vite production build PASS (`✓ built in 1.49s`). Deployment `dep-dcadlcoae00c73du3su0` LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`.
+- Manual browser playback, camera movement, speech/subtitle synchronization, skip behavior, debrief sequencing and save/reload QA remain NOT RUN.

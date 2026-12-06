@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003 (Part 9 persistent cabin atmosphere, life-support recovery, respiratory hazard, HUD/inventory telemetry and save schema v15; 1,044/1,044 tests verified).  
-**Latest verified deployment:** dep-dcadip29lscs73agk52g — LIVE (source commit 79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003; 1,044/1,044 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 7d644b1661e237400f87f909aa990ef05220941c (Part 10 source-qualified First Contact, Ambush and Survival reconstruction cinematic; 1,046/1,046 tests verified).  
+**Latest verified deployment:** dep-dcadlcoae00c73du3su0 — LIVE (gameplay commit 7d644b1661e237400f87f909aa990ef05220941c; 1,046/1,046 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -20,7 +20,7 @@
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
-| 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v15 persistence, including Part 9 cabin atmosphere reserve; broader supply placement and manual balance/playthrough acceptance remain |
+| 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence, plus the separate Part 9 cabin-atmosphere reserve in schema v15; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
 | 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
@@ -1003,3 +1003,12 @@ This milestone completes the reliability foundation for the existing objective g
 - No new geometry, lights, particle systems or per-frame scene objects were introduced.
 - Render deployment `dep-dcadip29lscs73agk52g` is LIVE for commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`: 1,044/1,044 tests passed, TypeScript compilation passed, and Vite production build passed (`✓ built in 1.72s`).
 - Full browser puzzle playthrough, save/reload acceptance and target-device performance measurements remain NOT RUN.
+
+
+## Latest verified story increment — source-qualified incident reconstruction
+- Added a 12-second archival cinematic with four original Nicholas Stewart recovery-record cues covering First Contact, Ambush, Survival and the limits of the dossier.
+- The scene uses only the selected Fanon dossier's supported details: Darren outside the Camera Room; Joseph and a group of seven Keis followed by communications loss; Case near the armory and the selected escape-pod ending; and the dossier's unresolved crew statuses.
+- Exact incident times remain explicitly unknown. The playback is labeled as a selected fan-created branch, not official canon or a real event.
+- The cinematic triggers once when the player advances from the chronology debrief section after reviewing all 11 timeline entries. Its history is saved through the existing cutscene-history path.
+- Render deployment `dep-dcadlcoae00c73du3su0` is LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`: 1,046/1,046 tests passed, TypeScript passed and Vite built in 1.49s.
+- Browser cinematic playback, voice/subtitle timing, skip behavior and save/reload acceptance remain NOT RUN.

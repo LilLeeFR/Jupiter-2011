@@ -864,3 +864,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add HUD, inventory and engineering status readouts; no new meshes, per-frame raycasts or background timers.
 - [x] Render verification: **1,044/1,044 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadip29lscs73agk52g` LIVE.
 - [ ] Manually validate pressure pacing, warnings, recovery, legacy-save migration, mobile HUD layout and target-device performance.
+
+
+## Part 10 — Source-qualified incident reconstruction (implemented; manual acceptance pending)
+- [x] Add a 12-second incident-review cinematic with four original recovery-record cues.
+- [x] Cover First Contact, Ambush and Survival using only the selected Fanon dossier's documented summary details.
+- [x] Explicitly preserve missing timestamps, fan-created continuity labels and unresolved crew-status contradictions.
+- [x] Trigger playback once after all 11 chronology entries are reviewed and the debrief advances from chronology to assessment.
+- [x] Persist the new cinematic ID through the existing validated cutscene history.
+- [x] Render verification: **1,046/1,046 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadlcoae00c73du3su0` LIVE.
+- [ ] Manually verify camera movement, narration/subtitle synchronization, skip behavior, chronology/debrief sequencing and save/reload in browser.

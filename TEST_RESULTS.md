@@ -1220,3 +1220,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Deployment: `dep-dcadip29lscs73agk52g` LIVE at source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
 - Bundle output: game entry 239.66 kB minified; Three.js vendor chunk 506.50 kB minified. Existing chunk-size advisory remains non-fatal; no claim of target-device performance improvement is made.
 - Manual browser gameplay, warning pacing, save/reload migration, controller/touch layout and performance acceptance: NOT RUN.
+
+
+## 2026-12-06 — Part 10 incident reconstruction cinematic
+- Added automated coverage for cinematic catalog ordering/uniqueness, four source-qualified incident cues, bounded 12-second playback sampling and persistent history recognition for the new cutscene ID.
+- Final Render run: **1,046 tests passed, 0 failed**.
+- TypeScript compilation: PASS.
+- Vite production build: PASS (`✓ built in 1.49s`).
+- Deployment `dep-dcadlcoae00c73du3su0` LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`.
+- Browser cinematic playback, voice/subtitle timing, skip, chronology/debrief sequencing and save/reload acceptance: NOT RUN.
