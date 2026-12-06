@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 7d644b1661e237400f87f909aa990ef05220941c (Part 10 source-qualified First Contact, Ambush and Survival reconstruction cinematic; 1,046/1,046 tests verified).  
-**Latest verified deployment:** dep-dcadlcoae00c73du3su0 — LIVE (gameplay commit 7d644b1661e237400f87f909aa990ef05220941c; 1,046/1,046 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 23d2e753a4f5f507d79f33c6a419462ccc298c90 (Part 10 source-qualified incident reconstruction documentation; latest main HEAD).  
+**Latest verified deployment:** dep-dcadm24s728c738sk9g0 — LIVE (main HEAD 23d2e753a4f5f507d79f33c6a419462ccc298c90). The previous gameplay verification recorded 1,046/1,046 tests, TypeScript and Vite production build passed on commit 7d644b1661e237400f87f909aa990ef05220941c; the later documentation-only commit is live.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -18,11 +18,11 @@
 | 2. Core 3D engine | Initial playable scene implemented | Renderer, camera, lighting, collision foundation |
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
-| 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
+| 5. Character systems | In progress | Crew dossier, contextual memory-echo behavior, emergency reactions, task acknowledgements, paired archival scenes and relationship beats are implemented; full crew simulation and manual narrative acceptance remain incomplete |
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence, plus the separate Part 9 cabin-atmosphere reserve in schema v15; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
-| 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
+| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, debrief gates and multiple triggered cinematics are integrated; full manual campaign acceptance remains incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
@@ -1012,3 +1012,11 @@ This milestone completes the reliability foundation for the existing objective g
 - The cinematic triggers once when the player advances from the chronology debrief section after reviewing all 11 timeline entries. Its history is saved through the existing cutscene-history path.
 - Render deployment `dep-dcadlcoae00c73du3su0` is LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`: 1,046/1,046 tests passed, TypeScript passed and Vite built in 1.49s.
 - Browser cinematic playback, voice/subtitle timing, skip behavior and save/reload acceptance remain NOT RUN.
+
+
+## Part 11 — Hostile animation input hardening (in progress)
+- Continued from the latest main-branch enemy animation implementation; no creature model, AI, pathfinding or animation timing was replaced.
+- Found a concrete robustness gap: a non-finite attack windup timer could propagate NaN values into the articulated pose, potentially contaminating joint transforms.
+- Updated the animation pose resolver to clamp valid windup time to the attack duration and treat malformed values as a fresh windup. This preserves a visible attack telegraph instead of allowing an invalid timer to jump directly to impact.
+- Added regression coverage for NaN and infinite timers, negative/oversized timers, and blending the resulting pose.
+- Pending verification: full Node test suite, TypeScript build, Vite production build, Render deployment and live health check. Visual/browser animation acceptance remains unperformed.

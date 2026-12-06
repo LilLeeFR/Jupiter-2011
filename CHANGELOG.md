@@ -565,3 +565,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Required all 11 chronology entries to be reviewed before advancing the chronology stage of the final debrief.
 - Verified 993 automated tests, TypeScript and Vite production build on Render deployment `dep-dcad2o49v7es73fmitvg`.
 - Manual browser and full-campaign acceptance remain outstanding.
+
+
+## 0.3.1 — Hostile animation stability
+- Hardened articulated enemy attack animation against malformed/non-finite windup timers.
+- Invalid timers now restart at a safe windup pose; finite timers are clamped to the attack duration.
+- Added regression tests for malformed timers and animation blending.

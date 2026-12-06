@@ -24,7 +24,10 @@ export function enemyPose(inVent:boolean,time:number,moving:boolean,attacking:bo
  }
  const gaitPhase=phase*4.8*(.55+speed*.45),gait=moving?Math.sin(gaitPhase)*.62*speed:0;
  const duration=attackType==='lunge'?.6:.35;
- const progress=attacking?Math.max(0,Math.min(1,1-Math.max(0,windupRemaining)/duration)):0;
+ // A malformed saved/runtime timer must not inject NaN into every animated joint.
+ // Treat an invalid timer as a fresh windup so the hostile never skips its telegraph.
+ const safeWindupRemaining=Number.isFinite(windupRemaining)?Math.max(0,Math.min(duration,windupRemaining)):duration;
+ const progress=attacking?1-safeWindupRemaining/duration:0;
  const windup=attacking?Math.sin(progress*Math.PI):0;
  const strike=attacking?progress*progress:0;
  const slash=attackType==='slash';

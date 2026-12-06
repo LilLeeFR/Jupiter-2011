@@ -251,3 +251,32 @@ test('attack recovery pose remains finite and bounded for invalid recovery timin
  assert.ok(Object.values(pose).every(Number.isFinite));
  assert.equal(pose.bodyPitch,0);
 });
+
+
+test('invalid attack windup timers preserve a finite pose and restart at a readable telegraph',()=>{
+ for(const remaining of [Number.NaN,Number.POSITIVE_INFINITY,Number.NEGATIVE_INFINITY]){
+  const pose=enemyPose(false,1,false,true,false,'slash',remaining);
+  assert.ok(Object.values(pose).every(Number.isFinite));
+  assert.ok(Math.abs(pose.wristSnap)<1e-9);
+  assert.equal(pose.armSwing,-1.15);
+ }
+});
+
+test('attack windup timers clamp to the valid animation interval',()=>{
+ const fresh=enemyPose(false,1,false,true,false,'slash',.35);
+ const negative=enemyPose(false,1,false,true,false,'slash',-10);
+ const impact=enemyPose(false,1,false,true,false,'slash',0);
+ const oversized=enemyPose(false,1,false,true,false,'slash',10);
+ assert.deepEqual(negative,impact);
+ assert.deepEqual(oversized,fresh);
+ assert.ok(Object.values(negative).every(Number.isFinite));
+ assert.ok(Object.values(oversized).every(Number.isFinite));
+});
+
+test('invalid attack windup does not poison blended creature animation',()=>{
+ const prior=enemyPose(false,0,false,false);
+ const next=enemyPose(false,1,false,true,false,'lunge',Number.NaN);
+ const blended=blendEnemyPose(prior,next,1/60);
+ assert.ok(Object.values(next).every(Number.isFinite));
+ assert.ok(Object.values(blended).every(Number.isFinite));
+});

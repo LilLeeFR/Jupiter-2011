@@ -1056,3 +1056,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Two intermediate Render builds caught a malformed cinematic catalog boundary and an outdated catalog-order test expectation; both were corrected before the final build.
 - Final Render verification: **1,046 tests passed, 0 failed**; TypeScript compilation PASS; Vite production build PASS (`✓ built in 1.49s`). Deployment `dep-dcadlcoae00c73du3su0` LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`.
 - Manual browser playback, camera movement, speech/subtitle synchronization, skip behavior, debrief sequencing and save/reload QA remain NOT RUN.
+
+
+## 2026-12-06 — Part 11 hostile animation input hardening
+- Continued from the existing articulated hostile animation system on main; retained the existing locomotion, vent crawl, neck follow-through, foot placement, attack windup, impact and recovery behavior.
+- Fixed a malformed-timer edge case in `enemyPose`: NaN or infinite attack windup time previously propagated through the windup progress calculation and could produce non-finite joint values.
+- Invalid windup values now safely restart at the beginning of the attack telegraph. Finite values are clamped to the valid attack duration, so negative or oversized timers cannot create out-of-range animation progress.
+- Added three regression tests for invalid timer values, interval clamping and finite pose blending.
+- Full test/build and deployment verification are pending the automatic Render build for this commit. Browser visual inspection and encounter balance remain NOT RUN.
