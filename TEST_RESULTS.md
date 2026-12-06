@@ -1086,3 +1086,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: 10 tests for five diagnostic records, state transitions, prerequisite guidance, fully restored output, immutability, and ordering.
 - Deployment: `dep-dcabmjk63mjs73acirag` LIVE at commit `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
 - Manual repair walkthrough and device acceptance have not been performed.
+
+## Final archive ending — automated verification
+- Render build: **921 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.31s`).
+- New coverage: four tests for fragment-completion gating, all-fragment unlock, uncertainty language, and immutable epilogue retrieval.
+- Deployment: `dep-dcabnp48srqc73bqtbg0` LIVE at commit `b3065eb592119db0a633da8068eae2f13f952f10`.
+- Manual full completion, ending screen, return-to-title, and save/reload testing have not been performed.
