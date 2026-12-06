@@ -899,3 +899,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added 11 regression tests for format/version, namespace filtering, round-trip, malformed files, size limits, UTF-8 byte accounting, entry caps, and immutability.
 - Render verified **932/932 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.66s`); deployment `dep-dcabp54ec2ms73a9jjf0` LIVE at commit `17b4d4adea189963c914725a0a15e9ce9d684f18`.
 - Manual browser download, file import, quota-failure rollback, and cross-device backup QA remain outstanding.
+
+## 2026-12-05 — Environmental sound captions
+- Added `SoundCaptionSystem.ts` to map important nonverbal events to concise captions: pressure doors, repair, pickup, injury, alarms, radio static, vent scraping, and hostile movement/search/attack/breath cues.
+- Hostile footstep captions include camera-relative LEFT/RIGHT direction when the stereo pan is sufficiently clear; malformed pan values remain direction-neutral.
+- `AudioManager` emits event-driven captions with one bounded 1.8-second clear timer; audio disable/dispose clears the caption. No per-frame caption polling was added.
+- Added a separate accessible `aria-live` sound-caption surface and persistent Settings toggle, enabled by default; dialogue subtitles remain independently configurable.
+- Added eight regression tests for cue coverage, direction, invalid input, and deterministic mapping.
+- Render verified **940/940 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.49s`); deployment `dep-dcabqf95gl4c73bddtbg` LIVE at commit `f92347e3c13eaec5ed9eb7ea16f97d5fc8d11395`.
+- Manual listening, caption timing, screen-reader, and mobile layout QA remain outstanding.
