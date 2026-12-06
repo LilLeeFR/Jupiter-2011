@@ -1046,3 +1046,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added 11 tests for approach/exposure warnings, grace period, periodic damage, warning recovery, exposure reset, sealing, idempotence, fatal health clamp, and malformed state.
 - Final Render build: **879 passed, 0 failed**; `tsc -b` passed; Vite production build passed (`✓ built in 1.39s`); deployment `dep-dcabev73idrs738ermhg` LIVE.
 - Manual traversal, save/reload, and device testing have not been performed.
+
+## Environmental forensic discoveries — automated verification
+- Render build: **890 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.99s`).
+- New coverage: 11 tests for the six-record catalog, identifier validation, one-time recovery, immutability, malformed persistence, bounded progress, and note metadata.
+- Gameplay deployment: `dep-dcabif40916s73dg9otg` LIVE at commit `882b32d751041063694ae92d799c7285fe30e139`.
+- Manual traversal, interaction reachability, persistence/reset, and device acceptance have not been performed.
