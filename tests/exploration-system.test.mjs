@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {explorationEntries,initialExploration,isExplorationId,restoreExploration,discoverExploration,explorationProgress,explorationComplete,getExplorationEntry} from '../src/game/ExplorationSystem.ts';
-test('catalog covers fifteen distinct playable spacecraft zones',()=>{assert.equal(explorationEntries.length,15);assert.equal(new Set(explorationEntries.map(x=>x.id)).size,9);});
+test('catalog covers fifteen distinct playable spacecraft zones',()=>{assert.equal(explorationEntries.length,15);assert.equal(new Set(explorationEntries.map(x=>x.id)).size,15);});
 test('every survey entry has authored environmental observation',()=>{for(const item of explorationEntries){assert.ok(item.name.length>2);assert.ok(item.source.startsWith('ENVIRONMENTAL SURVEY'));assert.ok(item.note.length>80);}});
 test('initial exploration starts empty',()=>{assert.deepEqual(initialExploration(),{discovered:[]});assert.equal(explorationProgress(initialExploration()),0);});
 test('valid exploration identifiers are catalog-backed',()=>{assert.equal(isExplorationId('engineering'),true);assert.equal(isExplorationId('engine-room'),false);assert.equal(isExplorationId(null),false);});
