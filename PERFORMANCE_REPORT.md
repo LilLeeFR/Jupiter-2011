@@ -194,3 +194,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 ## Inventory UI cost
 - Inventory summaries and DOM cards are built only when the player opens the panel or uses a medical kit; there is no per-frame polling.
 - No scene geometry or audio nodes were added for inventory.
+
+## Aft service connector and forensic stations
+- The gallery-to-aft connector is a small static floor/ceiling/wall segment grouped with the gallery chunk. The player hull now extends to the aft service end wall.
+- Six additional forensic interaction hitboxes are placed inside existing door-hidden room chunks; no new render loops or lights were added for the stations.
+- The aft corridor remains six 12 m local chunks; room contents remain hidden behind doors. Actual first-open hitching and device FPS/memory measurements remain outstanding.
