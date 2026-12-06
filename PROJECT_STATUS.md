@@ -885,3 +885,11 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Added an eight-slot capacity model and itemized UI for the maintenance key, medical kits, recovered voice recordings, forensic records, and crew memories.
 - Mission records are weightless/protected; medical kits consume one slot each. Weapon/ammunition categories are supported, but pickups/fire/reload are not implemented yet.
 - Latest verified Render build at commit `a1215ef02673dc14faa380df7f41f59ba5ca7949`: **959/959 tests passed**, TypeScript passed, Vite passed (`✓ built in 2.24s`). Final inventory display commits remain pending deployment verification.
+
+## Current verified aft service archive increment
+- Added six physical forensic stations to the armory, cargo bay, security station, airlock, escape-pod bay, and auxiliary-power room. The ship now has 12 forensic discoveries total.
+- Connected the gallery landing to the aft service wing and extended player collision bounds to the aft end wall. Six local corridor chunks and independently door-hidden rooms remain in place.
+- The final report now states the single selected campaign ending: Case D. Baker escapes in the pod; other crew statuses follow the selected dossier. No alternate endings are added.
+- Automated verification: **963/963 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.52s`). Render deployment `dep-dcac1l95gl4c73bdi6ng` LIVE.
+- Latest verified gameplay commit: `09f3a3d343d294816f36c56db8bd9b62f42583c3`.
+- Manual full playthrough, forensic interaction, and device QA remain outstanding.
