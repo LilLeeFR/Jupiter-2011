@@ -1322,4 +1322,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added story-guidance tests for five-file evidence gating, 11-entry chronology routing and the four debrief stages.
 - First automated run: 1,076 passed, 2 failed (both legacy tests expected the old archive fallback when no final-review state was supplied). The code now preserves that compatibility behavior and the tests explicitly cover both legacy and fully specified review state.
 - First run: 1,076 passed, 2 failed; second run: 1,077 passed, 2 failed. Both runs revealed the legacy no-state call path was falling through into the new debrief-step default. The implementation now wraps all final-review guidance in an explicit supplied-state guard.
-- Final automated suite, TypeScript check, production build and Render deployment: pending.
+- Final automated suite: **1,079 passed, 0 failed**.
+- TypeScript project check: PASS (`npm run build` proceeds through `tsc -b && vite build`).
+- Vite production build: PASS (`✓ built in 1.59s`).
+- Render deployment: `dep-dcae670ae00c73dugn40` — LIVE for `d3dea67c1a685bce97c2d096be93046e55192ed4`.
+- Existing Three.js bundle-size advisory remains; build completed successfully.
+- Manual browser walkthrough of chronology/debrief progression, reload, controller and touch support: NOT RUN.
