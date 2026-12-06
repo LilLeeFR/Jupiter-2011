@@ -90,4 +90,5 @@ test('main cinematic continuation delegates to the pending resolver instead of r
  assert.match(helper,/if\(pending\)startCutscene\(pending\)/);
  assert.doesNotMatch(helper,/startNextPendingCutscene\(\)/);
  assert.match(source,/else\{startNextPendingCutscene\(\);\}/,'saved-session resume must use the same resolver helper');
+ assert.match(source,/if\(finished&&completed\)startNextPendingCutscene\(\);/,'completed and skipped cinematic playback must request the next eligible beat only after completion');
 });
