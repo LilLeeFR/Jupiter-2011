@@ -1080,3 +1080,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added five focused regression tests. The first Render run correctly caught an error in the new malformed-state test fixture itself; corrected the fixture and reran the complete production gate.
 - Final Render deployment `dep-dcadrl68bjmc7396bleg` LIVE for commit `85ebf417a63f55a84d749a8d708f712ffdc9ac6f`: **1,056/1,056 tests PASS, 0 failed**, TypeScript PASS, Vite production build PASS (`1.60s`).
 - Browser walkthrough and end-to-end save/reload campaign acceptance remain NOT RUN.
+
+## 2026-12-06 — Part 14 contextual crew-scene dialogue
+- Audited the actual mission-event/crew-scene integration. Found that repair-order variants were selected and persisted, but the main game always spoke the catalog's default lines; alternate repair order therefore had no narrative consequence.
+- Added variant-specific dialogue for coolant-first repair, relay-before-life-support, and life-support-before-relay. Existing event order, scene unlock conditions, persistence and one-time delivery behavior are retained.
+- Added three focused regression tests for the contextual dialogue branches.
+- Render deployment `dep-dcadt567bikc739om5dg` LIVE for gameplay commit `e47e4fdeda59345cda3fc0f76f8c045e54202608`: **1,059 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (`✓ built in 1.79s`).
+- Browser voice playback, subtitle timing and end-to-end campaign acceptance remain NOT RUN.

@@ -582,3 +582,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Mandatory mission gates now require explicit boolean completion values.
 - Malformed mission state fails closed without skipping objectives.
 - Recording progress is clamped against the normalized required count.
+
+## 0.3.4 — Contextual crew-scene dialogue
+- Repair-order scene variants now change the actual spoken dialogue, not just scene metadata.
+- Added contextual dialogue for coolant-first repair, relay-before-life-support, and life-support-before-relay sequences.
+- Added three regression tests for variant-specific dialogue selection.

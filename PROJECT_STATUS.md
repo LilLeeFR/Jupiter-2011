@@ -1038,3 +1038,10 @@ This milestone completes the reliability foundation for the existing objective g
 - The first automated deployment attempt exposed a mistake in the new test fixture (mutating a deliberately null object); the fixture was corrected in a follow-up commit and the full suite rerun successfully.
 - Render deployment `dep-dcadrl68bjmc7396bleg` is LIVE for commit `85ebf417a63f55a84d749a8d708f712ffdc9ac6f`: **1,056/1,056 tests passed, 0 failed**, TypeScript PASS and Vite production build PASS (`1.60s`).
 - Browser campaign walkthrough, real save corruption/recovery test and full story acceptance remain NOT RUN.
+
+## Part 14 — Contextual crew-scene dialogue (implemented and production-verified)
+- Continued from the actual main-branch crew scene resolver. The repair-order variants already existed in the scene metadata, but the running dialogue always used the same lines, so those variants had no audible narrative effect.
+- Added distinct spoken lines for coolant-first versus auxiliary-first repair order, relay-first life-support handoff, and life-support-first relay activation. The original event order remains preserved; no repair or progression rules were changed.
+- Added three regression tests verifying that each alternate sequence selects the correct variant and produces the corresponding contextual dialogue.
+- Gameplay commit `e47e4fdeda59345cda3fc0f76f8c045e54202608` is deployed LIVE as `dep-dcadt567bikc739om5dg`. Production gate: **1,059/1,059 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.79s`).
+- Browser voice playback, subtitle timing and in-game scene acceptance remain NOT RUN. The current work verifies deterministic scene selection and dialogue content, not the audible presentation.

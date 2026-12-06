@@ -1258,3 +1258,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcadrl68bjmc7396bleg` — LIVE.
 - New coverage: strict boolean objective gates, malformed nested mission facts, bounded recovered-recording progress, null/malformed mission fact fallback.
 - Browser/end-to-end campaign and save/reload acceptance: NOT RUN.
+
+## 2026-12-06 — Part 14 contextual crew-scene dialogue
+- Gameplay source revision: `e47e4fdeda59345cda3fc0f76f8c045e54202608`.
+- Full automated suite: **1,059 passed, 0 failed**.
+- TypeScript project build: PASS (the production command continued to Vite).
+- Vite production build: PASS (`✓ built in 1.79s`).
+- Render deployment: `dep-dcadt567bikc739om5dg` — LIVE.
+- New coverage: three repair-order branches now produce distinct, deterministic spoken scene lines.
+- Browser voice/subtitle acceptance and complete campaign playthrough: NOT RUN.
