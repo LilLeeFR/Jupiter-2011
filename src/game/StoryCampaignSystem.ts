@@ -40,7 +40,9 @@ function directionCue(dx:number,dz:number,yaw:number):string{
 function distanceTo(position:StoryPosition,target:StoryPosition):number{
  return Math.hypot(target.x-position.x,target.z-position.z);
 }
-export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,recoveredRecordingIds:readonly string[]=[]):StoryGuidance{
+export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,recoveredRecordingIds:readonly string[]=[],yaw=0):StoryGuidance{
+ const safePosition={x:Number.isFinite(position?.x)?position.x:0,z:Number.isFinite(position?.z)?position.z:0};
+ const safeYaw=Number.isFinite(yaw)?yaw:0;
  const chapter=chapters[stage];
  if(stage==='complete')return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'The current recovery objectives are complete. Review the incident timeline and recovered crew archive to reconstruct the record.',direction:'ARCHIVE ACCESS',distance:null,target:null};
  if(stage==='transmissions'){
