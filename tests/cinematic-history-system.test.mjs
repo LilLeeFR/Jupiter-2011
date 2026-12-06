@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {restoreCutsceneHistory,hasSeenCutscene,markCutsceneSeen,recordCutsceneCompletion} from '../src/game/CinematicHistorySystem.ts';
+import {restoreCutsceneHistory,hasSeenCutscene,markCutsceneSeen,recordCutsceneCompletion,resolvePendingCutscene} from '../src/game/CinematicHistorySystem.ts';
 test('cutscene history restores only known IDs and removes duplicates',()=>{
  assert.deepEqual(restoreCutsceneHistory(['recovery-opening','unknown','relay-return','recovery-opening',null]),['recovery-opening','relay-return']);
  assert.deepEqual(restoreCutsceneHistory(null),[]);
@@ -32,4 +32,26 @@ test('a naturally completed or deliberately skipped cutscene is recorded once',(
  const completed=recordCutsceneCompletion(['recovery-opening'],'relay-return',true);
  assert.deepEqual(completed,['recovery-opening','relay-return']);
  assert.deepEqual(recordCutsceneCompletion(completed,'relay-return',true),completed);
+});
+
+test('interrupted opening cinematic is selected again when a saved session resumes',()=>{
+ assert.equal(resolvePendingCutscene([],{
+  started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true
+ }),'recovery-opening');
+});
+test('pending cinematic resolver selects the earliest eligible unseen story beat',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
+ assert.equal(resolvePendingCutscene(['recovery-opening'],facts),'maintenance-case-review');
+ assert.equal(resolvePendingCutscene(['recovery-opening','maintenance-case-review','life-support-stable'],facts),'relay-return');
+});
+test('pending cinematic resolver respects story progression gates',()=>{
+ const facts={started:true,maintenanceCaseRecovered:false,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,incidentReviewReady:false};
+ assert.equal(resolvePendingCutscene([],facts),'recovery-opening');
+ assert.equal(resolvePendingCutscene(['recovery-opening'],facts),null);
+ assert.equal(resolvePendingCutscene(['recovery-opening'],{...facts,allRecordingsRecovered:true}),'archive-reconstruction');
+});
+test('pending cinematic resolver waits for a started session and validates saved history',()=>{
+ const facts={started:false,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
+ assert.equal(resolvePendingCutscene([],facts),null);
+ assert.equal(resolvePendingCutscene(['unknown','recovery-opening'],{...facts,started:true}),'maintenance-case-review');
 });
