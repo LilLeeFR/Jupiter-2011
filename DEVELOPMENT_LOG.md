@@ -883,3 +883,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added 10 regression tests for initial faults, fuse/coolant prerequisites, downstream interlocks, fully restored state, read-only behavior, and stable ordering.
 - Render verified **917/917 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 2.62s`); deployment `dep-dcabmjk63mjs73acirag` LIVE at commit `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
 - Manual panel readability, repair walkthrough, and device testing remain outstanding.
+
+## 2026-12-05 — Evidence-gated final archive ending
+- Added a final recovery-report epilogue that unlocks only after all four postgame fragments are preserved, including the signal trace that requires restored gallery-array power.
+- The report closes the 2016 recovery archive without declaring a definitive cause or converting the selected fan-created continuity into verified canon. It preserves the unresolved return-pulse question as the final horror beat.
+- Added a dedicated ending panel, archive annotation, static cue, Escape handling, and a return-to-title action that stops gameplay while preserving the Continue save.
+- Added four regression tests for gating, complete recovery, uncertainty language, and immutable report retrieval.
+- Render verified **921/921 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.31s`); deployment `dep-dcabnp48srqc73bqtbg0` LIVE at commit `b3065eb592119db0a633da8068eae2f13f952f10`.
+- Manual full-story completion, ending presentation, and save/return/reload QA remain outstanding.
