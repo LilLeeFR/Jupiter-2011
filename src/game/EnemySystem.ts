@@ -1,4 +1,4 @@
-import {getEnemyArchetypeProfile,isEnemyArchetype,type EnemyArchetype} from './EnemyArchetypeSystem';
+import {getEnemyArchetypeProfile,isEnemyArchetype,type EnemyArchetype} from './EnemyArchetypeSystem.ts';
 export type EnemyMode='dormant'|'pursuit'|'search';
 export type EnemyAttack='slash'|'lunge';
 export type EnemyState={x:number;z:number;archetype:EnemyArchetype;mode:EnemyMode;alert:number;lastKnownX:number;lastKnownZ:number;searchTime:number;searchElapsed:number;attackCooldown:number;attackWindup:number;attackRecovery:number;hideCheckElapsed:number;hideCheckDone:boolean;searchTravelGrace:boolean;attackCount:number};
