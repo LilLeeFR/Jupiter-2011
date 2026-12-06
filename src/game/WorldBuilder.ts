@@ -33,13 +33,13 @@ export function buildSpacecraft(){
  // Segmented corridor bulkheads preserve a physical opening for each pressure door.
  for(const side of [-1,1]){let start=11;for(const [,z] of rooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}const len=start+71;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-71)/2,wall,true);}
  // The lower service deck is a separate door-streamed corridor with six additional compartments.
- box(10.3,.35,70,0,-1.65,-145,floor,true);box(10.3,.35,70,0,4.05,-145,trim);
+ for(let z=-116;z>=-176;z-=12){box(10.3,.35,12,0,-1.65,z,floor,true);box(10.3,.35,12,0,4.05,z,trim);}
  box(10.3,5.7,.35,0,1.15,-180.2,wall,true);
  for(const side of [-1,1]){
   let start=-110;
   for(const [,z] of lowerRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}
   const len=start+180;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-180)/2,wall,true);
-  box(.12,.16,70,side*4.52,3.58,-145,pipe);box(.09,.1,70,side*4.38,3.4,-145,trim);
+  for(let z=-116;z>=-176;z-=12){box(.12,.16,12,side*4.52,3.58,z,pipe);box(.09,.1,12,side*4.38,3.4,z,trim);}
   for(let z=-112;z>=-176;z-=8){box(.22,5.35,.22,side*4.72,1.12,z,trim);box(.22,.18,.22,side*4.72,3.82,z,trim);for(let n=0;n<4;n++)box(.04,.035,1.2,side*4.9,1.9+n*.11,z,pipe);}
  }
  for(let z=-110;z>=-180;z-=2)for(let x=-4;x<=4;x+=2){box(1.92,.035,1.92,x,-1.455,z,tile);box(.035,.04,1.9,x+.98,-1.43,z,trim);}
@@ -177,19 +177,20 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-104,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
- const lowerDeckCorridorGroup=attachChunk('lower-deck-corridor','deck',{minX:-15.5,maxX:15.5,minZ:-180.8,maxZ:-109},'LOWER DECK ACCESS',undefined,{x:0,z:-108.5,distance:6});
+ const lowerDeckCorridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
+ for(let minZ=-182;minZ< -110;minZ+=12){const maxZ=Math.min(-110,minZ+12),entry=minZ===-122,group=attachChunk('lower-deck-corridor-'+String(lowerDeckCorridorGroups.length+1).padStart(2,'0'),entry?'deck':'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},entry?'LOWER DECK ACCESS':undefined,entry?undefined:12,entry?{x:0,z:-108.5,distance:6}:undefined);lowerDeckCorridorGroups.push({minZ,maxZ,group});}
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
  scene.updateMatrixWorld(true);
  for(const child of [...scene.children]){
-  if(child===deckGroup||child===galleryGroup||child===lowerDeckCorridorGroup||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
+  if(child===deckGroup||child===galleryGroup||lowerDeckCorridorGroups.some(chunk=>chunk.group===child)||doorRoots.has(child as T.Group)||worldChunks.some(chunk=>chunk.group===child)||corridorGroups.some(chunk=>chunk.group===child))continue;
   let x=child.position.x,z=child.position.z,depth=0;
   if(child instanceof T.Mesh||child instanceof T.Group){const bounds=new T.Box3().setFromObject(child);if(!bounds.isEmpty()){const center=bounds.getCenter(new T.Vector3());x=center.x;z=center.z;depth=bounds.getSize(new T.Vector3()).z;}}
   const room=roomGroups.find(item=>Math.abs(x)>5.2&&Math.abs(x)<15.6&&Math.abs(z-item.z)<=7.25);
   if(room){scene.remove(child);room.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-81.5&&z<=-70){scene.remove(child);deckGroup.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-104&&z< -81.5){scene.remove(child);galleryGroup.add(child);continue;}
-  if(Math.abs(x)<=5.2&&z>=-180.8&&z< -109&&depth<=72){scene.remove(child);lowerDeckCorridorGroup.add(child);continue;}
+  const lowerCorridor=lowerDeckCorridorGroups.find(chunk=>z>=chunk.minZ&&z<=chunk.maxZ);if(Math.abs(x)<=5.2&&lowerCorridor&&depth<=24){scene.remove(child);lowerCorridor.group.add(child);continue;}
   if(Math.abs(x)<=5.2&&z>=-70&&z<=10&&depth<=18){
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
