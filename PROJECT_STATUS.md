@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** f1bc345e35aae5ac46cd82c032c976cc5cb519bf (Part 8 stamina endurance pacing, post-sprint recovery delay, movement-sensitive regeneration and save-compatible recovery state; 1,032/1,032 tests verified).  
-**Latest verified deployment:** dep-dcadf48ae00c73dtu930 — LIVE (source commit f1bc345e35aae5ac46cd82c032c976cc5cb519bf; 1,032/1,032 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003 (Part 9 persistent cabin atmosphere, life-support recovery, respiratory hazard, HUD/inventory telemetry and save schema v15; 1,044/1,044 tests verified).  
+**Latest verified deployment:** dep-dcadip29lscs73agk52g — LIVE (source commit 79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003; 1,044/1,044 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -20,8 +20,8 @@
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
-| 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence; broader supply placement and manual balance/playthrough acceptance remain |
-| 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
+| 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v15 persistence, including Part 9 cabin atmosphere reserve; broader supply placement and manual balance/playthrough acceptance remain |
+| 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
 | 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
@@ -983,3 +983,14 @@ This milestone completes the reliability foundation for the existing objective g
 - `canSprint` uses direct finite-value checks without creating a normalized state object each frame; no new geometry, animation loops, or background processes were introduced.
 - Render verification: **1,032/1,032 tests passed, 0 failed**; TypeScript and Vite production build passed. Deployment `dep-dcadf48ae00c73dtu930` LIVE for gameplay commit `f1bc345e35aae5ac46cd82c032c976cc5cb519bf`.
 - Manual controller/keyboard stamina feel, inventory display, save/reload and target-device performance checks remain NOT RUN.
+
+
+## Part 9 — Cabin atmosphere and life-support consequences (implemented; manual balance acceptance pending)
+- Added a persistent shipwide cabin-air reserve, separate from the short-duration vent-air reserve. It drains slowly while the life-support regulator is offline and replenishes once the interlocked life-support circuit is restored.
+- Warning thresholds: LOW at 35%, CRITICAL at 15%, and EMPTY at 0%. Recovery uses hysteresis so warnings do not flicker around thresholds.
+- At zero cabin reserve, respiratory damage begins after five seconds and applies four health points per five-second interval. Restoring life support immediately stops damage accumulation and begins replenishment.
+- Added cabin-air status to the HUD, inventory and engineering panel. HUD status changes from LIFE SUPPORT OFFLINE / BACKUP AIR to low/critical/depleted warnings and finally LIFE SUPPORT STABLE.
+- Save schema v15 persists atmosphere reserve and damage timing. Existing saves without atmosphere data safely start with a full reserve; fresh recovery resets the reserve.
+- The simulation advances only during active gameplay, not while a modal panel or menu pauses the game. It uses the existing bounded frame delta and adds no geometry, particle systems or background timers.
+- Render verification: **1,044/1,044 tests passed, 0 failed**; TypeScript compilation and Vite production build passed. Deployment `dep-dcadip29lscs73agk52g` LIVE for source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
+- Manual browser playthrough, atmosphere pacing/balance, save/reload migration and mobile HUD layout acceptance remain NOT RUN.

@@ -1210,3 +1210,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS (`✓ built in 1.68s`).
 - Deployment: `dep-dcadf48ae00c73dtu930` LIVE at gameplay commit `f1bc345e35aae5ac46cd82c032c976cc5cb519bf`.
 - Manual browser/controller/touch balance, save/reload and performance acceptance: NOT RUN.
+
+
+## 2026-12-06 — Part 9 ship atmosphere and life-support consequences
+- Added 12 automated tests for backup-air drain, replenishment, LOW/CRITICAL/EMPTY thresholds, recovery hysteresis, five-second respiratory damage timing, immediate damage-accumulator reset on life-support restoration, invalid frame deltas, legacy/corrupt save handling, health clamping and input immutability.
+- Final Render run: **1,044 tests passed, 0 failed**.
+- TypeScript compilation: PASS (`tsc -b`).
+- Vite production build: PASS (`✓ built in 1.66s`).
+- Deployment: `dep-dcadip29lscs73agk52g` LIVE at source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
+- Bundle output: game entry 239.66 kB minified; Three.js vendor chunk 506.50 kB minified. Existing chunk-size advisory remains non-fatal; no claim of target-device performance improvement is made.
+- Manual browser gameplay, warning pacing, save/reload migration, controller/touch layout and performance acceptance: NOT RUN.

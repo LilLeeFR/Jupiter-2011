@@ -58,7 +58,12 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Coolant bypass is interlocked behind restored auxiliary distribution.
 - [x] Versioned local save schema v6 with migration of older engineering progress.
 - [x] Add machinery-specific repair steps, circuit calibration, and prerequisite-aware engineering fault telemetry.
-- [ ] Verify complete puzzle playthrough and persistence in browser.
+- [x] Add persistent cabin backup-air reserve that drains while life support is offline and replenishes after regulator restoration.
+- [x] Add low/critical/depleted oxygen warnings, hysteresis, and rate-limited respiratory damage after reserve depletion.
+- [x] Show cabin-air reserve in the HUD, inventory and engineering diagnostics; pause simulation while modal panels are open.
+- [x] Persist atmosphere reserve and damage timing in save schema v15; legacy saves default to a full reserve.
+- [x] Render verification: **1,044/1,044 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadip29lscs73agk52g` LIVE.
+- [ ] Verify complete engineering puzzle, atmosphere pacing and save migration in browser/controller/touch playthrough.
 
 ## Stage 6 — Enemy systems (in progress)
 - [x] Dormant activation gated behind communications relay restoration.
@@ -848,3 +853,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Render verification: **1,032/1,032 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadf48ae00c73dtu930` LIVE.
 - [ ] Manually balance sprint/recovery feel across keyboard, controller and touch; verify save/reload, inventory presentation and target-device performance.
 - [ ] Continue expanding authored resource placements and survival encounters where supported by the story.
+
+
+## Part 9 — Ship atmosphere and life-support consequences (implemented; acceptance pending)
+- [x] Model cabin backup-air reserve separately from the vent breathing reserve.
+- [x] Drain cabin reserve only during active gameplay while life support is offline; restore reserve when the life-support regulator is online.
+- [x] Add low (35%), critical (15%) and depleted (0%) thresholds with recovery hysteresis.
+- [x] Apply four respiratory damage points every five seconds only after cabin reserve reaches zero; stop damage immediately when life support returns.
+- [x] Persist atmosphere reserve and damage timing in save schema v15 with a full-reserve fallback for legacy saves.
+- [x] Add HUD, inventory and engineering status readouts; no new meshes, per-frame raycasts or background timers.
+- [x] Render verification: **1,044/1,044 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadip29lscs73agk52g` LIVE.
+- [ ] Manually validate pressure pacing, warnings, recovery, legacy-save migration, mobile HUD layout and target-device performance.

@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `f1bc345e35aae5ac46cd82c032c976cc5cb519bf` (Part 8 stamina endurance pacing and legacy-safe save persistence).
-- Latest verified LIVE deployment: `dep-dcadf48ae00c73dtu930`.
-- Latest verified Render build: **1,032/1,032 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified source commit: `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003` (Part 9 persistent cabin atmosphere, life-support consequences and save schema v15).
+- Latest verified LIVE deployment: `dep-dcadip29lscs73agk52g`.
+- Latest verified Render build: **1,044/1,044 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -753,3 +753,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Save schema v14 persists `staminaRecoveryDelay`; old saves restore the field as zero.
 - `src/game/BatterySupplySystem.ts` restores battery without dropping other survival-state fields.
 - Automated verification: 1,032/1,032 tests PASS; TypeScript and Vite production build PASS. Manual browser/controller balance QA remains NOT RUN.
+
+
+## Part 9 — Cabin atmosphere / life support
+- `src/game/CabinAtmosphereSystem.ts` owns the shipwide backup-air reserve. It is separate from `VentAirSystem.ts`, which continues to manage short-term breathing reserve while inside the maintenance vent.
+- Cabin reserve drains at 0.08 percentage points per second while the life-support regulator is offline. Restored life support replenishes it at 1.6 points per second.
+- Warning thresholds are LOW at 35%, CRITICAL at 15%, and EMPTY at 0%. Recovery hysteresis prevents repeated warning flicker.
+- At zero reserve, the operator takes four health points of respiratory damage every five seconds. The damage accumulator clears as soon as life support returns.
+- Save schema v15 stores `atmosphere.reserve`, `atmosphere.level` and `atmosphere.damageAccumulator`. Legacy saves without the field default to a full reserve. New recovery resets the cabin reserve.
+- HUD and inventory show CABIN AIR; the engineering panel reports SHIP ATMOSPHERE. The main HUD status reflects backup, low, critical, depleted and stable conditions.
+- Render verification: 1,044/1,044 tests PASS; TypeScript and Vite production build PASS; deployment `dep-dcadip29lscs73agk52g` LIVE at source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
+- Manual browser, save/reload and target-device acceptance remain NOT RUN.

@@ -1033,3 +1033,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Corrected regression tests discovered in intermediate Render builds (zero-delta state mutation and outdated sprint-eligibility expectations) before final verification.
 - Final Render verification: **1,032 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS. Deployment `dep-dcadf48ae00c73dtu930` LIVE at gameplay commit `f1bc345e35aae5ac46cd82c032c976cc5cb519bf`.
 - Manual sprint feel, stamina balance, inventory display, save/reload and device performance QA remain NOT RUN.
+
+
+## 2026-12-06 — Part 9 ship atmosphere and life-support consequences
+- Added `CabinAtmosphereSystem.ts`, a shipwide backup-air reserve distinct from the existing maintenance-vent breathing reserve.
+- Cabin reserve drains at 0.08 percentage points per second while life support is offline and replenishes at 1.6 points/second after the life-support regulator is restored.
+- Added LOW (35%), CRITICAL (15%) and EMPTY (0%) warnings with recovery hysteresis. At zero reserve, respiratory damage applies four health points every five seconds; restoring life support stops the damage accumulator immediately.
+- Integrated cabin reserve into the active gameplay tick, HUD, inventory and engineering status. Modal panels pause the existing gameplay simulation, so the new atmosphere system does not drain in menus.
+- Advanced save schema to v15. Legacy saves lacking atmosphere state safely restore a full reserve; new recovery resets atmosphere state.
+- Added 12 tests covering drain/recovery, warning thresholds, hysteresis, respiratory damage timing, legacy/corrupt saves, invalid frame deltas and input immutability.
+- An intermediate Render test run exposed a warning-hysteresis regression caused by normalizing the saved level on every tick. Preserved valid hysteresis bands during state restoration and reran the complete suite.
+- Final Render verification: **1,044 tests passed, 0 failed**; TypeScript compilation PASS; Vite production build PASS (1.66s). Deployment `dep-dcadip29lscs73agk52g` LIVE at source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
+- Existing Three.js chunk-size advisory remains non-fatal. No new meshes, lights, particle systems or background timers were added.
+- Manual browser pacing, save/reload, controller/touch and target-device performance checks remain NOT RUN.
