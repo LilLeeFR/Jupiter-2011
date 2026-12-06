@@ -891,3 +891,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added four regression tests for gating, complete recovery, uncertainty language, and immutable report retrieval.
 - Render verified **921/921 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.31s`); deployment `dep-dcabnp48srqc73bqtbg0` LIVE at commit `b3065eb592119db0a633da8068eae2f13f952f10`.
 - Manual full-story completion, ending presentation, and save/return/reload QA remain outstanding.
+
+## 2026-12-05 — Local save export and validated restore
+- Added `SaveBackupSystem.ts` with a versioned JSON backup format, strict `jupiter2011-` key namespace, 64-entry cap, and 2 MiB UTF-8 size limit.
+- Added Settings actions to export all local game progress/settings or import a previously exported backup. Import validates before touching storage, asks for explicit replacement confirmation, snapshots current entries, and attempts rollback if writing fails; successful import reloads the game to rehydrate state.
+- Export uses compact JSON so a valid near-limit backup remains importable.
+- Added 11 regression tests for format/version, namespace filtering, round-trip, malformed files, size limits, UTF-8 byte accounting, entry caps, and immutability.
+- Render verified **932/932 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.66s`); deployment `dep-dcabp54ec2ms73a9jjf0` LIVE at commit `17b4d4adea189963c914725a0a15e9ce9d684f18`.
+- Manual browser download, file import, quota-failure rollback, and cross-device backup QA remain outstanding.
