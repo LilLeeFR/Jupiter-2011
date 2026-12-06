@@ -551,3 +551,13 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Continue a saved game at each power tier and verify the correct lighting is restored immediately.
 - [ ] Start New Recovery from a fully powered save and confirm emergency lighting returns.
 - [ ] Check medical-bay color identity and overall horror readability on desktop and iPad; verify no light flicker or transition hitch.
+
+## Engineering fault telemetry
+- [ ] Open engineering before repairs and confirm all five fault cards show the expected initial state.
+- [ ] Replace the fuse and verify fuse continuity clears while the auxiliary bus remains pending.
+- [ ] Restore auxiliary distribution and verify coolant guidance changes to the bypass action.
+- [ ] Restore coolant flow and verify the life-support regulator becomes ready for calibration.
+- [ ] Stabilize life support and verify the relay card requests calibration.
+- [ ] Energize the relay and confirm all five cards show nominal states.
+- [ ] Continue from saves at different stages and verify diagnostic cards match restored state.
+- [ ] Check narrow-screen readability, keyboard/touch operation, and screen-reader announcements.
