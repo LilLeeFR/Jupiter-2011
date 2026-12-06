@@ -574,3 +574,6 @@ After the four postgame fragments are preserved—and only after gallery-array p
 
 ## Local save backup
 Settings provides JSON export/import for every localStorage key in the `jupiter2011-` namespace, including mission, archive, crew-memory, exploration, postgame, and preferences. Backups use an explicit format/version, validate namespaced string entries, and are limited to 2 MiB UTF-8 and 64 keys. Import requires user confirmation, snapshots the current namespaced keys, replaces them with the validated backup, and reloads the page; if writes fail, it attempts to restore the previous key set. Manual browser/file-picker and quota-failure testing remains required.
+
+## Environmental sound captions
+Important nonverbal sounds can produce short on-screen captions: door actuators, engineering repair, recovered items/evidence, injury impacts, alarms, radio static, vent scraping, and hostile footsteps/search/pursuit/attack/breathing. Hostile footsteps use the same camera-relative stereo pan calculation as audio and show LEFT/RIGHT only when the direction is clear. Captions use a separate persistent Settings toggle from dialogue subtitles, are announced through an `aria-live` region, and clear after a bounded event timer or when audio is disabled.
