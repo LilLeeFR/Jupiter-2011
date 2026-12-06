@@ -184,3 +184,13 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Captions are emitted only by selected audio events and clear through one replaceable 1.8-second timeout; there is no polling or render-loop work.
 - The overlay uses plain text and a single DOM node; no scene objects, lights, or audio nodes are added for captions.
 - Eight tests and the 940-test production build pass. Real screen-reader/device and listening checks remain outstanding.
+
+## Aft service wing streaming budget
+- The aft corridor is divided into six 12 m chunks. The entrance segment is door-gated with a 6 m prewarm radius; later corridor segments use local 12 m visibility. Six side rooms are independent door-hidden chunks.
+- Floor/ceiling slabs and pipes are segmented rather than stored as one 70 m visible mesh; room geometry remains hidden until entered/opened.
+- Added corridor lights reuse the existing local point-light budget. Room lighting reuses existing profile application; no new render loops were added.
+- Actual GPU memory, first-open hitch, FPS and iPad profiling remain outstanding.
+
+## Inventory UI cost
+- Inventory summaries and DOM cards are built only when the player opens the panel or uses a medical kit; there is no per-frame polling.
+- No scene geometry or audio nodes were added for inventory.
