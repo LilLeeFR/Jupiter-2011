@@ -141,3 +141,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - The hazard is a small deterministic state update inside the existing gameplay frame loop, using squared-distance zone checks and bounded timers.
 - The physical control adds a small static panel and one interaction hitbox; no point lights, particle simulation, new animation loop, or additional room chunk was introduced.
 - No measured FPS/GPU improvement or regression is claimed; device profiling remains outstanding.
+
+## Environmental forensic stations cost
+- Each of six rooms gains a compact static evidence prop (three small reused-material box meshes) and one existing-style interaction hitbox.
+- The stations are reparented into their corresponding room render chunks by the existing world-builder bounds pass; hidden rooms remain outside the visible scene traversal behind closed doors.
+- No new point lights, particle systems, animation loops, or per-frame clue scans were introduced. Recovery is event-driven.
+- Automated tests and production build pass; real FPS, draw-call and GPU-memory measurements remain outstanding.
