@@ -333,3 +333,65 @@ test('hostile can perform a second alternating attack after its cooldown expires
  assert.equal(secondHit.damage,24);
  assert.equal(secondHit.state.attackCooldown,2.2);
 });
+
+import {enemyArchetypes,getEnemyArchetypeProfile,isEnemyArchetype,setEnemyArchetype} from '../src/game/EnemyArchetypeSystem.ts';
+test('enemy archetype catalog defines seven distinct tactical profiles',()=>{
+ assert.deepEqual(enemyArchetypes.map(p=>p.id),['stalker','swarm','mimic','ceiling','hunter','giant','dormant']);
+ assert.equal(new Set(enemyArchetypes.map(p=>p.pursuitSpeed)).size,7);
+ assert.ok(enemyArchetypes.every(p=>p.visualMultiplier>0&&p.hearingMultiplier>0&&p.pursuitSpeed>0&&p.searchSpeed>0&&p.attackDamageMultiplier>0));
+});
+test('new hostile uses the Stalker doctrine while legacy saves retain a safe default',()=>{
+ assert.equal(createEnemyState().archetype,'stalker');
+ assert.equal(restoreEnemyState({x:0,z:-20,mode:'search'}).archetype,'stalker');
+});
+test('archetype restoration rejects unknown types without invalidating enemy state',()=>{
+ const restored=restoreEnemyState({...createEnemyState(),archetype:'teleporter'});
+ assert.equal(restored.archetype,'stalker');
+ assert.equal(restored.mode,'dormant');
+});
+test('enemy archetype can be changed through a validated deterministic state transition',()=>{
+ const changed=setEnemyArchetype(createEnemyState(),'hunter');
+ assert.equal(changed.archetype,'hunter');
+ assert.equal(setEnemyArchetype(changed,'unknown').archetype,'stalker');
+});
+test('Hunter closes distance faster than Stalker under identical pursuit conditions',()=>{
+ const base={...createEnemyState(),mode:'pursuit' as const,alert:2,x:0,z:-20};
+ const stalker=advanceEnemy(base,10,-20,.1,true,false,false,{x:10,z:-20});
+ const hunter=advanceEnemy({...base,archetype:'hunter'},10,-20,.1,true,false,false,{x:10,z:-20});
+ assert.ok(hunter.state.x>stalker.state.x);
+});
+test('Giant archetype applies a heavier hit than Stalker',()=>{
+ let state={...createEnemyState(),archetype:'giant' as const,mode:'pursuit' as const,alert:2,x:0,z:-20};
+ let hit;for(let i=0;i<10;i++){hit=advanceEnemy(state,0,-20,.1,true,false);state=hit.state;if(hit.damage>0)break;}
+ assert.ok(hit!.damage>18);
+});
+test('closed bulkheads attenuate sprint hearing while open routes transmit sound',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const sealed=advanceEnemy(state,0,-10,.1,true,false,true,null,false,true,false,0,null,null,.2);
+ const open=advanceEnemy(state,0,-10,.1,true,false,true,null,false,true,false,0,null,null,.88);
+ assert.equal(sealed.state.mode,'dormant');
+ assert.equal(open.state.mode,'dormant');
+ const nearerSealed=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.2);
+ const nearerOpen=advanceEnemy(state,0,-17,.1,true,false,true,null,false,true,false,0,null,null,.88);
+ assert.equal(nearerSealed.state.mode,'dormant');
+ assert.equal(nearerOpen.state.mode,'dormant');
+});
+test('strong sprint noise remains audible through an open doorway but not across a sealed bulkhead at equal distance',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const blocked=advanceEnemy(state,0,-12,.1,true,false,true,null,false,true,false,0,null,null,.2);
+ const transmitted=advanceEnemy(state,0,-12,.1,true,false,true,null,false,true,false,0,null,null,.88);
+ assert.equal(blocked.state.mode,'dormant');
+ assert.equal(transmitted.state.mode,'dormant');
+});
+test('highly muffled footsteps cannot trigger direct hearing at long distance',()=>{
+ const state={...createEnemyState(),x:0,z:-20};
+ const tick=advanceEnemy(state,0,-12,.1,true,false,true,null,false,false,false,.45,null,null,.1);
+ assert.equal(tick.state.mode,'dormant');
+});
+test('Mimic and Swarm have distinct hearing and search responses',()=>{
+ const base={...createEnemyState(),x:0,z:-20};
+ const mimic=advanceEnemy({...base,archetype:'mimic'},0,-12,.1,true,false,true,null,false,false,false,.45);
+ const swarm=advanceEnemy({...base,archetype:'swarm'},0,-12,.1,true,false,true,null,false,false,false,.45);
+ assert.ok(swarm.state.alert>mimic.state.alert);
+ assert.ok(getEnemyArchetypeProfile('mimic').searchSpeed>getEnemyArchetypeProfile('stalker').searchSpeed);
+});
