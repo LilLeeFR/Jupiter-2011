@@ -1062,3 +1062,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: seven tests for speaker formatting, speech-text sanitation, control characters, empty/cue-only lines, invalid input, and plain-text safety.
 - Deployment: `dep-dcabjkn3idrs738eudd0` LIVE at commit `1775d5e46a205ecea0efb7b44729889f63c192dc`.
 - Manual listening, subtitle timing, mobile readability, and screen-reader testing have not been performed.
+
+## Hidden-chunk procedural effect budget — automated verification
+- Render build: **899 passed, 0 failed**.
+- TypeScript project compilation: passed (`tsc -b`).
+- Vite production build: passed (`✓ built in 1.41s`).
+- New coverage: two tests for effect/chunk visibility combinations and malformed visibility values.
+- Deployment: `dep-dcabkb8ic9ks73ff7710` LIVE at commit `74b7a83387e887985474a130fc935ec314172bcc`.
+- No FPS improvement is claimed; browser profiling and visual re-entry QA remain outstanding.
