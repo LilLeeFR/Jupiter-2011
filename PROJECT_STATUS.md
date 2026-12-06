@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 96c353d7e21a20843e5b448591f9c8d2af2e7b08 (emergency flashlight battery supply; 828/828 tests verified).  
-**Latest verified deployment:** dep-dc9hcmmc6qcc73fiq7s0 — LIVE (gameplay/test commit 96c353d7e21a20843e5b448591f9c8d2af2e7b08; 828/828 passing tests, TypeScript and Vite build passed).
+**Latest verified gameplay/source revision:** 27475b19e5bd62baf1c581504baad62a61899876 (five-chapter campaign director and three integrated cinematic sequences; 980/980 tests verified).  
+**Latest verified deployment:** dep-dcacm9463mjs73ad69u0 — LIVE (source commit 27475b19e5bd62baf1c581504baad62a61899876; 980/980 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -22,7 +22,7 @@
 | 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, multi-obstacle visibility-graph routing around static rectangular colliders, with path refresh throttled to 5 Hz, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
-| 9. Narrative and lore | Not started | See MASTER_ROADMAP.md |
+| 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
@@ -902,3 +902,18 @@ The live campaign HUD now refreshes its chapter, objective, destination, distanc
 The previous main-branch story-guidance revision referenced undefined safePosition/safeYaw variables and caused the Render build to fail its test suite. That regression has been corrected. The newest verified deployment is commit c0429ab06ae2bb8958c3eac31deeac4ebc9e258d, deployment dep-dcacjg4ec2ms73aa33vg, status LIVE. Render build logs show 971 tests passed, 0 failed, and the Vite production build completed. This verifies automated tests and production compilation, not manual gameplay/device acceptance.
 
 This milestone completes the reliability foundation for the existing objective guidance HUD. It does NOT complete the full campaign narrative, mission chapter content, or cinematic cutscene system. Those remain open work and retain highest priority.
+
+
+## 2026-12-06 — Part 2: five-chapter story campaign and cinematic foundation
+
+- Added a data-driven five-chapter campaign director covering every existing mission stage: Recovery Signal, Restore the Vessel, Open the Channel, Crew Records and Incident Reconstruction. Every playable story stage maps to exactly one chapter.
+- Added chapter summaries and archive goals to the live HUD briefing, alongside the existing current objective, destination, player-relative direction and instruction.
+- Added a data-driven cinematic director with three authored sequences: new-game recovery opening, outbound relay return trace, and archive reconstruction after the final listed transmission is recovered.
+- Each sequence has timed camera keyframes, eased camera interpolation, timed character dialogue cues, an on-screen title/subtitle card, progress bar and skip control. The camera moves through the existing in-world Three.js environment; it is not a static slideshow.
+- Connected character dialogue to the existing voice engine and subtitles. Dialogue is original game adaptation text, not presented as verbatim source recordings or actual actor recordings.
+- Integrated the opening cinematic with fresh campaign start, the relay cinematic with relay activation, and the reconstruction cinematic with recovery of the final listed transmission. Existing saved sessions continue without replaying the opening.
+- Kept the opening camera path inside the spacecraft corridor and bounded the cinematic update path to the active sequence; normal gameplay updates are paused while a cinematic is playing.
+- Added 10 focused campaign/cinematic regression tests. Latest Render build reports 980/980 tests passing, 0 failing; TypeScript production gate and Vite build pass.
+- Latest source commit: 27475b19e5bd62baf1c581504baad62a61899876. Render deployment dep-dcacm9463mjs73ad69u0 is LIVE.
+- Manual browser playthrough, cinematic visual review, voice playback review and device acceptance have NOT been performed.
+- Remaining narrative work: expand beyond the three milestone cinematics, implement the complete source-attributed incident chronology as playable missions and story events, connect all relevant crew encounters/recordings to the timeline, and validate the full campaign from a fresh save through the selected single ending. Do not describe the story campaign as complete yet.
