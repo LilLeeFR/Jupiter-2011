@@ -1007,3 +1007,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - First test run exposed one incorrect expectation in the malformed-input test; corrected the test to assert that a non-array signal payload is ignored. Final Render run: **1,013 passed, 0 failed**.
 - TypeScript compilation and Vite production build passed. Final Render deployment `dep-dcad7bcipgvc73a9aomg` is LIVE for commit `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
 - Manual browser dialogue playback/subtitle order, save/reload and New Recovery QA remain NOT RUN.
+
+
+## 2026-12-05 — Part 7: Key archetype tactics and pressure-door acoustics
+- Re-inspected the current enemy simulation, navigation, sightline raycast, hiding flow, audio cues, save schema and existing noise transmission before changing behavior.
+- Added seven validated tactical profiles: Stalker, Swarm, Mimic, Ceiling, Hunter, Giant and Dormant. Profiles tune perception, alert gain, pursuit/search speed, attack damage and hiding-place inspection time.
+- Kept the currently instantiated encounter as Stalker; the remaining profiles are behavior data for future distinct encounters, not a claim that all seven entities/abilities now exist in the world.
+- Persisted archetype identity in the existing enemy state. Archetype is retained across every simulation tick; old saves and invalid IDs safely restore as Stalker.
+- Direct player-noise hearing now uses the shared pressure-door acoustic transmission model. Closed bulkheads attenuate direct footsteps/sprinting; open doorways transmit more sound.
+- No new geometry, lights, particles, background workers or pathfinding frequency increase. Existing route refresh remains throttled to 5 Hz and room chunk loading remains untouched.
+- Two intermediate Render builds caught test/module integration issues: Node needed an explicit TypeScript module extension, and the archetype had to be preserved in returned simulation state. Both were corrected; the final run passed **1,023/1,023 tests**.
+- TypeScript compilation and Vite production build passed. Deployment `dep-dcada0oae00c73dtqe0g` is LIVE for source commit `6667c7aff9c65f01f6f0947b3459a77c5c0471c8`.
+- Manual browser acoustic/stealth checks, archetype encounter balance and performance profiling remain NOT RUN.

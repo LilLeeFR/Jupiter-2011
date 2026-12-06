@@ -9,9 +9,9 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified source commit: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e` (interactive 11-entry chronology review, evidence gate, persisted review progress and debrief chronology gate).
-- Latest verified LIVE deployment: `dep-dcad2o49v7es73fmitvg`.
-- Latest verified Render build: **993/993 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified source commit: `6667c7aff9c65f01f6f0947b3459a77c5c0471c8` (Part 7 Key archetype profiles and bulkhead-aware hearing).
+- Latest verified LIVE deployment: `dep-dcada0oae00c73dtqe0g`.
+- Latest verified Render build: **1,023/1,023 Node tests passed**, TypeScript compilation passed, Vite production build passed. The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -734,3 +734,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Feature implementation commit: `e005ec7b8a4a046e64e120bf968c3c159dbc4267`; test correction commit: `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
 - Render deployment: `dep-dcad7bcipgvc73a9aomg` LIVE; **1,013/1,013 tests**, TypeScript and Vite production build PASS.
 - Manual browser voice/subtitle order, persistence and New Recovery acceptance remain NOT RUN.
+
+
+## Part 7 — Key AI additions
+- `src/game/EnemyArchetypeSystem.ts` defines Stalker, Swarm, Mimic, Ceiling, Hunter, Giant and Dormant tactical profiles. These are distinct tuning profiles; only the existing Stalker encounter is currently instantiated. Do not describe the other variants as fully spawned enemies yet.
+- Enemy state carries its archetype across simulation ticks and the existing save/load flow. Legacy saves default safely to Stalker; invalid IDs are rejected.
+- Archetype-specific tuning changes sight/hearing range, alert gain, pursuit/search speed, attack damage and hiding-place inspection time.
+- Direct player-noise detection now respects pressure-door acoustic transmission. Closed bulkheads reduce hearing range; open doors allow stronger sound transmission.
+- Existing path refresh remains at 5 Hz; no new 3D assets or continuous background processes were added.
+- Automated verification: **1,023/1,023 tests passed**, TypeScript and Vite production build passed. Deployment `dep-dcada0oae00c73dtqe0g` is LIVE.
+- Remaining: true Swarm coordination, Mimic voice deception, Ceiling traversal, Giant encounter implementation, and manual browser/performance acceptance.

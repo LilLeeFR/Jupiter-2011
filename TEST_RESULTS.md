@@ -1189,3 +1189,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render verification: **1,013/1,013 tests passed, 0 failed**; TypeScript compilation and Vite production build passed.
 - Deployment `dep-dcad7bcipgvc73a9aomg` LIVE for commit `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
 - Manual browser dialogue playback/subtitle order, save/reload and New Recovery QA: NOT RUN.
+
+
+## 2026-12-05 — Part 7 Key AI and acoustics
+- Added seven distinct, validated enemy archetype profiles and save-compatible archetype identity.
+- Verified legacy save fallback and invalid archetype sanitization.
+- Verified Hunter moves faster than Stalker, Giant inflicts a heavier hit, and Swarm/Mimic have distinct hearing/alert/search tuning.
+- Verified closed pressure-door acoustic attenuation and increased transmission through open doorways for direct player noise.
+- Fixed an archetype-state retention regression found by the Giant damage test before final verification.
+- Final Render run: **1,023 tests passed, 0 failed**; TypeScript compilation and Vite production build PASS.
+- LIVE deployment: `dep-dcada0oae00c73dtqe0g`, source commit `6667c7aff9c65f01f6f0947b3459a77c5c0471c8`.
+- Manual browser acoustic/stealth checks, save/reload acceptance and performance profiling: NOT RUN.

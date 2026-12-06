@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 878de9ecd3b494ed29f2b1a7730dd13659b538c4 (Part 6 persistent crew relationship milestones and contextual two-person dialogue; 1,013/1,013 tests verified).  
-**Latest verified deployment:** dep-dcad7bcipgvc73a9aomg — LIVE (source commit 878de9ecd3b494ed29f2b1a7730dd13659b538c4; 1,013/1,013 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 6667c7aff9c65f01f6f0947b3459a77c5c0471c8 (Part 7 Key archetype tactics, save-compatible enemy identity and bulkhead-aware sound perception; 1,023/1,023 tests verified).  
+**Latest verified deployment:** dep-dcada0oae00c73dtqe0g — LIVE (source commit 6667c7aff9c65f01f6f0947b3459a77c5c0471c8; 1,023/1,023 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -19,7 +19,7 @@
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
 | 5. Character systems | In progress | Crew dossier deployed; four original adaptation transmissions added; full crew simulation remains incomplete |
-| 6. Enemy systems | In progress | Hostile pursuit, geometry-based sight occlusion, dynamic search duration and waypoint routing through pressure doors, multi-obstacle visibility-graph routing around static rectangular colliders, with path refresh throttled to 5 Hz, alternating slash/lunge attacks, hiding and an expanding eight-point search sweep around the last known position; full navmesh, vent routing and canon-verified Keys behavior remain incomplete |
+| 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection. Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Stamina drain/recovery, flashlight battery depletion, bounded health/medkit resources, medical-kit pickup and inventory use; damage integration and additional supplies remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; schema v6 migration and regression tests |
 | 9. Narrative and lore | In progress | Five-chapter objective map and three triggered camera-and-dialogue cinematics are integrated; full playable chronology, remaining story scenes and manual playthrough still incomplete |
@@ -960,3 +960,15 @@ This milestone completes the reliability foundation for the existing objective g
 - Feature implementation commit: `e005ec7b8a4a046e64e120bf968c3c159dbc4267`; final regression-test correction commit: `878de9ecd3b494ed29f2b1a7730dd13659b538c4`.
 - Render deployment: `dep-dcad7bcipgvc73a9aomg` LIVE.
 - Manual browser dialogue playback/subtitle order, save/reload and New Recovery acceptance remain NOT RUN.
+
+
+## Part 7 — Key AI and acoustic horror foundation (implemented; browser acceptance pending)
+- Added `src/game/EnemyArchetypeSystem.ts` with seven validated, distinct tactical profiles: Stalker, Swarm, Mimic, Ceiling, Hunter, Giant and Dormant.
+- Enemy state now carries its archetype through each simulation tick and save/restore. Older saves with no archetype safely default to Stalker; invalid archetype values are rejected to that default.
+- The existing in-game Key remains the Stalker profile. Other profiles are implemented as data-driven behavior tuning for future authored encounters; this part does NOT claim that seven separate enemy entities or their unique traversal/voice abilities have been spawned.
+- Direct player noise now uses the same door-transmission model as environmental noise: closed bulkheads reduce hearing reach; open doorways transmit more sound. This prevents the enemy from treating a sprint on the other side of a sealed pressure door as an unobstructed sound source.
+- Profile tuning currently affects visual range, hearing range, alert gain, pursuit/search speed, contact damage and hiding-place inspection duration.
+- Performance: no new meshes, lights, particles, background workers or per-frame path searches; existing path refresh remains throttled to 5 Hz and chunk visibility remains unchanged.
+- Tests: **1,023 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Source commit: `6667c7aff9c65f01f6f0947b3459a77c5c0471c8`; Render deployment: `dep-dcada0oae00c73dtqe0g` LIVE.
+- Manual browser stealth, closed/open-door hearing, archetype encounter balance, save/reload and performance profiling remain NOT RUN.
