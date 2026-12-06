@@ -9,7 +9,7 @@ export function restoreSurvival(value:unknown):SurvivalState{
 const SPRINT_RECOVERY_DELAY=.9;
 export function canSprint(state:SurvivalState,requested:boolean):boolean{
  const safe=restoreSurvival(state);
- return requested&&safe.stamina>0&&safe.staminaRecoveryDelay<=0;
+ return requested&&safe.stamina>0;
 }
 export function advanceSurvival(state:SurvivalState,dt:number,sprinting:boolean,flashlightOn:boolean,moving=false):SurvivalState{
  const step=Number.isFinite(dt)?Math.max(0,Math.min(dt,.1)):0;
