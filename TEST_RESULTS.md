@@ -1169,3 +1169,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Timeline has 11 source-attributed entries with individual review controls. Review requires all five primary evidence files; review progress persists and resets on New Recovery.
 - Manual browser UI, persistence/reload, debrief gate, complete campaign, and physical-device acceptance: NOT RUN.
 - Vite still reports the existing non-fatal Three.js chunk-size advisory (approximately 506.50 kB minified).
+
+
+## 2026-12-06 — Part 5 crew personal-log expansion
+- Catalog: 12 personal logs, two for each of six crew members.
+- Physical content: six additional memory stations in existing compartments.
+- Persistence: old six-entry saves remain valid; old recovered IDs are retained and account for 50% progress.
+- Tests added for six-member/two-log coverage, second-log substantive content, cautious evidence language and old-save compatibility.
+- Render verification: **996/996 tests passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Deployment `dep-dcad5as63mjs73adg82g` LIVE for gameplay commit `d6c20b8e8cb275a899ed2750f8f1836dec50b980`.
+- Manual browser station interaction, room collision, voice playback and save/reload QA: NOT RUN.
