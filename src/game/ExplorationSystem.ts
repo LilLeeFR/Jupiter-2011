@@ -8,6 +8,13 @@ export const explorationEntries = [
  {id:'signal-lab',name:'Signal Lab',source:'ENVIRONMENTAL SURVEY // SIGNAL ANALYSIS',note:'The signal workstations preserve fragments of an interrupted analysis. The surviving equipment cannot distinguish a deliberate transmission from noise without corroborating evidence.'},
  {id:'command-deck',name:'Command Deck',source:'ENVIRONMENTAL SURVEY // FLIGHT CONTROL',note:'The forward control stations overlook the observation line. Local controls remain accessible, but the missing ship-wide response leaves the final command sequence uncertain.'},
  {id:'observation-gallery',name:'Forward Observation Gallery',source:'ENVIRONMENTAL SURVEY // FORWARD GALLERY',note:'The observation window frames the planet beyond the vessel. The gallery archive contains personal impressions and cached signal material; these are supplementary discoveries, not proof of a single explanation.'}
+,
+ {id:'armory',name:'Security Armory',source:'ENVIRONMENTAL SURVEY // ARMORY',note:'The secured equipment racks retain inventory marks and a few empty mounts. The remaining issue log describes authorization controls, but the room alone cannot establish which items were removed or by whom.'},
+ {id:'cargo-bay',name:'Cargo Bay',source:'ENVIRONMENTAL SURVEY // CARGO',note:'Cargo restraints and transfer lanes show signs of hurried handling. Several container positions are unoccupied; the surviving markings do not establish their destination or contents.'},
+ {id:'security',name:'Security Station',source:'ENVIRONMENTAL SURVEY // SECURITY',note:'The security console preserves local access events but not a complete ship-wide sequence. Missing intervals prevent a reliable reconstruction of every door cycle.'},
+ {id:'airlock',name:'Airlock Vestibule',source:'ENVIRONMENTAL SURVEY // AIRLOCK',note:'The pressure vestibule retains suit seals and cycle indicators. The indicator history is incomplete and does not prove who entered or exited during the incident.'},
+ {id:'escape-pod-bay',name:'Escape Pod Bay',source:'ENVIRONMENTAL SURVEY // ESCAPE PODS',note:'The pod launch positions preserve the final physical layout of the recovery craft. The selected dossier records one escape-pod survivor; this room does not independently establish additional outcomes.'},
+ {id:'auxiliary-power',name:'Auxiliary Power Room',source:'ENVIRONMENTAL SURVEY // AUXILIARY POWER',note:'The lower-deck distribution cabinets feed the secondary systems. Their current state reflects later repair and isolation, not necessarily the exact configuration at the time of the incident.'}
 ] as const;
 export type ExplorationId=typeof explorationEntries[number]['id'];
 export type ExplorationState={discovered:ExplorationId[]};
