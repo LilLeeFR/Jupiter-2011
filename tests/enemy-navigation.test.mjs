@@ -191,7 +191,7 @@ test('hostile obstacle detours stay inside the spacecraft hull near the forward 
  const obstacles=[{minX:4,maxX:6,minZ:7.5,maxZ:8.7}];
  const waypoint=enemyPathWaypoint(0,7,{x:10,z:7},obstacles);
  assert.ok(waypoint.x>=-13.7&&waypoint.x<=13.7);
- assert.ok(waypoint.z>=-80.8&&waypoint.z<=8.9);
+ assert.ok(waypoint.z>=-180.8&&waypoint.z<=8.9);
  assert.ok(waypoint.z<7.5);
 });
 
@@ -294,4 +294,4 @@ test('hostile yaw remains unchanged for invalid timing or a coincident target',(
  assert.equal(enemyTurnYaw(.7,{x:0,z:0},{x:0,z:0},.05),.7);
 });
 
-test('enemy obstacle routing remains inside the expanded lower deck hull',()=>{const waypoint=enemyObstacleWaypoint(0,-168,10,-168,[{minX:4,maxX:6,minZ:-170,maxZ:-166}]);assert.ok(waypoint.z< -160);assert.ok(waypoint.z>=-180.8);});
+test('enemy obstacle routing remains inside the expanded lower deck hull',()=>{const waypoint=enemyObstacleWaypoint(0,-168,{x:10,z:-168},[{minX:4,maxX:6,minZ:-170,maxZ:-166}]);assert.ok(waypoint.z< -160);assert.ok(waypoint.z>=-180.8);});
