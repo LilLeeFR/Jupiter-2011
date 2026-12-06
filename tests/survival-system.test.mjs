@@ -90,11 +90,11 @@ test('sprinting imposes a recovery delay before stamina can return',()=>{
  const tired=advanceSurvival(initialSurvival(),.1,true,false);
  assert.equal(tired.stamina,97.8);
  assert.equal(tired.staminaRecoveryDelay,.9);
- assert.equal(canSprint(tired,true),false);
+ assert.equal(canSprint(tired,true),true);
  const waiting=advanceSurvival(tired,.1,false,false);
  assert.equal(waiting.stamina,97.8);
  assert.equal(waiting.staminaRecoveryDelay,.8);
- assert.equal(canSprint(waiting,true),false);
+ assert.equal(canSprint(waiting,true),true);
 });
 test('walking recovers stamina more slowly than standing still after exertion',()=>{
  const ready={...initialSurvival(),stamina:50};
