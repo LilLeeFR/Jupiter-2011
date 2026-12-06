@@ -4,6 +4,7 @@ import {voiceDelivery,cleanSpokenText,expandVoiceLines,selectSpeechVoice,speechW
 import {ambientProfile,type AmbientRoom} from './RoomAudioSystem.ts';
 import {resolveAudioMix} from './AudioMixSystem.ts';
 export class AudioManager{
+ onSpeechLine:((line:VoiceLine|null)=>void)|null=null;
  private context:AudioContext|null=null;
  private master:GainNode|null=null;
  private noise:AudioBuffer|null=null;
@@ -75,25 +76,26 @@ export class AudioManager{
  }
  setCoolantLeak(active:boolean){const c=this.context;if(!c||!this.master||!this.noise)return;if(!active&&this.coolantSource){this.coolantGain?.gain.setTargetAtTime(.0001,c.currentTime,.08);try{this.coolantSource.stop(c.currentTime+.4);}catch{}this.coolantSource=null;this.coolantGain=null;return;}if(active&&this.enabled&&!this.coolantSource){const source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=this.noise;source.loop=true;filter.type='bandpass';filter.frequency.value=620;filter.Q.value=.42;gain.gain.value=.0001;source.connect(filter).connect(gain).connect(this.master);source.start();gain.gain.setTargetAtTime(.026,c.currentTime,.18);this.coolantSource=source;this.coolantGain=gain;}}
  setDialogueDucking(active:boolean){this.dialogueDucking=active;if(!this.context)return;const now=this.context.currentTime,mix=resolveAudioMix({dialogueActive:active,danger:this.activeRoomDanger<0?0:this.activeRoomDanger,roomTone:this.roomToneTarget,roomNoise:this.roomNoiseTarget});this.roomToneGain?.gain.setTargetAtTime(mix.tone,now,.18);this.roomNoiseGain?.gain.setTargetAtTime(mix.noise,now,.18);this.roomHarmonicGain?.gain.setTargetAtTime(this.roomHarmonicTarget*(active?.28:1),now,.18);}
- stopSpeech(){this.speechToken++;if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}if(typeof window!=='undefined'&&'speechSynthesis'in window){try{window.speechSynthesis.cancel();}catch{}}this.setDialogueDucking(false);}
+ stopSpeech(){this.onSpeechLine?.(null);this.speechToken++;if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}if(typeof window!=='undefined'&&'speechSynthesis'in window){try{window.speechSynthesis.cancel();}catch{}}this.setDialogueDucking(false);}
  speakLines(lines:readonly VoiceLine[],profileFor:(id:VoiceLine['speaker'])=>VoiceProfile):boolean{
   if(!lines.length||!this.enabled||typeof window==='undefined'||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined')return false;
   this.stopSpeech();const token=this.speechToken,synth=window.speechSynthesis,queue=expandVoiceLines(lines);this.setDialogueDucking(true);
   const speakAt=(index:number)=>{
    if(token!==this.speechToken||!this.enabled)return;
-   if(index>=queue.length){this.speechTimer=null;this.setDialogueDucking(false);return;}
+   if(index>=queue.length){this.speechTimer=null;this.onSpeechLine?.(null);this.setDialogueDucking(false);return;}
    const line=queue[index],text=cleanSpokenText(line.text);
    if(!text){speakAt(index+1);return;}
    const profile=profileFor(line.speaker),delivery=voiceDelivery(line.speaker);
    const begin=()=>{
     this.speechTimer=null;if(token!==this.speechToken||!this.enabled)return;
     if(delivery.radio)this.staticBurst();
+    this.onSpeechLine?.(line);
     const utterance=new SpeechSynthesisUtterance(text),voice=selectSpeechVoice(profile,synth.getVoices());
     utterance.voice=voice as SpeechSynthesisVoice|null;utterance.lang=voice?.lang??'en-US';
     utterance.pitch=profile.pitch;utterance.rate=profile.rate;utterance.volume=delivery.volume;
     let advanced=false;
     const advance=()=>{
-     if(advanced||token!==this.speechToken)return;advanced=true;
+     if(advanced||token!==this.speechToken)return;advanced=true;this.onSpeechLine?.(null);
      if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}
      this.speechTimer=setTimeout(()=>{this.speechTimer=null;speakAt(index+1);},delivery.interlinePauseMs);
     };
