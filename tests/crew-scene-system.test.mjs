@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {crewSceneCatalog,initialCrewSceneState,restoreCrewSceneState,resolveCrewScenes,crewSceneProgress} from '../src/game/CrewSceneSystem.ts';
+import {crewSceneCatalog,initialCrewSceneState,restoreCrewSceneState,resolveCrewScenes,crewSceneProgress,requeueUndeliveredCrewScenes} from '../src/game/CrewSceneSystem.ts';
 test('scene catalog uses distinct speakers and known onboard crew',()=>{for(const s of crewSceneCatalog){assert.notEqual(s.lines[0].speaker,s.lines[1].speaker);assert.equal(s.members.length,2);assert.ok(!s.members.includes('nicholas-echo'));}});
 test('scene waits for both echoes and its mission event',()=>{const r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'fuse-restored');assert.equal(r.scenes.length,0);});
 test('scene unlocks when second participant is discovered after event',()=>{let r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'fuse-restored');r=resolveCrewScenes(['case-echo','darren-echo'],r.state);assert.equal(r.scenes[0]?.id,'fuse-team-check');});
