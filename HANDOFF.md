@@ -684,3 +684,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `src/main.ts`, `index.html`, and `src/style.css` display the maintenance key, medical kits, recovered transmissions, forensic records, and crew memories. Evidence/records are weightless and protected.
 - Weapon/ammunition categories are supported by the inventory model, but weapon pickups and firing/reload behavior remain to be implemented after source-consistent weapon handling is established.
 - Latest verified gameplay commit before the final inventory UI updates: `a1215ef02673dc14faa380df7f41f59ba5ca7949`; 959/959 tests and Vite passed; final display commits are pending Render verification.
+
+## Latest aft service increment — physical forensic archive
+- `src/game/ForensicEvidenceSystem.ts` now contains 12 records. `src/game/WorldBuilder.ts` places six new physical forensic stations in the aft service wing and connects the gallery landing to the wing.
+- `src/game/PlayerController.ts` extends the collision hull to the aft end wall; the aft corridor remains six local chunks and each room remains door-hidden.
+- The epilogue now explicitly states the single selected ending: Case D. Baker escapes in the pod; the remaining crew statuses follow the selected dossier without alternate endings.
+- Latest verified gameplay commit: `09f3a3d343d294816f36c56db8bd9b62f42583c3`; Render `dep-dcac1l95gl4c73bdi6ng` LIVE; 963/963 tests, TypeScript, and Vite passed.
+- Manual full traversal and forensic interaction testing remain outstanding.
