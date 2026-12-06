@@ -861,3 +861,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **921/921 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.31s`). Render deployment `dep-dcabnp48srqc73bqtbg0` LIVE.
 - Latest verified gameplay commit: `b3065eb592119db0a633da8068eae2f13f952f10`.
 - Manual full-story/ending QA remains outstanding.
+
+## Current verified reliability increment — save backup controls
+- Added Settings actions to export and restore all local Jupiter 2011 progress/settings in a versioned JSON backup.
+- Import validates namespace, format, version, key count, and UTF-8 size; asks before replacing progress and attempts rollback if storage writes fail.
+- Automated verification: **932/932 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.66s`). Render deployment `dep-dcabp54ec2ms73a9jjf0` LIVE.
+- Latest verified gameplay commit: `17b4d4adea189963c914725a0a15e9ce9d684f18`.
+- Manual file picker/download, cross-device restore, and quota-failure testing remain outstanding.
