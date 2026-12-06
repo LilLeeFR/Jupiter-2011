@@ -70,3 +70,5 @@
 .cinematic button{min-width:150px;padding:10px 18px;border:1px solid rgba(169,190,180,.5);background:rgba(6,12,14,.82);color:#b9c9c1;font:600 9px monospace;letter-spacing:.12em;cursor:pointer}
 .cinematic button:hover{border-color:#c08a6c;color:#eee}
 @media(max-width:600px){.story-briefing{font-size:7px}.cinematic{padding:22px 18px 52px}.cinematic p{font-size:11px}}
+
+.timeline-progress{margin:12px 0;padding:10px 12px;border-block:1px solid #354b48;color:#c99a7c;font-size:8px;letter-spacing:.14em}.timeline-review-button{margin:10px 0 0;padding:8px 11px;font-size:8px;letter-spacing:.1em;background:rgba(34,65,60,.58);border-color:#54766c;color:#d4e2dc}.timeline-review-button:disabled{opacity:.42;cursor:default}.timeline-event .timeline-source{display:block;margin-bottom:4px}

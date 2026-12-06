@@ -12,3 +12,11 @@ test('restored state sanitizes unknown steps and visited values',()=>assert.deep
 test('progress is bounded and increases across the four stages',()=>{let s=initialDebrief();assert.equal(debriefProgress(s),0);for(let i=0;i<4;i++)s=advanceDebrief(s,true);assert.equal(debriefProgress(s),1);});
 test('each investigator theory receives a distinct cautious conclusion',()=>{const a=debriefReport('signal'),b=debriefReport('intrusion'),c=debriefReport('instrumentation');assert.notEqual(a.finding,b.finding);assert.notEqual(b.finding,c.finding);for(const r of [a,b,c])assert.match(r.closing,/UNRESOLVED/);});
 test('unknown theory safely falls back to signal assessment',()=>assert.deepEqual(debriefReport('unknown'),debriefReport('signal')));
+
+test('chronology review is required before advancing the chronology debrief section',()=>{
+ let s=initialDebrief();
+ s=advanceDebrief(s,true);
+ assert.equal(s.step,'chronology');
+ assert.deepEqual(advanceDebrief(s,true,false),s);
+ assert.equal(advanceDebrief(s,true,true).step,'assessment');
+});
