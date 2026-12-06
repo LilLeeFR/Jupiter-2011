@@ -727,3 +727,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Resume effect updates when the chunk becomes visible without adding a new loop or timer.
 - [x] Add two regression tests; Render verified 899/899 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Profile actual CPU/GPU/FPS savings and verify visual re-entry on desktop and iPad.
+
+## Power-state compartment lighting
+- [x] Define emergency, auxiliary-only, and stable room-light profiles from mission engineering state.
+- [x] Reuse the six existing room point lights and preserve authored room colors.
+- [x] Apply profiles after save restoration, New Recovery, and circuit activation without per-frame work.
+- [x] Add eight regression tests; Render verified 907/907 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Manually review visual readability, transitions, save restoration, and device performance.
