@@ -578,3 +578,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Cancel the replacement confirmation and verify current progress remains untouched.
 - [ ] Simulate localStorage quota/write failure and verify rollback restores the previous key set where possible.
 - [ ] Test Safari desktop and iPad/iPhone file picker/download behavior.
+
+## Environmental sound captions
+- [ ] Trigger a door, repair, pickup, injury, alarm, radio static, and vent scrape; verify the corresponding caption.
+- [ ] Trigger hostile footsteps to the left and right and confirm camera-relative direction labels.
+- [ ] Trigger search, pursuit, attack windup, impact, and breathing cues; verify captions are readable and do not flood the HUD.
+- [ ] Disable sound captions and confirm all captions hide; re-enable and verify the setting persists after reload.
+- [ ] Disable game audio and confirm active sound captions clear.
+- [ ] Verify captions clear after their timeout and after audio disposal/restart.
+- [ ] Test `aria-live` announcements, contrast, overlap, and mobile layout with a screen reader.
