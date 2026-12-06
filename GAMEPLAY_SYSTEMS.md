@@ -577,3 +577,9 @@ Settings provides JSON export/import for every localStorage key in the `jupiter2
 
 ## Environmental sound captions
 Important nonverbal sounds can produce short on-screen captions: door actuators, engineering repair, recovered items/evidence, injury impacts, alarms, radio static, vent scraping, and hostile footsteps/search/pursuit/attack/breathing. Hostile footsteps use the same camera-relative stereo pan calculation as audio and show LEFT/RIGHT only when the direction is clear. Captions use a separate persistent Settings toggle from dialogue subtitles, are announced through an `aria-live` region, and clear after a bounded event timer or when audio is disabled.
+
+## Aft service wing
+The current deck now extends beyond the observation gallery through an auxiliary-power-gated AFT SERVICE ACCESS bulkhead. The aft wing contains an armory, cargo bay, security station, airlock vestibule, escape-pod bay, and auxiliary-power room. Its corridor is split into six 12 m render chunks; the entrance prewarms near the bulkhead, subsequent segments load by local distance, and each room remains hidden behind its own door. New rooms have individual ambience profiles and survey records. This is an aft extension on the current floor, not yet a vertically separate deck.
+
+## Inventory loadout
+The inventory panel summarizes an eight-slot carry capacity. Medical kits occupy one slot each; the maintenance key and recovered voice/forensic/crew records are protected, weightless mission items. The capacity system recognizes weapon, ammunition, tool, medical, evidence, document, and mission categories, but weapon and ammunition pickups/fire/reload are not yet implemented. Weapon effects against Keys remain unspecified rather than guessed.
