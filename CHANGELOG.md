@@ -516,3 +516,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Hidden-room effect optimization
 - Skip procedural coolant-steam vertex updates while the engineering render chunk is hidden.
 - Added strict visibility guard and regression coverage; no additional render loops or assets introduced.
+
+## Unreleased — Power-state compartment lighting
+- Compartment lights now reflect ship power restoration: dim red emergency output, intermediate auxiliary output, and normal stable output.
+- Reuses existing room lights and base colors; transitions happen only on mission-state changes, not every frame.
