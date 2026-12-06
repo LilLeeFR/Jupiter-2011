@@ -1,6 +1,7 @@
 import * as T from 'three';import type {Collider} from './WorldBuilder';import type {Frame} from './InputManager';import {clamp} from './bindings.ts';
 export class PlayerController{
  readonly camera:T.PerspectiveCamera;readonly position=new T.Vector3(0,.45,8);private velocity=new T.Vector3();private yaw=0;private pitch=0;private eyeHeight=.45;private readonly radius=.32;sensitivity=1;invertY=false;
+ get facingYaw(){return this.yaw;}
  constructor(camera:T.PerspectiveCamera){this.camera=camera;this.reset();}
  reset(){this.position.set(0,.45,8);this.velocity.set(0,0,0);this.yaw=0;this.pitch=0;this.eyeHeight=.45;this.camera.position.copy(this.position);this.camera.rotation.order='YXZ';this.camera.rotation.set(0,0,0);}
  rotate(dx:number,dy:number){const safeX=Number.isFinite(dx)?dx:0,safeY=Number.isFinite(dy)?dy:0,sensitivity=Number.isFinite(this.sensitivity)?T.MathUtils.clamp(this.sensitivity,.4,2):1;this.yaw-=safeX*.0022*sensitivity;this.pitch+=(this.invertY?1:-1)*safeY*.0022*sensitivity;this.pitch=T.MathUtils.clamp(this.pitch,-1.48,1.48);}
