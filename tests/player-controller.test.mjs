@@ -170,8 +170,10 @@ test('exact tangent contact does not create a false corner collision',()=>{
 });
 test('hull boundary clearance applies to the rear and side of the player body',()=>{
  const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
- p.position.z=-81.15;
+ p.position.z=-180.45;
  p.update(.05,frame({moveY:1}),[]);
- assert.ok(p.position.z>=-81.18-1e-6);
- assert.ok(p.position.z-.32>=-81.5-1e-6);
+ assert.ok(p.position.z>=-180.48-1e-6);
+ assert.ok(p.position.z-.32>=-180.8-1e-6);
 });
+
+test('player can traverse to the aft service wing within the expanded hull',()=>{const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));p.position.z=-178.8;p.update(.05,frame({moveY:1}),[]);assert.ok(p.position.z< -178.9);assert.ok(p.position.z-.32>=-180.8-1e-6);});
