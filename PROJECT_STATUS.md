@@ -1081,7 +1081,7 @@ This milestone completes the reliability foundation for the existing objective g
 - Existing Three.js bundle-size advisory remains above 500 kB; build succeeded. Browser reload/replay acceptance remains NOT RUN.
 
 
-## Part 19 — Complete chapter-five post-game objective guidance (implementation pending production gate)
+## Part 19 — Complete chapter-five post-game objective guidance (implemented and production-verified)
 - The mission HUD previously stopped at “all transmissions recovered” even though Chapter 5's authored goal includes restoring the observation array and preserving the post-incident archive.
 - Story guidance now routes a debrief-unlocked player to the observation-array console, then through the four authored archive fragments in narrative order, and reports archive completion after all four are preserved.
-- The work extends the existing mission guidance path; it does not add a parallel mission tracker. Automated and production verification are pending.
+- The work extends the existing mission guidance path; it does not add a parallel mission tracker. Final gameplay commit `e341f795dfac7d34af89c3272034d2622c742838` is LIVE on Render as `dep-dcae485hsj3c738bogqg`. Production gate: **1,074/1,074 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.64s`). The Three.js chunk remains 506.50 kB and emits the existing advisory. Browser walkthrough of the new gallery route remains NOT RUN.

@@ -1309,4 +1309,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## Part 19 — pending production acceptance
 - Added story-guidance regression coverage for post-debrief archive routing, fragment order, gating and completion.
-- Automated suite, TypeScript check, production build and Render deployment: pending.
+- Initial gameplay commit `ba904db065caafaa4346d818dc2d1fc8b5039f8d` failed TypeScript parsing due to a malformed nested objective expression; the error was corrected in commit `e341f795dfac7d34af89c3272034d2622c742838`.
+- Full automated suite: **1,074 passed, 0 failed**.
+- TypeScript project check: PASS (Vite build proceeded after the type-check command).
+- Vite production build: PASS (`✓ built in 1.64s`).
+- Render deployment: `dep-dcae485hsj3c738bogqg` — LIVE for `e341f795dfac7d34af89c3272034d2622c742838`.
+- Existing Three.js bundle-size advisory: 506.50 kB minified; build succeeded.
+- Manual browser route, saved-session and touch/controller validation: NOT RUN.
