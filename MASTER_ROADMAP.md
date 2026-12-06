@@ -704,3 +704,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Reset pressure-seal progress on New Recovery and restore it on Continue.
 - [x] Add 11 automated state-machine regression tests.
 - [ ] Verify Render build and deployment; manually playtest traversal, repair, persistence, and device controls.
+
+## Environmental forensic discoveries
+- [x] Author six distinct, uncertainty-preserving environmental records for the six side compartments.
+- [x] Place a physical recoverable evidence station in each matching room chunk.
+- [x] Add deduplicated collection, persistence, Continue restoration, and New Recovery reset.
+- [x] Add a survey archive section with recovered notes and location labels.
+- [x] Pause gameplay while the survey/crew-memory archives are open.
+- [x] Add 11 regression tests; Render verified 890/890 tests, TypeScript, and Vite; gameplay deployment LIVE.
+- [ ] Manually verify room visibility, station reachability, archive behavior, save/reset, and device controls.
