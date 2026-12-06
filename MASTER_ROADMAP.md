@@ -696,3 +696,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Integrate successful calibration with existing circuit dependency gates.
 - [x] Add responsive controls and automated state-machine coverage.
 - [ ] Playtest puzzle difficulty, timing, accessibility, and touch input.
+
+## Corridor decompression hazard increment
+- [x] Add a localized, bounded pressure-breach state machine with warning escalation and grace period.
+- [x] Apply rate-limited suit damage only while the player remains in the breach zone.
+- [x] Add a physical pressure-seal control and persist repaired state in save version 11.
+- [x] Reset pressure-seal progress on New Recovery and restore it on Continue.
+- [x] Add 10 automated state-machine regression tests.
+- [ ] Verify Render build and deployment; manually playtest traversal, repair, persistence, and device controls.
