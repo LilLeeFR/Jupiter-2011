@@ -867,3 +867,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added two regression tests for visible/hidden combinations and malformed flags.
 - Render verified **899/899 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.41s`); deployment `dep-dcabkb8ic9ks73ff7710` LIVE at commit `74b7a83387e887985474a130fc935ec314172bcc`.
 - No measured FPS gain is claimed; real-device profiling remains outstanding.
+
+## 2026-12-05 — Power-state compartment lighting
+- Added `RoomLightingSystem.ts` with deterministic emergency, auxiliary-only, and fully stable light profiles.
+- Exposed the six existing compartment point lights from `WorldBuilder.ts`, retaining their original per-room base colors.
+- `main.ts` now applies power-state profiles after save restoration, New Recovery, and successful engineering circuit activation. Auxiliary restoration lifts emergency lighting; life-support stabilization restores normal output. No new lights or per-frame lighting updates were added.
+- Added eight regression tests for power-state transitions, invalid state handling, deterministic profiles, and bounded values.
+- Render verified **907/907 tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.59s`); deployment `dep-dcablb48srqc73bqrr20` LIVE at commit `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`.
+- Manual lighting appearance, readability, and device performance QA remain outstanding.
