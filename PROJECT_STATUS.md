@@ -840,3 +840,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **899/899 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.41s`). Render deployment `dep-dcabkb8ic9ks73ff7710` LIVE.
 - Latest verified gameplay commit: `74b7a83387e887985474a130fc935ec314172bcc`.
 - Real-device FPS/GPU measurements and manual visual testing remain outstanding.
+
+## Current verified environment increment — power-state lighting
+- Existing compartment lights now reflect mission power: red emergency output before auxiliary restoration, intermediate output after auxiliary power, and normal output after life-support stabilization.
+- Profiles are reapplied on Continue, New Recovery, and circuit activation; no extra lights or per-frame light updates were added.
+- Automated verification: **907/907 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.59s`). Render deployment `dep-dcablb48srqc73bqrr20` LIVE.
+- Latest verified gameplay commit: `8d67cf5bbc37987774c17b6e56777c4da7a68bc8`.
+- Manual lighting and device acceptance remain outstanding.
