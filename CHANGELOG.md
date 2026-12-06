@@ -544,3 +544,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Inventory loadout
 - Added an eight-slot carry-capacity display and itemized inventory for the maintenance key, medical kits, voice recordings, forensic records, and crew memories.
 - Protected mission records are weightless and cannot be discarded. Weapon/ammunition slot categories are supported but not yet populated by pickups.
+
+## Unreleased — Aft service forensic archive
+- Added six physical forensic records across the armory, cargo bay, security station, airlock, escape-pod bay, and auxiliary-power room, bringing the archive to 12 discoveries.
+- The escape-pod register reinforces the one selected campaign ending and does not create alternate outcomes.
