@@ -19,3 +19,25 @@ test('chapter objective and summary are populated and stable',()=>{
  assert.match(result.archiveGoal,/all listed crew transmissions/i);
  assert.ok(result.summary.length>30);
 });
+
+test('every chapter contains playable narrative direction and provenance',()=>{
+ for(const chapter of campaignChapters){
+  assert.ok(chapter.location.length>5);
+  assert.ok(chapter.narrativePurpose.length>30);
+  assert.ok(chapter.objective.length>20);
+  assert.ok(chapter.interactions.length>=1);
+  assert.ok(chapter.discoveries.length>=1);
+  assert.ok(chapter.storyTrigger.length>10);
+  assert.ok(chapter.conclusion.length>20);
+  assert.ok(chapter.transition.length>10);
+  assert.ok(chapter.sourceBasis.length>20);
+ }
+});
+test('chapter progress exposes a detached narrative briefing',()=>{
+ const progress=campaignChapterProgress('fuse');
+ assert.equal(progress.location,'Engineering and the life-support service area');
+ assert.ok(progress.narrativePurpose.includes('recovery operator'));
+ assert.ok(progress.interactions.includes('Auxiliary fuse rack'));
+ assert.ok(progress.sourceBasis.includes('gameplay-authored'));
+ assert.notEqual(progress.interactions,campaignChapters[1].interactions);
+});

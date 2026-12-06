@@ -1,4 +1,4 @@
-export type CutsceneId='recovery-opening'|'relay-return'|'archive-reconstruction';
+export type CutsceneId='recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction';
 export type CutsceneSpeaker='nicholas'|'case'|'joseph'|'forrest';
 export type CutsceneKeyframe={at:number;position:readonly [number,number,number];lookAt:readonly [number,number,number]};
 export type CutsceneCue={at:number;speaker:CutsceneSpeaker;title:string;text:string};
@@ -14,6 +14,24 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:.25,speaker:'nicholas',title:'RECOVERY FILE // JT-2011-01',text:'This is the recovered Odyssey Nine flight record. The source file is incomplete. Preserve the original sequence.'},
   {at:3.7,speaker:'nicholas',title:'RECORDER STATUS // PARTIAL',text:'The surviving diagnostics do not establish what happened to every crew member. Do not treat an unanswered signal as proof.'},
   {at:7.1,speaker:'nicholas',title:'RECOVERY OPERATOR // BEGIN',text:'Start with the local communications terminal. Record what the ship can verify.'}
+ ]},
+ {id:'maintenance-case-review',duration:7,label:'MAINTENANCE CASE // EVIDENCE PRESERVED',keyframes:[
+  {at:0,position:[0,1.6,3.8],lookAt:[0,.2,-3]},
+  {at:2.5,position:[-1,1.25,1.2],lookAt:[-2,.2,-5]},
+  {at:5,position:[1,.9,-1.5],lookAt:[-3,.2,-7]},
+  {at:7,position:[0,0,0],lookAt:[-2,.2,-4]}
+ ],cues:[
+  {at:.25,speaker:'nicholas',title:'MAINTENANCE PACKET // RECOVERED',text:'The maintenance packet is intact. Preserve its original sensor values before comparing it with later records.'},
+  {at:3.5,speaker:'nicholas',title:'EVIDENCE LIMIT // CAUSE UNCONFIRMED',text:'The packet documents a discrepancy and a request to retain raw readings. It does not identify the cause.'}
+ ]},
+ {id:'life-support-stable',duration:7,label:'RECOVERY SYSTEMS // STABLE',keyframes:[
+  {at:0,position:[0,1.7,4.2],lookAt:[0,1,-3]},
+  {at:2.5,position:[1.2,1.3,1.6],lookAt:[-1,1,-5]},
+  {at:5,position:[-.8,1,-1.1],lookAt:[1,1,-7]},
+  {at:7,position:[0,0,0],lookAt:[0,1,-4]}
+ ],cues:[
+  {at:.25,speaker:'nicholas',title:'LIFE SUPPORT // STABLE',text:'Auxiliary distribution, coolant flow and life support are responding. The recovery systems are stable.'},
+  {at:3.6,speaker:'nicholas',title:'INCIDENT CAUSE // STILL UNKNOWN',text:'A stable ship is not an explanation. Keep the original fault readings separate and open the outbound channel only when ready.'}
  ]},
  {id:'relay-return',duration:8,label:'OUTBOUND ARRAY // RETURN TRACE',keyframes:[
   {at:0,position:[0,1.5,4.5],lookAt:[0,1,-3]},
