@@ -147,3 +147,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - The stations are reparented into their corresponding room render chunks by the existing world-builder bounds pass; hidden rooms remain outside the visible scene traversal behind closed doors.
 - No new point lights, particle systems, animation loops, or per-frame clue scans were introduced. Recovery is event-driven.
 - Automated tests and production build pass; real FPS, draw-call and GPU-memory measurements remain outstanding.
+
+## Dialogue subtitle rendering cost
+- One existing HUD overlay is updated only on speech-line lifecycle events; there is no polling timer, animation loop, or per-frame DOM update.
+- The subtitle surface uses text content rather than HTML parsing and is hidden when no speech line is active or when the setting is disabled.
+- No performance improvement is claimed; the Render production build passed, while real-device frame-time and accessibility profiling remain outstanding.
