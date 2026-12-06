@@ -1287,3 +1287,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added coverage: speech completion success, utterance error and explicit interruption; failed/incomplete crew-scene delivery is requeued.
 - Existing bundle-size advisory: Three.js chunk approximately 506.50 kB minified; build is successful.
 - Browser voice, cancellation and save/reload acceptance: NOT RUN.
+
+## 2026-12-06 — Part 17 cinematic persistence gate
+- Gameplay commit: `888f44c6ae83006cd0c82e8b3cddd41ba56d036a`.
+- Full automated suite: **1,066 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.84s`).
+- Render deployment: `dep-dcae16bbc2fs73ee0m70` — LIVE.
+- Added coverage: interrupted cinematic remains unseen; completed/skipped cinematic is recorded exactly once.
+- Manual browser reload/skip validation: NOT RUN.

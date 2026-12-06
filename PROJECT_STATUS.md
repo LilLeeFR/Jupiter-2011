@@ -1063,3 +1063,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Final gameplay/test commit `79945b5f690c0a3c93831600d9d0d054cd6268d4` deployed LIVE as `dep-dcadvqa9lscs73agvo2g`. Production gate: **1,064/1,064 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.49s`).
 - Vite reports the existing Three.js vendor chunk at approximately 506.50 kB minified, above its 500 kB advisory threshold. This is a warning, not a failed build; no claim of a performance improvement is made in this part.
 - Browser testing across actual browser voices, user cancellation and saved-game reload remains NOT RUN.
+
+## Part 17 — Persist cinematic history only after delivery (implemented and production-verified)
+- Campaign-flow audit found the cutscene ID was persisted to `cutscenesSeen` at the moment playback began. Closing or reloading during a cinematic could permanently skip the unfinished story sequence on the next session.
+- Changed the history rule: starting a cinematic does not consume its one-time history entry. Natural completion records it; deliberate skip also records it. An interrupted session leaves it unseen and eligible to play on the next trigger.
+- Added history-system tests for interruption, successful completion and idempotent deliberate skip. A first build caught an event-listener callback type mismatch after the finish function gained an optional parameter; the skip listener was corrected to call it through a zero-argument wrapper.
+- Gameplay commits: `4437de4d5f06afe2ab5a2c2ca3d6dee24e85ae66` (initial implementation; TypeScript gate failed on listener signature) and `888f44c6ae83006cd0c82e8b3cddd41ba56d036a` (corrected listener; final successful build).
+- Final Render deployment `dep-dcae16bbc2fs73ee0m70` is LIVE for commit `888f44c6ae83006cd0c82e8b3cddd41ba56d036a`. Production gate: **1,066/1,066 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.84s`).
+- Manual browser acceptance for reload during playback, skip behavior, and re-trigger after reload remains NOT RUN.

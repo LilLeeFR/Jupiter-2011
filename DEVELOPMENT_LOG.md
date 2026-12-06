@@ -1103,3 +1103,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Final Render deployment `dep-dcadvqa9lscs73agvo2g` is LIVE for commit `79945b5f690c0a3c93831600d9d0d054cd6268d4`: **1,064 tests PASS, 0 failed**, TypeScript PASS, Vite production build PASS (`✓ built in 1.49s`).
 - Existing Vite advisory remains: Three.js vendor chunk is approximately 506.50 kB minified (500 kB warning threshold). Build succeeded; this part does not claim to solve bundle size or rendering performance.
 - Actual browser voice behavior, player interruption and save/reload acceptance remain NOT RUN.
+
+## 2026-12-06 — Part 17 campaign cinematic persistence
+- Fixed premature one-time cinematic history persistence. Starting a cutscene no longer records it as seen; natural completion and deliberate skip do, while an interrupted playback remains eligible for replay.
+- Added regression tests for interrupted playback, successful completion and idempotent skip completion.
+- Initial implementation build caught a TypeScript listener signature mismatch; corrected by wrapping the finish call in the click handler. Final gameplay commit `888f44c6ae83006cd0c82e8b3cddd41ba56d036a` deployed LIVE as `dep-dcae16bbc2fs73ee0m70`.
+- Final production checks: **1,066 tests passed, 0 failed**, TypeScript PASS, Vite build PASS (`1.84s`).
+- Browser reload/skip acceptance not yet performed.

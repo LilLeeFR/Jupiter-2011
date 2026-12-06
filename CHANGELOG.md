@@ -597,3 +597,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Crew scenes are now considered delivered only after browser speech utterances complete, not merely when queued.
 - Speech errors, watchdog timeouts and explicit cancellation requeue undelivered scenes without erasing mission event history.
 - Added AudioManager regression coverage for completion, error and interruption.
+
+## 0.3.7 — Cinematic history completion semantics
+- Cinematics are now marked seen after natural completion or deliberate skip, not when playback begins. Interrupted playback can be retried on the next session.
+- Added regression coverage for interruption and completion history.
