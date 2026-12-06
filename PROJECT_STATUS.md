@@ -994,3 +994,12 @@ This milestone completes the reliability foundation for the existing objective g
 - The simulation advances only during active gameplay, not while a modal panel or menu pauses the game. It uses the existing bounded frame delta and adds no geometry, particle systems or background timers.
 - Render verification: **1,044/1,044 tests passed, 0 failed**; TypeScript compilation and Vite production build passed. Deployment `dep-dcadip29lscs73agk52g` LIVE for source commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`.
 - Manual browser playthrough, atmosphere pacing/balance, save/reload migration and mobile HUD layout acceptance remain NOT RUN.
+
+
+## Latest verified gameplay increment — cabin atmosphere and life support
+- Added `src/game/CabinAtmosphereSystem.ts`: bounded backup cabin-air reserve, slow passive loss while the life-support regulator is offline, controlled replenishment when online, four warning states and respiratory damage after five seconds at zero reserve.
+- Added recovery hysteresis so warnings do not flicker as reserve rises; invalid values and legacy saves restore to safe bounded defaults.
+- Integrated atmosphere into the survival loop, death/recovery path, HUD, engineering panel and inventory. Save schema v15 persists the reserve; older saves without the field restore at 100%.
+- No new geometry, lights, particle systems or per-frame scene objects were introduced.
+- Render deployment `dep-dcadip29lscs73agk52g` is LIVE for commit `79d9f6e947bcabc7fdf0b0ac8cd55e8aa3841003`: 1,044/1,044 tests passed, TypeScript compilation passed, and Vite production build passed (`✓ built in 1.72s`).
+- Full browser puzzle playthrough, save/reload acceptance and target-device performance measurements remain NOT RUN.
