@@ -1248,3 +1248,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcadq6c9v7es73fn4fag` — LIVE.
 - Regression coverage: malformed player coordinates across all seven fixed waypoint stages; invalid coordinate fallback matches the safe origin.
 - Browser objective HUD/manual campaign acceptance: NOT RUN.
+
+
+## 2026-12-06 — Part 13 campaign progression integrity
+- Source revision: `85ebf417a63f55a84d749a8d708f712ffdc9ac6f`.
+- Full automated suite: **1,056 passed, 0 failed**.
+- TypeScript project build: PASS (production command continued to Vite).
+- Vite production build: PASS (`✓ built in 1.60s`).
+- Render deployment: `dep-dcadrl68bjmc7396bleg` — LIVE.
+- New coverage: strict boolean objective gates, malformed nested mission facts, bounded recovered-recording progress, null/malformed mission fact fallback.
+- Browser/end-to-end campaign and save/reload acceptance: NOT RUN.

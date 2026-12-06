@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** f87b61c5a6f354d2505c99e5d0f6126bf18b088c (Part 12 story waypoint guidance hardening; 1,051/1,051 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcadq6c9v7es73fn4fag — LIVE (commit f87b61c5a6f354d2505c99e5d0f6126bf18b088c; 1,051/1,051 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 85ebf417a63f55a84d749a8d708f712ffdc9ac6f (Part 13 campaign progression integrity; 1,056/1,056 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcadrl68bjmc7396bleg — LIVE (commit 85ebf417a63f55a84d749a8d708f712ffdc9ac6f; 1,056/1,056 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1028,3 +1028,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Added two regression tests covering all seven fixed stages and verifying invalid positions produce the same finite distance/direction as the safe origin fallback.
 - Render deployment `dep-dcadq6c9v7es73fn4fag` is LIVE for commit `f87b61c5a6f354d2505c99e5d0f6126bf18b088c`; full production gate: **1,051/1,051 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`2.40s`).
 - Browser-level objective HUD walkthrough and manual campaign playthrough remain NOT RUN.
+
+
+## Part 13 — Campaign progression integrity (implemented and production-verified)
+- Mission progression now requires objective facts to be explicitly boolean `true`; truthy strings/objects cannot bypass terminal, evidence, engineering, coolant, life-support or relay gates.
+- Malformed/null mission facts and missing nested engineering/fault containers fail closed at the earliest incomplete objective rather than throwing or advancing the story.
+- Required recording count is normalized before recovered count, so progress cannot exceed the configured requirement even when saved values are oversized.
+- Added five regression tests covering truthy non-booleans, malformed nested state, oversized recording counts and null/malformed mission facts.
+- The first automated deployment attempt exposed a mistake in the new test fixture (mutating a deliberately null object); the fixture was corrected in a follow-up commit and the full suite rerun successfully.
+- Render deployment `dep-dcadrl68bjmc7396bleg` is LIVE for commit `85ebf417a63f55a84d749a8d708f712ffdc9ac6f`: **1,056/1,056 tests passed, 0 failed**, TypeScript PASS and Vite production build PASS (`1.60s`).
+- Browser campaign walkthrough, real save corruption/recovery test and full story acceptance remain NOT RUN.

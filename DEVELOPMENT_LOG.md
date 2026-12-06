@@ -1071,3 +1071,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Before the fix, non-finite player coordinates could make the guidance distance NaN for diagnostics, evidence, fuse, auxiliary, coolant, life-support and relay objectives. This could leak an invalid value into the mission guidance display.
 - Added regression coverage for all seven fixed mission stages and verified that malformed coordinates use the same safe fallback as the origin.
 - Render deployment `dep-dcadq6c9v7es73fn4fag` is LIVE for gameplay commit `f87b61c5a6f354d2505c99e5d0f6126bf18b088c`: 1,051/1,051 tests PASS, TypeScript PASS and Vite production build PASS (`2.40s`). Browser-level objective HUD walkthrough remains NOT RUN.
+
+
+## 2026-12-06 — Part 13 campaign progression integrity
+- Hardened `missionStage` so every mandatory objective gate accepts only explicit boolean `true`. Truthy strings and objects can no longer skip diagnostics, maintenance evidence, fuse, auxiliary power, coolant, life support or relay.
+- Missing/null mission facts and malformed nested fault/engineering state now safely hold the player at the earliest incomplete stage.
+- Normalized required recording count before recovered count, preventing malformed/oversized save values from producing progress above the required total.
+- Added five focused regression tests. The first Render run correctly caught an error in the new malformed-state test fixture itself; corrected the fixture and reran the complete production gate.
+- Final Render deployment `dep-dcadrl68bjmc7396bleg` LIVE for commit `85ebf417a63f55a84d749a8d708f712ffdc9ac6f`: **1,056/1,056 tests PASS, 0 failed**, TypeScript PASS, Vite production build PASS (`1.60s`).
+- Browser walkthrough and end-to-end save/reload campaign acceptance remain NOT RUN.

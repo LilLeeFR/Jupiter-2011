@@ -576,3 +576,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 0.3.2 — Story guidance reliability
 - Fixed fixed-waypoint mission distance calculations to use sanitized player coordinates.
 - Added regression tests for malformed player positions across all seven fixed story objectives.
+
+
+## 0.3.3 — Campaign progression integrity
+- Mandatory mission gates now require explicit boolean completion values.
+- Malformed mission state fails closed without skipping objectives.
+- Recording progress is clamped against the normalized required count.
