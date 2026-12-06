@@ -1095,3 +1095,9 @@ This milestone completes the reliability foundation for the existing objective g
 ## Part 21 — Pending cinematic continuation (production gate pending)
 - Cutscene eligibility was previously re-evaluated only when a saved session began. If another story milestone became eligible while a cinematic was already playing, the direct trigger could be ignored by the active-cutscene guard and the next eligible cinematic would wait until a later reload.
 - The cinematic controller now resolves the next earliest eligible unseen story beat after every natural completion or deliberate skip. This also drains any eligible earlier story beats in order after resuming a save. Regression coverage verifies the complete six-cutscene order and later milestone gating. Production verification pending.
+
+
+## Part 22 — Cinematic continuation wiring correction (production verification pending)
+- The Part 21 resolver tests passed, but a main-runtime integration review found that the helper itself had accidentally been replaced with a self-call. This caused unbounded recursion after a completed/skipped cinematic; the saved-session path still contained the original inline resolver.
+- Corrected the helper to resolve the next eligible cinematic from the current saved mission facts and routed saved-session resume through that same helper.
+- Added a source-integration regression test that checks the runtime helper delegates to resolvePendingCutscene, starts the returned cinematic, contains no self-recursion, and is reused on Continue. Production gate pending.

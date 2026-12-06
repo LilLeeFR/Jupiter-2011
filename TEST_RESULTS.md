@@ -1338,3 +1338,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcae7hbtqb8s73fvu2sg` — LIVE for gameplay commit `0069bd5cff368136297ade3257631b22ee1b6592`.
 - Existing Three.js chunk-size advisory remains; build completed successfully.
 - Manual browser cinematic sequence, overlap, skip and reload acceptance: NOT RUN.
+
+
+## Part 22 — cinematic runtime wiring correction (pending production acceptance)
+- Added an integration regression that reads the main runtime source and asserts the cinematic continuation helper calls the pending resolver, starts the returned cinematic, does not call itself, and is reused on saved-session resume.
+- Full test suite, TypeScript, Vite and Render deployment: pending.

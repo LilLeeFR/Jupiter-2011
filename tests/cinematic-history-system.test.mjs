@@ -75,3 +75,16 @@ test('pending cinematic chain waits for later story facts rather than skipping a
  assert.equal(resolvePendingCutscene(history,early),null);
  assert.equal(resolvePendingCutscene(history,{...early,lifeSupportStable:true}),'life-support-stable');
 });
+
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+
+test('main cinematic continuation delegates to the pending resolver instead of recursing',async()=>{
+ const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
+ const helper=source.match(/function startNextPendingCutscene\(\)\{([^}]*)\}/);
+ assert.ok(helper,'pending cinematic continuation helper must exist');
+ assert.match(helper[1],/resolvePendingCutscene\(cutscenesSeen/);
+ assert.match(helper[1],/if\(pending\)startCutscene\(pending\)/);
+ assert.doesNotMatch(helper[1],/startNextPendingCutscene\(\)/);
+ assert.match(source,/else\{startNextPendingCutscene\(\);\}/,'saved-session resume must use the same resolver helper');
+});

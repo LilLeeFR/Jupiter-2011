@@ -620,3 +620,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 ## 0.3.11 — Campaign cinematic continuation
 - Eligible unseen story cinematics now continue in authored order after a cinematic completes or is skipped, rather than waiting for another session reload.
+
+
+## 0.3.12 — Cinematic continuation runtime correction
+- Fixed the pending-cinematic continuation helper to invoke the story eligibility resolver instead of recursively calling itself.
+- Saved-session resume now shares the same resolver path as post-cinematic continuation.
+- Added an integration regression to guard against recursive wiring.

@@ -1135,3 +1135,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Campaign audit found that pending cinematic resolution ran at session start only. A story trigger reached during another active cinematic could be ignored by the active-playback guard and remain unseen until the player restarted the game.
 - Added a post-completion resolver pass so eligible unseen story cinematics continue in authored order after a cinematic naturally finishes or is deliberately skipped. Reuses the existing progression facts and history; no duplicate cinematic state is introduced.
 - Added regression coverage for the complete six-cutscene sequence and later story-gate behavior. Final gameplay commit `0069bd5cff368136297ade3257631b22ee1b6592` is LIVE as `dep-dcae7hbtqb8s73fvu2sg`: **1,081/1,081 tests passed, 0 failed**, TypeScript project check PASS and Vite production build PASS (`1.72s`). Existing Three.js bundle-size advisory remains. Manual browser cinematic playback, overlapping trigger, reload and skip acceptance remain NOT RUN.
+
+
+## 2026-12-06 — Part 22 cinematic integration correction
+- Part 21's pure pending-cinematic resolver and sequence tests passed, but the main runtime wiring was not covered: the helper body had become a self-call, creating infinite recursion after cinematic completion/skip. The saved-session branch also retained a duplicate inline resolver.
+- Replaced the recursive helper with the actual resolver call using live restored story facts, and routed Continue through the same helper to keep both entry paths consistent.
+- Added a source-level integration regression test for resolver delegation, returned cinematic startup, absence of self-recursion and saved-session helper reuse. Production gate pending.
