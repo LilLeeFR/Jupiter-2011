@@ -913,7 +913,7 @@ This milestone completes the reliability foundation for the existing objective g
 - Connected character dialogue to the existing voice engine and subtitles. Dialogue is original game adaptation text, not presented as verbatim source recordings or actual actor recordings.
 - Integrated the opening cinematic with fresh campaign start, the relay cinematic with relay activation, and the reconstruction cinematic with recovery of the final listed transmission. Existing saved sessions continue without replaying the opening.
 - Kept the opening camera path inside the spacecraft corridor and bounded the cinematic update path to the active sequence; normal gameplay updates are paused while a cinematic is playing.
-- Added 10 focused campaign/cinematic regression tests. Latest Render build reports 980/980 tests passing, 0 failing; TypeScript production gate and Vite build pass.
+- Added 9 focused campaign/cinematic regression tests. Latest Render build reports 980/980 tests passing, 0 failing; TypeScript production gate and Vite build pass.
 - Latest source commit: 27475b19e5bd62baf1c581504baad62a61899876. Render deployment dep-dcacm9463mjs73ad69u0 is LIVE.
 - Manual browser playthrough, cinematic visual review, voice playback review and device acceptance have NOT been performed.
 - Remaining narrative work: expand beyond the three milestone cinematics, implement the complete source-attributed incident chronology as playable missions and story events, connect all relevant crew encounters/recordings to the timeline, and validate the full campaign from a fresh save through the selected single ending. Do not describe the story campaign as complete yet.
