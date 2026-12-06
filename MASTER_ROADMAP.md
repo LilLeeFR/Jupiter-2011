@@ -720,3 +720,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add responsive styling, accessible live-region semantics, and a persistent enabled-by-default toggle.
 - [x] Add seven automated regression tests; Render verified 897/897 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Manually verify dialogue timing, readability, mobile layout, and screen-reader announcements.
+
+## Hidden-room procedural effect budget
+- [x] Add a strict helper for deciding whether a chunk-owned visual effect should update.
+- [x] Skip engineering coolant-steam particle position/buffer work while its render chunk is hidden.
+- [x] Resume effect updates when the chunk becomes visible without adding a new loop or timer.
+- [x] Add two regression tests; Render verified 899/899 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Profile actual CPU/GPU/FPS savings and verify visual re-entry on desktop and iPad.
