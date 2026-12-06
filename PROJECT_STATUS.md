@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 369bf8d75e69d433d1a4f607ec7ae0191200ba9e (interactive 11-entry chronology review, evidence-gated progression and chronology-gated debrief; 993/993 tests verified).  
-**Latest verified deployment:** dep-dcad2o49v7es73fmitvg — LIVE (source commit 369bf8d75e69d433d1a4f607ec7ae0191200ba9e; 993/993 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** d6c20b8e8cb275a899ed2750f8f1836dec50b980 (12 physical crew personal-memory stations, two original logs per crew member; 996/996 tests verified).  
+**Latest verified deployment:** dep-dcad5as63mjs73adg82g — LIVE (source commit d6c20b8e8cb275a899ed2750f8f1836dec50b980; 996/996 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -939,3 +939,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Source commit `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`; Render deployment `dep-dcad2o49v7es73fmitvg` is LIVE.
 - Automated suite: **993 passed, 0 failed**; TypeScript and Vite production build passed. Existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser interaction, save/reload, New Recovery and full-campaign acceptance remain NOT RUN.
+
+
+## Part 5 — Crew personal logs (verified)
+- Expanded six existing personal-memory records to twelve, with two distinct original logs per crew member.
+- Added six physical memory stations in the existing crew compartments; no new room chunks or heavy external assets.
+- Updated archive progress to twelve. Existing six-entry saves retain their recovered IDs and restore at 50% progress.
+- Tests: **996 passed, 0 failed**; TypeScript and Vite production build passed.
+- Render deployment `dep-dcad5as63mjs73adg82g` is LIVE for commit `d6c20b8e8cb275a899ed2750f8f1836dec50b980`.
+- Manual station reachability, room collision, voice playback and save/reload testing remain NOT RUN.
