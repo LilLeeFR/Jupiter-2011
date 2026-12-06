@@ -293,3 +293,5 @@ test('hostile yaw remains unchanged for invalid timing or a coincident target',(
  assert.equal(enemyTurnYaw(.7,{x:0,z:0},{x:1,z:0},0),.7);
  assert.equal(enemyTurnYaw(.7,{x:0,z:0},{x:0,z:0},.05),.7);
 });
+
+test('enemy obstacle routing remains inside the expanded lower deck hull',()=>{const waypoint=enemyObstacleWaypoint(0,-168,10,-168,[{minX:4,maxX:6,minZ:-170,maxZ:-166}]);assert.ok(waypoint.z< -160);assert.ok(waypoint.z>=-180.8);});
