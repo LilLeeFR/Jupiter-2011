@@ -553,3 +553,6 @@ VoiceSystem.ts marks Joseph and Nicholas as radio-linked profiles. AudioManager.
 
 ## Corridor pressure breach
 The transit spine contains a localized decompression fault centered near the forward service section. Entering its bounded zone produces an approach warning, then a suit-strain warning after a 1.8-second grace period. Continued exposure causes 8 health damage no more often than every 1.25 seconds. Leaving clears accumulated exposure. The nearby physical seal control isolates the breach; the repaired state is part of the main save and resets with New Recovery. This is an original gameplay hazard, not a claim about canonical incident events.
+
+## Environmental forensic records
+Six physical evidence stations are placed in the crew quarters, navigation, medical bay, engineering, storage, and signal lab. Each station recovers a separate locally authored observation: assignment strip, navigation buffer, medical inventory seal, engineering work tag, storage transfer receipt, and signal spectrum printout. Recovered records are persisted independently under `jupiter2011-forensic-v1`, deduplicated, and reset by New Recovery. The spacecraft survey archive lists all six and displays full notes only after recovery. Their language intentionally preserves uncertainty; they are original game adaptation material, not authenticated canonical incident evidence.
