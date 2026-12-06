@@ -854,3 +854,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **917/917 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 2.62s`). Render deployment `dep-dcabmjk63mjs73acirag` LIVE.
 - Latest verified gameplay commit: `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
 - Manual engineering playthrough and device acceptance remain outstanding.
+
+## Current verified story increment — final archive ending
+- Added a final epilogue report that unlocks only after all four postgame fragments are recovered, including the gallery-powered signal trace.
+- The report closes the recovery archive while preserving unresolved incident details and fanon-continuity uncertainty. Return-to-title stops gameplay and keeps the Continue save.
+- Automated verification: **921/921 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.31s`). Render deployment `dep-dcabnp48srqc73bqtbg0` LIVE.
+- Latest verified gameplay commit: `b3065eb592119db0a633da8068eae2f13f952f10`.
+- Manual full-story/ending QA remains outstanding.
