@@ -19,7 +19,7 @@ test('life support requires auxiliary distribution and restored coolant flow',()
 });
 test('communications relay requires stabilized life support',()=>{
  const faults={fuseInstalled:true,coolantFlow:true};
- const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,faults).state;
+ const auxiliary=activateCircuit(emptyEngineering(),'auxiliary',true,faults,true).state;
  const result=activateCircuit(auxiliary,'relay',true,faults,true);
  assert.equal(result.ok,false);
  assert.equal(result.state.relay,false);

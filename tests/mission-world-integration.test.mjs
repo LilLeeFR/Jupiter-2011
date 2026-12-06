@@ -23,7 +23,7 @@ test('every fixed campaign waypoint matches a real world interaction target',asy
   const guidance=resolveStoryGuidance(stage,{x:0,z:0});
   assert.ok(guidance.target,stage+' must have a physical waypoint');
   assert.ok(near(guidance.target.x,x)&&near(guidance.target.z,z),stage+' guidance coordinates must match its authored target');
-  assert.ok(story.includes(worldAnchor),stage+' target coordinates must remain represented in story guidance source');
+  assert.ok(story.includes('x:'+x+',z:'+z),stage+' target coordinates must remain represented in story guidance source');
   assert.ok(world.includes(worldAnchor),stage+' target coordinates must exist in the playable world');
   const start=world.indexOf(worldAnchor);
   assert.ok(world.slice(start,start+400).includes("action:'"+action+"'"),stage+' physical target must have the expected interaction action');
