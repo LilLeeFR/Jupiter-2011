@@ -741,3 +741,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Render diagnostics in the engineering panel and refresh only on state changes.
 - [x] Add 10 regression tests; Render verified 917/917 tests, TypeScript, and Vite; deployment LIVE.
 - [ ] Manually walk the full repair sequence and verify panel readability on desktop and touch devices.
+
+## Final recovery archive ending
+- [x] Gate final report behind recovery of all four postgame fragments and restored gallery-array power.
+- [x] Add uncertainty-preserving final report and ending screen.
+- [x] Add Escape and return-to-title flow while preserving the Continue save.
+- [x] Add four regression tests; Render verified 921/921 tests, TypeScript, and Vite; deployment LIVE.
+- [ ] Manually complete the full story, verify the final report, and test return/reload flow.
