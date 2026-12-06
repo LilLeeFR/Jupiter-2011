@@ -587,3 +587,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Repair-order scene variants now change the actual spoken dialogue, not just scene metadata.
 - Added contextual dialogue for coolant-first repair, relay-before-life-support, and life-support-before-relay sequences.
 - Added three regression tests for variant-specific dialogue selection.
+
+## 0.3.5 — Reliable crew-scene delivery
+- Crew scenes are requeued when browser speech playback is unavailable or disabled instead of being permanently marked as heard.
+- Mission event history and previously delivered scenes are preserved during requeue.
+- Added regression tests for scene delivery recovery.

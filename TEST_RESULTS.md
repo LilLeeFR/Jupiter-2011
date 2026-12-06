@@ -1267,3 +1267,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment: `dep-dcadt567bikc739om5dg` — LIVE.
 - New coverage: three repair-order branches now produce distinct, deterministic spoken scene lines.
 - Browser voice/subtitle acceptance and complete campaign playthrough: NOT RUN.
+
+## 2026-12-06 — Part 15 reliable crew-scene delivery
+- Gameplay implementation: `ca5374e131f2f6c8214477cd40d9d4ac7cb49d59`.
+- Test correction: `6ee9f745b1a9c59e2966cfdd55572bad195226cb`.
+- Full automated suite: **1,061 passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS (`✓ built in 2.42s`).
+- Render deployment: `dep-dcadui4s728c738srl8g` — LIVE.
+- New coverage: requeue unspoken scenes, retain newly recorded mission events, preserve previously delivered scenes.
+- Browser audio-disabled, unsupported SpeechSynthesis, subtitle and save/reload acceptance: NOT RUN.

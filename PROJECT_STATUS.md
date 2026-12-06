@@ -1045,3 +1045,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Added three regression tests verifying that each alternate sequence selects the correct variant and produces the corresponding contextual dialogue.
 - Gameplay commit `e47e4fdeda59345cda3fc0f76f8c045e54202608` is deployed LIVE as `dep-dcadt567bikc739om5dg`. Production gate: **1,059/1,059 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.79s`).
 - Browser voice playback, subtitle timing and in-game scene acceptance remain NOT RUN. The current work verifies deterministic scene selection and dialogue content, not the audible presentation.
+
+## Part 15 — Reliable crew-scene delivery (implemented and production-verified)
+- Found a real delivery/persistence bug: the crew-scene resolver marked scenes as played before the audio manager confirmed that speech playback could start. When audio was disabled or the browser lacked SpeechSynthesis, scenes could be permanently skipped even though the player never heard them.
+- Added a safe requeue transition that restores the prior played-scene set while retaining newly observed mission-event history. The game now uses the audio manager's boolean playback result and requeues crew scenes whenever speech delivery is unavailable.
+- Applied the delivery check to crew task conversations, the fuse repair response, and crew-echo task responses. Other mission/task state is not rolled back.
+- Added two regression tests for preserving event history, requeueing undelivered scenes and retaining previously delivered scenes.
+- The initial Render run exposed a missing import in the new test file; corrected it in a follow-up commit and reran the complete production gate successfully.
+- Gameplay commit `ca5374e131f2f6c8214477cd40d9d4ac7cb49d59` plus test-import correction `6ee9f745b1a9c59e2966cfdd55572bad195226cb` are deployed LIVE as `dep-dcadui4s728c738srl8g`. Final gate: **1,061/1,061 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`2.42s`).
+- Browser testing with audio disabled, unsupported speech synthesis, subtitles and save/reload remains NOT RUN; automated coverage verifies the deterministic requeue transition.

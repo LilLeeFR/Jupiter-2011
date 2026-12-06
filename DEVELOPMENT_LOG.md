@@ -1087,3 +1087,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added three focused regression tests for the contextual dialogue branches.
 - Render deployment `dep-dcadt567bikc739om5dg` LIVE for gameplay commit `e47e4fdeda59345cda3fc0f76f8c045e54202608`: **1,059 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (`✓ built in 1.79s`).
 - Browser voice playback, subtitle timing and end-to-end campaign acceptance remain NOT RUN.
+
+## 2026-12-06 — Part 15 reliable crew-scene delivery
+- Fixed a persistence edge case where scenes were marked played before AudioManager confirmed that speech playback could start. Disabled audio or missing browser SpeechSynthesis could permanently skip crew scenes.
+- Added `requeueUndeliveredCrewScenes`, which restores the previous delivered-scene set while retaining the newly recorded mission event history. Integrated the result of `audio.speakLines` into crew-message, fuse-repair and crew-echo task delivery paths.
+- Added two regression tests for requeueing, event-history retention and preservation of earlier delivered scenes.
+- The first production run caught a missing test import; corrected it in a follow-up commit. Final Render deployment `dep-dcadui4s728c738srl8g` is LIVE for test-fix commit `6ee9f745b1a9c59e2966cfdd55572bad195226cb` (gameplay implementation `ca5374e131f2f6c8214477cd40d9d4ac7cb49d59`): **1,061 tests PASS, 0 failed**, TypeScript PASS, Vite production build PASS (`✓ built in 2.42s`).
+- Manual browser testing for disabled audio, unsupported speech synthesis, subtitle presentation and save/reload remains NOT RUN.
