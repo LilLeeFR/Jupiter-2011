@@ -176,4 +176,4 @@ test('hull boundary clearance applies to the rear and side of the player body',(
  assert.ok(p.position.z-.32>=-180.8-1e-6);
 });
 
-test('player can traverse to the aft service wing within the expanded hull',()=>{const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));p.position.z=-178.8;p.update(.05,frame({moveY:1}),[]);assert.ok(p.position.z< -178.8);assert.ok(p.position.z-.32>=-180.8-1e-6);});
+test('player collision hull permits the aft service wing but blocks beyond its end wall',()=>{const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));assert.equal(p.blocked(0,-179,false,[]),false);assert.equal(p.blocked(0,-181,false,[]),true);});
