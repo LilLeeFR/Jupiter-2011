@@ -14,8 +14,8 @@ test('cutscene lookup rejects unknown identifiers',()=>assert.equal(isCutsceneId
 test('camera sample starts at first keyframe and ends at final keyframe',()=>{
  const scene=getCutscene('recovery-opening');
  const start=sampleCutscene(scene.id,0),end=sampleCutscene(scene.id,scene.duration);
- assert.deepEqual(start.position,{x:0,y:2.15,z:5.5});
- assert.equal(end.position.x,0);assert.ok(Math.abs(end.position.y-.45)<1e-9);assert.equal(end.position.z,0);
+ assert.deepEqual(start.position,{x:0,y:1.6,z:1.2});
+ assert.equal(end.position.x,0);assert.equal(end.position.y,0);assert.equal(end.position.z,0);
  assert.equal(end.progress,1);
 });
 test('cutscene camera interpolation remains finite and bounded for malformed time',()=>{
