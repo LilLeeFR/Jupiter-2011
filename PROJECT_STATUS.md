@@ -833,3 +833,10 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Automated verification: **897/897 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.52s`). Render deployment `dep-dcabjkn3idrs738eudd0` LIVE.
 - Latest verified gameplay commit: `1775d5e46a205ecea0efb7b44729889f63c192dc`.
 - Manual audio, mobile, and screen-reader acceptance remains outstanding.
+
+## Current verified performance increment — hidden-room effect gating
+- The engineering coolant-steam animation now skips all 24 particle position updates and buffer uploads while its owning room chunk is hidden; it resumes when the room becomes visible.
+- Added a strict chunk/effect visibility helper and two regression tests.
+- Automated verification: **899/899 tests passed**, TypeScript passed, Vite production build passed (`✓ built in 1.41s`). Render deployment `dep-dcabkb8ic9ks73ff7710` LIVE.
+- Latest verified gameplay commit: `74b7a83387e887985474a130fc935ec314172bcc`.
+- Real-device FPS/GPU measurements and manual visual testing remain outstanding.
