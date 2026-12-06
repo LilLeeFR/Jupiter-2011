@@ -520,3 +520,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Unreleased — Power-state compartment lighting
 - Compartment lights now reflect ship power restoration: dim red emergency output, intermediate auxiliary output, and normal stable output.
 - Reuses existing room lights and base colors; transitions happen only on mission-state changes, not every frame.
+
+## Unreleased — Engineering fault telemetry
+- Added five live engineering diagnostic cards with severity, fault explanation, and prerequisite-aware next actions.
+- Telemetry updates with engineering state changes and does not add per-frame work or scene geometry.
