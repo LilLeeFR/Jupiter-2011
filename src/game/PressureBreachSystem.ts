@@ -23,6 +23,6 @@ export function advancePressureBreach(state:PressureBreachState,survival:Surviva
  const warning=inside?(exposure>=1.8?'exposed':'approach'):'clear';
  const message=warning===safe.warning?null:warning==='approach'?'PRESSURE LOSS DETECTED — CLEAR THE CORRIDOR.':warning==='exposed'?'SUIT SEAL STRAIN — REACH THE BREACH CONTROL.':'PRESSURE WARNING CLEARED.';
  let nextHealth=health,damaged=false,nextCooldown=cooldown;
- if(inside&&exposure>=1.8&&cooldown<=0){nextHealth=applyDamage(health,8);damaged=true;nextCooldown=1.25;}
+ if(step>0&&inside&&exposure>=1.8&&cooldown<=0){nextHealth=applyDamage(health,8);damaged=true;nextCooldown=1.25;}
  return {state:{...safe,exposure,damageCooldown:nextCooldown,warning},survival:nextHealth,inside,damaged,message,fatal:nextHealth.health<=0};
 }
