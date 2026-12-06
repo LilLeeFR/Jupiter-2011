@@ -512,3 +512,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added optional on-screen subtitles for all character voice lines, including speaker labels.
 - Subtitles follow the actual speech queue and clear on stop/cancel/end; the setting is saved and enabled by default.
 - Added responsive layout and accessible live-region semantics; browser voice and device testing remains outstanding.
+
+## Unreleased — Hidden-room effect optimization
+- Skip procedural coolant-steam vertex updates while the engineering render chunk is hidden.
+- Added strict visibility guard and regression coverage; no additional render loops or assets introduced.
