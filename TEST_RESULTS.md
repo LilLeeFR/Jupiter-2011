@@ -1044,5 +1044,5 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## Corridor decompression breach — automated verification
 - Added 11 tests for approach/exposure warnings, grace period, periodic damage, warning recovery, exposure reset, sealing, idempotence, fatal health clamp, and malformed state.
-- Final automated test/build result: pending Render build after the strict TypeScript correction.
+- Final Render build: **879 passed, 0 failed**; `tsc -b` passed; Vite production build passed (`✓ built in 1.39s`); deployment `dep-dcabev73idrs738ermhg` LIVE.
 - Manual traversal, save/reload, and device testing have not been performed.
