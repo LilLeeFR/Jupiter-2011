@@ -984,3 +984,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Source commit: `369bf8d75e69d433d1a4f607ec7ae0191200ba9e`; Render deploy `dep-dcad2o49v7es73fmitvg` LIVE.
 - Automated tests: **993 passed, 0 failed**; TypeScript and Vite production build passed. Existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser review actions, reload persistence, New Recovery reset and full campaign acceptance remain NOT RUN.
+
+
+## 2026-12-06 — Part 5: crew personal logs and physical recovery stations
+- Re-audited the crew memory catalog, physical station placement, archive UI and persistence before extending the system.
+- Expanded six original personal memories to twelve records, adding one second personal log for each crew member.
+- Added six physical stations adjacent to the existing stations in the same compartments; no additional room chunks or heavy assets.
+- Updated the in-game memory archive counter to 12 entries.
+- Kept the existing persisted ID format; old saves containing the original six IDs remain valid and now correctly represent half of the expanded catalog.
+- New adaptation dialogue distinguishes observations from interpretation and does not resolve disputed incident outcomes.
+- Automated suite: **996 passed, 0 failed**; TypeScript compilation and Vite production build passed.
+- Gameplay commit: `d6c20b8e8cb275a899ed2750f8f1836dec50b980`; Render deploy `dep-dcad5as63mjs73adg82g` LIVE.
+- Manual browser station interaction, room clearance, voice playback and save/reload QA remain NOT RUN.
