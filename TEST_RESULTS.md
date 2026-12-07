@@ -1540,3 +1540,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript project build passed; Vite production build passed in 1.63s. Existing Three.js >500 kB chunk advisory remains non-fatal.
 - Render deployment dep-dcbdrtfja79c73ap09c0 is LIVE for commit 9091ac23210115727b50df8e64b5fbfec4d93e4c.
 - Manual browser/device acceptance remains NOT RUN: elevator boarding/travel, lower-deck corridor and Escape Pod Bay access, checklist interaction, immediate HUD advancement, save/reload and controller/touch.
+
+
+## 2026-12-07 — Part 40 cinematic / lower-deck transition synchronization
+- Added the Escape Pod Bay checklist as a required second fact for the Chapter 4 archive-reconstruction cinematic.
+- Removed the direct cinematic trigger from the final-transmission path.
+- Added deferred handoff after recording or inspection journal dismissal, including Escape-key dismissal.
+- Added regression tests for the combined gate, early-playback prevention, UI close handoff and Chapter 4 narrative ordering.
+- Final Render production gate: **1,221 tests, 1,221 passed, 0 failed, 0 skipped**.
+- TypeScript project build passed; Vite production build passed in 1.76s. Existing Three.js >500 kB chunk advisory remains non-fatal.
+- Render deployment dep-dcbduhhikr3c738b0ojg is LIVE for commit 16c9e8da99d415740aa99f951e3fea5a8b716f10.
+- Manual browser acceptance remains NOT RUN: fourth transmission → lower-deck objective → checklist inspection → journal dismissal → cinematic, cutscene skip, save/reload, existing checklist credit and controller/touch.
