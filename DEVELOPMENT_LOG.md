@@ -1532,3 +1532,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 11. Manual browser interaction, room access, panel/preserve, reload/resume and 2011→2016 transition remain NOT RUN.
 
 12. Follow-up Chapter 1 narrative integration preserved the campaign chronology contract used by existing tests. Two intermediate builds exposed a quote syntax issue and then an existing narrative-phrase assertion; both were corrected without weakening the test. Final run passed **1,295/1,295**, TypeScript passed, Vite passed in 1.55s (95 modules), Render `dep-dcbh7bkipgvc73aodr30` LIVE for commit `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.
+
+
+## Part 56 — First Contact field investigation
+- Added `FirstContactReviewSystem` with strict ordered state restoration and three source-limited passes.
+- Added three physical analysis consoles to the existing forward observation gallery chunk; no new chunk or render loop was introduced.
+- The player must preserve the location anchor, subject/role reference and unresolved time/sequence passes before the existing First Contact cinematic station becomes the next objective.
+- Reused the established dossier panel and preserve control. Progress is stored separately and reset on a new recovery; no save-envelope migration.
+- All copy distinguishes the selected fan-created dossier from verified canon and avoids inventing event actions or timings.

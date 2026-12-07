@@ -1506,3 +1506,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Adaptation boundary: physical stations are original game presentation, not assertions about undocumented planning decisions, transit events or crew actions.
 
 - Final Chapter 1 narrative integration commit: `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`; Render `dep-dcbh7bkipgvc73aodr30` LIVE; **1,295/1,295 tests passed**, TypeScript passed, Vite build passed in 1.55s (95 modules transformed).
+
+
+## Part 56 — playable First Contact field investigation
+- Added an ordered first-person analysis bench in the Forward Observation Gallery with three physical review passes: Camera Room location anchor, Darren Watkins Jr. subject/role reference, and explicit time/sequence uncertainty.
+- Each pass opens the existing dossier panel and requires explicit preservation. The First Contact cinematic station remains gated until all three passes are preserved; First Contact → Ambush → Survival order is unchanged.
+- This is a 2016 investigator analysis workflow, not a 2011 reenactment. No undocumented actions, dialogue, room layout, exact time, visual encounter or character outcome is asserted.
+- Progress uses a separate validated local-storage key (`jupiter2011-first-contact-review-v1`); the existing save envelope/schema is unchanged. New recovery resets this fieldwork state.
+- Manual browser interaction, collision/raycast, reload/resume, input-device and screen-reader acceptance remain NOT RUN.
