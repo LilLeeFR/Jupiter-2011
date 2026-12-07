@@ -805,3 +805,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Preserved independent timestamps and attribution; explicitly avoided claims of causal or event-level proof.
 - Added eight regression tests for timestamp handling, chronology scope and uncertainty.
 - Production verification pending.
+
+
+## Part 46 — discovery-gated chronology
+- Timeline anomaly context now displays only crew records the player has actually recovered.
+- Added accurate recovered-record count and singular wording; no panel appears before any qualifying recording is recovered.
+- Preserved temporal-only interpretation and original attribution; no save schema or story facts changed.
+- Production: 1,244/1,244 tests passed; TypeScript and Vite builds passed; Render LIVE at `dep-dcbegg9ikr3c738bett0`.
