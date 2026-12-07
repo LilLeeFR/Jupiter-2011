@@ -86,12 +86,14 @@ import {incidentReconstructionComplete,initialIncidentReconstruction,reviewIncid
 import {campaignChapters} from '../src/game/CampaignDirectorSystem.ts';
 import {cutsceneCatalog} from '../src/game/CinematicDirectorSystem.ts';
 
-test('full campaign narrative acceptance has five chapters, eleven chronology entries and ten ordered cinematic beats',()=>{
+test('full campaign narrative acceptance has five chapters, eleven chronology entries and twelve active cinematic beats plus one legacy definition',()=>{
  assert.deepEqual(campaignChapters.map(chapter=>chapter.number),[1,2,3,4,5]);
  assert.equal(missionTimeline.length,11);
  assert.equal(new Set(missionTimeline.map(event=>event.id)).size,11);
  assert.deepEqual(cutsceneCatalog.slice(0,4).map(scene=>scene.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening']);
- assert.equal(cutsceneCatalog.length,10);
+ assert.equal(cutsceneCatalog.length,13);
+ assert.equal(cutsceneCatalog.filter(scene=>scene.id!=='incident-reconstruction').length,12);
+ assert.ok(cutsceneCatalog.some(scene=>scene.id==='incident-reconstruction'),'legacy combined scene remains available for save-history migration');
  assert.ok(campaignChapters.every(chapter=>chapter.sourceBasis.length>20));
  assert.ok(missionTimeline.every(event=>event.source.length>0&&['dossier','version-dependent','contradictory'].includes(event.certainty)));
 });

@@ -36,7 +36,7 @@ test('dialogue cue selection follows the cinematic timeline',()=>{
  assert.notEqual(early.cueIndex,late.cueIndex);
 });
 test('cinematic catalog contains the opening, relay and archive narrative transitions',()=>{
- assert.deepEqual(cutsceneCatalog.map(x=>x.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction','archive-reconstruction','final-archive-ending']);
+ assert.deepEqual(cutsceneCatalog.map(x=>x.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','archive-reconstruction','final-archive-ending','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction']);
 });
 
 test('incident reconstruction preserves the selected dossier beats and uncertainty',()=>{

@@ -66,7 +66,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
  const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true};
  let history=[];
  const sequence=[];
- for(let i=0;i<10;i++){
+ for(let i=0;i<12;i++){
   const next=resolvePendingCutscene(history,facts);
   if(!next)break;
   sequence.push(next);
