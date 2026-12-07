@@ -54,7 +54,7 @@ export const campaignChapters:readonly CampaignChapter[]=[
   conclusion:'The selected adaptation has one ending: Case D. Baker escapes in the pod. Other crew statuses remain exactly as the selected dossier labels them, and the return-pulse origin remains unresolved.',
   transition:'The recovery archive closes with the final report; the player may return to the title screen and continue from the preserved save.',
   sourceBasis:'Creepypasta Fanon Wiki Fanon dossier as summarized by the independent Jupiter 2011 Incident archive; fan-created continuity, not official canon.',
-  stages:['complete'],archiveGoal:'Complete the evidence review and chronology, seal the debrief, restore the observation array, preserve all four post-incident fragments and review the final epilogue.'}
+  stages:['investigation','complete'],archiveGoal:'Complete the evidence review and chronology, seal the debrief, restore the observation array, preserve all four post-incident fragments and review the final epilogue.'}
 ];
 export function campaignChapterForStage(stage:StoryStageId):CampaignChapter{return campaignChapters.find(chapter=>chapter.stages.includes(stage))??campaignChapters[0];}
 export function campaignChapterProgress(stage:StoryStageId){
