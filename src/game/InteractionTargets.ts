@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-export function createInteractionHitbox(scene:T.Scene,x:number,y:number,z:number,w:number,h:number,d:number):T.Mesh{
+export function createInteractionHitbox(parent:T.Object3D,x:number,y:number,z:number,w:number,h:number,d:number):T.Mesh{
  const values=[x,y,z,w,h,d];
  if(!values.every(Number.isFinite))throw new RangeError('Interaction hitbox values must be finite.');
  if(w<=0||h<=0||d<=0)throw new RangeError('Interaction hitbox dimensions must be greater than zero.');
@@ -13,7 +13,7 @@ export function createInteractionHitbox(scene:T.Scene,x:number,y:number,z:number
  hitbox.userData.interactionHitbox=true;
  hitbox.position.set(x,y,z);
  hitbox.frustumCulled=false;
- scene.add(hitbox);
+ parent.add(hitbox);
  return hitbox;
 }
 
