@@ -122,3 +122,16 @@ test('Chapter 1 terminal read and Chapter 2 life-support event are wired to cont
  assert.ok(scenes.includes("id:'diagnostics-channel-check'")&&scenes.includes("id:'life-support-engineering-handoff'"));
  assert.ok(relationships.includes("id:'case-nicholas'")&&relationships.includes("id:'darren-mateo'"));
 });
+
+test('physical forensic evidence unlocks paired cross-reference reviews through the exploration journal',async()=>{
+ const main=await readSource('../src/main.ts');
+ const cross=await readSource('../src/game/ForensicCrossReferenceSystem.ts');
+ const html=await readSource('../index.html');
+ assert.ok(main.includes("localStorage.getItem('jupiter2011-forensic-crossrefs-v1')"));
+ assert.ok(main.includes("localStorage.setItem('jupiter2011-forensic-crossrefs-v1'"));
+ assert.ok(main.includes("availableForensicCrossReferences(forensicState.recovered)"));
+ assert.ok(main.includes("reviewForensicCrossReference(forensicCrossReferenceState,id,forensicState.recovered)"));
+ assert.ok(main.includes("data-cross-reference"));
+ assert.equal((cross.match(/id:'[^']+'/g)||[]).length>=6,true);
+ assert.ok(html.includes('Six evidence cross-references unlock only after both original records are recovered'));
+});
