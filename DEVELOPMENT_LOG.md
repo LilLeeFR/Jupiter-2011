@@ -1183,3 +1183,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added fresh-browser import, partial-write quota rollback, read-denial no-mutation and snapshot-contract tests. A first production build caught a stale source assertion that expected the old collector call; updated it to the new snapshot contract.
 - Final production gate: **1,108/1,108 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`2.33s`). Gameplay implementation commit `f81678d210d64c39bbb0c6966be4d4536b77b7e3`; final verified main commit `ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a`; Render deployment `dep-dcbcigs0916s73en9g20` LIVE.
 - Manual fresh-profile file import, export/download, Safari/iPad and browser storage quota acceptance remain NOT RUN.
+
+
+## 2026-12-07 — Part 26 campaign save-envelope validation
+- The main campaign save loader previously parsed the JSON and immediately applied it without checking the serialized version or collection/container shapes. This could accept a future save format or malformed values and partially apply the contents.
+- Added `src/game/SaveValidationSystem.ts`. It accepts version 15 (legacy) and 16 (current), rejects unknown/future versions, requires a boolean `started` flag, validates optional boolean flags, verifies state containers are object-shaped, and verifies dialogue/cutscene/recording/open-door collections are arrays of strings.
+- Integrated the validator before any saved campaign fields are applied. Invalid data now leaves initialized defaults intact and reports an incompatible/damaged save. Existing subsystem restore functions remain responsible for bounded numeric sanitization and checkpoint collision validation.
+- Added 12 targeted tests for valid current saves, version-15 compatibility, unsupported versions, malformed root/flags/containers/arrays, input immutability and loader wiring.
+- Final production gate: **1,120/1,120 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`1.70s`). Gameplay commit `6d9d5b568aa10ab58adecc5293cacdb16480f7eb`; Render deployment `dep-dcbcku4ipgvc73berf1g` LIVE. Three.js chunk-size advisory remains non-fatal.
+- Manual browser tests with deliberately corrupted localStorage, real version-15 save migration and cross-browser recovery remain NOT RUN.

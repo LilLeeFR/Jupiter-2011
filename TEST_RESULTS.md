@@ -1391,3 +1391,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS (`✓ built in 2.33s`). Existing Three.js chunk-size advisory remains non-fatal.
 - Render deployment `dep-dcbcigs0916s73en9g20`: LIVE for verified main commit `ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a` (gameplay implementation commit `f81678d210d64c39bbb0c6966be4d4536b77b7e3`).
 - Manual browser profile migration, file picker/download, Safari/iPad and physical storage quota acceptance: NOT RUN.
+
+
+## 2026-12-07 — Part 26 save-envelope validation production result
+- Added a fail-closed validator for the primary campaign save envelope and connected it before campaign state restoration.
+- Compatibility: version 15 legacy saves and version 16 current saves accepted; unknown/future versions rejected.
+- Regression coverage: valid current save; version-15 save with missing checkpoint; invalid root; missing/wrong campaign start flag; unknown/future/fractional/string versions; malformed progression arrays and array members; malformed open-door collection; invalid optional boolean flags; malformed state containers; input immutability; main-loader integration.
+- Automated tests: **1,120 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.70s`).
+- Render deployment `dep-dcbcku4ipgvc73berf1g`: LIVE for gameplay commit `6d9d5b568aa10ab58adecc5293cacdb16480f7eb`.
+- Existing Three.js chunk-size advisory (>500 kB) remains non-fatal.
+- Manual browser corruption/recovery, version-15 physical migration, Safari/iPad and controller acceptance: NOT RUN.

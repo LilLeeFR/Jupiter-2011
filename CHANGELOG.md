@@ -651,3 +651,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Save backups can now be imported into a fresh browser with no existing Jupiter save keys.
 - Storage snapshots distinguish an empty game namespace from blocked reads; failed imports still avoid mutation and partial writes are rolled back where storage permits.
 - Added regression coverage for fresh-profile restore, partial-write rollback and blocked-read safety.
+
+
+## 0.3.17 — Campaign save-envelope integrity
+- The primary save loader validates the save version and serialized field shapes before applying campaign state.
+- Retains version-15 legacy-save compatibility while rejecting unsupported/future versions.
+- Malformed flags, state containers, progression collections and open-door collections now fail closed rather than partially restoring the campaign.
+- Added 12 regression tests for validation and loader integration.

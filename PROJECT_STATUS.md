@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** f81678d210d64c39bbb0c6966be4d4536b77b7e3 (Part 25 fresh-browser save recovery; 1,108/1,108 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcbcigs0916s73en9g20 — LIVE (verified main commit ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a; 1,108/1,108 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 6d9d5b568aa10ab58adecc5293cacdb16480f7eb (Part 26 save-envelope validation; 1,120/1,120 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcbcku4ipgvc73berf1g — LIVE (commit 6d9d5b568aa10ab58adecc5293cacdb16480f7eb; 1,120/1,120 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1179,3 +1179,24 @@ This milestone completes the reliability foundation for the existing objective g
 8. Verified read denial aborts before mutation and existing-profile rollback remains covered.
 9. Updated source-level tests for the new snapshot contract after an intermediate matcher failure.
 10. Ran the full production gate and confirmed Render LIVE. Manual browser/device acceptance remains outstanding.
+
+
+## Part 26 — Campaign save-envelope validation (implemented and production-verified)
+- Audited the current main-branch save loader, backup import/export, checkpoint validation and existing per-system restore functions. The primary campaign loader parsed JSON and applied fields without checking the envelope version or the types of collection fields.
+- Added `SaveValidationSystem` as a fail-closed gate before any campaign state is applied. It accepts the current version 16 and documented legacy version 15, rejects unknown/future versions, requires a boolean campaign-start flag, validates optional booleans and state containers, and requires progression/door collections to be arrays of strings.
+- Invalid or incompatible primary saves now leave the freshly initialized session state untouched and show a clear recovery message instead of partially applying malformed values. Existing restore functions still clamp/sanitize individual numeric state values and preserve version-15 checkpoint fallback behavior.
+- Added 12 focused tests covering current saves, version-15 compatibility, unsupported versions, malformed roots, booleans, state containers, progression arrays, door collections, input immutability and main-loader integration.
+- Production gate: **1,120/1,120 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.70s`). Existing Three.js 506.50 kB chunk-size advisory remains non-fatal.
+- Gameplay commit `6d9d5b568aa10ab58adecc5293cacdb16480f7eb`; Render deployment `dep-dcbcku4ipgvc73berf1g` LIVE. Manual browser corruption/recovery and legacy-save acceptance remain NOT RUN.
+
+### Ten-step implementation record
+1. Re-verified the live `main` branch and latest Render deployment before editing.
+2. Inspected the active save backup, checkpoint, campaign loader and restore-system implementations.
+3. Confirmed that the primary loader did not inspect the serialized version before applying data.
+4. Confirmed that string-valued progression collections could be iterated as if they were valid arrays.
+5. Added a dedicated save-envelope validator without replacing existing per-system recovery functions.
+6. Preserved the version-15 legacy path while allowing current version 16 saves.
+7. Rejected malformed flags, state containers, progression arrays and open-door collections before mutation.
+8. Connected validation directly between JSON parsing and campaign-state application.
+9. Added 12 regression tests, including source-level proof that the loader validates before restoring.
+10. Ran the complete production gate and verified the resulting Render deployment LIVE. Manual browser acceptance remains outstanding.
