@@ -1,5 +1,11 @@
 # Changelog
 
+## Part 59 — Post-game progression integrity
+- Require explicit debrief proof for post-game restore/unlock and explicit gallery-power proof for the return-pulse fragment.
+- Revoke stale post-game access if its debrief prerequisite is invalidated.
+- Add regression coverage for stale state, malformed prerequisite values and final epilogue access.
+
+
 ## 0.2.1 — Controls and spacecraft detail pass
 - Improved input reset on focus loss, gamepad polling/deadzone and duplicate key binding protection.
 - Improved movement acceleration, crouch transition and swept collision.
