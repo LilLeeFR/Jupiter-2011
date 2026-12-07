@@ -1388,4 +1388,6 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 3. Changed the default to `false`, requiring callers to explicitly establish completion before leaving the chronology step.
 4. Preserved the runtime's existing explicit guard and user-facing explanation.
 5. Updated valid-path tests to pass explicit proof and added a regression for the omitted-argument case.
-6. No persistence schema, mission content or canonical story outcome changed. Production verification pending.
+6. No persistence schema, mission content or canonical story outcome changed.
+7. The first production test run exposed two older happy-path tests that still relied on the permissive default. Updated those tests to pass explicit chronology proof; the follow-up full gate passed **1,233/1,233 tests, 0 failed**. TypeScript passed and Vite production build completed in 1.58s.
+8. Render deployment `dep-dcbe75fb9u1s73fndvhg` verified LIVE for commit `c329c49bfa217923507dc584547cd7ee909136b7`.
