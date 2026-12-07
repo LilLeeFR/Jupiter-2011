@@ -1380,3 +1380,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS (`✓ built in 1.55s`).
 - Render deployment `dep-dcbcd6gae00c73f1qdgg`: LIVE for gameplay commit `e2c161127990d76baa7a11c4eab9fa5b4fbf6694`.
 - Manual browser reload/room-position, hiding/vent, Safari/iPad and controller tests: NOT RUN.
+
+
+## 2026-12-07 — Part 25 fresh-browser save recovery production result
+- Added an internal storage snapshot that distinguishes a successful empty Jupiter namespace from a denied/failed read.
+- `replaceSaveEntries` now imports a valid backup into a fresh browser with no pre-existing Jupiter keys; unrelated site keys remain untouched.
+- Regression coverage: fresh-browser import; preservation of unrelated keys; quota failure after one successful write rolls back the partial import to the empty namespace; blocked initial read aborts without mutation; existing-profile replacement/rollback remains covered.
+- Intermediate build result: 1,107/1,108 tests passed because an older source-level assertion still expected the previous snapshot implementation. Updated the assertion to verify the new explicit snapshot result. Final production result: **1,108/1,108 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 2.33s`). Existing Three.js chunk-size advisory remains non-fatal.
+- Render deployment `dep-dcbcigs0916s73en9g20`: LIVE for verified main commit `ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a` (gameplay implementation commit `f81678d210d64c39bbb0c6966be4d4536b77b7e3`).
+- Manual browser profile migration, file picker/download, Safari/iPad and physical storage quota acceptance: NOT RUN.

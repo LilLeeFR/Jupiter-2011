@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** e2c161127990d76baa7a11c4eab9fa5b4fbf6694 (Part 24 validated player checkpoint persistence; 1,104/1,104 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcbcd6gae00c73f1qdgg — LIVE (commit e2c161127990d76baa7a11c4eab9fa5b4fbf6694; 1,104/1,104 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** f81678d210d64c39bbb0c6966be4d4536b77b7e3 (Part 25 fresh-browser save recovery; 1,108/1,108 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcbcigs0916s73en9g20 — LIVE (verified main commit ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a; 1,108/1,108 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1158,3 +1158,24 @@ This milestone completes the reliability foundation for the existing objective g
 8. Restored saved doors before validating checkpoint collision so open doors remain passable.
 9. Preserved compatibility with legacy version-15 saves that have no checkpoint and added regression tests for all paths.
 10. Ran the full production gate and verified Render LIVE. Manual browser/device acceptance remains outstanding.
+
+
+## Part 25 — Fresh-browser save backup restoration (implemented and production-verified)
+- Re-audited the actual save-backup replacement flow after Parts 23–24. Found that `replaceSaveEntries` called `collectSaveEntries` and rejected a `null` result. That result represented both an empty Jupiter namespace and a failed storage read, so a valid backup could not be imported into a fresh browser with no existing Jupiter keys.
+- Added a distinct internal storage snapshot result that represents a successful empty namespace separately from blocked/failed reads. Kept the export collector's existing `null` result for empty/unreadable export data.
+- Save import now accepts a validated backup when the browser has no prior Jupiter keys, while preserving all unrelated localStorage keys. A failed initial snapshot still aborts before any mutation.
+- Added tests for successful fresh-browser import, preservation of unrelated keys, quota failure after a partial write into an initially empty namespace (rollback removes the partial import), and initial read denial without mutation. Existing replacement, rollback and export/import UI integration tests remain active.
+- One intermediate Render build exposed an outdated source-level test matcher after the snapshot refactor; updated the matcher to assert the new explicit snapshot contract. Final production gate: **1,108/1,108 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`2.33s`). Render deployment `dep-dcbcigs0916s73en9g20` LIVE for verified main commit `ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a`. Existing Three.js chunk-size advisory remains.
+- Manual file-picker/download/import testing in Safari, Chrome, iPad and fresh browser profiles remains NOT RUN. Browser storage denial/quota behavior is covered through injected storage tests, not physical browser acceptance.
+
+### Ten-step implementation record
+1. Rechecked the current main-branch backup format, storage adapter, import UI and prior rollback behavior.
+2. Traced the fresh-browser failure to `collectSaveEntries` returning `null` for both empty and unreadable namespaces.
+3. Added an internal snapshot result with separate success/failure semantics.
+4. Preserved the public export collector behavior so an empty namespace is still not exportable.
+5. Updated import replacement to accept a successfully read empty namespace.
+6. Preserved unrelated website storage during fresh and existing-profile imports.
+7. Verified rollback removes partially imported keys when a quota failure occurs with no prior save.
+8. Verified read denial aborts before mutation and existing-profile rollback remains covered.
+9. Updated source-level tests for the new snapshot contract after an intermediate matcher failure.
+10. Ran the full production gate and confirmed Render LIVE. Manual browser/device acceptance remains outstanding.

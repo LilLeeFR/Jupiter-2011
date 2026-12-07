@@ -1174,3 +1174,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added unit and integration coverage for valid/invalid checkpoint values, legacy fallback, yaw normalization, camera restore, collision/hull rejection, velocity reset and main save/load wiring.
 - Gameplay commit `e2c161127990d76baa7a11c4eab9fa5b4fbf6694`: **1,104/1,104 tests passed, 0 failed**; TypeScript PASS; Vite PASS (`1.55s`). Render deployment `dep-dcbcd6gae00c73f1qdgg` LIVE.
 - Existing Three.js 506.50 kB chunk-size advisory remains. Browser reload at real room positions, hide/vent checkpoint behavior, Safari/iPad and controller acceptance remain NOT RUN.
+
+
+## 2026-12-07 — Part 25 fresh-browser save recovery
+- Audited the live save backup flow and found `replaceSaveEntries` treated an empty Jupiter localStorage namespace as an error because `collectSaveEntries` returns `null` for both empty and unreadable storage.
+- Added `readSaveSnapshot`, which returns an explicit success/failure result and permits a successfully read empty namespace. Kept `collectSaveEntries` semantics unchanged for the export UI.
+- Updated `replaceSaveEntries` to use the snapshot result, allowing a validated save bundle to be restored into a clean browser while continuing to preserve unrelated keys and best-effort rollback behavior.
+- Added fresh-browser import, partial-write quota rollback, read-denial no-mutation and snapshot-contract tests. A first production build caught a stale source assertion that expected the old collector call; updated it to the new snapshot contract.
+- Final production gate: **1,108/1,108 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`2.33s`). Gameplay implementation commit `f81678d210d64c39bbb0c6966be4d4536b77b7e3`; final verified main commit `ef6b63b4ec9e07ffc045d60686f3e5c5ba42e29a`; Render deployment `dep-dcbcigs0916s73en9g20` LIVE.
+- Manual fresh-profile file import, export/download, Safari/iPad and browser storage quota acceptance remain NOT RUN.

@@ -645,3 +645,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Restores checkpoints only when within hull bounds and clear of active collision geometry; preserves older saves without checkpoints.
 - Retains the last safe standing location instead of overwriting it during hiding or vent traversal.
 - Added checkpoint and runtime integration regression tests.
+
+
+## 0.3.16 — Fresh-browser save backup recovery
+- Save backups can now be imported into a fresh browser with no existing Jupiter save keys.
+- Storage snapshots distinguish an empty game namespace from blocked reads; failed imports still avoid mutation and partial writes are rolled back where storage permits.
+- Added regression coverage for fresh-profile restore, partial-write rollback and blocked-read safety.
