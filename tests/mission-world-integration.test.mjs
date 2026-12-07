@@ -177,3 +177,5 @@ test('optional lower-deck survey guidance is connected to the live mission HUD',
  assert.ok(guidance.includes("x:-12.25,z:-128.65"));
  assert.ok(guidance.includes("x:12.25,z:-172.65"));
 });
+
+test('the aft compartments are physically grouped below the command deck and served by a real elevator cabin',async()=>{const [world,main]=await Promise.all([readSource('../src/game/WorldBuilder.ts'),readSource('../src/main.ts')]);assert.ok(world.includes("lowerDeckRoot.position.y=-8"));assert.ok(world.includes("vertical-deck-elevator-shaft"));assert.ok(world.includes("vertical-deck-elevator-cabin"));assert.ok(world.includes("aftRooms.some(room=>room[2]===item.name)"));assert.ok(world.includes("action:'elevator'"));assert.ok(world.includes("elevatorCabin,lowerDeckRoot,elevatorShaft"));assert.ok(main.includes("nearby.action==='elevator'&&nearby.elevatorDeck"));assert.ok(main.includes('elevatorCabin.position.y=-1.65+liftOffset'));assert.ok(main.includes('updateWorldChunkVisibility(world.worldChunks,player.position.x,player.position.z,worldDoorStates,player.position.y'));});
