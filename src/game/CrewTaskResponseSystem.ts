@@ -1,6 +1,7 @@
-export type CrewTaskEvent='maintenance-case-recovered'|'first-transmission-recovered'|'fuse-restored'|'coolant-restored'|'auxiliary-online'|'life-support-online'|'relay-online'|'signal-recording';
+export type CrewTaskEvent='diagnostics-read'|'maintenance-case-recovered'|'first-transmission-recovered'|'fuse-restored'|'coolant-restored'|'auxiliary-online'|'life-support-online'|'relay-online'|'signal-recording';
 export type CrewTaskResponse={event:CrewTaskEvent;crew:'case'|'forrest'|'mateo'|'darren'|'joseph';text:string};
 export const crewTaskResponses:readonly CrewTaskResponse[]=[
+ {event:'diagnostics-read',crew:'case',text:'The terminal confirms the recovery channel is unstable. Keep the first diagnostic snapshot untouched so later system changes can be compared against it.'},
  {event:'maintenance-case-recovered',crew:'darren',text:'I have the maintenance packet reference. Keep the original fault values untouched; the repair notes belong in a separate record.'},
  {event:'first-transmission-recovered',crew:'joseph',text:'One recovered transmission is a lead, not a timeline. Keep its original timestamp and wait until the other recordings can be compared.'},
  {event:'fuse-restored',crew:'darren',text:'Engineering confirms the replacement fuse is seated. Watch the bus current before loading the next circuit.'},
