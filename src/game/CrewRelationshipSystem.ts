@@ -11,6 +11,14 @@ const pairs:readonly PairDefinition[]=[
   {id:'forrest-joseph-recognized',pair:'forrest-joseph',stage:'recognized',lines:[{speaker:'forrest',text:'You kept the unfiltered trace. I knew you would.'},{speaker:'joseph',text:'And you kept the original heading. Now we can compare them without guessing.'}]},
   {id:'forrest-joseph-trusted',pair:'forrest-joseph',stage:'trusted',lines:[{speaker:'forrest',text:'If the display changes again, I want your raw capture before I touch the route.'},{speaker:'joseph',text:'You will have it. I would rather we disagree over the evidence than agree over a bad filter.'}]}
  ]},
+ {id:'case-nicholas',signals:['scene:diagnostics-channel-check','task:diagnostics-read'],beats:[
+  {id:'case-nicholas-recognized',pair:'case-nicholas',stage:'recognized',lines:[{speaker:'case',text:'You kept the first receipt separate from the ship snapshot. That gives us two records to compare.'},{speaker:'nicholas',text:'And neither one gets to stand in for the other. I will keep the ground-side channel log intact.'}]},
+  {id:'case-nicholas-trusted',pair:'case-nicholas',stage:'trusted',lines:[{speaker:'nicholas',text:'If the channel goes quiet again, I will tell you exactly what reached Mission Control and what did not.'},{speaker:'case',text:'That is all I need. No clean version, no assumed reply. Just the record we can prove.'}]}
+ ]},
+ {id:'darren-mateo',signals:['scene:life-support-engineering-handoff','task:coolant-restored','task:life-support-online'],beats:[
+  {id:'darren-mateo-recognized',pair:'darren-mateo',stage:'recognized',lines:[{speaker:'darren',text:'You check the medical samples against every pressure cycle. I appreciate having someone question the readings before I sign them off.'},{speaker:'mateo',text:'I would rather delay a conclusion than make a clean chart out of a bad measurement.'}]},
+  {id:'darren-mateo-trusted',pair:'darren-mateo',stage:'trusted',lines:[{speaker:'mateo',text:'The regulator is stable under this load, but the earlier sample still does not line up.'},{speaker:'darren',text:'Then I will keep the fault open in the maintenance log. We can trust the repair without pretending it explains the original failure.'}]}
+ ]},
  {id:'mateo-case',signals:['exchange:mateo-case-evidence-chain','scene:life-support-handoff','task:life-support-online'],beats:[
   {id:'mateo-case-recognized',pair:'mateo-case',stage:'recognized',lines:[{speaker:'mateo',text:'You left the sample record open instead of filling in a conclusion.'},{speaker:'case',text:'You asked me not to. I am trying to listen before I decide.'}]},
   {id:'mateo-case-trusted',pair:'mateo-case',stage:'trusted',lines:[{speaker:'mateo',text:'I know the crew wants an answer. I still cannot give them one from these readings.'},{speaker:'case',text:'Then I will tell them what we know, what we do not, and why we are waiting.'}]}
