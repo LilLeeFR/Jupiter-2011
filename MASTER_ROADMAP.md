@@ -1026,3 +1026,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add tests for all canonical mappings, every authored cue, runtime updates, accessibility markup and styling.
 - [x] Production verification: 1,230/1,230 tests passed; TypeScript and Vite production build passed; Render deployment LIVE.
 - [ ] Manually verify all seven scenes, speaker-to-voice alignment, subtitle settings, small-screen layout and screen-reader announcements in a browser.
+
+## Part 43 — canonical crew names in every dialogue subtitle
+- [x] Audit the subtitle path used by crew recordings, radio dialogue and adaptive crew conversations.
+- [x] Reuse the canonical crew roster as the single source of truth for subtitle names, avoiding a second independently maintained name table.
+- [x] Display full names consistently with the cinematic attribution: Case D. Baker, Forrest Waldron, Mateo O. Algo, Joseph J. Bartolozzi, Darren Watkins Jr. and Nicholas Stewart.
+- [x] Preserve the existing readable fallback for non-roster identifiers and preserve subtitle text sanitization.
+- [x] Add tests for all six roster identities and verify the voice-label resolver stays synchronized with CrewSystem.
+- [ ] Production gate and browser acceptance pending.
