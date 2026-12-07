@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, five cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, six cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
