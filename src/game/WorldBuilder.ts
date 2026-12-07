@@ -233,6 +233,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  colliders.push(elevatorUpperGateCollider,elevatorLowerGateCollider);
  const elevatorCabin=new T.Group();elevatorCabin.name='vertical-deck-elevator-cabin';elevatorCabin.position.set(0,-1.65,-113);scene.add(elevatorCabin);
  const cabinFloor=new T.Mesh(new T.BoxGeometry(4.35,.28,5.55),elevatorFloor);cabinFloor.position.y=0;cabinFloor.receiveShadow=true;elevatorCabin.add(cabinFloor);
+ const cabinIndicatorLight=new T.PointLight(0x91b9c1,2.1,8,2);cabinIndicatorLight.position.set(0,2.05,0);elevatorCabin.add(cabinIndicatorLight);
  for(const side of [-1,1]){const rail=new T.Mesh(new T.BoxGeometry(.12,1.45,5.3),shaftRail);rail.position.set(side*2.08,.82,0);elevatorCabin.add(rail);const post=new T.Mesh(new T.BoxGeometry(.16,2.55,.16),shaftRail);post.position.set(side*2.08,1.3,2.45);elevatorCabin.add(post);}
  const rearCabinWall=new T.Mesh(new T.BoxGeometry(4.2,2.65,.14),shaftWall);rearCabinWall.position.set(0,1.3,-2.62);elevatorCabin.add(rearCabinWall);
  const cabinPanel=new T.Mesh(new T.BoxGeometry(.24,.72,.08),panel);cabinPanel.position.set(1.78,1.05,-1.45);elevatorCabin.add(cabinPanel);
