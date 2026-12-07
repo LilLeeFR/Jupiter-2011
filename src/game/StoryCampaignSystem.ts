@@ -34,6 +34,9 @@ const chapters:Record<StoryStageId,{chapter:number;title:string}>={
  transmissions:{chapter:4,title:'CREW RECORDS'},
  'pod-record':{chapter:4,title:'CREW RECORDS'},
  'incident-archive':{chapter:5,title:'INCIDENT RECONSTRUCTION'},
+ 'first-contact':{chapter:5,title:'INCIDENT RECONSTRUCTION'},
+ ambush:{chapter:5,title:'INCIDENT RECONSTRUCTION'},
+ survival:{chapter:5,title:'INCIDENT RECONSTRUCTION'},
  investigation:{chapter:5,title:'INCIDENT RECONSTRUCTION'},
  complete:{chapter:5,title:'INCIDENT RECONSTRUCTION'}
 };

@@ -4,7 +4,7 @@ import {campaignChapters,campaignChapterForStage,campaignChapterProgress} from '
 test('campaign has five ordered chapters and covers every playable story stage',()=>{
  assert.deepEqual(campaignChapters.map(x=>x.number),[1,2,3,4,5]);
  const stages=campaignChapters.flatMap(x=>x.stages);
- assert.deepEqual(stages,['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','pod-record','incident-archive','investigation','complete']);
+ assert.deepEqual(stages,['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','pod-record','incident-archive','first-contact','ambush','survival','investigation','complete']);
  assert.equal(new Set(stages).size,stages.length);
 });
 test('chapter resolver keeps restoration and relay milestones in separate chapters',()=>{
