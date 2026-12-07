@@ -812,3 +812,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added accurate recovered-record count and singular wording; no panel appears before any qualifying recording is recovered.
 - Preserved temporal-only interpretation and original attribution; no save schema or story facts changed.
 - Production: 1,244/1,244 tests passed; TypeScript and Vite builds passed; Render LIVE at `dep-dcbegg9ikr3c738bett0`.
+
+
+## Part 47 — evidence-gated chronology visibility
+- Sealed the Mission Chronology event details until the player recovers the maintenance case and all four crew transmissions.
+- Added a clear locked-archive message before recovery; the original 11 entries appear unchanged after completion.
+- Added regression tests for locked visibility, full reveal and timeline immutability.
+- Code commit `d65521b8411a6961669966d713ffaf802a5fc486`: 1,247/1,247 tests passed; TypeScript and Vite builds passed (2.01s). Three.js chunk-size warning remains non-fatal.
+- Manual browser acceptance remains outstanding.
