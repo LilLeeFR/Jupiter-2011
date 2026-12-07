@@ -23,7 +23,7 @@ export function availableForensicCrossReferences(recovered:readonly string[]){
 export function reviewForensicCrossReference(state:ForensicCrossReferenceState,id:unknown,recovered:readonly string[]):ForensicCrossReferenceState{
  if(typeof id!=='string'||!ids.has(id)||!availableForensicCrossReferences(recovered).some(item=>item.id===id))return state;
  const safe=restoreForensicCrossReferences(state);
- if(safe.reviewed.includes(id))return state;
+ if(safe.reviewed.includes(id as ForensicCrossReferenceId))return state;
  return {reviewed:[...safe.reviewed,id as ForensicCrossReferenceId]};
 }
 export function forensicCrossReferenceProgress(state:ForensicCrossReferenceState):number{
