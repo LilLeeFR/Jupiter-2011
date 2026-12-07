@@ -130,7 +130,7 @@ test('fresh-session cinematic entry uses the ordered resolver instead of bypassi
 });
 
 test('legacy completed incident reconstruction migrates to the three expanded beats without replay',()=>{
- const history=restoreCutsceneHistory(['recovery-opening','incident-reconstruction']);
+ const history=restoreCutsceneHistory(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction']);
  assert.equal(hasSeenCutscene(history,'first-contact-reconstruction'),true);
  assert.equal(hasSeenCutscene(history,'ambush-reconstruction'),true);
  assert.equal(hasSeenCutscene(history,'survival-reconstruction'),true);
