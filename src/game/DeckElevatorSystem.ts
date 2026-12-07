@@ -1,4 +1,6 @@
 export type ShipDeck='upper'|'lower';
+/** Cabin floor top aligns with the deck walking surface (Y=0) at the upper landing. */
+export const ELEVATOR_CABIN_BASE_Y=-.14;
 export type DeckElevatorState={
  currentDeck:ShipDeck;
  destinationDeck:ShipDeck|null;
