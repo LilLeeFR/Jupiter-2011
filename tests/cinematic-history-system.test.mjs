@@ -36,29 +36,29 @@ test('a naturally completed or deliberately skipped cutscene is recorded once',(
 
 test('interrupted opening cinematic is selected again when a saved session resumes',()=>{
  assert.equal(resolvePendingCutscene([],{
-  started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true
+  started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true
  }),'recovery-opening');
 });
 test('pending cinematic resolver selects the earliest eligible unseen story beat',()=>{
- const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
  assert.equal(resolvePendingCutscene(['recovery-opening'],facts),'maintenance-case-review');
  assert.equal(resolvePendingCutscene(['recovery-opening','maintenance-case-review','life-support-stable'],facts),'relay-return');
 });
-test('archive reconstruction waits for both all crew transmissions and the mandatory lower-deck checklist',()=>{const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return'];assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:false}),null);assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:true}),'archive-reconstruction');assert.equal(resolvePendingCutscene(prior,{...base,allRecordingsRecovered:false,podRecordRecovered:true}),null);});
+test('archive reconstruction waits for both all crew transmissions and the mandatory lower-deck checklist',()=>{const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return'];assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:false}),null);assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:true}),'archive-reconstruction');assert.equal(resolvePendingCutscene(prior,{...base,allRecordingsRecovered:false,podRecordRecovered:false,podRecordRecovered:true}),null);});
 test('pending cinematic resolver respects story progression gates',()=>{
- const facts={started:true,maintenanceCaseRecovered:false,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,incidentReviewReady:false};
+ const facts={started:true,maintenanceCaseRecovered:false,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,podRecordRecovered:false,incidentReviewReady:false};
  assert.equal(resolvePendingCutscene([],facts),'recovery-opening');
  assert.equal(resolvePendingCutscene(['recovery-opening'],facts),null);
  assert.equal(resolvePendingCutscene(['recovery-opening'],{...facts,allRecordingsRecovered:true}),'archive-reconstruction');
 });
 test('pending cinematic resolver waits for a started session and validates saved history',()=>{
- const facts={started:false,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
+ const facts={started:false,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
  assert.equal(resolvePendingCutscene([],facts),null);
  assert.equal(resolvePendingCutscene(['unknown','recovery-opening'],{...facts,started:true}),'maintenance-case-review');
 });
 
 test('pending cutscenes drain in story order after each completed cinematic',()=>{
- const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true};
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true};
  let history=[];
  const sequence=[];
  for(let i=0;i<7;i++){
@@ -72,7 +72,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
 });
 test('pending cinematic chain waits for later story facts rather than skipping ahead',()=>{
  const history=['recovery-opening','maintenance-case-review'];
- const early={started:true,maintenanceCaseRecovered:true,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,incidentReviewReady:false};
+ const early={started:true,maintenanceCaseRecovered:true,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,podRecordRecovered:false,incidentReviewReady:false};
  assert.equal(resolvePendingCutscene(history,early),null);
  assert.equal(resolvePendingCutscene(history,{...early,lifeSupportStable:true}),'life-support-stable');
 });
@@ -96,7 +96,7 @@ test('main cinematic continuation delegates to the pending resolver instead of r
 });
 
 test('final ending cinematic stays locked until the complete postgame archive is preserved',()=>{
- const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
  const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction'];
  assert.equal(resolvePendingCutscene(prior,facts),null);
  assert.equal(resolvePendingCutscene(prior,{...facts,postgameArchiveComplete:true}),'final-archive-ending');
