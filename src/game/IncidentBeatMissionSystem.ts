@@ -9,3 +9,10 @@ export function nextIncidentBeat(state:unknown):IncidentBeatId|null{return incid
 export function canBeginIncidentBeat(state:unknown,id:unknown):id is IncidentBeatId{return isIncidentBeatId(id)&&nextIncidentBeat(state)===id;}
 export function completeIncidentBeat(state:unknown,id:unknown):IncidentBeatState{if(!canBeginIncidentBeat(state,id))return restoreIncidentBeatState(state);return {reviewed:[...restoreIncidentBeatState(state).reviewed,id]};}
 export function incidentBeatForCutscene(id:unknown):IncidentBeatId|null{if(id==='first-contact-reconstruction')return 'first-contact';if(id==='ambush-reconstruction')return 'ambush';if(id==='survival-reconstruction')return 'survival';return null;}
+
+/** Physical station activation repeats every prerequisite check; HUD guidance alone is not an authorization gate. */
+export function canActivateIncidentBeat(state:unknown,id:unknown,archiveAccessed:unknown,firstContactReviewComplete:unknown):boolean{
+ if(archiveAccessed!==true)return false;
+ if(id==='first-contact'&&firstContactReviewComplete!==true)return false;
+ return canBeginIncidentBeat(state,id);
+}
