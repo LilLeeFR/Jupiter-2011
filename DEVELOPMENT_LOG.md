@@ -1433,3 +1433,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 6. Initial Render builds caught unused type-only imports in the new module. Removed the imports; the corrected build completed successfully.
 7. Final production gate: **1,255/1,255 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed. Render deployment `dep-dcbeoqae8djc739jbcjg` LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
 8. Manual browser/device acceptance remains outstanding; no claim of visual or voice playback validation is made.
+
+
+## Part 49 — bidirectional crew-memory / forensic archive context
+1. Re-audited the Part 48 memory-to-forensic resolver and the Vessel Survey forensic cards. The memory panel exposed a recovered physical record, but the forensic archive did not provide the reverse lookup.
+2. Added `resolveForensicCrewMemoryContext`, requiring the physical forensic record and each returned personal memory to be independently recovered before matching their authored compartment labels.
+3. Added reverse context to each forensic card in the Vessel Survey. It lists only already-recovered personal memories from that exact compartment; DOM nodes use textContent rather than interpolated HTML.
+4. Added restrained archive styling. No save keys, save schema, mission gates, evidence IDs, chronology or ending changed.
+5. Added eight regression tests for dual-discovery gating, all six location mappings, partial recovery, unrelated locations, invalid IDs, uncertainty wording and non-mutation.
+6. A local clone/build could not be run because outbound DNS resolution for github.com failed in this environment. Render's production test/build is the authoritative gate for this part and will be recorded after deployment.

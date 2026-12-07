@@ -1,4 +1,4 @@
-import {getCrewMemory,isCrewMemoryId} from './CrewMemorySystem.ts';
+import {crewMemoryEntries,getCrewMemory,isCrewMemoryId} from './CrewMemorySystem.ts';
 import {forensicEntries,isForensicId} from './ForensicEvidenceSystem.ts';
 
 export type CrewMemoryForensicContext={
@@ -32,5 +32,36 @@ export function resolveCrewMemoryForensicContext(
   description:'A separately recovered physical record from '+memory.location+' is also in the archive: '+records.map(record=>record.name).join('; ')+'.',
   caveat:'LOCATION MATCH ONLY. The shared compartment does not establish that these records were created at the same time, by the same person, during the same action, or for the same reason. Keep their source histories independent.',
   records
+ };
+}
+
+
+export type ForensicCrewMemoryContext={
+ heading:string;
+ description:string;
+ caveat:string;
+ memories:typeof crewMemoryEntries[number][];
+};
+
+/** Reverse lookup; both records must be independently recovered. */
+export function resolveForensicCrewMemoryContext(
+ forensicId:unknown,
+ recoveredForensics:readonly string[],
+ recoveredMemories:readonly string[]
+):ForensicCrewMemoryContext|null{
+ if(!isForensicId(forensicId)||!recoveredForensics.includes(forensicId))return null;
+ const record=forensicEntries.find(item=>item.id===forensicId);
+ if(!record)return null;
+ const location=record.location.trim().toLocaleUpperCase('en-US');
+ const memories=recoveredMemories
+  .filter(isCrewMemoryId)
+  .map(getCrewMemory)
+  .filter((memory):memory is typeof crewMemoryEntries[number]=>!!memory&&memory.location.trim().toLocaleUpperCase('en-US')===location);
+ if(!memories.length)return null;
+ return {
+  heading:'SEPARATE PERSONAL RECORDS // SAME COMPARTMENT',
+  description:'Separately recovered crew memory records from '+record.location+' are also in the archive: '+memories.map(memory=>memory.title).join('; ')+'.',
+  caveat:'LOCATION MATCH ONLY. These records share a compartment, not a verified time, author, action, or cause. Their source histories remain independent.',
+  memories
  };
 }

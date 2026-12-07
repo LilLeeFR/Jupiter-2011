@@ -1620,3 +1620,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbeoqae8djc739jbcjg` is LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
 - The first build attempts found unused type imports; these were removed and the final production build passed. Existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser acceptance has not been performed: six location pairings, playback, keyboard/screen-reader behavior, responsive layout and save/reload remain open.
+
+
+## Part 49 — bidirectional crew-memory / forensic archive context
+- [x] Audit the Part 48 memory-to-forensic context and the Vessel Survey forensic record cards.
+- [x] Add a reverse resolver that exposes only already-recovered personal memories when the selected forensic record and memory share the same authored compartment.
+- [x] Preserve independent discovery gates; unrecovered memories and records remain hidden from the reverse context.
+- [x] Add a location-only caveat that does not imply shared time, authorship, action, or cause.
+- [x] Render the reverse context inside each recovered forensic record card using text-safe DOM nodes and restrained archive styling.
+- [x] Add eight regression tests for dual-discovery gating, all six compartments, partial recovery, unrelated locations, invalid IDs, uncertainty wording, and non-mutation.
+- [ ] Verify both directions of the archive context in a live browser, including save/reload, keyboard navigation, screen-reader behavior and narrow tablet layout.
+- Production test/build/deployment results will be appended after the Render run.

@@ -81,3 +81,6 @@
 
 
 .crew-memory-evidence-context{margin:14px 0;padding:12px;border:1px solid rgba(151,179,170,.3);background:rgba(10,20,20,.5)}.crew-memory-evidence-context.hidden{display:none!important}.crew-memory-evidence-context h4{margin:0 0 8px;color:#d0a17f;font:600 9px/1.5 monospace;letter-spacing:.14em}.crew-memory-evidence-context p{margin:0 0 9px;color:#c1cec6;font:9px/1.6 monospace}.crew-memory-evidence-context small{display:block;padding-top:8px;border-top:1px solid rgba(151,179,170,.2);color:#d0b18a;font:8px/1.6 monospace;letter-spacing:.03em}
+
+
+.forensic-memory-context{margin-top:10px;padding:9px 10px;border-left:2px solid #657f72;background:rgba(5,13,12,.42)}.forensic-memory-context h4{margin:0;color:#b8c9c3;font:600 8px/1.5 monospace;letter-spacing:.08em}.forensic-memory-context p{margin:6px 0;color:#9aada6;font-size:8px;line-height:1.6}.forensic-memory-context ul{margin:6px 0;padding-left:17px;color:#c0cec7;font:8px/1.7 monospace}.forensic-memory-context small{display:block;margin-top:6px;color:#758a83;font-size:7px;line-height:1.6}

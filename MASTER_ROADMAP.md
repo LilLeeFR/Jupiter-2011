@@ -1088,3 +1088,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add eight automated regression tests for discovery gating, all six compartment mappings, unrelated locations, invalid IDs, uncertainty language and non-mutation.
 - [x] Production gate: **1,255/1,255 tests passed, 0 failed**; TypeScript and Vite production builds passed; Render deployment `dep-dcbeoqae8djc739jbcjg` LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
 - [ ] Manually verify all six room pairings, memory playback, panel accessibility, save/reload and narrow tablet layout.
+
+
+## Part 49 — bidirectional crew-memory / forensic archive context
+- [x] Audit the Part 48 memory-to-forensic context and the Vessel Survey forensic record cards.
+- [x] Add a reverse resolver that exposes only already-recovered personal memories when the selected forensic record and memory share the same authored compartment.
+- [x] Preserve independent discovery gates; unrecovered memories and records remain hidden from the reverse context.
+- [x] Add a location-only caveat that does not imply shared time, authorship, action, or cause.
+- [x] Render the reverse context inside each recovered forensic record card using text-safe DOM nodes and restrained archive styling.
+- [x] Add eight regression tests for dual-discovery gating, all six compartments, partial recovery, unrelated locations, invalid IDs, uncertainty wording, and non-mutation.
+- [ ] Verify both directions of the archive context in a live browser, including save/reload, keyboard navigation, screen-reader behavior and narrow tablet layout.
+- [ ] Production gate and deployment verification pending.
