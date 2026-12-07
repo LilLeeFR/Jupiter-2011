@@ -791,3 +791,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Unknown speaker fallback and spoken-text sanitization are preserved.
 - Added six-speaker attribution and roster-consistency regression coverage.
 - Production verification pending.
+
+## Part 44 — final debrief progression safety
+- The debrief progression API now fails closed if chronology completion is omitted.
+- Added regression coverage preventing accidental chronology-gate bypass.
+- Runtime progression and save data remain unchanged.
+- Production verification pending.
