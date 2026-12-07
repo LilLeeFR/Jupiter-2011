@@ -892,3 +892,16 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Final production gate on commit 9091ac23210115727b50df8e64b5fbfec4d93e4c: **1,219/1,219 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.63s. Existing Three.js >500 kB advisory remains non-fatal.
 - Render deployment dep-dcbdrtfja79c73ap09c0 is LIVE at https://jupiter-2011-last-transmission.onrender.com.
 - Manual browser acceptance remains NOT RUN: fresh-save campaign traversal to the elevator, both elevator directions, lower-deck corridor access, Escape Pod Bay door/inspection interaction, HUD progression after inspection, save/reload and controller/touch behavior.
+
+
+## Part 40 handoff — archive cinematic waits for mandatory lower-deck record
+- The archive-reconstruction cinematic was previously eligible immediately after the fourth crew transmission, even though the campaign now requires a lower-deck Escape Pod Bay checklist inspection.
+- Updated the pending-cutscene facts with `podRecordRecovered`; archive-reconstruction now requires both all four transmissions and the existing persisted `escape-pod-checklist` inspection.
+- Removed the direct `startCutscene('archive-reconstruction')` path so the resolver is the only source of cinematic eligibility.
+- The final transmission and checklist interactions open their existing journal panels. Playback now waits until the recording or inspection journal is dismissed, by its close button or Escape key, preventing overlay overlap.
+- Existing saves with a prior checklist discovery remain credited. If the cinematic is still unseen, saved-session startup can resolve it normally.
+- Chapter 4 story-trigger and conclusion wording now match the required order.
+- Added tests for the two-part eligibility gate, no premature incident reconstruction, journal dismissal handoff and Chapter 4 narrative ordering.
+- Production gate on commit `16c9e8da99d415740aa99f951e3fea5a8b716f10`: **1,221/1,221 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.76s.
+- Render deployment `dep-dcbduhhikr3c738b0ojg` is LIVE at https://jupiter-2011-last-transmission.onrender.com.
+- Manual browser verification remains outstanding: fresh-save sequence, journal close/escape, cutscene timing and skip, saved-session recovery, existing checklist credit and controller/touch.
