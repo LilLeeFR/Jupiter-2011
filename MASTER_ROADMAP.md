@@ -1041,5 +1041,6 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Preserve the existing runtime's explicit chronology-completion check.
 - [x] Update successful chronology-advance tests to pass explicit proof.
 - [x] Add a regression test proving omission of chronology proof cannot advance the debrief.
-- [ ] Production tests, TypeScript build, Vite build and Render deployment verification pending.
+- [x] Production verification: 1,233/1,233 tests passed, 0 failed; TypeScript project build passed; Vite production build passed in 1.58s.
+- [x] Render deployment LIVE: dep-dcbe75fb9u1s73fndvhg, commit c329c49bfa217923507dc584547cd7ee909136b7.
 - [ ] Manual fresh-save and restored-save acceptance pending.
