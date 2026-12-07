@@ -1422,3 +1422,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 5. Added three regression tests covering locked state, complete reveal and canonical list immutability.
 6. Production gate for code commit `d65521b8411a6961669966d713ffaf802a5fc486`: **1,247/1,247 tests passed, 0 failed**; TypeScript passed; Vite production build completed in 2.01s. Three.js >500 kB advisory remains non-fatal.
 7. Manual browser verification has not been performed; fresh-save, partial recovery, complete recovery, reload and responsive/keyboard acceptance remain open.
+
+
+## Part 48 — crew memory / forensic evidence context
+1. Audited `CrewMemorySystem`, `ForensicEvidenceSystem`, the existing six forensic cross-reference pairs and the memory/exploration UI. Personal memories and physical records were displayed separately even when they were authored for the same compartment.
+2. Added `CrewMemoryForensicContextSystem`, which requires both IDs to be in their respective recovered sets and matches the compartment labels exactly. It does not create a new relationship from timestamp, author, or narrative similarity.
+3. Mapped all 12 memory entries to one same-location physical record across Crew Quarters, Navigation, Medical Bay, Engineering, Storage and Signal Lab.
+4. Added an accessible live-region panel inside the recovered-memory view. It displays only the matching already-recovered record and carries an explicit location-only / no-causation caveat.
+5. Added eight automated tests covering discovery gating, all six compartments, both memory entries per compartment, unrelated locations, invalid IDs, cautious wording and immutable source/discovery arrays.
+6. Initial Render builds caught unused type-only imports in the new module. Removed the imports; the corrected build completed successfully.
+7. Final production gate: **1,255/1,255 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed. Render deployment `dep-dcbeoqae8djc739jbcjg` LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
+8. Manual browser/device acceptance remains outstanding; no claim of visual or voice playback validation is made.
