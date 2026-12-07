@@ -820,3 +820,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added regression tests for locked visibility, full reveal and timeline immutability.
 - Code commit `d65521b8411a6961669966d713ffaf802a5fc486`: 1,247/1,247 tests passed; TypeScript and Vite builds passed (2.01s). Three.js chunk-size warning remains non-fatal.
 - Manual browser acceptance remains outstanding.
+
+
+## Part 48 — Investigation archive
+- Added discovery-gated, same-compartment context between personal crew memories and physical forensic records.
+- The context appears only after both records have been recovered, preserves independent source histories, and explicitly avoids implying shared time, authorship, action or cause.
+- Added eight automated tests; final production gate passed 1,255/1,255 tests, TypeScript and Vite builds. Render LIVE at `dep-dcbeoqae8djc739jbcjg`.
