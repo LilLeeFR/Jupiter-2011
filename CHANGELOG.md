@@ -671,3 +671,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Restored crew relationship milestones are now checked against their pair-specific shared-signal thresholds.
 - A trusted milestone requires two distinct valid signals from its own crew pair; unrelated, unknown or duplicate signals cannot qualify.
 - Added five regression tests and corrected the full-progress fixture to represent a legitimately earned state.
+
+
+## 0.3.20 — Debrief progression save integrity
+- Debrief restoration now retains only sequentially earned steps and derives the next active step from the valid completed prefix.
+- Malformed roots, skipped milestones and unearned closing claims can no longer create a falsely sealed or soft-locked debrief.
+- Legitimately completed debrief progress remains preserved across save restoration.
+- Added five regression tests; production gate passed 1,136/1,136 tests, TypeScript and Vite.
