@@ -1444,3 +1444,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 6. A local clone/build could not be run because outbound DNS resolution for github.com failed in this environment. Render's production test/build is the authoritative gate for this part and will be recorded after deployment.
 
 7. The first Render test run exposed an incorrect expectation in the catalog-wide test: six lower-deck forensic records have no crew-memory counterpart. Corrected the test to assert no reverse link for those records and to require both memories only in the six crew-memory compartments. This preserves the intended non-inference rule.
+
+
+## Part 49 — production correction and verification
+7. The first Render run found one faulty catalog-wide test expectation: it assumed every forensic record had two crew memories, but the six lower-deck records intentionally have no personal-memory pairing. The test now checks for no context in those compartments and requires both memories only in the six crew-memory compartments.
+8. Corrected production run: **1,263/1,263 tests passed, 0 failed**. TypeScript passed and Vite production build completed in 1.70s.
+9. Render deployment `dep-dcbfapsipgvc73aknhdg` verified **LIVE** for code commit `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8`.
+10. The existing Three.js chunk-size advisory remains non-fatal. Manual browser/device acceptance remains outstanding.

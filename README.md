@@ -17,4 +17,4 @@ Three.js renderer, tiled corridor, first-person movement and collision, flashlig
 
 **Narrative caution:** The game uses a selected fan-created dossier continuity, not official canon. The source-qualified timeline preserves version-dependent incident beats, unknown timestamps and disputed crew outcomes. Original recorder dialogue and added connective story material are clearly identified as game adaptation text.
 
-See PROJECT_STATUS.md, MASTER_ROADMAP.md, and HANDOFF.md before continuing. The latest verified gameplay revision is `2f1dfc14f0fba93c98039c9c4f96144fef040365` (1,148 automated tests; TypeScript and Vite production build passed; Render deployment `dep-dcbd0kk9v7es738sgd80` is LIVE). The current save system includes validated player-position and facing checkpoints while retaining compatibility with older saves.
+See PROJECT_STATUS.md, MASTER_ROADMAP.md, and HANDOFF.md before continuing. Latest verified Part 49 revision: `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8` — 1,263/1,263 automated tests passed, TypeScript and Vite production build passed, and Render deployment `dep-dcbfapsipgvc73aknhdg` is LIVE. Manual browser/device acceptance remains outstanding.

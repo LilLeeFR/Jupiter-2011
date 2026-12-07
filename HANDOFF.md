@@ -978,3 +978,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Eight regression tests cover locked states, all six location mappings, both memories per location, mismatched compartments, invalid identifiers, uncertainty language and non-mutation.
 - Production gate: **1,255/1,255 tests passed, 0 failed**; TypeScript and Vite production builds passed. Render deployment `dep-dcbeoqae8djc739jbcjg` LIVE for `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
 - Manual browser verification remains outstanding: inspect all six links, ensure unrecovered evidence remains hidden, test playback, reload, keyboard focus, assistive technology and tablet layout.
+
+
+## Part 49 — latest verified continuation state
+- Latest source commit: `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8` on `main`.
+- Part 49: bidirectional, discovery-gated links between crew memories and physical forensic records in the same authored compartment. The reverse lookup is rendered in the Vessel Survey's forensic cards.
+- Regression/build gate: **1,263/1,263 tests passed**, TypeScript passed, Vite production build passed in 1.70s.
+- Render deployment: `dep-dcbfapsipgvc73aknhdg`, status **LIVE**.
+- The first Part 49 test run exposed an over-broad test expectation for lower-deck forensic records; it was corrected. The successful rerun confirms 1,263 passing tests and zero failures.
+- No browser playthrough, screen-reader, physical iPad/controller or measured performance acceptance is claimed.
+- Next continuation must begin with Part 50 after the user explicitly says `CONTINUE`.

@@ -1098,4 +1098,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Render the reverse context inside each recovered forensic record card using text-safe DOM nodes and restrained archive styling.
 - [x] Add eight regression tests for dual-discovery gating, all six compartments, partial recovery, unrelated locations, invalid IDs, uncertainty wording, and non-mutation.
 - [ ] Verify both directions of the archive context in a live browser, including save/reload, keyboard navigation, screen-reader behavior and narrow tablet layout.
-- [ ] Production gate and deployment verification pending.
+- [x] Production gate: **1,263/1,263 tests passed, 0 failed**; TypeScript and Vite production builds passed (1.70s). Render deployment `dep-dcbfapsipgvc73aknhdg` is LIVE for code commit `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8`.
+- [ ] Manual browser/device verification remains open.

@@ -1636,4 +1636,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 ## Part 49 — first production test correction
 - Initial Render test run: **1,263 tests, 1,262 passed, 1 failed**. The failing assertion incorrectly expected every one of the 12 forensic records to have two associated crew memories.
 - Repository audit confirmed the six lower-deck forensic records are intentionally not paired with crew memories. Corrected the test to expect no reverse context for those six and exactly two eligible memories for each of the six established memory compartments.
-- Corrected production rerun pending.
+- Corrected production rerun: **1,263 tests, 1,263 passed, 0 failed**.
+- TypeScript project build: PASS. Vite production build: PASS (`✓ built in 1.70s`).
+- Render deployment `dep-dcbfapsipgvc73aknhdg` is LIVE for code commit `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8`.
+- Existing Three.js chunk-size advisory remains non-fatal. Manual browser acceptance was not performed.
