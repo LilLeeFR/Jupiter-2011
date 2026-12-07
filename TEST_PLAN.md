@@ -837,3 +837,18 @@ Manual acceptance:
 - [ ] Recover all four and confirm the full context appears without duplicate entries.
 - [ ] Reload the game and confirm recovered-record visibility matches the restored save.
 - [ ] Check desktop/tablet layout, keyboard focus and chronology review progress.
+
+
+## Part 47 — chronology spoiler gate
+Automated coverage:
+- [x] Incomplete five-file archive returns no visible chronology entries.
+- [x] Complete archive reveals the existing 11 chronology entries without rewriting them.
+- [x] Visibility checks do not mutate the canonical timeline.
+- [x] Production gate: 1,247/1,247 tests passed, 0 failed; TypeScript and Vite production builds passed (2.01s).
+
+Manual acceptance:
+- [ ] Start a fresh save and open Mission Chronology; verify that no event dates or descriptions are exposed.
+- [ ] Recover the maintenance case and only some recordings; verify the chronology remains sealed.
+- [ ] Recover all five primary evidence files; verify all 11 entries and review actions appear.
+- [ ] Reload before and after evidence completion; verify the gate follows restored evidence state.
+- [ ] Check keyboard focus, screen-reader announcement of the sealed message and desktop/tablet layout.
