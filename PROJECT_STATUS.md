@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 6a1ce220092c1b1262dcbcb6d707dfe82ecbd428 (Part 36 optional lower-deck inspection wayfinding; 1,186/1,186 tests, TypeScript and Vite production build passed).  
-**Latest verified gameplay deployment:** Part 36 revision `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428` and integration test commit `038c65a5b3bf705999edeb019773e7053807176b` are included in Render deployment `dep-dcbdccviu5ks738agl00` (LIVE). The current live `main` includes six interactive lower-deck inspections with optional nearest-station HUD guidance, six unlockable evidence cross-references, complete 15-zone survey mapping and 1,186 passing automated tests.
+**Latest verified gameplay/source revision:** Part 50 source commit pending production verification. Latest verified baseline before Part 50: `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8` (Part 49, 1,263/1,263 tests; TypeScript and Vite production build passed).  
+**Latest verified Render deployment before Part 50:** `dep-dcbfb96k1f9s73dpd3jg` (LIVE), serving docs commit `9be1904e83825401373657236a3fdba43f9946ce`; Part 49 source/test commit is included. Part 50 automated verification and deployment are pending.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011

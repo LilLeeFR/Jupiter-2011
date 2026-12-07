@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {crewMemoryEntries} from '../src/game/CrewMemorySystem.ts';
 import {forensicEntries} from '../src/game/ForensicEvidenceSystem.ts';
-import {resolveCrewMemoryForensicContext} from '../src/game/CrewMemoryForensicContextSystem.ts';
+import {resolveCrewMemoryForensicContext,resolveForensicCrewMemoryContext,canOpenForensicCrewMemory} from '../src/game/CrewMemoryForensicContextSystem.ts';
 
 test('a memory-to-forensic link stays hidden until both records are recovered',()=>{
  assert.equal(resolveCrewMemoryForensicContext('case-memory',['case-memory'],[]),null);
@@ -124,4 +124,20 @@ test('reverse resolver does not mutate discovery lists or source catalogs',async
  assert.deepEqual(memories,['case-memory']);assert.deepEqual(forensics,['quarters-manifest']);
  assert.deepEqual(crewMemoryEntries.map(memory=>memory.id),memoryIds);
  assert.deepEqual(forensicEntries.map(record=>record.id),forensicIds);
+});
+
+
+test('forensic archive memory links open only independently recovered same-compartment memories',()=>{
+ assert.equal(canOpenForensicCrewMemory('quarters-manifest','case-memory',['quarters-manifest'],['case-memory']),true);
+ assert.equal(canOpenForensicCrewMemory('quarters-manifest','case-memory',[],['case-memory']),false);
+ assert.equal(canOpenForensicCrewMemory('quarters-manifest','case-memory',['quarters-manifest'],[]),false);
+ assert.equal(canOpenForensicCrewMemory('quarters-manifest','forrest-memory',['quarters-manifest'],['forrest-memory']),false);
+ assert.equal(canOpenForensicCrewMemory('armory-log','case-memory',['armory-log'],['case-memory']),false);
+ assert.equal(canOpenForensicCrewMemory('unknown','case-memory',['unknown'],['case-memory']),false);
+});
+
+test('forensic archive memory links are limited to memories actually returned by the reverse resolver',()=>{
+ const resolved=resolveForensicCrewMemoryContext('quarters-manifest',['quarters-manifest'],['case-memory','forrest-memory','case-memory-02']);
+ assert.deepEqual(resolved?.memories.map(memory=>memory.id),['case-memory','case-memory-02']);
+ assert.equal(canOpenForensicCrewMemory('quarters-manifest','forrest-memory',['quarters-manifest'],['case-memory','forrest-memory']),false);
 });

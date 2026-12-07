@@ -988,3 +988,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The first Part 49 test run exposed an over-broad test expectation for lower-deck forensic records; it was corrected. The successful rerun confirms 1,263 passing tests and zero failures.
 - No browser playthrough, screen-reader, physical iPad/controller or measured performance acceptance is claimed.
 - Next continuation must begin with Part 50 after the user explicitly says `CONTINUE`.
+
+
+## Part 50 handoff — actionable forensic-to-memory navigation
+- Forensic archive cards now expose an `OPEN RECOVERED MEMORY` action beside each eligible personal-memory reference.
+- The action revalidates both recovery states and exact compartment match before opening the existing crew-memory viewer. It does not recover records or alter save/progression state.
+- Added `canOpenForensicCrewMemory` and two regression tests. Automated production results and Render status are recorded in the Part 50 completion note once verified.
+- Manual browser, keyboard/screen-reader, tablet and save/reload acceptance remain required.

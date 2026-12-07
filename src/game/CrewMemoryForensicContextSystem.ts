@@ -65,3 +65,9 @@ export function resolveForensicCrewMemoryContext(
   memories
  };
 }
+
+/** A forensic archive link may open a memory only while both source records remain recovered. */
+export function canOpenForensicCrewMemory(forensicId:unknown,memoryId:unknown,recoveredForensics:readonly string[],recoveredMemories:readonly string[]):boolean{
+ const context=resolveForensicCrewMemoryContext(forensicId,recoveredForensics,recoveredMemories);
+ return !!context?.memories.some(memory=>memory.id===memoryId);
+}

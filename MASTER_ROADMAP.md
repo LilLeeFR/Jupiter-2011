@@ -1100,3 +1100,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [ ] Verify both directions of the archive context in a live browser, including save/reload, keyboard navigation, screen-reader behavior and narrow tablet layout.
 - [x] Production gate: **1,263/1,263 tests passed, 0 failed**; TypeScript and Vite production builds passed (1.70s). Render deployment `dep-dcbfapsipgvc73aknhdg` is LIVE for code commit `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8`.
 - [ ] Manual browser/device verification remains open.
+
+
+## Part 50 — actionable bidirectional crew-memory archive navigation
+- [x] Audit the Part 49 reverse context: it listed recovered memories in forensic cards but did not let the player open those records from that side of the archive.
+- [x] Add a pure eligibility check that permits navigation only when the forensic record and the target personal memory are both independently recovered and share the authored compartment.
+- [x] Add keyboard-focusable, explicitly labelled `OPEN RECOVERED MEMORY` controls to eligible forensic cards; keep all labels inserted through text-safe DOM APIs.
+- [x] Route the action to the existing crew-memory viewer without recovering new evidence, changing mission progression, or creating another save field.
+- [x] Add regression coverage for both discovery gates, same-compartment matching, lower-deck records without memory counterparts, invalid IDs and resolver-limited links.
+- [ ] Manually verify archive-to-memory navigation, close/return behavior, keyboard focus, screen-reader announcements, narrow tablet layout and save/reload in a browser.
+- Production test/build/deployment results are recorded below after Render verification.

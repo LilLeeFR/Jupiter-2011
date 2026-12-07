@@ -1451,3 +1451,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 8. Corrected production run: **1,263/1,263 tests passed, 0 failed**. TypeScript passed and Vite production build completed in 1.70s.
 9. Render deployment `dep-dcbfapsipgvc73aknhdg` verified **LIVE** for code commit `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8`.
 10. The existing Three.js chunk-size advisory remains non-fatal. Manual browser/device acceptance remains outstanding.
+
+
+## Part 50 — actionable bidirectional crew-memory archive navigation
+1. Reviewed the Part 49 forensic-card reverse context and confirmed it displayed matching recovered memory titles as plain text only. The player could not open a linked memory from the forensic side of the archive.
+2. Added `canOpenForensicCrewMemory`, which delegates to the existing reverse resolver and returns true only for a memory present in the independently recovered, same-compartment result set.
+3. Added a keyboard-focusable button for each eligible recovered memory in its forensic record card. The button carries both source IDs and an explicit accessible label; its action revalidates both discovery sets before opening the existing crew-memory viewer.
+4. Kept the original forensic and personal-memory records independent. No new discovery, save key, save migration, mission gate, chronology, ending or evidence content was introduced.
+5. Added regression tests for positive navigation, each independent recovery gate, cross-compartment denial, lower-deck records with no memory counterpart, invalid IDs and resolver-limited targets.
+6. Browser interaction and assistive-technology acceptance remain open; automated production verification follows.

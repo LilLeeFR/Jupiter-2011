@@ -1640,3 +1640,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript project build: PASS. Vite production build: PASS (`✓ built in 1.70s`).
 - Render deployment `dep-dcbfapsipgvc73aknhdg` is LIVE for code commit `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8`.
 - Existing Three.js chunk-size advisory remains non-fatal. Manual browser acceptance was not performed.
+
+
+## Part 50 — actionable bidirectional crew-memory archive navigation
+- Added guarded forensic-to-memory navigation controls for already-recovered same-compartment records.
+- The action rechecks both independent recovery sets at click time and opens the existing memory viewer; it cannot unlock evidence.
+- Added two regression tests covering both gates, same-compartment eligibility, invalid/lower-deck records and resolver-limited links.
+- Production test/build/deployment verification pending.
