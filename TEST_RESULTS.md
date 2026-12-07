@@ -1578,3 +1578,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Preserved the existing fallback for non-roster labels and the spoken-text sanitizer.
 - Added tests for six full-name captions and voice/roster identity consistency.
 - Production test/build and Render deployment verification pending.
+
+## Part 44 — debrief chronology gate hardening
+- Changed the default chronology-completion argument in `advanceDebrief` to `false`.
+- Updated valid progression tests to supply explicit chronology proof.
+- Added a regression test proving an omitted proof cannot advance the chronology section.
+- Production tests/build and Render deployment verification pending.
