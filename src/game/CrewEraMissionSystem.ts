@@ -1,0 +1,26 @@
+export type CrewEraObjectiveId='planning-record'|'crew-announcement'|'launch-orbit-record';
+export type CrewEraMissionState={completed:CrewEraObjectiveId[]};
+export type CrewEraPosition={x:number;z:number};
+export type CrewEraGuidance={chapterTitle:string;objective:string;destination:string;instruction:string;target:CrewEraPosition;distance:number;direction:string};
+export const crewEraSequence:readonly CrewEraObjectiveId[]=['planning-record','crew-announcement','launch-orbit-record'];
+const validIds=new Set<string>(crewEraSequence);
+const objectives:Record<CrewEraObjectiveId,{title:string;destination:string;instruction:string;target:CrewEraPosition}>={
+ 'planning-record':{title:'MISSION PLANNING // 2009-02-04',destination:'NAVIGATION // PLANNING RECORD',instruction:'Travel to Navigation and inspect the planning record dated 2009-02-04. The selected dossier supplies the date, not the decisions made that day.',target:{x:13.15,z:-14.6}},
+ 'crew-announcement':{title:'CREW ANNOUNCEMENT // 2010-11-29',destination:'CREW QUARTERS // ROSTER DISPLAY',instruction:'Review the 2010-11-29 crew announcement. Preserve the five flight-crew names and Nicholas Stewart’s ground-side CAPCOM / Flight Director role.',target:{x:-13.15,z:-14.6}},
+ 'launch-orbit-record':{title:'LAUNCH & JUPITER ORBIT // 2011',destination:'COMMAND DECK // FLIGHT CHRONOLOGY',instruction:'Review the dossier dates: launch on 2011-03-23 and Jupiter orbit on 2011-03-26. No undocumented transit events are added.',target:{x:0,z:-75.2}}
+};
+export function isCrewEraObjectiveId(value:unknown):value is CrewEraObjectiveId{return typeof value==='string'&&validIds.has(value);}
+export function initialCrewEraMission():CrewEraMissionState{return {completed:[]};}
+export function completeCrewEraMission():CrewEraMissionState{return {completed:[...crewEraSequence]};}
+export function restoreCrewEraMission(value:unknown):CrewEraMissionState{if(!value||typeof value!=='object')return initialCrewEraMission();const raw=(value as {completed?:unknown}).completed;if(!Array.isArray(raw))return initialCrewEraMission();const supplied=new Set(raw.filter(isCrewEraObjectiveId)),completed:CrewEraObjectiveId[]=[];for(const id of crewEraSequence){if(!supplied.has(id))break;completed.push(id);}return {completed};}
+export function nextCrewEraObjective(state:unknown):CrewEraObjectiveId|null{return crewEraSequence[restoreCrewEraMission(state).completed.length]??null;}
+export function crewEraMissionComplete(state:unknown):boolean{return nextCrewEraObjective(state)===null;}
+export function canCompleteCrewEraObjective(state:unknown,id:unknown):id is CrewEraObjectiveId{return isCrewEraObjectiveId(id)&&nextCrewEraObjective(state)===id;}
+export function completeCrewEraObjective(state:unknown,id:unknown):CrewEraMissionState{const safe=restoreCrewEraMission(state);return canCompleteCrewEraObjective(safe,id)?{completed:[...safe.completed,id]}:safe;}
+export function crewEraObjectiveDetails(id:unknown){return isCrewEraObjectiveId(id)?objectives[id]:null;}
+export function resolveCrewEraGuidance(state:unknown,position:CrewEraPosition,yaw=0):CrewEraGuidance|null{
+ const id=nextCrewEraObjective(state);if(!id)return null;
+ const item=objectives[id],x=Number.isFinite(position?.x)?position.x:0,z=Number.isFinite(position?.z)?position.z:0,dx=item.target.x-x,dz=item.target.z-z,distance=Math.hypot(dx,dz),bearing=((Math.atan2(dx,-dz)-yaw)*180/Math.PI+360)%360;
+ const direction=bearing<22.5||bearing>=337.5?'AHEAD':bearing<67.5?'AHEAD / STARBOARD':bearing<112.5?'STARBOARD':bearing<157.5?'AFT / STARBOARD':bearing<202.5?'AFT':bearing<247.5?'AFT / PORT':bearing<292.5?'PORT':'AHEAD / PORT';
+ return {chapterTitle:'PRE-LAUNCH & DEPARTURE',objective:item.title,destination:item.destination,instruction:item.instruction,target:item.target,distance,direction};
+}
