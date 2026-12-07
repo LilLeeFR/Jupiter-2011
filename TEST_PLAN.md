@@ -769,3 +769,21 @@ Manual browser acceptance still required:
 - [ ] Toggle general dialogue subtitles off and on; confirm the cinematic attribution and dialogue caption remain readable and not duplicated awkwardly.
 - [ ] Check narrow desktop and mobile/tablet layouts for clipping or overlap.
 - [ ] Check screen-reader announcements for speaker and dialogue changes without repeated announcement loops.
+
+## Part 43 — dialogue subtitle identity acceptance
+Automated coverage:
+- [x] Case D. Baker full-name attribution.
+- [x] Forrest Waldron full-name attribution.
+- [x] Mateo O. Algo full-name attribution.
+- [x] Joseph J. Bartolozzi full-name attribution.
+- [x] Darren Watkins Jr. full-name attribution.
+- [x] Nicholas Stewart full-name attribution.
+- [x] Every voice label matches the canonical CrewSystem roster.
+- [x] Non-roster speaker fallback remains readable.
+- [x] Spoken-text sanitizer remains unchanged.
+
+Manual browser acceptance:
+- [ ] Trigger at least one direct crew dialogue and one radio dialogue for each applicable speaker.
+- [ ] Confirm the full-name caption matches the audible voice and clears after speech.
+- [ ] Toggle subtitles off/on and confirm captions respect the existing preference.
+- [ ] Verify mobile layout and assistive-technology announcements.
