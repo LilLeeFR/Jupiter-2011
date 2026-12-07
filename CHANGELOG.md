@@ -732,3 +732,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added an explicit at-location cue and safe handling of invalid coordinates/headings.
 - The optional task appears only after auxiliary power is online and the player enters the lower service deck.
 - Production gate: 1,186/1,186 tests, TypeScript and Vite passed.
+
+
+## 0.3.28 — Vertical lower deck and elevator integration
+- Completed physical vertical separation of the aft deck at Y = -8, including translated lower-deck collision and deck-aware chunk visibility.
+- Integrated the two-landing elevator with a moving cabin, gates, call panels, cabin selector, smooth travel and empty-cabin calling.
+- Added auxiliary-distribution interlocks, cabin motor audio and a moving cabin light.
+- Extended save version 18 to persist the player deck and elevator landing independently while retaining versions 15–17 compatibility.
+- Fixed interaction hitboxes to support moving/chunked Object3D parents.
+- Production gate: 1,214/1,214 tests, TypeScript and Vite passed.
