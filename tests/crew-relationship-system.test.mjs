@@ -24,3 +24,10 @@ test('restore preserves a trusted milestone only when two distinct pair signals 
 test('a saved milestone cannot borrow signals from a different crew pair',()=>{assert.deepEqual(restoreCrewRelationships({signals:['exchange:forrest-joseph-raw-trace'],seenBeats:['case-darren-recognized','forrest-joseph-recognized']}),{signals:['exchange:forrest-joseph-raw-trace'],seenBeats:['forrest-joseph-recognized']});});
 test('unknown and duplicate signals cannot satisfy relationship milestone thresholds',()=>{assert.deepEqual(restoreCrewRelationships({signals:['exchange:case-darren-checkback','unknown','exchange:case-darren-checkback'],seenBeats:['case-darren-recognized','case-darren-trusted']}),{signals:['exchange:case-darren-checkback'],seenBeats:['case-darren-recognized']});});
 test('relationship resolver cannot redeliver a milestone removed as unearned during restoration',()=>{const restored=restoreCrewRelationships({signals:['exchange:case-darren-checkback'],seenBeats:['case-darren-trusted']});const result=resolveCrewRelationships(restored,[]);assert.deepEqual(result.beats.map(beat=>beat.id),['case-darren-recognized']);assert.deepEqual(result.state.seenBeats,['case-darren-recognized']);});
+
+test('early evidence scenes contribute distinct relationship milestones for their crew pairs',()=>{
+ const packet=resolveCrewRelationships(null,['scene:maintenance-packet-chain']);
+ assert.equal(packet.beats[0]?.id,'case-darren-recognized');
+ const first=resolveCrewRelationships(null,['scene:first-transmission-review']);
+ assert.equal(first.beats[0]?.id,'forrest-joseph-recognized');
+});
