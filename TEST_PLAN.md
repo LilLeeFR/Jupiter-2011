@@ -712,3 +712,23 @@ Manual browser acceptance still required:
 - [ ] Inspect the checklist and confirm the HUD immediately advances to Chapter 5 / final investigation.
 - [ ] Reload with the checklist already inspected and confirm the objective does not reappear.
 - [ ] Verify controller, touch and responsive HUD behavior during the lower-deck mission.
+
+
+## Part 40 — cinematic progression acceptance
+Automated coverage:
+- [x] Archive reconstruction requires all four crew transmissions.
+- [x] Archive reconstruction also requires the mandatory Escape Pod Bay checklist.
+- [x] Incident reconstruction cannot leap ahead of an unseen archive-reconstruction cinematic when the lower-deck prerequisite is missing.
+- [x] Final transmission does not directly start the cinematic over the recording journal.
+- [x] Recording and inspection journal dismissal request pending cinematic resolution.
+- [x] Escape-key dismissal requests pending cinematic resolution.
+- [x] Chapter 4 narrative describes the checklist-before-cinematic order.
+
+Manual browser acceptance still required:
+- [ ] On a fresh save, recover the first three transmissions and confirm no archive-reconstruction cinematic plays.
+- [ ] Recover the fourth transmission; verify the lower-deck objective appears and the recording journal remains usable.
+- [ ] Preserve the Escape Pod Bay checklist; verify the inspection journal stays usable until closed.
+- [ ] Close the journal with its close button and separately with Escape; verify the cinematic starts only after dismissal.
+- [ ] Verify the cinematic cues/audio, natural completion and skip; confirm the next eligible scene order.
+- [ ] Reload with the checklist already recovered and confirm no objective regression or duplicate cinematic.
+- [ ] Verify controller/touch and responsive overlay behavior.
