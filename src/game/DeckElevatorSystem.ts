@@ -17,8 +17,8 @@ export function requestDeckElevator(state:DeckElevatorState,destination:ShipDeck
 export function advanceDeckElevator(state:DeckElevatorState,dt:number,duration=4.5):DeckElevatorState{
  const safe=restoreDeckElevator(state);
  if(!safe.moving||!safe.destinationDeck)return safe;
- const delta=Number.isFinite(dt)?Math.max(0,Math.min(dt,seconds)):0;
  const seconds=Number.isFinite(duration)?Math.max(1,duration):4.5;
+ const delta=Number.isFinite(dt)?Math.max(0,Math.min(dt,seconds)):0;
  const progress=Math.min(1,safe.progress+delta/seconds);
  if(progress>=1)return {currentDeck:safe.destinationDeck,destinationDeck:null,progress:1,doorsOpen:true,moving:false};
  return {...safe,progress,doorsOpen:false,moving:true};
