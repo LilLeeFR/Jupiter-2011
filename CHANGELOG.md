@@ -678,3 +678,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Malformed roots, skipped milestones and unearned closing claims can no longer create a falsely sealed or soft-locked debrief.
 - Legitimately completed debrief progress remains preserved across save restoration.
 - Added five regression tests; production gate passed 1,136/1,136 tests, TypeScript and Vite.
+
+
+## 0.3.21 — Full campaign completion gate
+- Added a distinct Chapter 5 final-investigation mission state after crew transmissions are recovered.
+- Campaign completion now requires the five primary evidence files, 11 chronology entries, sealed debrief, observation-array power and all four post-game fragments.
+- Added Chapter 5 mapping, dynamic archive guidance and runtime mission-state wiring.
+- Production gate: 1,143/1,143 tests, TypeScript and Vite passed.
