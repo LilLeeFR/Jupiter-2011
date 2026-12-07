@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 0400161e9ca6d4ac41f7de5520784d5f2ae8ed52 (Part 22 mission/objective integration and engineering evidence gate; 1,088/1,088 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcaed0u8bjmc7396r110 — LIVE (commit 0400161e9ca6d4ac41f7de5520784d5f2ae8ed52; 1,088/1,088 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 7721f533269b78af30f9bad0deede3679105b25a (Part 23 save-backup transaction safety; 1,096/1,096 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcbbn84ipgvc73bd5oh0 — LIVE (commit 7721f533269b78af30f9bad0deede3679105b25a; 1,096/1,096 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1114,3 +1114,25 @@ This milestone completes the reliability foundation for the existing objective g
 8. Added an explicit evidence prerequisite to fuse/coolant repair and all circuit activations; the physical panel now explains the block.
 9. Added regression tests for pure engineering gates and main-runtime wiring.
 10. Ran the complete production gate and updated project records. Final: 1,088/1,088 tests, TypeScript PASS, Vite PASS; Render LIVE. Manual browser/device testing remains NOT RUN.
+
+
+## Part 23 — Save backup import/export integrity (implemented and production-verified)
+- Audited the current save-backup UI and found export storage reads were unguarded, while import duplicated its own destructive remove/write/rollback sequence directly inside the event handler.
+- Added `collectSaveEntries` to read only `jupiter2011-` keys and fail closed when browser storage access is denied. Export now uses this helper and reports a clear read failure rather than throwing from the click handler.
+- Added `replaceSaveEntries` to validate the incoming bundle, snapshot current namespaced data, replace only Jupiter keys, preserve unrelated site storage, and restore the previous namespaced values after a write/removal failure where storage permits.
+- Routed the import handler through the tested transaction helper; failed imports return without reloading. Successful imports reload only after the complete replacement succeeds.
+- Added simulated storage tests for read denial, successful replacement, unrelated-key preservation, quota failure rollback, removal failure rollback, and invalid input no-mutation. Added source integration checks proving the actual export/import UI uses the helpers.
+- Production gate: **1,096/1,096 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`1.57s`). Gameplay commit `7721f533269b78af30f9bad0deede3679105b25a`; Render deployment `dep-dcbbn84ipgvc73bd5oh0` LIVE. Existing Three.js chunk-size advisory remains.
+- Browser file-picker/download and Safari/iPad backup acceptance remain NOT RUN. The rollback path is best-effort because browser storage can deny all subsequent writes; the UI reports this honestly.
+
+### Ten-step implementation record
+1. Re-inspected current main-branch save-backup format and event handlers.
+2. Identified unguarded localStorage reads in the export flow.
+3. Identified duplicated destructive import/rollback logic embedded in the UI.
+4. Added a storage adapter contract for deterministic tests.
+5. Implemented a guarded namespaced save-entry collector.
+6. Implemented validated replacement with pre-import snapshot and rollback.
+7. Wired export and import controls to the shared helpers.
+8. Added failure-injection tests for read, removal and quota errors.
+9. Added UI integration tests to prevent the controls bypassing the helpers.
+10. Ran the production gate and deployed the verified result. Manual browser/device tests remain outstanding.

@@ -1152,3 +1152,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Expanded engineering tests for evidence prerequisites and source-level runtime wiring. Intermediate production runs exposed test fixture and source matcher mistakes; corrected them before final verification.
 - Final commit `0400161e9ca6d4ac41f7de5520784d5f2ae8ed52`: **1,088/1,088 tests passed, 0 failed**; TypeScript project check PASS; Vite production build PASS (`2.05s`). Render deployment `dep-dcaed0u8bjmc7396r110` LIVE. Existing Three.js 506.50 kB advisory remains.
 - Manual browser playthrough, cinematic audio/skip/reload, engineering puzzle sequence, and desktop/touch/controller acceptance remain NOT RUN.
+
+
+## 2026-12-07 — Part 23 save-backup import/export integrity
+- Re-inspected current main branch and the existing `SaveBackupSystem` implementation, UI import/export handlers, and backup tests.
+- Found export enumerated `localStorage` without guarding storage access; privacy/security settings can throw and abort the click handler.
+- Found import's snapshot/remove/write/rollback transaction was duplicated inside the main UI event handler, leaving the critical recovery behavior without direct unit coverage.
+- Added `collectSaveEntries` to read only game-namespaced keys and return a safe failure result when storage reads are blocked.
+- Added `replaceSaveEntries` to validate the bundle, snapshot existing Jupiter entries, replace only those entries, preserve unrelated storage, and attempt restoration of the snapshot on any removal/write failure.
+- Rewired export/import UI to the shared tested helpers. Failed imports do not reload the page; successful imports reload only after replacement completes.
+- Added simulated Storage tests for blocked reads, quota/write failures, removal failures, unrelated keys, invalid input and rollback. Added source integration tests verifying the actual UI invokes the helpers.
+- Gameplay commit `7721f533269b78af30f9bad0deede3679105b25a`: **1,096/1,096 tests passed, 0 failed**; TypeScript PASS; Vite PASS (`1.57s`). Render deployment `dep-dcbbn84ipgvc73bd5oh0` LIVE.
+- Browser file-picker/download, cross-profile import, Safari/iPad and real quota-exhaustion acceptance remain NOT RUN. Rollback is best-effort when browser storage continues rejecting writes.

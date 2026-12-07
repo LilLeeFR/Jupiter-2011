@@ -632,3 +632,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Fixed pending cinematic continuation to use the story eligibility resolver without recursion and share the same path on saved-session resume.
 - Enforced recovery of the sealed maintenance case before engineering repairs, circuit activation or opening the engineering panel.
 - Added integration regression coverage for story waypoints, physical world interactions, all four recording guidance points and the evidence gate.
+
+
+## 0.3.14 — Save backup integrity
+- Added guarded collection of Jupiter save entries for export.
+- Centralized import replacement and rollback, preserving unrelated localStorage keys and restoring the previous Jupiter key set when a write/removal fails where possible.
+- Added storage failure-injection and UI integration regression tests.

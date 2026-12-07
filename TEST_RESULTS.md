@@ -1355,3 +1355,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcaed0u8bjmc7396r110`: LIVE for commit `0400161e9ca6d4ac41f7de5520784d5f2ae8ed52`.
 - Existing Three.js chunk-size advisory remains; production build succeeded.
 - Manual browser testing of chapter navigation, interaction sequence, cinematic playback/skip/reload and saved-session continuation: NOT RUN.
+
+
+## Part 23 — save backup import/export integrity
+- Added unit coverage for namespaced storage collection, blocked reads, successful replacement, preservation of unrelated site keys, rollback after quota/write failure, rollback after removal failure, and invalid input without mutation.
+- Added UI integration coverage proving export calls the guarded collector and import calls the rollback-safe replacement helper.
+- Final automated suite: **1,096 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.57s`).
+- Render deployment `dep-dcbbn84ipgvc73bd5oh0`: LIVE for commit `7721f533269b78af30f9bad0deede3679105b25a`.
+- Existing Three.js chunk-size advisory remains; production build succeeded.
+- Browser download/file-picker, clean-profile import, Safari/iPad and physical storage quota failure tests: NOT RUN.
+- Rollback is best-effort if browser storage continues rejecting writes during recovery; the importer does not reload after a failed transaction.
