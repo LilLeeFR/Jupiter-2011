@@ -40,7 +40,7 @@ export function resolvePreIncidentEvidenceContext(
  if(!records.length)return null;
  return {
   heading:'RECOVERED ANOMALY REPORTS // BEFORE INCIDENT RECORDING',
-  description:'The recovered crew records shown here carry timestamps earlier than the dossier’s 07:30 incident recording. They preserve separate observations made on different ship systems.',
+  description:records.length===1?'One recovered crew record carries a timestamp earlier than the dossier’s 07:30 incident recording. It preserves a separate observation from one ship system.':records.length+' recovered crew records carry timestamps earlier than the dossier’s 07:30 incident recording. They preserve separate observations from different ship systems.',
   caveat:'TEMPORAL CONTEXT ONLY: these records do not establish a shared cause, prove the incident sequence, or verify what happened during the recording. Their device timestamps and source limitations remain independent.',
   records
  };
