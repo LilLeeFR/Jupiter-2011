@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), seven triggered cinematic sequences (opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, incident reconstruction and final archive ending), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), seven triggered cinematic sequences (opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, incident reconstruction and final archive ending), two new encounter-gated early-campaign crew scenes (maintenance packet and first transmission), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -892,3 +892,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Persist the new cinematic ID through the existing validated cutscene history.
 - [x] Render verification: **1,046/1,046 tests passed**, TypeScript and Vite production build PASS; deployment `dep-dcadlcoae00c73du3su0` LIVE.
 - [ ] Manually verify camera movement, narration/subtitle synchronization, skip behavior, chronology/debrief sequencing and save/reload in browser.
+
+
+## Part 32 — Early-campaign character storytelling
+- [x] Add original Case dialogue and persistent Case/Darren scene when the maintenance case is recovered.
+- [x] Add original Forrest dialogue and persistent Forrest/Mateo scene when the first crew transmission is recovered.
+- [x] Queue scene events until both participating crew echoes have been encountered; persist and deliver each scene once.
+- [x] Connect early story scenes to task responses and relationship progression.
+- [x] Production gate: 1,154/1,154 tests, TypeScript and Vite PASS; Render deployment dep-dcbd2a8ic9ks7383lhhg LIVE.
+- [ ] Manually verify scene delivery, browser speech/subtitles, save/reload and encounter ordering.
