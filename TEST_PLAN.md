@@ -796,7 +796,8 @@ Automated coverage:
 - [x] Chronology section advances only when explicit proof is true.
 - [x] Assessment and closing sections retain their existing order.
 - [x] Restored debrief progress remains canonicalized by the existing restore logic.
-- [ ] Full production test/build gate and Render deployment verification.
+- [x] Full production gate: 1,233/1,233 tests passed; TypeScript and Vite production builds passed; Render LIVE at dep-dcbe75fb9u1s73fndvhg.
+
 Manual acceptance:
 - [ ] Fresh save: recover five files, review all 11 chronology entries, then complete the four debrief sections.
 - [ ] Attempt to continue the chronology debrief before all entries are reviewed; confirm it remains locked.
