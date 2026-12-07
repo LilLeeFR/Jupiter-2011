@@ -1568,3 +1568,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Final production gate: **1,308/1,308 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.68s).
 - Render deployment: `dep-dcbhk7mc6qcc73c5fv8g` — **LIVE** for code revision `5c793de050f57aec5abef8101fce438617b79d16`.
 - Manual browser interaction, station collision/raycast reachability, cinematic skip/resume, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
+
+
+## 2026-12-07 — Part 59: Post-game prerequisite integrity
+- Audited post-game state restoration, debrief prerequisite proof, gallery-power dependency for the return-pulse fragment, final epilogue access and campaign completion facts.
+- Made post-game prerequisite checks strict: a debrief must be literal `true`, and the signal-echo fragment requires gallery power literal `true`.
+- Changed the unlock transition to revoke stale unlock/recovered-fragment state when the debrief proof is invalid, rather than preserving an already-unlocked state.
+- Added three regressions for stale unlock revocation, malformed proof values and epilogue closure after revocation.
+- Verified on Render: 1,311 tests passed, zero failed; TypeScript and Vite production build passed; deployment dep-dcbhm473l46c738b5ef0 LIVE.
+- Manual browser and full-playthrough acceptance remain outstanding.
