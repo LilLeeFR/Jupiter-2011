@@ -658,3 +658,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Retains version-15 legacy-save compatibility while rejecting unsupported/future versions.
 - Malformed flags, state containers, progression collections and open-door collections now fail closed rather than partially restoring the campaign.
 - Added 12 regression tests for validation and loader integration.
+
+
+## 0.3.18 — Post-game archive dependency integrity
+- Post-game restoration now respects the observation-gallery power prerequisite for the return-pulse fragment.
+- Startup restores gallery power before dependent post-game archive state.
+- Malformed post-game roots fail closed; unknown and duplicate fragment IDs are normalized.
+- Added six regression tests for restore dependencies and normalization.

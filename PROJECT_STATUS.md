@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 6d9d5b568aa10ab58adecc5293cacdb16480f7eb (Part 26 save-envelope validation; 1,120/1,120 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcbcku4ipgvc73berf1g — LIVE (commit 6d9d5b568aa10ab58adecc5293cacdb16480f7eb; 1,120/1,120 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 65ebe787663f71548635bb1362c057463fbb2e30 (Part 27 post-game archive dependency reconciliation; 1,126/1,126 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcbcmfe7bikc73atgo10 — LIVE (commit 65ebe787663f71548635bb1362c057463fbb2e30; 1,126/1,126 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1200,3 +1200,25 @@ This milestone completes the reliability foundation for the existing objective g
 8. Connected validation directly between JSON parsing and campaign-state application.
 9. Added 12 regression tests, including source-level proof that the loader validates before restoring.
 10. Ran the complete production gate and verified the resulting Render deployment LIVE. Manual browser acceptance remains outstanding.
+
+
+## Part 27 — Post-game archive dependency reconciliation (implemented and production-verified)
+- Audited the live restore order for the debrief, incident chronology, observation-gallery power and post-game archive.
+- Found that post-game fragments were restored before gallery power, so a forged or stale save could preserve the `signal-echo` fragment without satisfying its observation-array power prerequisite. This could make the post-game archive report completion inconsistently with actual gameplay state.
+- Restored gallery power first, then restored post-game progress with the verified `galleryPower.complete` prerequisite.
+- Hardened `restorePostgame` to reject array roots, keep the archive locked unless the debrief is complete, and retain the return-pulse fragment only when gallery power is complete. Unknown and duplicate IDs continue to normalize to the known catalog.
+- Added six regression tests for dependency gating, legacy two-argument safe behavior, malformed roots, duplicate/unknown IDs and loader restore ordering.
+- Production gate: **1,126/1,126 tests passed, 0 failed**, TypeScript PASS, Vite production build PASS (`1.97s`). Existing Three.js 506.50 kB chunk-size advisory remains non-fatal.
+- Gameplay commit `65ebe787663f71548635bb1362c057463fbb2e30`; Render deployment `dep-dcbcmfe7bikc73atgo10` LIVE. Manual browser backup-import and archive recovery acceptance remain NOT RUN.
+
+### Ten-step implementation record
+1. Re-verified the live `main` branch and current Render deployment.
+2. Inspected evidence, debrief, chronology, post-game and gallery-power restore systems.
+3. Traced startup restore order and identified post-game restoration occurring before gallery power.
+4. Confirmed the return-pulse fragment has a live collection prerequisite that restoration did not enforce.
+5. Added the gallery-power prerequisite to the post-game restore API.
+6. Made invalid array-root post-game data fail closed.
+7. Reordered startup restore so gallery power is restored before post-game state.
+8. Added six regression tests covering gating, normalization and integration order.
+9. Ran the full test, TypeScript and Vite production gates successfully.
+10. Verified the gameplay commit deployed LIVE on Render. Manual browser acceptance remains outstanding.

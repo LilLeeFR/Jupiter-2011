@@ -1403,3 +1403,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbcku4ipgvc73berf1g`: LIVE for gameplay commit `6d9d5b568aa10ab58adecc5293cacdb16480f7eb`.
 - Existing Three.js chunk-size advisory (>500 kB) remains non-fatal.
 - Manual browser corruption/recovery, version-15 physical migration, Safari/iPad and controller acceptance: NOT RUN.
+
+
+## 2026-12-07 — Part 27 post-game archive dependency integrity
+- Added gallery-power-aware post-game restore and reordered startup restoration so the prerequisite is loaded before dependent archive fragments.
+- Return-pulse `signal-echo` data is now discarded if the debrief is not complete, the archive is not unlocked, or the observation array power state is incomplete.
+- Added six tests: fragment discarded without gallery power; fragment preserved with gallery power; safe legacy two-argument behavior; malformed array-root rejection; duplicate/unknown ID normalization; main-loader dependency order.
+- Automated tests: **1,126 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.97s`).
+- Render deployment `dep-dcbcmfe7bikc73atgo10`: LIVE for gameplay commit `65ebe787663f71548635bb1362c057463fbb2e30`.
+- Existing Three.js chunk-size advisory (>500 kB) remains non-fatal.
+- Manual browser import/reload and full post-game collection acceptance: NOT RUN.

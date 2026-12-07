@@ -1192,3 +1192,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added 12 targeted tests for valid current saves, version-15 compatibility, unsupported versions, malformed root/flags/containers/arrays, input immutability and loader wiring.
 - Final production gate: **1,120/1,120 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`1.70s`). Gameplay commit `6d9d5b568aa10ab58adecc5293cacdb16480f7eb`; Render deployment `dep-dcbcku4ipgvc73berf1g` LIVE. Three.js chunk-size advisory remains non-fatal.
 - Manual browser tests with deliberately corrupted localStorage, real version-15 save migration and cross-browser recovery remain NOT RUN.
+
+
+## 2026-12-07 — Part 27 post-game archive dependency reconciliation
+- Audit found the startup loader restored `jupiter2011-postgame-v1` before restoring `jupiter2011-gallery-power-v1`. The `signal-echo` fragment requires a powered observation array during live collection, but the restore path did not enforce that same prerequisite.
+- Updated startup order: restore gallery power first, then reconcile post-game fragments using the verified gallery completion flag.
+- Updated `restorePostgame(value, debriefComplete, galleryPowerComplete)` to reject malformed array roots, gate archive unlock on a sealed debrief, and discard `signal-echo` unless gallery power is complete. Unknown and duplicate IDs remain normalized to the catalog.
+- Added six regression tests, including a source integration assertion for restore ordering.
+- Final production gate: **1,126/1,126 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`1.97s`). Gameplay commit `65ebe787663f71548635bb1362c057463fbb2e30`; Render deployment `dep-dcbcmfe7bikc73atgo10` LIVE. Manual browser backup/import acceptance remains NOT RUN.
