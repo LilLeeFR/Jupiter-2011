@@ -49,3 +49,30 @@ test('null or malformed mission facts safely return the opening objective',()=>{
  assert.equal(missionStage(null).id,'diagnostics');
  assert.equal(missionStage({}).id,'diagnostics');
 });
+
+const completedSystems=()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;return f;};
+const finalReview=(overrides={})=>({evidenceComplete:false,chronologyComplete:false,debriefComplete:false,galleryPowerComplete:false,postgameFragmentsRecovered:0,postgameFragmentsRequired:4,...overrides});
+test('all transmissions recovered do not falsely complete the campaign before final review',()=>{
+ const f=completedSystems();f.finalReview=finalReview();
+ const stage=missionStage(f);
+ assert.equal(stage.id,'investigation');assert.equal(stage.complete,false);assert.equal(stage.progress,0);assert.equal(stage.total,8);
+});
+test('final investigation progress counts evidence, chronology, debrief, gallery power and archive fragments',()=>{
+ const f=completedSystems();f.finalReview=finalReview({evidenceComplete:true,chronologyComplete:true,postgameFragmentsRecovered:2});
+ const stage=missionStage(f);
+ assert.equal(stage.id,'investigation');assert.equal(stage.progress,4);assert.equal(stage.total,8);assert.equal(missionProgress(f),0.5);
+});
+test('campaign completion requires every final-review gate and all required fragments',()=>{
+ const f=completedSystems();f.finalReview=finalReview({evidenceComplete:true,chronologyComplete:true,debriefComplete:true,galleryPowerComplete:true,postgameFragmentsRecovered:4});
+ assert.equal(missionStage(f).id,'complete');assert.equal(missionStage(f).complete,true);assert.equal(missionProgress(f),1);
+});
+test('missing final-review gates keep the final objective active even with every fragment count claimed',()=>{
+ const f=completedSystems();f.finalReview=finalReview({postgameFragmentsRecovered:4});
+ assert.equal(missionStage(f).id,'investigation');assert.equal(missionStage(f).complete,false);
+});
+test('final-review fragment counts are finite and bounded',()=>{
+ const f=completedSystems();f.finalReview=finalReview({evidenceComplete:true,chronologyComplete:true,debriefComplete:true,galleryPowerComplete:true,postgameFragmentsRecovered:999,postgameFragmentsRequired:4});
+ assert.equal(missionStage(f).id,'complete');
+ const g=completedSystems();g.finalReview=finalReview({postgameFragmentsRecovered:Infinity});
+ assert.equal(missionStage(g).progress,0);
+});
