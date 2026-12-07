@@ -992,3 +992,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add strict progression, malformed-state, story-guidance, campaign-director and physical-world integration tests.
 - [x] Production verification: 1,219/1,219 tests passed; TypeScript and Vite production builds passed; Render deployment LIVE.
 - [ ] Manually verify the full mission route in a browser, including elevator operation, lower-deck traversal, physical checklist interaction, HUD advancement, save/reload and controller/touch.
+
+
+## Part 40 — Cinematic and mission-transition synchronization
+- [x] Audit cutscene history, pending-cutscene resolver, Chapter 4 narrative, recording interactions and lower-deck inspection flow.
+- [x] Require both all four crew transmissions and the mandatory Escape Pod Bay checklist before archive-reconstruction becomes eligible.
+- [x] Remove the direct archive-cinematic trigger that bypassed progression facts.
+- [x] Defer playback until the recording or inspection journal is dismissed, avoiding overlapping cinematic and journal overlays.
+- [x] Resume eligible cutscenes after either the close button or Escape key dismisses the journal.
+- [x] Preserve saved-session recovery: already-inspected checklist records satisfy the gate; an unseen pending cinematic can resume when the session starts.
+- [x] Update Chapter 4 story-trigger and conclusion text to match the new order.
+- [x] Add resolver, UI handoff and chapter narrative regression coverage.
+- [x] Production verification: 1,221/1,221 tests passed; TypeScript and Vite production build passed; Render deployment LIVE.
+- [ ] Manually verify on a fresh save: fourth transmission → lower-deck objective → checklist inspection → journal dismissal → cinematic; also test skip, save/reload, prior checklist credit and controller/touch.
