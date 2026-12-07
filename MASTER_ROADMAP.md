@@ -1077,3 +1077,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add automated coverage for sealed visibility, full reveal and non-mutation.
 - [x] Production gate for code commit `d65521b8411a6961669966d713ffaf802a5fc486`: 1,247/1,247 tests passed, TypeScript passed, Vite build passed in 2.01s.
 - [ ] Manually verify fresh/partial/full evidence states, reload persistence, keyboard navigation and tablet layout.
+
+
+## Part 48 — crew memory / forensic location context
+- [x] Audit the relationship between 12 personal crew memories and 12 physical forensic records.
+- [x] Add a pure resolver that links a recovered memory only to a separately recovered forensic record from the exact same compartment.
+- [x] Keep the link unavailable until both source records are recovered; no new save keys or migration required.
+- [x] Add explicit location-only caveat: shared compartment does not establish shared time, author, action or cause.
+- [x] Render the comparison in the memory panel with accessible live-region semantics and restrained archive styling.
+- [x] Add eight automated regression tests for discovery gating, all six compartment mappings, unrelated locations, invalid IDs, uncertainty language and non-mutation.
+- [x] Production gate: **1,255/1,255 tests passed, 0 failed**; TypeScript and Vite production builds passed; Render deployment `dep-dcbeoqae8djc739jbcjg` LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
+- [ ] Manually verify all six room pairings, memory playback, panel accessibility, save/reload and narrow tablet layout.
