@@ -1416,3 +1416,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,233/1,233 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.58s.
 - Render deployment **LIVE**: dep-dcbe75fb9u1s73fndvhg, commit c329c49bfa217923507dc584547cd7ee909136b7.
 - Manual acceptance pending for a fresh save, all 11 chronology entries, valid debrief progression and restored progress.
+
+
+## Part 45 — recovered evidence / chronology context (implementation committed; production verification pending)
+- Added a dedicated context panel below the 11-entry mission chronology. It displays the four recovered crew anomaly reports whose own timestamps precede the dossier's 2011-08-29 07:30 incident recording.
+- Each record retains its own timestamp, title, speaker and location. The panel does not rewrite the chronology or claim that a recording directly proves a dossier event.
+- The caveat explicitly preserves independent device/source limitations and states that temporal precedence does not establish a shared cause or the incident sequence.
+- The panel is scoped only to the incident-recording chronology entry; First Contact, Ambush and Survival receive no unsupported evidence links.
+- Added eight automated tests for ordering, malformed timestamps, scope, empty results, non-mutation and uncertainty language.
+- Production test/build and Render deployment verification pending. Manual browser acceptance pending for timeline layout, readability and responsive behavior.
