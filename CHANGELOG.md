@@ -796,7 +796,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - The debrief progression API now fails closed if chronology completion is omitted.
 - Added regression coverage preventing accidental chronology-gate bypass.
 - Runtime progression and save data remain unchanged.
-- Production verification pending.
+- Production gate: 1,241/1,241 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbedi7n46os73eukj10 LIVE for commit 19521c052bb6acf6730ccec2a75c3b945230136b.
+- Manual browser acceptance remains outstanding.
 
 
 ## Part 45 — chronology evidence context
