@@ -803,3 +803,19 @@ Manual acceptance:
 - [ ] Attempt to continue the chronology debrief before all entries are reviewed; confirm it remains locked.
 - [ ] Save/reload partway through chronology review and confirm reviewed entries persist.
 - [ ] Save/reload during the debrief and confirm the next valid step is restored.
+
+
+## Part 45 — chronology evidence context
+Automated coverage:
+- [x] Four recovered crew records are recognized as preceding the dossier's 07:30 incident recording.
+- [x] Record ordering follows each record's timestamp.
+- [x] Equal/later and malformed timestamps are excluded.
+- [x] Other chronology entries receive no unsupported evidence links.
+- [x] Empty inputs produce no panel and the source catalog is not mutated.
+- [x] UI copy explicitly avoids causal and sequence claims.
+
+Manual acceptance:
+- [ ] Open the Mission Chronology archive and inspect the added context panel on desktop.
+- [ ] Verify all four timestamps, speaker labels and locations are readable without clipping.
+- [ ] Verify responsive layout on tablet/small viewport and keyboard navigation through the timeline.
+- [ ] Confirm the panel appears only with the incident-recording entry and does not alter review progress.
