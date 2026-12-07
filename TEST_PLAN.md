@@ -652,3 +652,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Review cross-references, reload the game and confirm completed analysis remains recorded without duplicating evidence.
 - [ ] Visit all six aft rooms and verify each room increments its own survey entry, including after reload.
 - [ ] Verify exploration journal layout and review buttons at desktop, iPad/touch and controller input sizes.
+
+
+## Interactive lower-deck environmental inspections — Part 35
+- [x] Six unique inspection entries cover the six aft-deck compartments.
+- [x] WorldBuilder places an interactable inspection target in each matching room.
+- [x] Main runtime records inspection interaction and opens the updated Vessel Survey journal.
+- [x] Inspection state uses its own persistence key and filters malformed/duplicate restored IDs.
+- [x] Unit and world-integration tests cover catalog uniqueness, persistence, completion and all six station placements.
+- [ ] Physically approach and interact with all six stations in a live browser.
+- [ ] Confirm station hitboxes are reachable and do not overlap forensic evidence targets or obstruct room traversal.
+- [ ] Reload after inspecting each station and verify the journal retains all six observations without changing forensic or campaign state.
+- [ ] Verify journal readability and interaction on desktop, iPad/touch and controller layouts.
