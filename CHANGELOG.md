@@ -790,7 +790,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Names are resolved from the shared crew roster to prevent identity drift.
 - Unknown speaker fallback and spoken-text sanitization are preserved.
 - Added six-speaker attribution and roster-consistency regression coverage.
-- Production verification pending.
+- Production gate: 1,233/1,233 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbe75fb9u1s73fndvhg LIVE.
 
 ## Part 44 — final debrief progression safety
 - The debrief progression API now fails closed if chronology completion is omitted.
