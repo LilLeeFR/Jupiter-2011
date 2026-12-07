@@ -37,9 +37,7 @@ test('malformed engineering and fault containers fail closed at the first unavai
 });
 
 test('recording progress never exceeds the normalized required count',()=>{
- const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;
- f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;
- f.recordingsRequired=4;f.recordingsRecovered=400;f.podRecordRecovered=true;
+ const f=completedSystems();f.recordingsRequired=4;f.recordingsRecovered=400;
  const stage=missionStage(f);
  assert.equal(stage.id,'complete');
  assert.equal(stage.progress,4);
