@@ -640,3 +640,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Play Chapter 2 in both available engineering orders; confirm the life-support handoff reflects pressure and sample validation without altering the repair prerequisites.
 - [ ] Confirm speech, subtitles, radio filtering, skip behavior and audio queue order in a real browser.
 - [ ] Complete Chapter 1 and Chapter 2 with keyboard/mouse, controller and touch inputs.
+
+
+## Environmental exploration and forensic cross-references — Part 34
+- [x] Six evidence pairings unlock only when both physical records have been recovered.
+- [x] Player explicitly reviews each unlocked comparison; reviewed state is separately persisted and sanitized.
+- [x] Conclusions and analyst prompts preserve uncertainty and the selected single ending.
+- [x] Armory, Cargo Bay, Security, Airlock, Escape Pod Bay and Auxiliary Power map to six distinct survey IDs.
+- [x] Unit and source-integration tests cover pair unlocking, review guards, restoration, room mapping and runtime wiring.
+- [ ] Recover both source records for each pair in browser and verify the corresponding review unlocks.
+- [ ] Review cross-references, reload the game and confirm completed analysis remains recorded without duplicating evidence.
+- [ ] Visit all six aft rooms and verify each room increments its own survey entry, including after reload.
+- [ ] Verify exploration journal layout and review buttons at desktop, iPad/touch and controller input sizes.
