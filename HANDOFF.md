@@ -933,3 +933,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - `resolveDialogueSubtitle` uses that full name for known crew voice IDs. Unknown identifiers keep the existing uppercase/normalized fallback, and spoken text sanitization remains unchanged.
 - Regression tests cover all six crew identities and compare every voice label against the canonical roster.
 - Final production build and deployment verification pending.
+
+## Part 44 handoff — fail-closed final debrief chronology progression
+- `advanceDebrief(state, archiveComplete, chronologyComplete)` now defaults `chronologyComplete` to `false`. A caller must explicitly provide proof that the 11-entry chronology review is complete before the chronology section can advance.
+- The runtime already passes `incidentReconstructionComplete(incidentReconstruction)` and keeps its explicit toast/guard; this patch makes the underlying progression function safe by default as well.
+- Updated existing successful-path tests to pass `true` explicitly and added a regression proving an omitted third argument cannot bypass the chronology gate.
+- Save formats and campaign data are unchanged.
+- Production tests/build and Render deployment verification pending.
