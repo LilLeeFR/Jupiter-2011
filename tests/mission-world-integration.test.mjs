@@ -67,3 +67,14 @@ test('runtime mission completion is gated by the full Chapter 5 investigation an
  }
  assert.ok(main.includes("stage.id==='investigation'||stage.id==='complete'"),'Chapter 5 must use the dynamic archive guidance');
 });
+
+test('final fragment collection triggers the single-ending cinematic only after all four archive fragments',async()=>{
+ const main=await readSource('../src/main.ts');
+ const start=main.indexOf("$('postgame-collect').addEventListener");
+ const end=main.indexOf('function savePostgame()',start);
+ const handler=start>=0&&end>start?main.slice(start,end):'';
+ assert.ok(handler.includes('postgameComplete(postgameState)'),'fourth fragment must be the completion trigger');
+ assert.ok(handler.includes('startNextPendingCutscene()'),'final fragment must request pending ending cinematic playback');
+ assert.ok(main.includes('postgameArchiveComplete:postgameComplete(postgameState)'),'runtime resolver must receive the complete archive fact');
+ assert.ok(main.includes("['final-archive-ending',facts.postgameArchiveComplete===true]"),'ending cinematic must be gated on complete archive state');
+});
