@@ -4,7 +4,7 @@ import {advanceCinematicElapsed} from '../src/game/CinematicPlaybackSystem.ts';
 
 test('cinematic clock pauses without advancing while voice playback is pending',()=>{
  assert.equal(advanceCinematicElapsed(2.4,.05,true,9),2.4);
- assert.equal(advanceCinematicElapsed(2.4,.05,false,9),2.45);
+ assert.ok(Math.abs(advanceCinematicElapsed(2.4,.05,false,9)-2.45)<1e-9);
 });
 test('cinematic clock resumes from the exact held timestamp after dialogue completes',()=>{
  const held=advanceCinematicElapsed(3.7,.05,true,9);
