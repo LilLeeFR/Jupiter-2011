@@ -1389,3 +1389,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,226/1,226 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.66s. Existing Three.js >500 kB chunk advisory remains non-fatal.
 - LIVE Render deployment: dep-dcbe19eq1p3s73ff8ia0, commit e51700acce7e6088131c4f48e7749112f8d26db1.
 - Manual browser acceptance remains NOT RUN for actual voice duration, subtitles, camera pause/resume, audio-disabled behavior, skip during speech and controller/touch.
+
+## Part 42 — cinematic character identity and presentation (implemented and production-verified)
+- Added a dedicated attribution line to the cinematic overlay, showing the canonical full name for each cue's speaker.
+- Current authored cinematic speakers resolve to Case D. Baker, Forrest Waldron, Joseph J. Bartolozzi and Nicholas Stewart. Attribution updates in the same cue transition as the title and dialogue.
+- Before the first cue, the overlay shows a neutral source-identification placeholder.
+- The speaker attribution and dialogue caption are polite live regions; existing dialogue-subtitle and sound-caption settings remain unchanged.
+- Added four regression tests covering canonical mappings, all authored cue IDs, runtime cue updates, accessible markup and speaker styling.
+- Production verification: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s. Existing Three.js >500 kB chunk advisory remains non-fatal.
+- LIVE Render deployment: dep-dcbe2vd9pp7s73fveesg, deployed commit 27f23fc0de403b5da2d44db50205892f8edba645.
+- Manual browser acceptance remains NOT RUN for all seven cinematic scenes, speaker/voice alignment, subtitle settings, responsive layout and screen-reader announcements.
