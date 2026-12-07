@@ -146,3 +146,18 @@ test('runtime environmental survey maps every physical aft room to its own catal
   assert.ok(exploration.includes("'"+room+"':'"+id+"'"),room+' must map to its unique survey record');
  }
 });
+
+test('six lower-deck room inspection stations are interactive and journal-backed',async()=>{
+ const [world,main,inspection]=await Promise.all([
+  readSource('../src/game/WorldBuilder.ts'),readSource('../src/main.ts'),readSource('../src/game/RoomInspectionSystem.ts')
+ ]);
+ assert.ok(world.includes("action:'inspection'"));
+ assert.ok(world.includes("inspectionId"));
+ assert.ok(main.includes("nearby.action==='inspection'&&nearby.inspectionId"));
+ assert.ok(main.includes("jupiter2011-room-inspections-v1"));
+ assert.ok(main.includes("LOWER-DECK ENVIRONMENTAL INSPECTIONS"));
+ for(const [kind,id] of [['armory','armory-rack-audit'],['cargo','cargo-restraint-audit'],['security','security-buffer-audit'],['airlock','airlock-seal-audit'],['escape','escape-pod-checklist'],['power','auxiliary-bus-audit']]){
+  assert.ok(world.includes("kind==='"+kind+"'?'"+id+"'"),kind+' inspection station is placed');
+  assert.ok(inspection.includes("id:'"+id+"'"),id+' journal entry exists');
+ }
+});
