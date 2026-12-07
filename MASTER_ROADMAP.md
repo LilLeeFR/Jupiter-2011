@@ -922,3 +922,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 - [x] Part 34: six physical evidence pairs unlock explicit journal cross-reference reviews; the six aft compartments now resolve to distinct survey zones.
 - [ ] Manually verify evidence pair unlocks, journal review persistence and lower-deck room discovery in a live browser.
+
+
+## Part 35 — Interactive lower-deck environmental inspections
+- Added six physical, interactable environmental inspection stations in Armory, Cargo Bay, Security, Airlock, Escape Pod Bay and Auxiliary Power. These are separate from the forensic pickup stations, so each lower-deck compartment now has a room observation as well as its forensic record.
+- Added six original room-specific inspection notes: rack seal audit, cargo restraint rail, security console buffer, inner airlock seal, escape-pod checklist fragment and auxiliary distribution bus. Notes describe what the player can observe and explicitly preserve the limits of what that observation proves.
+- Added a dedicated room-inspection state system with duplicate prevention, safe save restoration, invalid-ID filtering and completion tracking. Inspection results persist in their own local save key and appear in the Vessel Survey journal under a separate six-entry section.
+- Interaction is wired through the existing proximity/raycast target system, uses the established audio feedback, and returns the player to the updated survey journal. Existing forensic pickups, evidence cross-references, crew memory and campaign progress are not overwritten.
+- Production verification: **1,179/1,179 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.69s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
+- Verified source commit `5c0d31482649c094f2aa22700571d8a428cb170c` in LIVE Render deployment `dep-dcbd98ivrdfs73eev1fg`.
+- Manual browser interaction, physical station reachability, journal save/reload, controller/touch and visual-layout acceptance remain NOT RUN.
+
+- [x] Part 35: six lower-deck rooms now have separate interactive environmental inspection stations and persistent journal notes.
+- [ ] Manually inspect all six physical stations and verify journal persistence/reload in browser.
