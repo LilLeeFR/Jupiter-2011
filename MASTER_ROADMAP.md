@@ -1054,4 +1054,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Keep the panel scoped to the incident-recording entry; do not attach unsupported records to First Contact, Ambush or Survival.
 - [x] Add regression tests for chronology scope, timestamp ordering, malformed values, empty results and uncertainty wording.
 - [ ] Verify timeline panel layout and record readability in a live browser on desktop and tablet.
-- [ ] Production test/build and Render deployment verification pending.
+- [x] Production gate: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`.
+- [ ] Verify timeline panel layout and record readability in a live browser on desktop and tablet.
