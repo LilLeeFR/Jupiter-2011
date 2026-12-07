@@ -135,3 +135,14 @@ test('physical forensic evidence unlocks paired cross-reference reviews through 
  assert.equal((cross.match(/id:'[^']+'/g)||[]).length>=6,true);
  assert.ok(html.includes('Six evidence cross-references unlock only after both original records are recovered'));
 });
+
+test('runtime environmental survey maps every physical aft room to its own catalog entry',async()=>{
+ const [main,world,exploration]=await Promise.all([
+  readSource('../src/main.ts'),readSource('../src/game/WorldBuilder.ts'),readSource('../src/game/ExplorationSystem.ts')
+ ]);
+ assert.ok(main.includes('explorationIdForRoom(room?.name,player.position.z,ventState.active)'));
+ for(const [room,id] of [['ARMORY','armory'],['CARGO BAY','cargo-bay'],['SECURITY','security'],['AIRLOCK','airlock'],['ESCAPE POD BAY','escape-pod-bay'],['AUXILIARY POWER','auxiliary-power']]){
+  assert.ok(world.includes("'"+room+"'"),room+' must exist as a physical room');
+  assert.ok(exploration.includes("'"+room+"':'"+id+"'"),room+' must map to its unique survey record');
+ }
+});
