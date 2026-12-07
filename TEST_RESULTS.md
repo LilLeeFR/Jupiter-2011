@@ -1508,3 +1508,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
 - Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
 - Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
+
+
+## Part 37 — Vertical deck and elevator integration
+- Automated suite: **1,214 tests, 1,214 passed, 0 failed**.
+- TypeScript project build: PASS (tsc -b).
+- Vite production build: PASS (built in 2.06s).
+- Render: deployment dep-dcbdkss9v7es738tnfn0 LIVE for commit 6f6cff7f7a6bd7b63f5791e9d44d1a7618d0a327.
+- Coverage includes deck-aware chunk visibility, elevator travel and return travel, empty-cabin calls, bounded frame deltas, malformed state restoration, power interlocks, motor-audio/light wiring, save schema validation, legacy save compatibility, and restoring the elevator landing independently from the player's checkpoint deck.
+- Three intermediate integration failures were corrected before this final passing build: stale save-test expectation, Scene-only hitbox parent typing, and a malformed test assertion during save-version migration.
+- Manual browser acceptance is still NOT RUN: physical traversal, both landing doors, shaft collision, power lockout, empty-cabin operation, independent deck/elevator save restoration, motor sound/light, controller/touch and responsive layout.
+- Existing Three.js >500 kB chunk-size advisory remains non-fatal.
