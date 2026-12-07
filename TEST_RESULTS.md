@@ -1610,3 +1610,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Final code gate: **1,247 tests, 1,247 passed, 0 failed**. TypeScript project build passed; Vite production build passed in 2.01s.
 - Render deployment for code commit `d65521b8411a6961669966d713ffaf802a5fc486` was initiated automatically; final deployment verification follows the documentation commit.
 - Existing Three.js chunk-size advisory remains non-fatal. Browser acceptance has not been performed.
+
+
+## Part 48 — crew memory / forensic location context
+- Added one pure location-match resolver, a memory-panel context region and styling; no save schema or campaign state changes.
+- Added eight regression tests for dual-discovery gating, six compartment mappings, both memories per compartment, mismatched locations, invalid IDs, uncertainty language and non-mutation.
+- Final production result: **1,255 tests, 1,255 passed, 0 failed**.
+- TypeScript project build passed; Vite production build passed.
+- Render deployment `dep-dcbeoqae8djc739jbcjg` is LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
+- The first build attempts found unused type imports; these were removed and the final production build passed. Existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser acceptance has not been performed: six location pairings, playback, keyboard/screen-reader behavior, responsive layout and save/reload remain open.
