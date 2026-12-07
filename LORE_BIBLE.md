@@ -66,3 +66,7 @@ The in-game timeline now displays First Contact, Ambush and Survival as separate
 
 ## Single campaign ending — selected dossier
 The game has one campaign ending, not a branching set of alternate outcomes: Case D. Baker escapes in the pod. The remaining statuses are recorded as the selected dossier states them—Forrest and Darren presumed dead, Mateo missing, Joseph disputed, and Nicholas ground-side. The return-pulse origin remains unresolved; this uncertainty concerns the cause/signal, not the existence of alternate endings.
+
+
+## Part 55 — playable pre-launch adaptation boundary
+The game now includes a first-person exploration sequence between the selected dossier's pre-launch cinematics and the 2016 recovery frame. The player visits physical checkpoints for the 2009-02-04 planning date, the 2010-11-29 crew announcement and the 2011-03-23 launch / 2011-03-26 Jupiter-orbit dates. These are interactive presentation devices authored for this game. They do not assert the content of the 2009 planning session, any additional crew tasks, a complete transit sequence, or other undocumented actions. The roster and chronology remain claims of one selected fan-created continuity, not universal canon.

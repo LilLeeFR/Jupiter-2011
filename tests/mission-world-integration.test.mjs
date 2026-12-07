@@ -193,7 +193,7 @@ test('the playable pre-launch route has ordered physical checkpoints in Navigati
  const [world,main,module]=await Promise.all([readSource('../src/game/WorldBuilder.ts'),readSource('../src/main.ts'),readSource('../src/game/CrewEraMissionSystem.ts')]);
  const cases=[['planning-record',13.15,-14.6,"room.name==='NAVIGATION'"],['crew-announcement',-13.15,-14.6,"room.name==='CREW QUARTERS'"],['launch-orbit-record',0,-75.2,"group:deckGroup"]];
  for(const [id,x,z,anchor] of cases){assert.ok(world.includes(anchor),id+' station must attach to its room/deck chunk');assert.ok(world.includes("id:'"+id+"'"),id+' station must exist');assert.ok(module.includes("target:{x:"+x+",z:"+z+"}"),id+' waypoint must match its physical station');}
- assert.ok(main.includes("nearby.action==='crew-era'&&nearby.crewEraId"));
+ assert.ok(main.includes("nearby.action==='crew-era'&&nearby.crewEraId"));assert.ok(main.includes("$('crew-era-preserve').addEventListener"));assert.ok(main.includes("pendingCrewEraObjective=id"));
  assert.ok(main.includes("crewEraComplete:crewEraMissionComplete(crewEraState)"));
  assert.ok(main.includes("crewEraMissionComplete(crewEraState)"));
 });

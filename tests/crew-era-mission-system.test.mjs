@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialCrewEraMission,restoreCrewEraMission,completeCrewEraMission,completeCrewEraObjective,crewEraMissionComplete,canCompleteCrewEraObjective,resolveCrewEraGuidance,nextCrewEraObjective} from '../src/game/CrewEraMissionSystem.ts';
+import {initialCrewEraMission,restoreCrewEraMission,completeCrewEraMission,completeCrewEraObjective,crewEraMissionComplete,canCompleteCrewEraObjective,resolveCrewEraGuidance,nextCrewEraObjective,crewEraObjectiveDetails} from '../src/game/CrewEraMissionSystem.ts';
 test('pre-launch reconstruction follows the dossier chronology in strict order',()=>{
  let state=initialCrewEraMission();
  assert.equal(nextCrewEraObjective(state),'planning-record');
@@ -36,5 +36,7 @@ test('guidance always points to the next physical checkpoint and sanitizes inval
 test('checkpoint copy is clearly framed as game adaptation rather than new canon',()=>{
  const guide=resolveCrewEraGuidance(initialCrewEraMission(),{x:0,z:0});
  assert.match(guide.instruction,/selected dossier supplies the date/i);
- assert.match(guide.instruction,/not the decisions made that day/i);
+ assert.match(guide.instruction,/not the decisions made that day/i);const planning=crewEraObjectiveDetails('planning-record'),roster=crewEraObjectiveDetails('crew-announcement'),launch=crewEraObjectiveDetails('launch-orbit-record');assert.match(planning.record,/date only/i);assert.match(roster.record,/Case D\. Baker.*Forrest Waldron.*Mateo O\. Algo.*Joseph J\. Bartolozzi.*Darren Watkins Jr\./);assert.match(roster.record,/Nicholas Stewart.*ground-side.*CAPCOM/i);assert.match(launch.record,/March 23, 2011.*March 26, 2011/);
 });
+
+test('non-finite yaw cannot poison the checkpoint direction cue',()=>{const guide=resolveCrewEraGuidance(initialCrewEraMission(),{x:0,z:0},NaN);assert.ok(guide.direction.length>0);assert.ok(Number.isFinite(guide.distance));});
