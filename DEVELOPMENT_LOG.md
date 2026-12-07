@@ -1373,3 +1373,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 8. Production verification on commit `27f23fc0de403b5da2d44db50205892f8edba645`: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s. The existing Three.js chunk-size warning remains advisory.
 9. Verified Render deployment `dep-dcbe2vd9pp7s73fveesg` is LIVE.
 10. Manual browser acceptance remains pending for all seven scenes, voice identity match, subtitle settings, small-screen layout and assistive-technology announcements.
+
+## Part 43 — canonical subtitle identity
+1. Audited the existing dialogue subtitle and voice profile systems. The cinematic overlay showed canonical full names, but the regular spoken-dialogue caption reduced known crew speakers to internal IDs.
+2. Connected the voice label resolver to the existing CrewSystem roster, avoiding duplicated identity strings and keeping the roster authoritative.
+3. Updated subtitle rendering to use canonical names for known crew members while retaining the existing generic normalized fallback for non-roster identifiers.
+4. Left the spoken text sanitizer, subtitle timing, voice delivery profiles, and subtitle preferences unchanged.
+5. Added regression tests for all six canonical names and an automated check that voice labels remain synchronized with CrewSystem.
+6. Production build and deployment verification pending.
