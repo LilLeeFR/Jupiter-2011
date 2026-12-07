@@ -2,7 +2,7 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 29a47d75220a71a8e428f78ec2bcffa829c495c6 (Part 30 full Chapter 5 completion gate; 1,143/1,143 tests, TypeScript and Vite production build passed).  
+**Latest verified gameplay/source revision:** 2f1dfc14f0fba93c98039c9c4f96144fef040365 (Part 31 final archive-ending cinematic; 1,148/1,148 tests, TypeScript and Vite production build passed).  
 **Latest verified gameplay deployment:** Part 30 gameplay revision `29a47d75220a71a8e428f78ec2bcffa829c495c6` was deployed and verified; subsequent documentation-only commits were also built and deployed. The current live `main` includes this gameplay revision.
 
 ## Repository and deployment
@@ -855,6 +855,13 @@ Hostile attack cooldown now counts down correctly, allowing repeated alternating
 - Latest verified gameplay commit: `a2519d672faf1421cfaa05048c2c7e5fc12ec701`.
 - Manual engineering playthrough and device acceptance remain outstanding.
 
+## Current verified story increment — final archive-ending cinematic
+- Added a dedicated 10-second seventh cinematic that plays after the fourth post-game archive fragment is preserved; it reinforces the selected single ending and leaves unresolved signal origin and disputed crew statuses intact.
+- The final cinematic is queued through the same ordered pending-scene resolver, so older eligible unseen scenes are not skipped.
+- Automated verification: **1,148/1,148 tests passed**, TypeScript PASS, Vite production build PASS (1.71s). Render deployment dep-dcbd0kk9v7es738sgd80 LIVE.
+- Latest verified gameplay/source commit: `2f1dfc14f0fba93c98039c9c4f96144fef040365`.
+- Manual ending playback, full campaign, save/reload and device acceptance remain outstanding.
+
 ## Current verified story increment — final archive ending
 - Added a final epilogue report that unlocks only after all four postgame fragments are recovered, including the gallery-powered signal trace.
 - The report closes the recovery archive while preserving unresolved incident details and fanon-continuity uncertainty. Return-to-title stops gameplay and keeps the Continue save.
@@ -1265,3 +1272,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Two intermediate automatic builds failed during incremental commits: one ran before the new StoryStageId was present, and another ran before the campaign-stage expectation was updated. The final complete branch build passed; these were corrected integration-order issues, not left unresolved.
 - Render deployment dep-dcbcsv15gl4c73c1jgvg is LIVE for gameplay commit 29a47d75220a71a8e428f78ec2bcffa829c495c6.
 - Manual full-campaign browser playthrough, cinematic sequencing, save/reload across all final-review stages, controller and touch acceptance remain NOT RUN.
+
+
+## Part 31 — Dedicated final archive ending cinematic and narrative acceptance
+- Added a seventh, 10-second final archive-ending cinematic with four timed dialogue cues. It presents the selected Case D. Baker escape-pod ending as this game's single adaptation outcome, preserves disputed crew statuses and leaves the return-pulse origin unresolved.
+- The new cinematic is gated on all four post-game archive fragments being preserved. The fourth-fragment interaction requests the shared pending-cinematic resolver, so any earlier eligible unseen story scenes still play in authored order before the final ending.
+- Expanded cinematic history coverage to verify the final scene remains locked before archive completion, plays once after completion and appears as the seventh/last beat in the ordered cinematic chain.
+- Added full narrative acceptance checks for five chapters, 11 unique source-qualified chronology entries, all seven cinematic beats and the requirement to review every chronology entry before reconstruction is complete.
+- Automated production suite: **1,148/1,148 passed, 0 failed**. TypeScript PASS. Vite production build PASS (1.71s). Existing Three.js >500 kB chunk advisory remains non-fatal.
+- Two intermediate automatic builds failed on stale/incorrect acceptance assertions during incremental commits; both assertions were corrected. The final complete build passed.
+- Render deployment dep-dcbd0kk9v7es738sgd80 is LIVE for 2f1dfc14f0fba93c98039c9c4f96144fef040365.
+- Manual full-campaign playthrough, ending playback/audio in browser, save/reload at each stage, iPad and controller acceptance remain NOT RUN.
