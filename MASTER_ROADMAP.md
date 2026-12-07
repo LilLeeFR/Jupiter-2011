@@ -1005,3 +1005,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add resolver, UI handoff and chapter narrative regression coverage.
 - [x] Production verification: 1,221/1,221 tests passed; TypeScript and Vite production build passed; Render deployment LIVE.
 - [ ] Manually verify on a fresh save: fourth transmission → lower-deck objective → checklist inspection → journal dismissal → cinematic; also test skip, save/reload, prior checklist credit and controller/touch.
+
+## Part 41 — dialogue-aware cinematic playback
+- [x] Audit the seven cinematic cue timelines against spoken line lengths and voice delivery behavior.
+- [x] Add a bounded cinematic playback clock that holds the current timestamp while speech is active.
+- [x] Connect each cue's AudioManager completion callback to only its owning active cinematic.
+- [x] Resume camera interpolation after speech completes; if speech is disabled or unavailable, continue without a hold.
+- [x] Preserve skip behavior: finish the active cinematic, stop pending speech, record completion once and resolve the next eligible story beat.
+- [x] Add unit tests for pause/resume, elapsed-time bounds, invalid deltas and runtime integration.
+- [x] Production verification: 1,226/1,226 tests passed; TypeScript and Vite production builds passed; Render deployment LIVE.
+- [ ] Manually verify actual browser voices, speech-disabled mode, skip during speech, and controller/touch.
