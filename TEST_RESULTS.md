@@ -1425,3 +1425,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render production build `dep-dcbco04ipgvc73bf1eb0`: LIVE for `0f4978e149de9b7671f1bda99cb4dafc363fe360`. The configured build command completed its test suite and TypeScript check before Vite; Vite completed in 2.08s.
 - Existing Three.js chunk-size advisory (>500 kB) remains non-fatal.
 - Manual browser restore, backup import and crew dialogue replay acceptance: NOT RUN.
+
+
+## 2026-12-07 — Part 29 debrief restore integrity
+- Added five tests for sequential restore, skipped chronology, unearned closing, valid completion round trip, malformed array roots, and stale completion flags.
+- First integration run: FAILED because an existing assertion expected the old active step after one milestone was restored; the implementation correctly advanced to the next unvisited step. Updated the assertion to match the sequential progression contract.
+- Final production test run: 1,136 tests, 1,136 passed, 0 failed.
+- TypeScript project check: PASS (part of the configured production build command).
+- Vite production build: PASS (1.98s).
+- Render deployment dep-dcbcqp463mjs73b0tftg: LIVE for commit 9c963858f9906a28af4f5cc9ac00af903fe76f78.
+- Existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser debrief progression, reload and cross-device acceptance: NOT RUN.
