@@ -55,3 +55,23 @@ test('the resolver does not mutate the recovered recording catalog',()=>{
  resolvePreIncidentEvidenceContext('incident-recording',recordings);
  assert.deepEqual(recordings.map(record=>record.id),before);
 });
+
+test('chronology context reveals only the records supplied as recovered',()=>{
+ const recovered=[recordings[2],recordings[0]];
+ const context=resolvePreIncidentEvidenceContext('incident-recording',recovered);
+ assert.ok(context);
+ assert.deepEqual(context.records.map(record=>record.id),['quarters-01','medical-01']);
+ assert.match(context.description,/2 recovered crew records/);
+ assert.doesNotMatch(context.description,/all four/);
+});
+
+test('a single recovered record uses singular context wording',()=>{
+ const context=resolvePreIncidentEvidenceContext('incident-recording',[recordings[3]]);
+ assert.ok(context);
+ assert.equal(context.records.length,1);
+ assert.match(context.description,/One recovered crew record/);
+});
+
+test('unrecovered records are not implicitly loaded by the resolver',()=>{
+ assert.equal(resolvePreIncidentEvidenceContext('incident-recording',[]),null);
+});
