@@ -856,3 +856,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
 - Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
 - Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
+
+
+## Part 37 handoff — vertical lower deck and elevator
+- The aft service deck is physically separated below the upper deck at Y = -8. The six aft rooms, lower corridor and their collision volumes use the lower-deck transform.
+- The elevator includes a shaft, moving cabin, upper/lower gates, two landing call panels, a cabin selector, smooth 4.5-second travel and empty-cabin calling.
+- Elevator controls are locked until auxiliary distribution is restored. A synthesized motor loop and moving cabin light provide travel feedback.
+- Save version 18 stores the player checkpoint deck and elevatorDeck independently. Save versions 15–17 remain supported; a legacy save without elevatorDeck defaults the cabin to the saved player deck.
+- createInteractionHitbox now accepts T.Object3D, allowing hitboxes to remain parented to moving cabin or streamed deck groups.
+- Verified: 1,214/1,214 automated tests, TypeScript project build and Vite production build. Render deployment dep-dcbdkss9v7es738tnfn0 is LIVE at https://jupiter-2011-last-transmission.onrender.com.
+- Not yet accepted manually: elevator traversal/alignment, shaft fall prevention, empty-cabin calls, auxiliary-power lockout, separate player/elevator save restoration, audio/light in-browser, controller/touch and responsive visual layout.
