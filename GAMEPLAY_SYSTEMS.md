@@ -589,3 +589,11 @@ The aft service wing adds six physical forensic stations: an incomplete armory i
 
 ## Campaign ending continuity
 The selected campaign has one ending: Case D. Baker escapes in the pod. Forrest and Darren are recorded as presumed dead, Mateo as missing, Joseph as disputed, and Nicholas as ground-side, following the selected dossier. The final archive report repeats that ending and does not branch into alternate outcomes; the return-pulse origin remains unresolved.
+
+
+## Mandatory lower-deck campaign record — Part 39
+After all four Chapter 4 crew transmissions are recovered, the campaign requires the player to use the vertical elevator, travel along the aft service corridor and inspect the existing Escape Pod Bay launch-checklist station. This mission stage is named pod-record and is part of Chapter 4 / CREW RECORDS; Chapter 5 / INCIDENT RECONSTRUCTION remains the final review chapter.
+
+The objective reads: “Take the elevator to the lower deck and preserve the escape-pod launch checklist fragment in the Escape Pod Bay.” Story guidance targets X=-12.25, Z=-172.65, matching the physical inspection station's room-relative placement.
+
+The mission gate reads the existing jupiter2011-room-inspections-v1 persisted state. An already-inspected checklist remains credited across sessions, and the other five lower-deck inspections remain optional. The checklist is a recovery-era preparation observation, not a second launch record; it does not add a canonical incident beat or change the selected dossier's survivor and disputed-status labels.
