@@ -1381,3 +1381,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 4. Left the spoken text sanitizer, subtitle timing, voice delivery profiles, and subtitle preferences unchanged.
 5. Added regression tests for all six canonical names and an automated check that voice labels remain synchronized with CrewSystem.
 6. Production build and deployment verification pending.
+
+## Part 44 — fail-closed debrief chronology progression
+1. Audited `DebriefSystem.advanceDebrief`, its runtime call site and the debrief regression suite.
+2. Found that the chronology-completion parameter defaulted to `true`. The current runtime passed the actual completion state, but the pure progression API remained permissive for any future caller that omitted the argument.
+3. Changed the default to `false`, requiring callers to explicitly establish completion before leaving the chronology step.
+4. Preserved the runtime's existing explicit guard and user-facing explanation.
+5. Updated valid-path tests to pass explicit proof and added a regression for the omitted-argument case.
+6. No persistence schema, mission content or canonical story outcome changed. Production verification pending.
