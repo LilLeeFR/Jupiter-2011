@@ -1551,3 +1551,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript project build passed; Vite production build passed in 1.76s. Existing Three.js >500 kB chunk advisory remains non-fatal.
 - Render deployment dep-dcbduhhikr3c738b0ojg is LIVE for commit 16c9e8da99d415740aa99f951e3fea5a8b716f10.
 - Manual browser acceptance remains NOT RUN: fourth transmission → lower-deck objective → checklist inspection → journal dismissal → cinematic, cutscene skip, save/reload, existing checklist credit and controller/touch.
+
+## 2026-12-07 — Part 41 dialogue-aware cinematic playback
+- Added a playback clock that holds the cinematic timeline while a cue's spoken line is active.
+- Added per-cinematic completion callback ownership to prevent late speech callbacks from releasing a later scene.
+- Confirmed no-speech fallback continues without a hold and skip retains its existing cancellation/history behavior.
+- Added four playback-clock unit tests and one main-runtime integration regression test.
+- Final Render production gate: **1,226 tests, 1,226 passed, 0 failed, 0 skipped**.
+- TypeScript project build passed; Vite production build passed in 1.66s. Existing Three.js >500 kB chunk advisory remains non-fatal.
+- Render deployment dep-dcbe19eq1p3s73ff8ia0 is LIVE for commit e51700acce7e6088131c4f48e7749112f8d26db1.
+- Manual browser acceptance remains NOT RUN: actual browser voice duration, subtitle synchronization, camera pause/resume, audio-disabled behavior, skip during speech and controller/touch.
