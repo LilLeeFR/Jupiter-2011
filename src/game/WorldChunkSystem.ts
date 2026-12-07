@@ -1,10 +1,11 @@
 export type WorldChunkKind='room'|'corridor'|'deck'|'gallery';
-export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};
+export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;deck?:'upper'|'lower';minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};
 export type WorldDoorState={name:string;open:boolean};
 
 /** A room is rendered only from inside it or while its own pressure door is open. */
-export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,doors:readonly WorldDoorState[]):boolean{
- if(!Number.isFinite(playerX)||!Number.isFinite(playerZ))return false;
+export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,doors:readonly WorldDoorState[],playerY=.45):boolean{
+ if(!Number.isFinite(playerX)||!Number.isFinite(playerZ)||!Number.isFinite(playerY))return false;
+ const playerDeck=playerY<=-3.55?'lower':'upper';if(chunk.deck&&chunk.deck!==playerDeck)return false;
  if(chunk.kind==='corridor'){
   const distance=playerZ<chunk.minZ?chunk.minZ-playerZ:playerZ>chunk.maxZ?playerZ-chunk.maxZ:0;
   return distance<=Math.max(0,chunk.renderDistance??12);
@@ -19,9 +20,9 @@ export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number
 }
 
 /** Applies visibility only when a chunk's state changes, avoiding per-frame scene churn. */
-export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChunkDescriptor;group:{visible:boolean}}[],playerX:number,playerZ:number,doors:readonly WorldDoorState[]):boolean{
+export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChunkDescriptor;group:{visible:boolean}}[],playerX:number,playerZ:number,doors:readonly WorldDoorState[],playerY=.45):boolean{
  let changed=false;
- for(const chunk of chunks){const visible=shouldRenderWorldChunk(chunk.descriptor,playerX,playerZ,doors);if(chunk.group.visible!==visible){chunk.group.visible=visible;changed=true;}}
+ for(const chunk of chunks){const visible=shouldRenderWorldChunk(chunk.descriptor,playerX,playerZ,doors,playerY);if(chunk.group.visible!==visible){chunk.group.visible=visible;changed=true;}}
  return changed;
 }
 
