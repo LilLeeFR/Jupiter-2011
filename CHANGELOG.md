@@ -797,3 +797,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added regression coverage preventing accidental chronology-gate bypass.
 - Runtime progression and save data remain unchanged.
 - Production verification pending.
+
+
+## Part 45 — chronology evidence context
+- Added a timeline context panel for the four recovered crew anomaly reports timestamped before the dossier's 07:30 incident recording.
+- Preserved independent timestamps and attribution; explicitly avoided claims of causal or event-level proof.
+- Added eight regression tests for timestamp handling, chronology scope and uncertainty.
+- Production verification pending.
