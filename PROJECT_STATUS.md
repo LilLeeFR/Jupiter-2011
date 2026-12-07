@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 8daf9d35985e0b288c47afb193148137eb3c5c6d (Part 32 early-campaign crew scenes; 1,154/1,154 tests, TypeScript and Vite production build passed).  
-**Latest verified gameplay deployment:** Part 32 gameplay revision `8daf9d35985e0b288c47afb193148137eb3c5c6d` is included in Render deployment `dep-dcbd2a8ic9ks7383lhhg` (LIVE; deployed branch commit `db792d9d3c7778de9373c13d2ac347c71436b2fa`). The current live `main` includes the early-campaign contextual crew scenes and 1,154 passing automated tests.
+**Latest verified gameplay/source revision:** 26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8 (Part 33 Chapter 1/2 contextual crew scenes; 1,159/1,159 tests, TypeScript and Vite production build passed).  
+**Latest verified gameplay deployment:** Part 33 gameplay revision `26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8` is included in Render deployment `dep-dcbd4roae00c73f3432g` (LIVE; deployed branch commit `b1d32abad32826937c3cd0a4459ee88a5b1a326d`). The current live `main` includes the Chapter 1 diagnostics/CAPCOM scene, additional Chapter 2 engineering handoff and 1,159 passing automated tests.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -18,7 +18,7 @@
 | 2. Core 3D engine | Initial playable scene implemented | Renderer, camera, lighting, collision foundation |
 | 3. Player controls | Substantial implementation; acceptance tests pending | Keyboard, mouse, touch, gamepad, rebinding and saved settings |
 | 4. Spacecraft construction | Expanded procedural slice; acceptance tests and canon research pending | Six side compartments, command deck and corridor dressing |
-| 5. Character systems | In progress | Crew dossier, contextual memory-echo behavior, emergency reactions, task acknowledgements, paired archival scenes and relationship beats are implemented; full crew simulation and manual narrative acceptance remain incomplete |
+| 5. Character systems | In progress | Crew dossier, contextual memory-echo behavior, emergency reactions, task acknowledgements, Chapter 1 diagnostics/CAPCOM scene, Chapter 2 engineering handoff, paired archival scenes and relationship beats are implemented; full crew simulation and manual narrative acceptance remain incomplete |
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence, plus the separate Part 9 cabin-atmosphere reserve in schema v15; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
@@ -1294,3 +1294,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,154/1,154 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (1.66s). The existing Three.js >500 kB advisory remains non-fatal.
 - Render deployment dep-dcbd2a8ic9ks7383lhhg is LIVE for deployment commit db792d9d3c7778de9373c13d2ac347c71436b2fa; gameplay change commit 8daf9d35985e0b288c47afb193148137eb3c5c6d is included.
 - Manual browser playback, real browser speech/subtitle synchronization, save/reload across both new scene gates, full campaign, controller and touch acceptance remain NOT RUN.
+
+
+## Part 33 — Chapter 1 and Chapter 2 playable narrative expansion
+- Chapter 1: the first communications-terminal interaction now records a dedicated `diagnostics-read` event. A new Case/Nicholas CAPCOM scene is queued until both crew echoes have been encountered, while Case's one-time task response preserves the initial diagnostic snapshot and Nicholas's ground-side receipt as separate evidence.
+- Chapter 2: life-support restoration now supports an additional Darren/Mateo engineering handoff alongside the existing Mateo/Case scene. It focuses on pressure-cycle validation and comparison with the medical sample timestamps; it does not equate a stable repair with an explanation of the original incident.
+- Added distinct Case/Nicholas and Darren/Mateo relationship arcs. Events, responses, scene playback and relationship milestones use the existing validated save-persistent systems and are delivered once through the established crew voice/subtitle path.
+- Added automated coverage for terminal event wiring, queued CAPCOM scene delivery, the additional engineering scene, task response persistence and both relationship arcs.
+- One intermediate Render build failed on an overly narrow test text expectation; the assertion was corrected to match the authored diagnostic wording. Final production verification: **1,159/1,159 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (2.23s). The existing Three.js >500 kB advisory remains non-fatal.
+- Gameplay source commit `26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8` is included in LIVE Render deployment `dep-dcbd4roae00c73f3432g` for deployed branch commit `b1d32abad32826937c3cd0a4459ee88a5b1a326d`.
+- Manual browser playback, voice/subtitle timing, scene ordering after reload, full Chapter 1/2 playthrough, controller and touch acceptance remain NOT RUN.
