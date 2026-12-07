@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `5c793de050f57aec5abef8101fce438617b79d16` (Part 58 physical incident station prerequisite enforcement).  
-**Latest verified Render code deployment:** `dep-dcbhk7mc6qcc73c5fv8g` (LIVE) for code revision `5c793de050f57aec5abef8101fce438617b79d16`.
+**Latest verified gameplay/source revision:** `045569589f65608efea55ce9dacccfd2654708e9` (Part 59 post-game prerequisite integrity and regression tests).  
+**Latest verified Render deployment:** `dep-dcbhm473l46c738b5ef0` (LIVE) for commit `045569589f65608efea55ce9dacccfd2654708e9`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1537,3 +1537,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Final production gate: **1,308/1,308 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.68s).
 - Render deployment: `dep-dcbhk7mc6qcc73c5fv8g` — **LIVE** for code revision `5c793de050f57aec5abef8101fce438617b79d16`.
 - Manual browser interaction, station collision/raycast reachability, cinematic skip/resume, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
+
+
+## Part 59 — Post-game prerequisite integrity
+- Audited the final debrief, evidence archive, post-game fragment catalog, epilogue gate and campaign final-review progression.
+- Corrected `src/game/PostgameSystem.ts`: post-game restore/unlock now requires the debrief proof to be literal `true`; return-pulse recovery additionally requires literal `true` gallery-power proof. Attempting to re-unlock with a missing/invalid debrief proof now revokes stale unlock and recovered-fragment state instead of returning a previously unlocked state unchanged.
+- Added three regression tests covering stale unlock revocation, strict boolean prerequisite proof and ensuring a revoked archive cannot expose the final epilogue.
+- Production gate: 1,311/1,311 tests passed; TypeScript project build passed; Vite production build passed (96 modules transformed; 2.25s). Render deployment `dep-dcbhm473l46c738b5ef0` is LIVE for commit `045569589f65608efea55ce9dacccfd2654708e9`.
+- No save-envelope schema change was needed. Existing valid saves retain their recovered fragment state when their debrief and gallery prerequisites remain valid.
+- Manual browser progression, debrief UI interaction, save/reload across a real playthrough, final epilogue playback, controller/touch and accessibility acceptance remain NOT RUN.
