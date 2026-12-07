@@ -18,3 +18,11 @@ test('dialogue seen-state restoration filters invalid and duplicate IDs',()=>{
  assert.deepEqual(restoreDialogueSeen(['capcom-standby','bad','capcom-standby','mateo-relay']),['capcom-standby','mateo-relay']);
  assert.deepEqual(restoreDialogueSeen('invalid'),[]);
 });
+
+test('early campaign evidence and first-transmission dialogue have distinct persistent IDs',()=>{
+ const packet=getCrewDialogue('case-maintenance-case'),first=getCrewDialogue('forrest-first-transmission');
+ assert.equal(packet.speaker,'Case D. Baker');assert.equal(first.speaker,'Forrest Waldron');
+ assert.match(packet.text,/original fault values/);assert.match(first.text,/missing reply is not proof/);
+ assert.equal(isCrewDialogueId('case-maintenance-case'),true);assert.equal(isCrewDialogueId('forrest-first-transmission'),true);
+ assert.deepEqual(restoreDialogueSeen(['case-maintenance-case','forrest-first-transmission','case-maintenance-case']),['case-maintenance-case','forrest-first-transmission']);
+});
