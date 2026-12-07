@@ -959,3 +959,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The temporal-only caveat remains explicit: earlier timestamps do not prove cause or incident sequence. No unsupported links were added to other dossier entries.
 - Added three tests for partial discovery, singular wording and empty discovery. Final production gate: **1,244/1,244 tests passed, 0 failed**; TypeScript and Vite builds passed (Vite 1.82s). Render `dep-dcbegg9ikr3c738bett0` LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
 - Manual browser acceptance remains outstanding for discovery order, partial/full panel layout, reload persistence and tablet responsiveness.
+
+
+## Part 47 handoff — chronology details remain sealed until evidence recovery
+- `MissionTimelineSystem.ts` now exports `timelineEventsForArchive(archiveComplete)`; it returns an empty list until the complete five-file evidence archive is recovered.
+- `renderTimeline()` displays a sealed-archive instruction instead of event dates/details while evidence is incomplete. After the gate, all existing 11 entries are shown unchanged and can be reviewed normally.
+- This closes an information leak: disabling review controls alone did not prevent the chronology itself from spoiling later story information.
+- Added three tests for pre-recovery hiding, full archive reveal and non-mutation of the canonical event list.
+- Code commit `d65521b8411a6961669966d713ffaf802a5fc486` passed **1,247/1,247 tests**, TypeScript project build and Vite production build (2.01s). The non-fatal Three.js chunk-size advisory remains.
+- Browser acceptance is still required for fresh/partial/full evidence states, reload persistence, keyboard focus and tablet responsiveness.
