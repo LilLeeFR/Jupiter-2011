@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8 (Part 33 Chapter 1/2 contextual crew scenes; 1,159/1,159 tests, TypeScript and Vite production build passed).  
-**Latest verified gameplay deployment:** Part 33 gameplay revision `26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8` is included in Render deployment `dep-dcbd4roae00c73f3432g` (LIVE; deployed branch commit `b1d32abad32826937c3cd0a4459ee88a5b1a326d`). The current live `main` includes the Chapter 1 diagnostics/CAPCOM scene, additional Chapter 2 engineering handoff and 1,159 passing automated tests.
+**Latest verified gameplay/source revision:** 1a0c36001932c06ecd1ec5f669fee9bfca04359f (Part 34 forensic cross-references and complete lower-deck survey mapping; 1,171/1,171 tests, TypeScript and Vite production build passed).  
+**Latest verified gameplay deployment:** Part 34 revision `1a0c36001932c06ecd1ec5f669fee9bfca04359f` is included in Render deployment `dep-dcbd7fu8bjmc73ac05t0` (LIVE; deployed branch commit `1a0c36001932c06ecd1ec5f669fee9bfca04359f`). The current live `main` includes six unlockable evidence cross-references, complete 15-zone lower-deck survey mapping and 1,171 passing automated tests.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1304,3 +1304,12 @@ This milestone completes the reliability foundation for the existing objective g
 - One intermediate Render build failed on an overly narrow test text expectation; the assertion was corrected to match the authored diagnostic wording. Final production verification: **1,159/1,159 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (2.23s). The existing Three.js >500 kB advisory remains non-fatal.
 - Gameplay source commit `26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8` is included in LIVE Render deployment `dep-dcbd4roae00c73f3432g` for deployed branch commit `b1d32abad32826937c3cd0a4459ee88a5b1a326d`.
 - Manual browser playback, voice/subtitle timing, scene ordering after reload, full Chapter 1/2 playthrough, controller and touch acceptance remain NOT RUN.
+
+
+## Part 34 — Environmental exploration and evidence cross-referencing
+- Added six evidence-pair cross-references. Each analysis becomes available only after the player has physically recovered both original records, and the player must explicitly review it in the Vessel Survey journal. Reviewed comparisons persist separately from the original forensic collection.
+- Added cautious analyst prompts and conclusions for habitation/storage, navigation/security clocks, medical/engineering, signal/airlock, armory/cargo and escape/auxiliary-power records. The comparisons preserve source limitations and do not invent a culprit, cause, extra escape outcome or alternate ending.
+- Fixed an existing exploration-mapping defect: the six lower-deck rooms were present in the 15-zone survey catalog, but runtime zone selection mapped them to the generic command deck. Added a centralized room-name resolver so Armory, Cargo Bay, Security, Airlock, Escape Pod Bay and Auxiliary Power now each record their own survey discovery. Maintenance vents and corridor fallbacks retain their prior behavior.
+- Updated the survey panel instructions and corrected its initial zone count from 9 to 15. Added unit and integration tests for cross-reference unlock/review/persistence safety and all six lower-deck room mappings.
+- Two intermediate Render builds exposed a mismatched uncertainty assertion and a TypeScript narrowing issue; both were corrected. Final production verification: **1,171/1,171 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (2.39s). The existing Three.js >500 kB advisory remains non-fatal.
+- Verified gameplay source commit `1a0c36001932c06ecd1ec5f669fee9bfca04359f` in LIVE Render deployment `dep-dcbd7fu8bjmc73ac05t0`. Manual browser exploration, cross-reference UI review, save/reload and controller/touch acceptance remain NOT RUN.
