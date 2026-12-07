@@ -103,3 +103,13 @@ test('incident reconstruction cannot advance as complete until all eleven entrie
  assert.equal(state.reviewed.length,11);
  assert.equal(incidentReconstructionComplete(state),true);
 });
+
+test('early campaign physical evidence and first transmission trigger their own contextual crew scenes',async()=>{
+ const main=await readSource('../src/main.ts');
+ const dialogue=await readSource('../src/game/CrewDialogueSystem.ts');
+ const scenes=await readSource('../src/game/CrewSceneSystem.ts');
+ assert.ok(main.includes("crewMessage('case-maintenance-case','maintenance-case-recovered')"));
+ assert.ok(main.includes("crewMessage('forrest-first-transmission','first-transmission-recovered')"));
+ assert.ok(dialogue.includes("id:'case-maintenance-case'")&&dialogue.includes("id:'forrest-first-transmission'"));
+ assert.ok(scenes.includes("id:'maintenance-packet-chain'")&&scenes.includes("id:'first-transmission-review'"));
+});
