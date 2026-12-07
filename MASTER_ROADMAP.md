@@ -1034,3 +1034,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Preserve the existing readable fallback for non-roster identifiers and preserve subtitle text sanitization.
 - [x] Add tests for all six roster identities and verify the voice-label resolver stays synchronized with CrewSystem.
 - [ ] Production gate and browser acceptance pending.
+
+## Part 44 — fail-closed chronology gate for the final debrief
+- [x] Audit the debrief progression function and all runtime/test call sites.
+- [x] Change the chronology-completion default from permissive to fail-closed.
+- [x] Preserve the existing runtime's explicit chronology-completion check.
+- [x] Update successful chronology-advance tests to pass explicit proof.
+- [x] Add a regression test proving omission of chronology proof cannot advance the debrief.
+- [ ] Production tests, TypeScript build, Vite build and Render deployment verification pending.
+- [ ] Manual fresh-save and restored-save acceptance pending.
