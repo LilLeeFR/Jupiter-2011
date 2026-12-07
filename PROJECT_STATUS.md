@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `779b2670a542d413a646863465c19e594f85623e` (Part 56 First Contact field investigation, ordered progression and dynamic waypoint handoff).  
-**Latest verified Render code deployment:** `dep-dcbhed60tbcc73935vq0` (LIVE) for gameplay commit `779b2670a542d413a646863465c19e594f85623e`.
+**Latest verified gameplay/source revision:** `c1ec117e98d7f51816f2904bcfab18fc804326e4` (Part 57 fail-closed incident and final-review progression).  
+**Latest verified Render code deployment:** `dep-dcbhik3bc2fs739iith0` (LIVE) for main revision `c1ec117e98d7f51816f2904bcfab18fc804326e4`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1515,3 +1515,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Progress uses a separate validated local-storage key (`jupiter2011-first-contact-review-v1`); the existing save envelope/schema is unchanged. New recovery resets this fieldwork state.
 - Final production verification: **1,300/1,300 tests passed**, TypeScript project build passed, Vite production build passed in 1.92s; Render deployment `dep-dcbhed60tbcc73935vq0` is LIVE for `779b2670a542d413a646863465c19e594f85623e`.
 - Manual browser interaction, collision/raycast, reload/resume, input-device and screen-reader acceptance remain NOT RUN.
+
+
+## Part 57 — fail-closed campaign progression
+- Campaign progression now treats missing incident-beat history as incomplete and begins at First Contact instead of falling through to completion.
+- Incident beats are accepted only as a contiguous First Contact → Ambush → Survival sequence; later saved entries cannot skip an earlier beat.
+- First Contact fieldwork accepts only a contiguous location-anchor → subject-reference → time-uncertainty prefix.
+- Missing final-review facts keep the investigation active. Missing fragment-count metadata defaults to the four required post-game fragments; explicit requirements cannot be reduced below four.
+- Added regression coverage for missing proofs, out-of-order beats and passes, missing final review, and fragment-count fallback.
+- Production gate: **1,305/1,305 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.69s (96 modules transformed).
+- Render deployment: `dep-dcbhik3bc2fs739iith0` — **LIVE** for main revision `c1ec117e98d7f51816f2904bcfab18fc804326e4`.
+- Manual browser playthrough, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
