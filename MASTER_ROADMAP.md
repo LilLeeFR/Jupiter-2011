@@ -1168,5 +1168,5 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## Part 56 production gate
 - [x] Three ordered First Contact fieldwork consoles, explicit preservation and gated transition to the existing First Contact archive scene.
 - [x] Regression tests updated for the new objective and mission fact contract.
-- [x] Production gate: **1,299/1,299 tests passed**, TypeScript project build passed, Vite production build passed in 1.71s; Render deployment `dep-dcbhd1sipgvc73bunndg` LIVE for `34fd62460303db4ff7082c6a3868bf5b7c48412b`.
+- [x] Production gate: **1,300/1,300 tests passed**, TypeScript project build passed, Vite production build passed in 1.92s; Render deployment `dep-dcbhed60tbcc73935vq0` LIVE for `779b2670a542d413a646863465c19e594f85623e`.
 - [ ] Manual browser and device acceptance.

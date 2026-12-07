@@ -1070,8 +1070,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 
 
 ## Part 56 — current handoff
-- GitHub `main`: `34fd62460303db4ff7082c6a3868bf5b7c48412b`.
-- Render: `dep-dcbhd1sipgvc73bunndg` — LIVE.
+- GitHub `main`: `779b2670a542d413a646863465c19e594f85623e`.
+- Render: `dep-dcbhed60tbcc73935vq0` — LIVE.
 - First Contact analysis route: visit the three physical gallery consoles in order (location anchor → subject reference → time/sequence uncertainty), preserve each pass, then proceed to the existing First Contact archive station.
 - The route is an investigator workflow in the 2016 recovery frame; it does not invent a 2011 event sequence.
-- QA: 1,299/1,299 tests, TypeScript and Vite passed. Manual browser/device acceptance remains NOT RUN.
+- QA: 1,300/1,300 tests, TypeScript and Vite passed. Manual browser/device acceptance remains NOT RUN.
+
+- After preserving all three passes, the waypoint changes from the analysis bench to the separate First Contact archive station.

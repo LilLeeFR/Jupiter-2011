@@ -1724,9 +1724,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 
 ## Part 56 final production verification
-- Final commit: `34fd62460303db4ff7082c6a3868bf5b7c48412b`.
-- Render deployment: `dep-dcbhd1sipgvc73bunndg` — **LIVE**.
-- Automated suite: **1,299 tests, 1,299 passed, 0 failed**.
+- Final commit: `779b2670a542d413a646863465c19e594f85623e`.
+- Render deployment: `dep-dcbhed60tbcc73935vq0` — **LIVE**.
+- Automated suite: **1,300 tests, 1,300 passed, 0 failed**.
 - TypeScript project build (`tsc -b`): PASS (the chained production build proceeded to Vite).
-- Vite production build: PASS, `built in 1.71s`.
+- Vite production build: PASS, `built in 1.92s`.
 - Manual browser playthrough, collision/raycast interaction, save/reload, controller/touch and screen-reader acceptance: NOT RUN.
+
+- Follow-up guidance regression confirms the waypoint moves to the archive station only after all three analysis passes. Latest verification is 1,300/1,300 tests, TypeScript PASS, Vite PASS (1.92s), Render LIVE.

@@ -1370,7 +1370,7 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 5. Added a dedicated attribution element between title and dialogue text. Marked both speaker and dialogue elements as polite live regions, while leaving the user's existing general subtitle and sound-caption preferences intact.
 6. Styled the attribution with the existing muted amber, compact monospace archive treatment and preserved the existing mobile cinematic layout rules.
 7. Added four automated tests covering exact canonical names, all cue speaker IDs, runtime cue update wiring, accessible markup and styling.
-8. Production verification on commit `27f23fc0de403b5da2d44db50205892f8edba645`: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s. The existing Three.js chunk-size warning remains advisory.
+8. Production verification on commit `27f23fc0de403b5da2d44db50205892f8edba645`: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.92s. The existing Three.js chunk-size warning remains advisory.
 9. Verified Render deployment `dep-dcbe2vd9pp7s73fveesg` is LIVE.
 10. Manual browser acceptance remains pending for all seven scenes, voice identity match, subtitle settings, small-screen layout and assistive-technology announcements.
 
@@ -1541,6 +1541,8 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Reused the established dossier panel and preserve control. Progress is stored separately and reset on a new recovery; no save-envelope migration.
 - All copy distinguishes the selected fan-created dossier from verified canon and avoids inventing event actions or timings.
 
-- Production verification: **1,299/1,299 tests passed, 0 failed**; `tsc -b` passed; Vite production build passed in 1.71s. Render deployment `dep-dcbhd1sipgvc73bunndg` reached LIVE for commit `34fd62460303db4ff7082c6a3868bf5b7c48412b`.
+- Production verification: **1,300/1,300 tests passed, 0 failed**; `tsc -b` passed; Vite production build passed in 1.71s. Render deployment `dep-dcbhed60tbcc73935vq0` reached LIVE for commit `779b2670a542d413a646863465c19e594f85623e`.
 - A first production attempt correctly exposed stale integration expectations and a missing resolver import; those were fixed in follow-up commits and the final full production gate passed. No failed attempt is represented as a successful deployment.
 - Manual browser playthrough and device/accessibility acceptance remain NOT RUN.
+
+- Follow-up waypoint acceptance regression: after the three First Contact analysis passes are preserved, the objective and compass destination now advance from the analysis bench to the physical First Contact archive station. Added a focused regression test. Final gate: **1,300/1,300 tests passed**, TypeScript passed, Vite built in 1.92s, Render deployment `dep-dcbhed60tbcc73935vq0` LIVE for `779b2670a542d413a646863465c19e594f85623e`.
