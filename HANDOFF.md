@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, nine mission stages, five cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, five cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -783,3 +783,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The first integrated build exposed a stale test expectation that still expected the old active step after restoring one completed milestone. The assertion was updated to expect the next unvisited step; the final production gate passed.
 - Final Render deployment: dep-dcbcqp463mjs73b0tftg LIVE for commit 9c963858f9906a28af4f5cc9ac00af903fe76f78. Automated suite: 1,136/1,136 passed, 0 failed; TypeScript project build passed; Vite production build passed in 1.98s. The existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser save/reload, debrief UI traversal, and cross-device acceptance remain NOT RUN.
+
+
+## Part 30 — Full Chapter 5 campaign completion gate (implemented and production-verified)
+- The campaign previously marked the mission complete immediately after all four crew transmissions were recovered, even though the evidence board, 11-entry chronology, four-step debrief, observation-array restoration and four post-game fragments were still outstanding.
+- Added an explicit final-review facts contract to mission progression. The player now remains in the Chapter 5 investigation stage until primary evidence, chronology, sealed debrief, gallery power and all required archive fragments are complete.
+- Chapter 5 now explicitly maps both `investigation` and `complete` stages. Dynamic archive guidance remains active during final review; the completion state is reserved for the fully preserved post-game archive.
+- Both runtime mission/HUD resolvers now pass the same final-review state, preventing inconsistent objective text and premature completion reporting.
+- Added eight regression checks across mission progression, chapter mapping, story guidance and runtime wiring. The complete suite passed: 1,143/1,143 tests, 0 failed. TypeScript passed; Vite production build passed in 2.23s.
+- Two intermediate automatic builds failed during incremental commits: one ran before the new StoryStageId was present, and another ran before the campaign-stage expectation was updated. The final complete branch build passed; these were corrected integration-order issues, not left unresolved.
+- Render deployment dep-dcbcsv15gl4c73c1jgvg is LIVE for gameplay commit 29a47d75220a71a8e428f78ec2bcffa829c495c6.
+- Manual full-campaign browser playthrough, cinematic sequencing, save/reload across all final-review stages, controller and touch acceptance remain NOT RUN.
