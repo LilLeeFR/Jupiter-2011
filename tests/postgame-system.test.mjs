@@ -35,3 +35,25 @@ test('legacy two-argument restore remains safe and does not assume gallery power
 test('malformed array roots cannot unlock the postgame archive',()=>{assert.deepEqual(restorePostgame([],true,true),initialPostgame());});
 test('duplicate and unknown restored fragment IDs are normalized to catalog entries',()=>{assert.deepEqual(restorePostgame({unlocked:true,recovered:['window-log','window-log','unknown']},true,true),{unlocked:true,recovered:['window-log']});});
 test('main restores gallery power before reconciling postgame fragment dependencies',async()=>{const {readFile}=await import('node:fs/promises');const {fileURLToPath}=await import('node:url');const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');const power=source.indexOf('galleryPower=restoreGalleryPower(');const postgame=source.indexOf('postgameState=restorePostgame(');assert.ok(power>=0&&postgame>power);assert.ok(source.includes('debriefIsComplete(debriefState),galleryPower.complete'));});
+
+test('unlock transition revokes stale archive access when the debrief prerequisite is false',()=>{
+ const unlocked=unlockPostgame(initialPostgame(),true);
+ const recovered=recoverPostgameFragment(unlocked,'window-log',true);
+ assert.deepEqual(unlockPostgame(recovered,false),initialPostgame());
+});
+test('debrief and gallery prerequisites require literal true proof values',()=>{
+ const unlocked=unlockPostgame(initialPostgame(),true);
+ assert.deepEqual(restorePostgame({unlocked:true,recovered:['window-log']},1,true),initialPostgame());
+ assert.equal(unlockPostgame(initialPostgame(),1).unlocked,false);
+ assert.equal(isPostgameFragmentAvailable('window-log',1,true),false);
+ assert.equal(isPostgameFragmentAvailable('signal-echo',true,1),false);
+ assert.deepEqual(recoverPostgameFragment(unlocked,'signal-echo',true,1),unlocked);
+});
+test('invalidating the debrief does not preserve a completed archive through the unlock transition',()=>{
+ let state=unlockPostgame(initialPostgame(),true);
+ for(const fragment of postgameFragments)state=recoverPostgameFragment(state,fragment.id,true,true);
+ assert.equal(postgameComplete(state),true);
+ const revoked=unlockPostgame(state,false);
+ assert.equal(postgameComplete(revoked),false);
+ assert.equal(getArchiveEpilogue(revoked),null);
+});
