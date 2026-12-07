@@ -65,6 +65,7 @@
 .cinematic>small{color:#c08a6c;font:600 9px/1.5 monospace;letter-spacing:.22em}
 .cinematic-rule{width:min(460px,75vw);height:1px;margin:14px 0 18px;background:linear-gradient(90deg,transparent,#9e7158,transparent)}
 .cinematic h2{max-width:780px;margin:0;color:#e1e7e1;font:600 clamp(17px,3vw,28px)/1.25 monospace;letter-spacing:.12em;text-shadow:0 2px 18px #000}
+.cinematic .cinematic-speaker{margin:12px 0 0;color:#c08a6c;font:600 10px/1.5 monospace;letter-spacing:.18em;text-shadow:0 2px 8px #000}.cinematic .cinematic-speaker[aria-live]{min-height:1.5em}
 .cinematic p{max-width:720px;min-height:3.2em;margin:14px 0 20px;color:#c2cdc6;font:500 clamp(11px,1.5vw,14px)/1.8 monospace;text-shadow:0 2px 8px #000}
 .cinematic-progress{width:min(420px,75vw);height:2px;margin:0 auto 18px;background:rgba(180,198,189,.22);overflow:hidden}
 .cinematic-progress i{display:block;width:0;height:100%;background:#b77b5e;transition:width .12s linear}
