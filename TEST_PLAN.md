@@ -629,3 +629,14 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] In browser, recover the first transmission before and after meeting both echoes; confirm the scene plays once and its lines are delivered with the correct character voices/subtitles.
 - [ ] Reload after each story event but before meeting the second echo; verify the pending scene survives save/reload.
 - [ ] Verify no crew status, missing reply, or signal hypothesis is upgraded to a confirmed fact by the new dialogue.
+
+
+## Chapter 1 and Chapter 2 narrative expansion — Part 33
+- [x] Terminal interaction records the diagnostics-read event and requests the CAPCOM response.
+- [x] Case/Nicholas scene waits for both required crew echoes and is delivered once.
+- [x] Life-support restoration can deliver the additional Darren/Mateo scene when both echoes are known.
+- [x] New relationship arcs are covered by automated tests.
+- [ ] Play Chapter 1 from a clean save; read the terminal before and after discovering Case and Nicholas; verify the pending scene survives reload and plays once.
+- [ ] Play Chapter 2 in both available engineering orders; confirm the life-support handoff reflects pressure and sample validation without altering the repair prerequisites.
+- [ ] Confirm speech, subtitles, radio filtering, skip behavior and audio queue order in a real browser.
+- [ ] Complete Chapter 1 and Chapter 2 with keyboard/mouse, controller and touch inputs.
