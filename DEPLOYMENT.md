@@ -60,3 +60,9 @@ The deploy is confirmed live by Render. Interactive gameplay has not yet been ma
 - Render deployment: `dep-dcbhed60tbcc73935vq0` — LIVE.
 - Production gate: 1,300/1,300 tests passed; TypeScript project build passed; Vite production build passed in 1.92s.
 - Manual browser smoke test is not claimed; it remains outstanding.
+
+## Part 57 verified deployment
+- Main revision: `c1ec117e98d7f51816f2904bcfab18fc804326e4`.
+- Render deployment: `dep-dcbhik3bc2fs739iith0` — LIVE.
+- Production gate: 1,305/1,305 tests passed; TypeScript passed; Vite production build passed in 1.69s.
+- Manual browser/device acceptance remains outstanding.
