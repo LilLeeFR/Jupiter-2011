@@ -732,3 +732,21 @@ Manual browser acceptance still required:
 - [ ] Verify the cinematic cues/audio, natural completion and skip; confirm the next eligible scene order.
 - [ ] Reload with the checklist already recovered and confirm no objective regression or duplicate cinematic.
 - [ ] Verify controller/touch and responsive overlay behavior.
+
+## Part 41 — cinematic speech synchronization acceptance
+Automated coverage:
+- [x] Pending speech holds elapsed camera time at the current value.
+- [x] Completing speech allows the clock to resume from the exact held timestamp.
+- [x] Frame delta, elapsed time and duration are safely bounded.
+- [x] Invalid elapsed/delta values cannot move the clock backwards or outside the scene.
+- [x] Runtime passes a completion callback per cue and releases only the matching active cinematic.
+- [x] Skip remains wired to finish the active scene and cancel its pending speech.
+- [x] Full production build: 1,226/1,226 tests, TypeScript and Vite passed.
+
+Manual browser acceptance still required:
+- [ ] Test a long spoken cue and confirm the next cue waits until it finishes.
+- [ ] Confirm camera motion pauses during speech and resumes smoothly afterward.
+- [ ] Confirm subtitles remain synchronized with the spoken line.
+- [ ] Disable audio and confirm scenes continue at normal camera timing.
+- [ ] Skip while speech is active and confirm no delayed speech or duplicate scene.
+- [ ] Verify controller/touch skip interaction and responsive cinematic overlay.
