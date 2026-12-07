@@ -1361,3 +1361,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 9. Final production gate on commit e51700acce7e6088131c4f48e7749112f8d26db1: **1,226/1,226 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.66s. Existing Three.js >500 kB warning remains non-fatal.
 10. Verified Render deployment dep-dcbe19eq1p3s73ff8ia0 is LIVE.
 11. Manual browser acceptance remains pending for real browser speech/camera synchronization, no-audio fallback, skip, subtitle display and device controls.
+
+## Part 42 — cinematic character identity and presentation
+1. Audited the current cinematic overlay and cue catalog. Dialogue already had a text caption, and spoken lines already had a separate general subtitle component, but the cinematic archive cue itself did not identify its speaker.
+2. Added a typed canonical label resolver for the four speaker IDs present in the cinematic cue catalog: Case D. Baker, Forrest Waldron, Joseph J. Bartolozzi and Nicholas Stewart.
+3. Wired the resolver into the cue-change branch so the speaker label, title and dialogue text change atomically as one authored cue is selected.
+4. Added a neutral source-identification placeholder when a cinematic starts, avoiding a stale speaker name before the first cue.
+5. Added a dedicated attribution element between title and dialogue text. Marked both speaker and dialogue elements as polite live regions, while leaving the user's existing general subtitle and sound-caption preferences intact.
+6. Styled the attribution with the existing muted amber, compact monospace archive treatment and preserved the existing mobile cinematic layout rules.
+7. Added four automated tests covering exact canonical names, all cue speaker IDs, runtime cue update wiring, accessible markup and styling.
+8. Production verification on commit `27f23fc0de403b5da2d44db50205892f8edba645`: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s. The existing Three.js chunk-size warning remains advisory.
+9. Verified Render deployment `dep-dcbe2vd9pp7s73fveesg` is LIVE.
+10. Manual browser acceptance remains pending for all seven scenes, voice identity match, subtitle settings, small-screen layout and assistive-technology announcements.
