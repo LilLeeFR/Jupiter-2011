@@ -1413,5 +1413,6 @@ This milestone completes the reliability foundation for the existing objective g
 - The runtime already passes the actual `incidentReconstructionComplete` value and retains its explicit user-facing gate; that behavior is unchanged.
 - Updated debrief tests to provide explicit chronology proof for valid advancement and added a regression test that omission of proof leaves the chronology step unchanged.
 - No save keys, debrief step IDs, chronology IDs, dialogue, or campaign facts were changed.
-- Production test/build and Render verification pending.
+- Production verification: **1,233/1,233 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.58s.
+- Render deployment **LIVE**: dep-dcbe75fb9u1s73fndvhg, commit c329c49bfa217923507dc584547cd7ee909136b7.
 - Manual acceptance pending for a fresh save, all 11 chronology entries, valid debrief progression and restored progress.
