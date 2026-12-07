@@ -619,3 +619,13 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Automated acceptance covers five chapters, 11 chronology entries and seven cinematic beats.
 - [ ] Play the final fragment collection in a real browser and verify the 10-second cinematic, subtitles, speech, skip behavior and return to the archive panel.
 - [ ] Reload before the fourth fragment, after the fourth fragment, and after ending playback; verify the ending cannot be bypassed or replayed unintentionally.
+
+
+## Early-campaign crew storytelling — Part 32
+- [x] Maintenance-case recovery records a Case/Darren scene event and queues it until both echoes are encountered.
+- [x] First unique crew transmission records a Forrest/Mateo scene event and queues it until both echoes are encountered.
+- [x] Dialogue, scene uniqueness, pending task responses and relationship signals have automated regression coverage.
+- [ ] In browser, recover the maintenance case before and after meeting both echoes; confirm the scene plays once when both are known.
+- [ ] In browser, recover the first transmission before and after meeting both echoes; confirm the scene plays once and its lines are delivered with the correct character voices/subtitles.
+- [ ] Reload after each story event but before meeting the second echo; verify the pending scene survives save/reload.
+- [ ] Verify no crew status, missing reply, or signal hypothesis is upgraded to a confirmed fact by the new dialogue.
