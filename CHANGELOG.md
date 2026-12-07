@@ -832,3 +832,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added accessible, guarded navigation from recovered forensic records to matching recovered crew memories.
 - Preserved independent discovery requirements and existing save/progression behavior.
 - Verified 1,265 tests, TypeScript and Vite production build; Render deployment is LIVE.
+
+
+## Part 51 — 2026-12-07
+- Added a three-scene chronological archival prologue for mission planning, crew announcement, launch and Jupiter orbit, preceding the existing 2016 recovery opening on fresh sessions.
+- Preserved fanon source attribution, adaptation-dialogue labeling, chronology uncertainty and existing save compatibility.
+- Verified 1,269 tests, TypeScript and Vite production build; Render deployment `dep-dcbfvjoae00c73fbro00` is LIVE.

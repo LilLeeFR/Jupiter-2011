@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, seven cinematic sequences, four new encounter-gated early crew scenes, six unlockable forensic cross-reference analyses, six interactive lower-deck environmental inspection stations with optional nearest-station HUD wayfinding and complete 15-zone survey mapping, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, ten cinematic sequences, four new encounter-gated early crew scenes, six unlockable forensic cross-reference analyses, six interactive lower-deck environmental inspection stations with optional nearest-station HUD wayfinding and complete 15-zone survey mapping, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -9,10 +9,10 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay/source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428` (Part 36 optional lower-deck survey wayfinding).
-- Latest verified test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`.
-- Latest verified LIVE deployment: `dep-dcbdccviu5ks738agl00`.
-- Latest verified Render build: **1,186/1,186 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.52s`). The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified gameplay/source commit: `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd` (Part 51 chronological prelaunch archival prologue).
+- Latest verified test/integration commit: `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
+- Latest verified LIVE deployment: `dep-dcbfvjoae00c73fbro00`.
+- Latest verified Render build: **1,269/1,269 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.70s`, 92 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -1004,3 +1004,11 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Production verification: **1,265/1,265 tests passed**, TypeScript passed, Vite build passed in 2.05s (92 modules transformed).
 - Render deployment `dep-dcbfho0ae00c73favh8g` is LIVE for the source commit.
 - Manual browser, screen-reader, keyboard, tablet/controller and save/reload acceptance remain NOT RUN.
+
+
+## Part 51 — chronological prelaunch prologue
+- New ordered archival scenes cover the selected dossier's mission-planning entry (2009-02-04), crew announcement (2010-11-29), launch (2011-03-23) and Jupiter orbit (2011-03-26).
+- Fresh sessions play these scenes before the existing 2016 recovery opening. Existing saves that already completed that opening skip the new prologue. The existing save schema is unchanged.
+- All new spoken lines are original game adaptation dialogue, not recovered source audio. The dates are attributed to the selected fan-created dossier and are not presented as official real-world events.
+- Final production verification: 1,269/1,269 tests, TypeScript and Vite build PASS; deployment `dep-dcbfvjoae00c73fbro00` LIVE.
+- Manual playback, browser/device, accessibility and save-resume acceptance remain outstanding. The game still lacks the complete playable 2011 incident sequence.

@@ -1655,3 +1655,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: PASS in 2.05s (92 modules transformed).
 - Render deployment `dep-dcbfho0ae00c73favh8g`: LIVE for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
 - Existing Three.js chunk-size advisory remains non-fatal. Manual browser, keyboard/screen-reader, iPad/controller and save/reload acceptance remains outstanding.
+
+
+## Part 51 — chronological prelaunch archival prologue
+- Final source/test commit: `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
+- **1,269 tests passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS in 1.70s (92 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
+- Render deployment `dep-dcbfvjoae00c73fbro00`: LIVE for the source/test commit.
+- Earlier Part 51 attempts failed on an array syntax error and stale seven-scene test expectations; both were corrected before this successful production gate.
+- Manual browser/device acceptance: NOT RUN. Voice playback, subtitle timing, camera framing, skip, interrupted playback, legacy-save behavior, accessibility and controller/touch remain open.

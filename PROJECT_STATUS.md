@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `7dbabed6b5715ce386bd4450cf02ad2473beabd0` (Part 50 actionable bidirectional crew-memory archive navigation; 1,265/1,265 tests, TypeScript and Vite production build passed).  
-**Latest verified Render deployment:** `dep-dcbfho0ae00c73favh8g` (LIVE) for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
+**Latest verified gameplay/source revision:** `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd` (Part 51 chronological prelaunch prologue; 1,269/1,269 tests, TypeScript and Vite production build passed).  
+**Latest verified Render deployment:** `dep-dcbfvjoae00c73fbro00` (LIVE) for source commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -22,7 +22,7 @@
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence, plus the separate Part 9 cabin-atmosphere reserve in schema v15; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
-| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, debrief gates and multiple triggered cinematics are integrated; full manual campaign acceptance remains incomplete |
+| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, a three-scene prelaunch prologue, ten ordered triggered cinematics and debrief gates are integrated; the complete playable incident sequence and full manual campaign acceptance remain incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
@@ -1461,3 +1461,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Production gate: **1,265/1,265 tests passed**, TypeScript passed, Vite production build passed in 2.05s (92 modules transformed).
 - Render deployment `dep-dcbfho0ae00c73favh8g` is LIVE for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
 - Manual browser/device and assistive-technology acceptance remains outstanding.
+
+
+## Part 51 verification
+- Added a three-scene archival prologue before the 2016 recovery opening: mission planning (2009-02-04), crew announcement (2010-11-29), launch (2011-03-23) and Jupiter orbit (2011-03-26).
+- The prologue is explicitly based on the selected fan-created dossier; spoken lines are original game adaptation dialogue, not recovered source audio. No exact incident times or new incident events are invented.
+- New scenes use the existing cinematic camera, subtitle, voice playback, skip and history systems. Fresh sessions use the ordered pending-scene resolver. Existing saves that already recorded `recovery-opening` skip the newly added prologue, preserving their current sequence.
+- Final production gate: **1,269/1,269 tests passed**, TypeScript project build passed, Vite production build passed in 1.70s (92 modules transformed).
+- Render deployment `dep-dcbfvjoae00c73fbro00` is LIVE for source commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
+- Manual browser playback, subtitle timing, voice output, skip/reload behavior, keyboard/screen-reader and tablet/controller acceptance remain NOT RUN. This prologue does not yet constitute the complete playable 2011 incident campaign.

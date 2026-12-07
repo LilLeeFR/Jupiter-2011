@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), seven triggered cinematic sequences (opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, incident reconstruction and final archive ending), four new encounter-gated early-campaign crew scenes (maintenance packet, first transmission, Chapter 1 diagnostics/CAPCOM and Chapter 2 engineering handoff), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), ten triggered cinematic sequences (three-scene source-qualified prelaunch prologue, opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, incident reconstruction and final archive ending), four new encounter-gated early-campaign crew scenes (maintenance packet, first transmission, Chapter 1 diagnostics/CAPCOM and Chapter 2 engineering handoff), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -1114,3 +1114,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Final Render build for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`: **1,265 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.05s (92 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
 - Render deployment `dep-dcbfho0ae00c73favh8g` verified **LIVE** for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
 - Browser interaction, keyboard/screen-reader, tablet and save/reload acceptance remain unverified.
+
+
+## Part 51 — chronological prelaunch archival prologue
+- [x] Add a mission-planning reconstruction dated 2009-02-04, preserving the selected fanon dossier's provenance and limits.
+- [x] Add the crew-announcement reconstruction dated 2010-11-29, preserving the five-person onboard roster and ground-side CAPCOM role as that dossier records them.
+- [x] Add launch (2011-03-23) and Jupiter-orbit (2011-03-26) chronology cues without inventing missing transit events.
+- [x] Place the three scenes before the existing 2016 recovery-opening cinematic in the pending-scene resolver.
+- [x] Route fresh-session entry through the ordered resolver and preserve existing saves that already completed the 2016 opening; no save schema change.
+- [x] Add tests for scene dates, source limitations, sequence order, legacy-save behavior and runtime entry.
+- [x] Production gate: **1,269/1,269 tests passed**, TypeScript passed, Vite production build passed in 1.70s (92 modules transformed). Render deployment `dep-dcbfvjoae00c73fbro00` LIVE for `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
+- [ ] Manually verify the three scenes, voice/subtitle timing, skip, interrupted playback and fresh/legacy save behavior in a browser.
+- [ ] Continue building the playable 2011 incident sequence; this archival prologue is not a substitute for playable prelaunch and incident missions.

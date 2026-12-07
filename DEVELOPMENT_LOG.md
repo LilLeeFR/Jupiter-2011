@@ -1466,3 +1466,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 2. TypeScript project build passed; Vite production build passed in 2.05s with 92 modules transformed. The existing Three.js chunk-size advisory is non-fatal.
 3. Render deployment `dep-dcbfho0ae00c73favh8g` verified LIVE for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
 4. No manual browser/device or assistive-technology acceptance is claimed.
+
+
+## Part 51 — chronological prelaunch archival prologue
+1. Re-audited the campaign's actual opening path. The mission chronology contained planning, crew announcement, launch and Jupiter-orbit dates, but a fresh game began directly with the 2016 recovery-record cinematic.
+2. Added three ordered cinematic records for the selected fan-created dossier's planning entry (2009-02-04), crew announcement (2010-11-29), launch (2011-03-23) and Jupiter orbit (2011-03-26).
+3. Kept the scene text source-qualified: dates are attributed to the selected fanon dossier, the dialogue is original game adaptation text, and no missing transit events or incident timestamps are invented.
+4. Added the scenes to the existing pending-cutscene resolver and routed fresh-session startup through that resolver. Existing saves that already recorded the 2016 recovery opening skip the new prelaunch scenes, avoiding an unexpected replay in established sessions. No save schema change was made.
+5. Added regression tests for chronology/date content, scene catalog ordering, full ten-scene sequence, progression gates, fresh startup and legacy-save behavior.
+6. The first deployment attempt exposed a missing scene-array comma. The next verification run exposed stale tests that still expected the seven-scene sequence and the old fresh-start branch. Corrected the syntax and all affected acceptance tests; no failed build was treated as successful.
+7. Final production gate on source/test commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`: **1,269/1,269 tests passed**, TypeScript project build passed, Vite production build passed in 1.70s (92 modules transformed).
+8. Render deployment `dep-dcbfvjoae00c73fbro00` verified LIVE for commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
+9. Manual browser playback, voice/subtitle timing, skip/reload, keyboard/screen-reader, tablet and controller acceptance remain NOT RUN. The prelaunch prologue is a cinematic archival reconstruction, not a completed playable incident campaign.

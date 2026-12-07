@@ -872,3 +872,14 @@ Manual browser acceptance still required:
 - [ ] Confirm the panel remains readable with keyboard navigation, screen reader, small desktop and tablet widths.
 - [ ] Play and stop memory voice playback with the context visible; verify no overlapping or duplicated speech.
 - [ ] Reload with partial and complete discoveries and verify the same context appears without resetting or revealing undiscovered records.
+
+
+## Part 51 — prelaunch cinematic prologue
+- [x] Automated: scene IDs, durations, keyframe/cue ordering and bounded camera samples.
+- [x] Automated: planning, crew-announcement, launch and Jupiter-orbit dates match the selected fanon dossier summary.
+- [x] Automated: source-provenance caveats distinguish fanon dossier entries and original adaptation dialogue from authentic source recordings.
+- [x] Automated: fresh-session resolver plays the three prelaunch scenes before the 2016 recovery opening.
+- [x] Automated: existing saves with `recovery-opening` already in history do not replay the newly added prelaunch scenes.
+- [ ] Browser: verify all three scenes render at the intended camera framing and complete in authored order.
+- [ ] Browser: verify speech synthesis, speaker labels, subtitles, disabled-audio fallback, skip and interrupted playback.
+- [ ] Browser/device: verify fresh and legacy save resume, keyboard/screen-reader behavior, tablet layout and controller operation.
