@@ -1434,3 +1434,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Added three regression tests for partial recovery, singular wording and empty discovery state.
 - Production verification: **1,244/1,244 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.82s. Render deployment `dep-dcbegg9ikr3c738bett0` is **LIVE** for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
 - Manual browser acceptance remains pending for partial/full evidence visibility, responsive layout and persistence across reload.
+
+
+## Part 47 — evidence-gated Mission Chronology (implemented; production gate passed)
+- Found that all 11 chronology event titles, dates and descriptions were visible before the player recovered the five required evidence files. Only the review buttons were locked, so the archive exposed story information prematurely.
+- Added `timelineEventsForArchive()` to return no chronology entries until the maintenance case and all four crew recordings are recovered.
+- Updated `renderTimeline()` to show a clear sealed-archive message before evidence completion, then reveal the existing 11 entries and review actions after the archive gate is satisfied.
+- Preserved every canonical chronology entry, date, certainty label, source attribution, review state and the separate recovered-record context. No save schema or campaign progression requirements changed.
+- Added three regression tests for sealed visibility, full reveal and canonical timeline immutability.
+- Production gate for code commit `d65521b8411a6961669966d713ffaf802a5fc486`: **1,247/1,247 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.01s. Existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser acceptance remains pending: verify locked message on a fresh save, reveal after all five files, partial-save reload behavior, keyboard navigation and tablet layout.
