@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 2f1dfc14f0fba93c98039c9c4f96144fef040365 (Part 31 final archive-ending cinematic; 1,148/1,148 tests, TypeScript and Vite production build passed).  
-**Latest verified gameplay deployment:** Part 31 gameplay revision `2f1dfc14f0fba93c98039c9c4f96144fef040365` was deployed and verified in Render deployment `dep-dcbd0kk9v7es738sgd80` (LIVE). The current live `main` includes the seven-scene ending cinematic and full narrative acceptance tests.
+**Latest verified gameplay/source revision:** 8daf9d35985e0b288c47afb193148137eb3c5c6d (Part 32 early-campaign crew scenes; 1,154/1,154 tests, TypeScript and Vite production build passed).  
+**Latest verified gameplay deployment:** Part 32 gameplay revision `8daf9d35985e0b288c47afb193148137eb3c5c6d` is included in Render deployment `dep-dcbd2a8ic9ks7383lhhg` (LIVE; deployed branch commit `db792d9d3c7778de9373c13d2ac347c71436b2fa`). The current live `main` includes the early-campaign contextual crew scenes and 1,154 passing automated tests.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1283,3 +1283,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Two intermediate automatic builds failed on stale/incorrect acceptance assertions during incremental commits; both assertions were corrected. The final complete build passed.
 - Render deployment dep-dcbd0kk9v7es738sgd80 is LIVE for 2f1dfc14f0fba93c98039c9c4f96144fef040365.
 - Manual full-campaign playthrough, ending playback/audio in browser, save/reload at each stage, iPad and controller acceptance remain NOT RUN.
+
+
+## Part 32 — Early-campaign contextual crew storytelling
+- Added distinct original character dialogue when the sealed maintenance packet is recovered and when the first crew transmission is collected.
+- Added two persistent paired crew scenes: Case/Darren preserve the original maintenance readings separately from repair notes; Forrest/Mateo compare the first transmission against navigation evidence without treating a missing reply as proof of lost contact.
+- Both scenes are driven by real in-world recovery events, use the existing crew voice/subtitle delivery path, and wait until both required crew echoes have actually been encountered. If the player reaches the story event first, the event remains saved and the scene can play when the second echo is later discovered.
+- Added queued one-time crew task responses and relationship signals for both early story events. Existing repair-order variants and previous save data remain compatible through the current validated event/scene restoration filters.
+- Added automated tests for dialogue IDs, pending responses, encounter-gated scenes, one-time delivery, relationship progression and runtime wiring.
+- Production verification: **1,154/1,154 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (1.66s). The existing Three.js >500 kB advisory remains non-fatal.
+- Render deployment dep-dcbd2a8ic9ks7383lhhg is LIVE for deployment commit db792d9d3c7778de9373c13d2ac347c71436b2fa; gameplay change commit 8daf9d35985e0b288c47afb193148137eb3c5c6d is included.
+- Manual browser playback, real browser speech/subtitle synchronization, save/reload across both new scene gates, full campaign, controller and touch acceptance remain NOT RUN.
