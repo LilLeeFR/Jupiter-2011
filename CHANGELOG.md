@@ -716,3 +716,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Fixed lower-deck exploration mapping so all six aft compartments increment their own survey records instead of being counted as the generic command deck.
 - Corrected the Vessel Survey panel's initial count to 15 zones and updated its investigation instructions.
 - Production gate: 1,171/1,171 tests, TypeScript and Vite passed.
+
+
+## 0.3.26 — Interactive lower-deck environmental inspections
+- Added six interactable room inspection stations in Armory, Cargo Bay, Security, Airlock, Escape Pod Bay and Auxiliary Power.
+- Added separate persistent journal notes for room-specific physical observations.
+- Added safe inspection-state restoration, duplicate prevention, invalid-ID filtering and completion tracking.
+- Kept environmental observations separate from forensic evidence and the campaign chronology.
+- Production gate: 1,179/1,179 tests, TypeScript and Vite passed.
