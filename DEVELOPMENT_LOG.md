@@ -1398,4 +1398,7 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 2. Confirmed that the four recorder timestamps (2011-08-28 22:14:06; 2011-08-29 00:31:52; 02:08:19; 03:42:11) precede the dossier's 2011-08-29 07:30 incident-recording entry.
 3. Added a pure resolver that presents those records as temporally earlier anomaly reports without claiming they prove or explain the incident.
 4. Added a timeline context panel preserving each record's own timestamp, title, speaker and location. Other chronology entries receive no unsupported links.
-5. Added eight automated regression tests. Production verification and browser acceptance pending.
+5. Added eight automated regression tests.
+6. The first two automated deployment attempts exposed timestamp-parser syntax issues (initially over-escaped regex delimiters, then a parser ambiguity around the middle-dot separator). Replaced the parser with explicit separator normalization and strict date/time validation; no permissive parsing fallback was added.
+7. Final production gate: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s.
+8. Render deployment `dep-dcbedi7n46os73eukj10` verified LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`. Manual browser acceptance remains pending.
