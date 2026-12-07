@@ -1,4 +1,4 @@
-export type CutsceneId='recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction'|'incident-reconstruction';
+export type CutsceneId='recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction'|'incident-reconstruction'|'final-archive-ending';
 export type CutsceneSpeaker='nicholas'|'case'|'joseph'|'forrest';
 export type CutsceneKeyframe={at:number;position:readonly [number,number,number];lookAt:readonly [number,number,number]};
 export type CutsceneCue={at:number;speaker:CutsceneSpeaker;title:string;text:string};
@@ -64,6 +64,17 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:.2,speaker:'case',title:'COMMAND // SURVIVING RECORD',text:'Keep the original logs together. A missing entry is not an answer.'},
   {at:3.7,speaker:'nicholas',title:'GROUND CONTROL // FILE REVIEW',text:'The dossier records First Contact, Ambush and Survival as separate beats. Exact times are not supplied.'},
   {at:6.8,speaker:'nicholas',title:'FINAL REVIEW // UNCERTAINTY PRESERVED',text:'One ending is selected for this adaptation. The disputed details remain disputed.'}
+ ]},
+ {id:'final-archive-ending',duration:10,label:'FINAL RECOVERY REPORT // ARCHIVE SEALED',keyframes:[
+  {at:0,position:[0,1.7,4.8],lookAt:[0,.2,-4]},
+  {at:3,position:[-1.3,1.35,1.5],lookAt:[-2,.2,-7]},
+  {at:6.5,position:[1.1,1.05,-1.2],lookAt:[1,.2,-9]},
+  {at:10,position:[0,0,0],lookAt:[0,.2,-5]}
+ ],cues:[
+  {at:.2,speaker:'nicholas',title:'FINAL RECOVERY REPORT // COMPLETE',text:'All four post-incident fragments are preserved. The recovery record is complete, and the selected campaign ending is now sealed.'},
+  {at:3.2,speaker:'nicholas',title:'SELECTED DOSSIER // ONE ENDING',text:'This adaptation records Case D. Baker escaping in the pod. It does not create alternate survivor outcomes or convert disputed crew statuses into confirmed deaths.'},
+  {at:6.6,speaker:'nicholas',title:'RETURN PULSE // ORIGIN UNRESOLVED',text:'The final trace remains unauthenticated. Preserve the recording. Do not answer it.'},
+  {at:8.7,speaker:'nicholas',title:'ARCHIVE STATUS // CLOSED TO NEW CLAIMS',text:'The report is sealed. The evidence remains available for review, but no unsupported explanation will be added.'}
  ]}
 ];
 export function isCutsceneId(value:unknown):value is CutsceneId{return typeof value==='string'&&cutsceneCatalog.some(item=>item.id===value);}
