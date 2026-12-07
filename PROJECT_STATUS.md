@@ -1425,3 +1425,12 @@ This milestone completes the reliability foundation for the existing objective g
 - The panel is scoped only to the incident-recording chronology entry; First Contact, Ambush and Survival receive no unsupported evidence links.
 - Added eight automated tests for ordering, malformed timestamps, scope, empty results, non-mutation and uncertainty language.
 - Production verification: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` is **LIVE** for commit `19521c052bb6acf6730ccec2a75c3b945230136b`. Manual browser acceptance remains pending for timeline layout, readability and responsive behavior.
+
+
+## Part 46 — discovery-gated chronology evidence (implemented and production-verified)
+- Corrected a discovery leak in the Part 45 timeline context: the renderer previously supplied the full recording catalog, so all four anomaly reports appeared even before the player recovered them.
+- The timeline now supplies only records whose IDs are present in the player's recovered-recording set. The context resolver independently returns no panel for an empty set and derives singular/plural copy from the records actually supplied.
+- Original record timestamps, speaker/location attribution, ordering, temporal-only caveat and chronology scope are preserved. No story facts, save keys, evidence IDs or progression gates changed.
+- Added three regression tests for partial recovery, singular wording and empty discovery state.
+- Production verification: **1,244/1,244 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.82s. Render deployment `dep-dcbegg9ikr3c738bett0` is **LIVE** for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
+- Manual browser acceptance remains pending for partial/full evidence visibility, responsive layout and persistence across reload.
