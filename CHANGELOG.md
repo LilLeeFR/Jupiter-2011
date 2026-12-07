@@ -759,3 +759,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added progression, guidance, campaign and physical-world regression tests.
 - Production gate: 1,219/1,219 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbdrtfja79c73ap09c0 LIVE.
 - Manual browser acceptance remains outstanding.
+
+
+## Part 40 — cinematic and mission-transition synchronization
+- Gated the Chapter 4 archive-reconstruction cinematic on both all four crew transmissions and the mandatory lower-deck Escape Pod Bay checklist.
+- Removed the direct cinematic trigger that bypassed the progression resolver.
+- Deferred cinematic playback until the recording or inspection journal is dismissed by close button or Escape.
+- Updated Chapter 4 narrative order and added resolver/UI/campaign regression tests.
+- Production gate: 1,221/1,221 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbduhhikr3c738b0ojg LIVE.
+- Manual browser acceptance remains outstanding.
