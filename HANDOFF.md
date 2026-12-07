@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, seven cinematic sequences, two new encounter-gated early crew scenes, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, seven cinematic sequences, four new encounter-gated early crew scenes, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -9,10 +9,10 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay/source commit: `8daf9d35985e0b288c47afb193148137eb3c5c6d` (Part 32 early-campaign crew scenes).
-- Latest verified deployed branch commit: `db792d9d3c7778de9373c13d2ac347c71436b2fa`.
-- Latest verified LIVE deployment: `dep-dcbd2a8ic9ks7383lhhg`.
-- Latest verified Render build: **1,154/1,154 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.66s`). The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified gameplay/source commit: `26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8` (Part 33 Chapter 1/2 narrative expansion).
+- Latest verified deployed branch commit: `b1d32abad32826937c3cd0a4459ee88a5b1a326d`.
+- Latest verified LIVE deployment: `dep-dcbd4roae00c73f3432g`.
+- Latest verified Render build: **1,159/1,159 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 2.23s`). The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -817,3 +817,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Production verification: **1,154/1,154 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (1.66s). The existing Three.js >500 kB advisory remains non-fatal.
 - Render deployment dep-dcbd2a8ic9ks7383lhhg is LIVE for deployment commit db792d9d3c7778de9373c13d2ac347c71436b2fa; gameplay change commit 8daf9d35985e0b288c47afb193148137eb3c5c6d is included.
 - Manual browser playback, real browser speech/subtitle synchronization, save/reload across both new scene gates, full campaign, controller and touch acceptance remain NOT RUN.
+
+
+## Part 33 — Chapter 1 and Chapter 2 playable narrative expansion
+- Chapter 1: the first communications-terminal interaction now records a dedicated `diagnostics-read` event. A new Case/Nicholas CAPCOM scene is queued until both crew echoes have been encountered, while Case's one-time task response preserves the initial diagnostic snapshot and Nicholas's ground-side receipt as separate evidence.
+- Chapter 2: life-support restoration now supports an additional Darren/Mateo engineering handoff alongside the existing Mateo/Case scene. It focuses on pressure-cycle validation and comparison with the medical sample timestamps; it does not equate a stable repair with an explanation of the original incident.
+- Added distinct Case/Nicholas and Darren/Mateo relationship arcs. Events, responses, scene playback and relationship milestones use the existing validated save-persistent systems and are delivered once through the established crew voice/subtitle path.
+- Added automated coverage for terminal event wiring, queued CAPCOM scene delivery, the additional engineering scene, task response persistence and both relationship arcs.
+- One intermediate Render build failed on an overly narrow test text expectation; the assertion was corrected to match the authored diagnostic wording. Final production verification: **1,159/1,159 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (2.23s). The existing Three.js >500 kB advisory remains non-fatal.
+- Gameplay source commit `26ed3c9c8f7a5d7838dc53951b9a2c07d32b98c8` is included in LIVE Render deployment `dep-dcbd4roae00c73f3432g` for deployed branch commit `b1d32abad32826937c3cd0a4459ee88a5b1a326d`.
+- Manual browser playback, voice/subtitle timing, scene ordering after reload, full Chapter 1/2 playthrough, controller and touch acceptance remain NOT RUN.
