@@ -3,11 +3,11 @@ export type CrewRelationshipLine={speaker:CrewRelationshipSpeaker;text:string};
 export type CrewRelationshipBeat={id:string;pair:string;stage:'recognized'|'trusted';lines:readonly [CrewRelationshipLine,CrewRelationshipLine]};
 type PairDefinition={id:string;signals:readonly string[];beats:readonly CrewRelationshipBeat[]};
 const pairs:readonly PairDefinition[]=[
- {id:'case-darren',signals:['exchange:case-darren-checkback','scene:fuse-team-check','scene:auxiliary-load-check','scene:coolant-sequence-review','task:fuse-restored','task:auxiliary-online','task:coolant-restored'],beats:[
+ {id:'case-darren',signals:['exchange:case-darren-checkback','scene:maintenance-packet-chain','scene:fuse-team-check','scene:auxiliary-load-check','scene:coolant-sequence-review','task:maintenance-case-recovered','task:fuse-restored','task:auxiliary-online','task:coolant-restored'],beats:[
   {id:'case-darren-recognized',pair:'case-darren',stage:'recognized',lines:[{speaker:'case',text:'You always ask for the raw reading before you call a repair stable.'},{speaker:'darren',text:'Because you always ask me to prove it. I know that is not the same as doubting me.'}]},
   {id:'case-darren-trusted',pair:'case-darren',stage:'trusted',lines:[{speaker:'case',text:'I used to think your checklists slowed us down.'},{speaker:'darren',text:'And I thought you only trusted the paperwork. Turns out we both want the next shift to know the truth.'}]}
  ]},
- {id:'forrest-joseph',signals:['exchange:forrest-joseph-raw-trace','scene:relay-navigation-check','scene:signal-record-chain','task:relay-online','task:signal-recording'],beats:[
+ {id:'forrest-joseph',signals:['exchange:forrest-joseph-raw-trace','scene:first-transmission-review','scene:relay-navigation-check','scene:signal-record-chain','task:first-transmission-recovered','task:relay-online','task:signal-recording'],beats:[
   {id:'forrest-joseph-recognized',pair:'forrest-joseph',stage:'recognized',lines:[{speaker:'forrest',text:'You kept the unfiltered trace. I knew you would.'},{speaker:'joseph',text:'And you kept the original heading. Now we can compare them without guessing.'}]},
   {id:'forrest-joseph-trusted',pair:'forrest-joseph',stage:'trusted',lines:[{speaker:'forrest',text:'If the display changes again, I want your raw capture before I touch the route.'},{speaker:'joseph',text:'You will have it. I would rather we disagree over the evidence than agree over a bad filter.'}]}
  ]},
