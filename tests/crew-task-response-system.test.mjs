@@ -42,5 +42,5 @@ test('Chapter 1 diagnostics response is queued until Case is encountered',()=>{
  assert.deepEqual(pending.events,['diagnostics-read']);assert.equal(pending.responses.length,0);
  const delivered=resolveCrewTaskResponses(['case-echo'],pending.events,[]);
  assert.equal(delivered.responses[0]?.crew,'case');
- assert.match(delivered.responses[0].text,/first snapshot/);
+ assert.match(delivered.responses[0].text,/diagnostic snapshot/);
 });
