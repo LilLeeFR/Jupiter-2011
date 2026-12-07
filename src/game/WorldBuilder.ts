@@ -1,7 +1,7 @@
 import * as T from 'three';import {MaterialCache} from './MaterialCacheSystem';import {createInteractionHitbox} from './InteractionTargets';import type {CrewMemoryId} from './CrewMemorySystem';import {crewPresenceCatalog,type CrewPresenceId} from './CrewPresenceSystem';import {instanceStaticBoxes} from './StaticInstancing';import {staticBoxCastsShadow} from './StaticShadowBudgetSystem';
-export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory'|'forensic'|'inspection';
+export type Kind='terminal'|'evidence'|'door'|'system'|'recording'|'repair'|'pickup'|'hide'|'vent'|'postgame'|'postgame-console'|'crew-memory'|'forensic'|'inspection'|'elevator';
 export type Collider={box:T.Box3;active:boolean};
-export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId;forensicId?:'quarters-manifest'|'navigation-buffer'|'medical-inventory'|'engineering-worktag'|'storage-transfer'|'signal-spectrum'|'armory-log'|'cargo-manifest'|'security-access'|'airlock-cycle'|'escape-pod-launch'|'aux-power-trace';inspectionId?:'armory-rack-audit'|'cargo-restraint-audit'|'security-buffer-audit'|'airlock-seal-audit'|'escape-pod-checklist'|'auxiliary-bus-audit';requiresAuxiliary?:boolean};
+export type Target={mesh:T.Object3D;action:Kind;name:string;detail:string;door?:T.Group;collider?:Collider;openAngle?:number;recordingId?:'quarters-01'|'navigation-01'|'medical-01'|'signal-01';repairId?:'fuse'|'coolant'|'seal';pickupId?:'medkit'|'battery-cell';hideSpot?:{x:number;z:number};ventId?:'start'|'end';postgameId?:'window-log'|'flight-recorder'|'crew-memorial'|'signal-echo';postgameGate?:boolean;crewMemoryId?:CrewMemoryId;forensicId?:'quarters-manifest'|'navigation-buffer'|'medical-inventory'|'engineering-worktag'|'storage-transfer'|'signal-spectrum'|'armory-log'|'cargo-manifest'|'security-access'|'airlock-cycle'|'escape-pod-launch'|'aux-power-trace';inspectionId?:'armory-rack-audit'|'cargo-restraint-audit'|'security-buffer-audit'|'airlock-seal-audit'|'escape-pod-checklist'|'auxiliary-bus-audit';requiresAuxiliary?:boolean;elevatorDeck?:'upper'|'lower';elevatorCall?:boolean};
 export function buildSpacecraft(){
  const scene=new T.Scene();scene.background=new T.Color(0x070b0e);scene.fog=new T.FogExp2(0x090e12,.021);
  scene.add(new T.HemisphereLight(0x9bb2bb,0x10171b,.78),new T.AmbientLight(0x40515a,.3));
@@ -183,17 +183,17 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  // Render chunks are separated after world construction so the existing authored geometry,
  // colliders and interaction references remain unchanged. Hidden groups are not traversed by Three.js,
  // so their meshes do not issue draw calls or upload GPU buffers until the player can see that area.
- const worldChunks:{descriptor:{id:string;kind:'room'|'corridor'|'deck'|'gallery';minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};group:T.Group}[]=[];
- const attachChunk=(id:string,kind:'room'|'corridor'|'deck'|'gallery',bounds:{minX:number;maxX:number;minZ:number;maxZ:number},doorName?:string,renderDistance?:number,preload?:{x:number;z:number;distance?:number})=>{
+ const worldChunks:{descriptor:{id:string;kind:'room'|'corridor'|'deck'|'gallery';minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;deck?:'upper'|'lower';renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};group:T.Group}[]=[];
+ const attachChunk=(id:string,kind:'room'|'corridor'|'deck'|'gallery',bounds:{minX:number;maxX:number;minZ:number;maxZ:number},doorName?:string,renderDistance?:number,preload?:{x:number;z:number;distance?:number},deck:'upper'|'lower'='upper')=>{
   const group=new T.Group();group.name='world-chunk:'+id;group.visible=false;scene.add(group);
-  worldChunks.push({descriptor:{id,kind,...bounds,...(doorName?{doorName}:{}),...(renderDistance===undefined?{}:{renderDistance}),...(preload?{preloadX:preload.x,preloadZ:preload.z,preloadDistance:preload.distance??5.5}:{})},group});return group;
+  worldChunks.push({descriptor:{id,kind,deck,...bounds,...(doorName?{doorName}:{}),...(renderDistance===undefined?{}:{renderDistance}),...(preload?{preloadX:preload.x,preloadZ:preload.z,preloadDistance:preload.distance??5.5}:{})},group});return group;
  };
  const doorRoots=new Set(interactables.filter(target=>target.action==='door'&&target.door).map(target=>target.door!));
- const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5})}));
+ const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5},z<=-110?'lower':'upper')}));
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-110,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
  const aftServiceCorridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
- for(let minZ=-182;minZ< -110;minZ+=12){const maxZ=Math.min(-110,minZ+12),entry=minZ===-122,group=attachChunk('aft-service-corridor-'+String(aftServiceCorridorGroups.length+1).padStart(2,'0'),entry?'deck':'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},entry?'AFT SERVICE ACCESS':undefined,entry?undefined:12,entry?{x:0,z:-108.5,distance:6}:undefined);aftServiceCorridorGroups.push({minZ,maxZ,group});}
+ for(let minZ=-182;minZ< -110;minZ+=12){const maxZ=Math.min(-110,minZ+12),entry=minZ===-122,group=attachChunk('aft-service-corridor-'+String(aftServiceCorridorGroups.length+1).padStart(2,'0'),entry?'deck':'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},entry?'AFT SERVICE ACCESS':undefined,entry?undefined:12,entry?{x:0,z:-108.5,distance:6}:undefined,'lower');aftServiceCorridorGroups.push({minZ,maxZ,group});}
  const corridorGroups:{minZ:number;maxZ:number;group:T.Group}[]=[];
  for(let minZ=-70;minZ<10;minZ+=12){const maxZ=Math.min(10,minZ+12),group=attachChunk('corridor-'+String(corridorGroups.length+1).padStart(2,'0'),'corridor',{minX:-5.2,maxX:5.2,minZ,maxZ},undefined,12);corridorGroups.push({minZ,maxZ,group});}
  scene.updateMatrixWorld(true);
@@ -210,6 +210,33 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
    const corridor=corridorGroups.find(item=>z>=item.minZ&&z<item.maxZ)||(z===10?corridorGroups[corridorGroups.length-1]:undefined);if(corridor){scene.remove(child);corridor.group.add(child);}
   }
  }
+ // The six aft compartments and their transit spine form a physically separate lower deck.
+ const lowerDeckRoot=new T.Group();lowerDeckRoot.name='lower-deck-root';scene.add(lowerDeckRoot);
+ for(const room of roomGroups.filter(item=>item.z<=-110)){scene.remove(room.group);lowerDeckRoot.add(room.group);}
+ for(const chunk of aftServiceCorridorGroups){scene.remove(chunk.group);lowerDeckRoot.add(chunk.group);}
+ for(const target of interactables.filter(item=>item.action==='door'&&item.door&&aftRooms.some(room=>room[2]===item.name))){scene.remove(target.door!);lowerDeckRoot.add(target.door!);}
+ const lowerColliderOffset=new T.Vector3(0,-8,0);
+ for(const collider of colliders){const center=collider.box.getCenter(new T.Vector3());if(center.z<=-110)collider.box.translate(lowerColliderOffset);}
+ lowerDeckRoot.position.y=-8;
+ // Elevator shaft spans the upper connector landing and the physically lowered aft-deck landing.
+ const elevatorShaft=new T.Group();elevatorShaft.name='vertical-deck-elevator-shaft';scene.add(elevatorShaft);
+ const shaftWall=mat(0x263237,.82,.52),shaftRail=mat(0x718184,.88,.34),elevatorFloor=mat(0x39464a,.76,.48);
+ for(const side of [-1,1]){const wallMesh=new T.Mesh(new T.BoxGeometry(.18,8.5,6.2),shaftWall);wallMesh.position.set(side*2.48,-5.65,-113);wallMesh.castShadow=true;elevatorShaft.add(wallMesh);const rail=new T.Mesh(new T.CylinderGeometry(.055,.055,8.1,10),shaftRail);rail.position.set(side*2.22,-5.65,-113);elevatorShaft.add(rail);}
+ const backWall=new T.Mesh(new T.BoxGeometry(4.9,8.5,.18),shaftWall);backWall.position.set(0,-5.65,-116.05);elevatorShaft.add(backWall);
+ const upperLintel=new T.Mesh(new T.BoxGeometry(4.8,.24,.28),warn);upperLintel.position.set(0,.02,-110.1);elevatorShaft.add(upperLintel);
+ const elevatorCabin=new T.Group();elevatorCabin.name='vertical-deck-elevator-cabin';elevatorCabin.position.set(0,-1.65,-113);scene.add(elevatorCabin);
+ const cabinFloor=new T.Mesh(new T.BoxGeometry(4.35,.28,5.55),elevatorFloor);cabinFloor.position.y=0;cabinFloor.receiveShadow=true;elevatorCabin.add(cabinFloor);
+ for(const side of [-1,1]){const rail=new T.Mesh(new T.BoxGeometry(.12,1.45,5.3),shaftRail);rail.position.set(side*2.08,.82,0);elevatorCabin.add(rail);const post=new T.Mesh(new T.BoxGeometry(.16,2.55,.16),shaftRail);post.position.set(side*2.08,1.3,2.45);elevatorCabin.add(post);}
+ const rearCabinWall=new T.Mesh(new T.BoxGeometry(4.2,2.65,.14),shaftWall);rearCabinWall.position.set(0,1.3,-2.62);elevatorCabin.add(rearCabinWall);
+ const cabinPanel=new T.Mesh(new T.BoxGeometry(.24,.72,.08),panel);cabinPanel.position.set(1.78,1.05,-1.45);elevatorCabin.add(cabinPanel);
+ const cabinPanelTarget=createInteractionHitbox(elevatorCabin,1.72,1.05,-1.45,.85,1.25,.8);
+ interactables.push({mesh:cabinPanelTarget,action:'elevator',name:'Elevator cabin controls',detail:'Select the opposite deck and ride the lift between landings.',elevatorDeck:'lower',elevatorCall:false});
+ const upperCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);upperCallPanel.position.set(3.05,.25,-109.85);scene.add(upperCallPanel);
+ const upperCallTarget=createInteractionHitbox(scene,3.05,.25,-109.85,.9,1.35,.9);
+ interactables.push({mesh:upperCallTarget,action:'elevator',name:'Upper-deck elevator call panel',detail:'Call the lift to the upper landing.',elevatorDeck:'upper',elevatorCall:true});
+ const lowerCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);lowerCallPanel.position.set(3.05,-7.75,-109.85);lowerDeckRoot.add(lowerCallPanel);
+ const lowerCallTarget=createInteractionHitbox(lowerDeckRoot,3.05,.25,-109.85,.9,1.35,.9);
+ interactables.push({mesh:lowerCallTarget,action:'elevator',name:'Lower-deck elevator call panel',detail:'Call the lift to the lower landing.',elevatorDeck:'lower',elevatorCall:true});
  const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
  return {scene,colliders,interactables,roomLights,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...allRooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
