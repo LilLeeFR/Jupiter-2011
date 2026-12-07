@@ -950,3 +950,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The resolver intentionally returns no evidence context for First Contact, Ambush or other chronology entries because the available source material does not establish those direct links.
 - Added eight tests covering all four current records, timestamp boundaries, invalid values, ordering, no-result behavior, scope and catalog immutability.
 - Production gate: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` is LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`. Manual browser acceptance remains outstanding for timeline panel layout, record readability, tablet responsiveness and keyboard navigation.
+
+
+## Part 46 handoff — chronology context follows player discoveries
+- Part 45 exposed the entire static recording catalog in the timeline context, even when the player's `foundRecordings` set did not yet contain those recordings. That undermined evidence discovery order.
+- `renderTimeline()` now filters `recordings` by `foundRecordings.has(record.id)` before calling `resolvePreIncidentEvidenceContext`. The panel therefore displays only the crew reports the player has actually recovered.
+- Context copy reports the number of supplied records, uses singular wording for one record, and no panel appears when none are recovered. Original timestamps and attribution are retained.
+- The temporal-only caveat remains explicit: earlier timestamps do not prove cause or incident sequence. No unsupported links were added to other dossier entries.
+- Added three tests for partial discovery, singular wording and empty discovery. Final production gate: **1,244/1,244 tests passed, 0 failed**; TypeScript and Vite builds passed (Vite 1.82s). Render `dep-dcbegg9ikr3c738bett0` LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
+- Manual browser acceptance remains outstanding for discovery order, partial/full panel layout, reload persistence and tablet responsiveness.
