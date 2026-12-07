@@ -13,7 +13,7 @@ test('waypoint resolver chooses the nearest uninspected physical station',()=>{
  const target=resolveRoomInspectionWaypoint(state,{x:-12.25,z:-128.65},0);
  assert.equal(target?.id,'armory-rack-audit');
  assert.equal(target?.distance,0);
- assert.equal(target?.direction,'AHEAD');
+ assert.equal(target?.direction,'AT LOCATION');
 });
 test('waypoint resolver advances after each inspection and skips completed rooms',()=>{
  let state=initialRoomInspection();
