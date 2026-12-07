@@ -32,3 +32,17 @@ test('life-support-first order changes the relay scene dialogue',()=>{let r=reso
 
 test('undelivered scenes are requeued without discarding newly recorded mission events',()=>{const resolved=resolveCrewScenes(['case-echo','darren-echo'],initialCrewSceneState(),'fuse-restored');assert.deepEqual(resolved.state.played,['fuse-team-check']);const deferred=requeueUndeliveredCrewScenes(resolved.state,[]);assert.deepEqual(deferred,{events:['fuse-restored'],played:[]});const retry=resolveCrewScenes(['case-echo','darren-echo'],deferred);assert.equal(retry.scenes[0]?.id,'fuse-team-check');});
 test('delivery rollback preserves previously delivered scenes',()=>{const state={events:['fuse-restored','auxiliary-online'],played:['fuse-team-check','auxiliary-load-check']};assert.deepEqual(requeueUndeliveredCrewScenes(state,['fuse-team-check']),{events:state.events,played:['fuse-team-check']});});
+
+test('maintenance packet scene waits for both Case and Darren echoes and then plays once',()=>{
+ let r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'maintenance-case-recovered');
+ assert.equal(r.scenes.length,0);assert.deepEqual(r.state.events,['maintenance-case-recovered']);
+ r=resolveCrewScenes(['case-echo','darren-echo'],r.state);
+ assert.equal(r.scenes[0]?.id,'maintenance-packet-chain');assert.match(r.scenes[0].lines[1].text,/raw fault record separate/);
+ assert.deepEqual(resolveCrewScenes(['case-echo','darren-echo'],r.state).scenes,[]);
+});
+test('first transmission scene requires Forrest and Mateo and preserves the original event order',()=>{
+ let r=resolveCrewScenes(['forrest-echo'],initialCrewSceneState(),'first-transmission-recovered');
+ assert.equal(r.scenes.length,0);
+ r=resolveCrewScenes(['forrest-echo','mateo-echo'],r.state);
+ assert.equal(r.scenes[0]?.id,'first-transmission-review');assert.match(r.scenes[0].lines[0].text,/no complete reply/);
+});
