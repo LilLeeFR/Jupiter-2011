@@ -838,3 +838,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added a three-scene chronological archival prologue for mission planning, crew announcement, launch and Jupiter orbit, preceding the existing 2016 recovery opening on fresh sessions.
 - Preserved fanon source attribution, adaptation-dialogue labeling, chronology uncertainty and existing save compatibility.
 - Verified 1,269 tests, TypeScript and Vite production build; Render deployment `dep-dcbfvjoae00c73fbro00` is LIVE.
+
+
+## Part 52 — 2026-12-07
+- Split the combined incident-review reconstruction into three ordered archival cinematics: First Contact, Ambush and Survival.
+- Preserved dossier attribution, unknown incident times, disputed crew statuses and the selected single ending; no undocumented incident actions were invented.
+- Added legacy cutscene-history migration so saves that completed the old combined reconstruction do not replay the expanded beats.
+- Production verification: 1,272/1,272 tests passed; TypeScript and Vite production builds passed; Render deployment `dep-dcbgmirbc2fs73ab1nng` LIVE.
+- Manual browser/device acceptance remains outstanding; the playable incident campaign is not yet complete.

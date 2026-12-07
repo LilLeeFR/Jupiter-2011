@@ -883,3 +883,21 @@ Manual browser acceptance still required:
 - [ ] Browser: verify all three scenes render at the intended camera framing and complete in authored order.
 - [ ] Browser: verify speech synthesis, speaker labels, subtitles, disabled-audio fallback, skip and interrupted playback.
 - [ ] Browser/device: verify fresh and legacy save resume, keyboard/screen-reader behavior, tablet layout and controller operation.
+
+
+## Part 52 — expanded incident-review cinematic acceptance
+Automated coverage:
+- [x] The three expanded scene IDs are unique and their camera keyframes and dialogue cues remain ordered and within scene duration.
+- [x] First Contact, Ambush and Survival cues preserve the selected dossier's stated locations/roles and do not invent missing times or actions.
+- [x] The pending cinematic resolver emits the 12 active scenes in progression order and waits for the incident-review gate.
+- [x] The retired combined incident scene remains recognized for legacy save-history migration.
+- [x] A legacy save that already completed the combined scene does not replay any of the three expanded scenes.
+- [x] Final production gate: 1,272/1,272 tests, TypeScript and Vite production build passed; Render deployment LIVE.
+
+Manual acceptance still required:
+- [ ] Complete the evidence archive and chronology review in a fresh browser session; verify First Contact, Ambush and Survival play in order only after the review gate.
+- [ ] Verify each camera move frames the intended ship environment and returns control cleanly after natural completion or skip.
+- [ ] Verify spoken dialogue, speaker attribution, captions, muted-audio behavior and cue timing for all three scenes.
+- [ ] Reload during and after the sequence; confirm interrupted scenes can resume and completed scenes do not replay.
+- [ ] Load a pre-Part-52 save with the old combined scene recorded; confirm the expanded beats are skipped.
+- [ ] Verify keyboard, screen-reader, controller and tablet interactions.

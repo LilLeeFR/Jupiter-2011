@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd` (Part 51 chronological prelaunch prologue; 1,269/1,269 tests, TypeScript and Vite production build passed).  
-**Latest verified Render deployment:** `dep-dcbfvjoae00c73fbro00` (LIVE) for source commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
+**Latest verified gameplay/source revision:** `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d` (Part 52 expanded incident-review cinematics; 1,272/1,272 tests, TypeScript and Vite production build passed).  
+**Latest verified Render deployment:** `dep-dcbgmirbc2fs73ab1nng` (LIVE) for source commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -22,7 +22,7 @@
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence, plus the separate Part 9 cabin-atmosphere reserve in schema v15; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
-| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, a three-scene prelaunch prologue, ten ordered triggered cinematics and debrief gates are integrated; the complete playable incident sequence and full manual campaign acceptance remain incomplete |
+| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, a three-scene prelaunch prologue, 12 active ordered triggered cinematics (plus the retained legacy combined incident definition for save migration), and debrief gates are integrated; the complete playable incident sequence and full manual campaign acceptance remain incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
@@ -43,6 +43,12 @@
 - Touch look deltas and gamepad right-stick input are independent; gamepad look is time-scaled.
 - Persisted key bindings are sanitized against invalid types, duplicate assignments, Escape, function keys and OS modifier keys; fallback assignments are checked for uniqueness even when a custom key collides with another action's default.
 - Focus loss and gamepad disconnect clear edge-trigger state to avoid stale one-shot actions.
+
+## Part 52 latest verified work
+- Expanded the single combined incident-review cinematic into three ordered archival beats: First Contact, Ambush and Survival. Each scene uses the selected dossier's source-qualified claims and avoids inventing exact incident times or undocumented actions.
+- The three scenes are eligible only after the incident-review progression gate. Existing saves that recorded the prior combined `incident-reconstruction` scene are restored as having completed all three expanded beats, preventing replay. No save-schema change was made.
+- Production verification: 1,272/1,272 tests passed; TypeScript project build passed; Vite production build passed in 2.27s. Render deployment `dep-dcbgmirbc2fs73ab1nng` is LIVE.
+- Manual browser playback, speech/subtitle timing, skip/resume, accessibility and device acceptance remain NOT RUN.
 
 ## Verification boundaries
 - Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.

@@ -1012,3 +1012,16 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - All new spoken lines are original game adaptation dialogue, not recovered source audio. The dates are attributed to the selected fan-created dossier and are not presented as official real-world events.
 - Final production verification: 1,269/1,269 tests, TypeScript and Vite build PASS; deployment `dep-dcbfvjoae00c73fbro00` LIVE.
 - Manual playback, browser/device, accessibility and save-resume acceptance remain outstanding. The game still lacks the complete playable 2011 incident sequence.
+
+
+## Part 52 — expanded incident-review cinematics
+- Added three separate archive-reconstruction scenes for First Contact, Ambush and Survival, replacing the active use of the former combined incident-review scene.
+- Each scene is attributed to the selected fan-created dossier and explicitly preserves missing incident times, undocumented actions and disputed crew outcomes as unknown/version-dependent rather than inventing certainty.
+- The active pending-cinematic chain now contains 12 scenes. The old combined `incident-reconstruction` definition remains in the catalog only for legacy history recognition.
+- Legacy saves that recorded `incident-reconstruction` are migrated in memory to mark all three expanded beats as seen. No save-schema change was introduced.
+- Source/test commit: `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d` on `main`.
+- Production gate: **1,272/1,272 tests passed**, TypeScript passed, Vite production build passed in 2.27s.
+- Render deployment: `dep-dcbgmirbc2fs73ab1nng`, status **LIVE**.
+- Manual browser playback, audio/subtitle timing, skip/resume, keyboard/screen-reader, tablet/controller and save/reload acceptance remain NOT RUN.
+- Important boundary: Part 52 improves the post-evidence archival reconstruction. It does not complete the playable 2011 incident campaign or the full narrative.
+- Next authorized development part: Part 53. Continue from the latest verified `main` revision and prioritize converting the remaining incident narrative into connected, actually playable mission progression rather than adding unrelated archive-only polish.

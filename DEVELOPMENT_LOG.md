@@ -1478,3 +1478,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 7. Final production gate on source/test commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`: **1,269/1,269 tests passed**, TypeScript project build passed, Vite production build passed in 1.70s (92 modules transformed).
 8. Render deployment `dep-dcbfvjoae00c73fbro00` verified LIVE for commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
 9. Manual browser playback, voice/subtitle timing, skip/reload, keyboard/screen-reader, tablet and controller acceptance remain NOT RUN. The prelaunch prologue is a cinematic archival reconstruction, not a completed playable incident campaign.
+
+
+## Part 52 — separate chronological incident-review cinematics
+1. Continued from the existing Part 51 campaign implementation and audited the current cinematic catalog, pending-scene resolver, incident chronology gate, legacy cutscene history restoration and campaign acceptance tests.
+2. Expanded the prior combined incident-reconstruction content into three separately staged cinematic beats: First Contact, Ambush and Survival. The scene cues remain explicitly attributed to the selected fan-created dossier; they do not invent incident timestamps, undocumented actions, or certainty where the dossier records disputed outcomes.
+3. Connected the three beats to the existing incident-review progression gate and kept the final archive ending behind its independent post-game completion gate. The old combined `incident-reconstruction` definition remains in the catalog for compatibility, while legacy history restoration marks all three expanded beats as already seen when that old ID is present.
+4. No save schema, evidence discovery state, mission evidence, ending outcome or character-status record was changed.
+5. The first Render attempts caught a missing scene-array separator and then stale assertions for the expanded cinematic catalog, sequence length and legacy history fixture. These failures were corrected in source/test commits; no failed attempt was reported as a pass.
+6. Final production gate on source/test commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`: **1,272/1,272 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.27s (92 modules transformed).
+7. Render deployment `dep-dcbgmirbc2fs73ab1nng` verified **LIVE** for source/test commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`.
+8. The existing Three.js chunk-size advisory remains non-fatal. Browser playback, spoken cue timing, subtitles, skip/resume, keyboard/screen-reader, tablet/controller and save/reload acceptance remain NOT RUN.
+9. This completes an archival incident-review sequence only. The full playable 2011 incident campaign and end-to-end campaign acceptance remain incomplete.

@@ -1665,3 +1665,15 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbfvjoae00c73fbro00`: LIVE for the source/test commit.
 - Earlier Part 51 attempts failed on an array syntax error and stale seven-scene test expectations; both were corrected before this successful production gate.
 - Manual browser/device acceptance: NOT RUN. Voice playback, subtitle timing, camera framing, skip, interrupted playback, legacy-save behavior, accessibility and controller/touch remain open.
+
+
+## Part 52 — expanded incident-review cinematics
+- Added separate First Contact, Ambush and Survival scene definitions with authored camera keyframes and dialogue cues.
+- Added regression coverage for dossier attribution, uncertainty wording, scene catalog integrity, active cinematic sequence ordering, the 12-scene resolver chain, and legacy combined-scene history migration.
+- Initial Render runs exposed a syntax error and stale expectations for the expanded catalog and sequence. Those failures were corrected; the final production run passed.
+- Final production run: **1,272 tests, 1,272 passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS in 2.27s (92 modules transformed). The existing Three.js chunk-size warning remains non-fatal.
+- Render deployment `dep-dcbgmirbc2fs73ab1nng` is LIVE for commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`.
+- Manual browser, voice/subtitle, skip/resume, save/reload, screen-reader, iPad and controller acceptance: NOT RUN.
+- Scope boundary: these are archive reconstructions, not playable incident missions. Full playable 2011 incident implementation remains open.
