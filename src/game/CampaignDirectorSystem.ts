@@ -48,13 +48,13 @@ export const campaignChapters:readonly CampaignChapter[]=[
  {id:'reconstruction',number:5,title:'INCIDENT RECONSTRUCTION',summary:'Review the selected fan-created dossier, competing evidence and the one ending chosen for this game adaptation.',
   location:'Investigation archive and observation gallery',narrativePurpose:'The final review separates documented dossier claims, conflicting evidence and the recovery operator’s hypotheses. It does not turn uncertainty into a new fact.',
   objective:'Complete the evidence review, examine the selected chronology, seal the debrief and recover the post-game archive fragments.',
-  interactions:['Evidence board','Chronology archive','Theory assessment','Final debrief','Observation-array console','Post-game archive stations'],
+  interactions:['In-world incident reconstruction terminal','Evidence board','Chronology archive','Theory assessment','Final debrief','Observation-array console','Post-game archive stations'],
   discoveries:['Selected Fanon dossier chronology','Source-qualified First Contact, Ambush and Survival reconstruction','One selected campaign ending','Final recovery epilogue preserving the unresolved return-pulse origin'],
-  storyTrigger:'The debrief unlocks only after all five investigation records are recovered; after all 11 chronology entries are reviewed and the chronology section advances, a source-qualified incident reconstruction cinematic plays before the assessment step; the post-game archive unlocks after the debrief is sealed.',
+  storyTrigger:'The physical incident reconstruction terminal becomes available after all five primary evidence files are recovered; activating it opens the source-qualified chronology archive. The debrief unlocks only after all five investigation records are recovered; after all 11 chronology entries are reviewed and the chronology section advances, a source-qualified incident reconstruction cinematic plays before the assessment step; the post-game archive unlocks after the debrief is sealed.',
   conclusion:'The selected adaptation has one ending: Case D. Baker escapes in the pod. Other crew statuses remain exactly as the selected dossier labels them, and the return-pulse origin remains unresolved.',
   transition:'The recovery archive closes with the final report; the player may return to the title screen and continue from the preserved save.',
   sourceBasis:'Creepypasta Fanon Wiki Fanon dossier as summarized by the independent Jupiter 2011 Incident archive; fan-created continuity, not official canon.',
-  stages:['investigation','complete'],archiveGoal:'Complete the evidence review and chronology, seal the debrief, restore the observation array, preserve all four post-incident fragments and review the final epilogue.'}
+  stages:['incident-archive','investigation','complete'],archiveGoal:'Complete the evidence review and chronology, seal the debrief, restore the observation array, preserve all four post-incident fragments and review the final epilogue.'}
 ];
 export function campaignChapterForStage(stage:StoryStageId):CampaignChapter{return campaignChapters.find(chapter=>chapter.stages.includes(stage))??campaignChapters[0];}
 export function campaignChapterProgress(stage:StoryStageId){

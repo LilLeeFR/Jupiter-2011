@@ -1,4 +1,4 @@
-export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'investigation'|'complete';
+export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'incident-archive'|'investigation'|'complete';
 export type StoryPosition={x:number;z:number};
 export type StoryGuidance={chapter:number;chapterCount:number;chapterTitle:string;destination:string;instruction:string;direction:string;distance:number|null;target:{x:number;z:number}|null;};
 
@@ -10,6 +10,7 @@ const destinations:Record<Exclude<StoryStageId,'transmissions'|'investigation'|'
  auxiliary:{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Use the engineering power panel to restore auxiliary distribution.'},
  coolant:{name:'COOLANT BYPASS VALVE',room:'ENGINEERING',x:12.1,z:-37.5,instruction:'Find the coolant bypass valve and restore flow. Keep clear of the damaged regulator.'},
  'life-support':{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and stabilize the life-support regulator.'},
+ 'incident-archive':{name:'INCIDENT RECONSTRUCTION TERMINAL',room:'FORWARD OBSERVATION GALLERY',x:0,z:-104,instruction:'Enter the forward observation gallery and activate the incident reconstruction terminal. Review all 11 source-qualified chronology entries; exact incident times and disputed outcomes remain unresolved.'},
  relay:{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and energize the outbound communications relay.'},
  'pod-record':{name:'ESCAPE POD LAUNCH CHECKLIST',room:'ESCAPE POD BAY',x:-12.25,z:-172.65,instruction:'Use the elevator to reach the lower deck, follow the aft service corridor to the Escape Pod Bay, and preserve the clipped launch-checklist fragment. It documents preparation; it is not a second launch record.'}
 };
@@ -29,6 +30,7 @@ const chapters:Record<StoryStageId,{chapter:number;title:string}>={
  relay:{chapter:3,title:'OPEN THE CHANNEL'},
  transmissions:{chapter:4,title:'CREW RECORDS'},
  'pod-record':{chapter:4,title:'CREW RECORDS'},
+ 'incident-archive':{chapter:5,title:'INCIDENT RECONSTRUCTION'},
  investigation:{chapter:5,title:'INCIDENT RECONSTRUCTION'},
  complete:{chapter:5,title:'INCIDENT RECONSTRUCTION'}
 };

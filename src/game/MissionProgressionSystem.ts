@@ -1,7 +1,7 @@
 import type {EngineeringState,FaultState} from './EngineeringSystem.ts';
 export type FinalReviewFacts={evidenceComplete:boolean;chronologyComplete:boolean;debriefComplete:boolean;galleryPowerComplete:boolean;postgameFragmentsRecovered:number;postgameFragmentsRequired:number;};
-export type MissionFacts={terminalRead:boolean;evidenceRecovered:boolean;recordingsRecovered:number;recordingsRequired:number;podRecordRecovered:boolean;engineering:EngineeringState;faults:FaultState;finalReview?:FinalReviewFacts;};
-export type MissionStage={id:'diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'investigation'|'complete';title:string;objective:string;progress:number;total:number;complete:boolean;};
+export type MissionFacts={terminalRead:boolean;evidenceRecovered:boolean;recordingsRecovered:number;recordingsRequired:number;podRecordRecovered:boolean;incidentArchiveAccessed:boolean;engineering:EngineeringState;faults:FaultState;finalReview?:FinalReviewFacts;};
+export type MissionStage={id:'diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'incident-archive'|'investigation'|'complete';title:string;objective:string;progress:number;total:number;complete:boolean;};
 export function missionStage(facts:MissionFacts):MissionStage{
  const count=(v:number,max:number)=>Number.isFinite(v)?Math.max(0,Math.min(Math.max(0,max),Math.floor(v))):0;
  const required=count(facts?.recordingsRequired,100),recordings=count(facts?.recordingsRecovered,required);
@@ -14,6 +14,7 @@ export function missionStage(facts:MissionFacts):MissionStage{
  if(facts?.engineering?.relay!==true)return {id:'relay',title:'COMMUNICATIONS // RELAY',objective:'Bring the outbound communications relay online.',progress:0,total:1,complete:false};
  if(recordings<required)return {id:'transmissions',title:'INVESTIGATION // CREW TRANSMISSIONS',objective:'Recover the remaining crew transmissions and reconstruct the final hours.',progress:recordings,total:required,complete:false};
  if(facts?.podRecordRecovered!==true)return {id:'pod-record',title:'LOWER DECK // ESCAPE POD RECORD',objective:'Take the elevator to the lower deck and preserve the escape-pod launch checklist fragment in the Escape Pod Bay.',progress:0,total:1,complete:false};
+ if(facts?.incidentArchiveAccessed!==true)return {id:'incident-archive',title:'INCIDENT REVIEW // ARCHIVE TERMINAL',objective:'Proceed to the forward observation gallery and activate the incident reconstruction terminal. Review the source-qualified chronology from the physical archive station.',progress:0,total:1,complete:false};
  if(facts?.finalReview){
   const review=facts.finalReview,fragmentRequired=count(review.postgameFragmentsRequired,100),fragmentRecovered=count(review.postgameFragmentsRecovered,fragmentRequired);
   const gates=[review.evidenceComplete===true,review.chronologyComplete===true,review.debriefComplete===true,review.galleryPowerComplete===true];
