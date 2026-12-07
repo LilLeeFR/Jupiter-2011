@@ -54,3 +54,6 @@ test('player platform test checks both horizontal bounds and current cabin eleva
  assert.equal(elevatorPlayerIsOnPlatform({x:0,y:.45,z:-100},0),false);
  assert.equal(elevatorPlayerIsOnPlatform({x:0,y:-7.55,z:-113},0),false);
 });
+
+test('return trip moves the same cabin back to the upper landing',()=>{let state=initialDeckElevator('lower');state=requestDeckElevator(state,'upper').state;state=advanceDeckElevator(state,4.5);assert.equal(state.currentDeck,'upper');assert.equal(state.doorsOpen,true);assert.equal(elevatorVerticalOffset(state),0);});
+test('a caller can bring the empty cabin to the opposite landing without carrying the player',()=>{let state=requestDeckElevator(initialDeckElevator('upper'),'lower').state;state=advanceDeckElevator(state,4.5);assert.equal(state.currentDeck,'lower');assert.equal(state.moving,false);});
