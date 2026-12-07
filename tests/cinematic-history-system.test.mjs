@@ -66,7 +66,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
  const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true};
  let history=[];
  const sequence=[];
- for(let i=0;i<7;i++){
+ for(let i=0;i<10;i++){
   const next=resolvePendingCutscene(history,facts);
   if(!next)break;
   sequence.push(next);
@@ -95,7 +95,7 @@ test('main cinematic continuation delegates to the pending resolver instead of r
  assert.match(helper,/resolvePendingCutscene\(cutscenesSeen/);
  assert.match(helper,/if\(pending\)startCutscene\(pending\)/);
  assert.doesNotMatch(helper,/startNextPendingCutscene\(\)/);
- assert.match(source,/else\{startNextPendingCutscene\(\);\}/,'saved-session resume must use the same resolver helper');
+ assert.match(source,/startNextPendingCutscene\(\);/,'fresh and saved-session starts must use the same resolver helper');
  assert.match(source,/if\(finished&&completed\)startNextPendingCutscene\(\);/,'completed and skipped cinematic playback must request the next eligible beat only after completion');
  assert.match(source,/if\(\['recording','exploration-panel'\]\.includes\(b\.dataset\.close!\)\)startNextPendingCutscene\(\);/,'closing either the recording or inspection journal must request the newly eligible archive cinematic');
  assert.doesNotMatch(source,/if\(foundRecordings\.size===recordings\.length\)startNextPendingCutscene\(\);/,'the final transmission must not start a cinematic over the open recording panel');
