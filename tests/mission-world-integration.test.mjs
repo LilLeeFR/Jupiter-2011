@@ -86,11 +86,12 @@ import {incidentReconstructionComplete,initialIncidentReconstruction,reviewIncid
 import {campaignChapters} from '../src/game/CampaignDirectorSystem.ts';
 import {cutsceneCatalog} from '../src/game/CinematicDirectorSystem.ts';
 
-test('full campaign narrative acceptance has five chapters, eleven chronology entries and seven cinematic beats',()=>{
+test('full campaign narrative acceptance has five chapters, eleven chronology entries and ten ordered cinematic beats',()=>{
  assert.deepEqual(campaignChapters.map(chapter=>chapter.number),[1,2,3,4,5]);
  assert.equal(missionTimeline.length,11);
  assert.equal(new Set(missionTimeline.map(event=>event.id)).size,11);
- assert.equal(cutsceneCatalog.length,7);
+ assert.deepEqual(cutsceneCatalog.slice(0,4).map(scene=>scene.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening']);
+ assert.equal(cutsceneCatalog.length,10);
  assert.ok(campaignChapters.every(chapter=>chapter.sourceBasis.length>20));
  assert.ok(missionTimeline.every(event=>event.source.length>0&&['dossier','version-dependent','contradictory'].includes(event.certainty)));
 });
