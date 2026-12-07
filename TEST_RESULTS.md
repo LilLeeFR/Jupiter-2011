@@ -1754,3 +1754,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Final production gate: **1,308/1,308 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.68s).
 - Render deployment: `dep-dcbhk7mc6qcc73c5fv8g` — **LIVE** for code revision `5c793de050f57aec5abef8101fce438617b79d16`.
 - Manual browser interaction, station collision/raycast reachability, cinematic skip/resume, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
+
+
+## Part 59 — Post-game progression regression
+- Stale unlocked archive state is revoked when the debrief prerequisite is false.
+- Restore and unlock reject non-boolean debrief proof; return-pulse recovery rejects non-boolean gallery-power proof.
+- A revoked archive cannot expose the final epilogue.
+- Render production gate: 1,311/1,311 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 2.25s).
+- Deployment: dep-dcbhm473l46c738b5ef0 LIVE, commit 045569589f65608efea55ce9dacccfd2654708e9.
+- Manual browser progression, save/reload playthrough, final epilogue playback, controller/touch and accessibility acceptance: NOT RUN.
