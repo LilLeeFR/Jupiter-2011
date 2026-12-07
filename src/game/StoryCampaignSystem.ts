@@ -1,4 +1,4 @@
-export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'investigation'|'complete';
+export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'investigation'|'complete';
 export type StoryPosition={x:number;z:number};
 export type StoryGuidance={chapter:number;chapterCount:number;chapterTitle:string;destination:string;instruction:string;direction:string;distance:number|null;target:{x:number;z:number}|null;};
 
@@ -10,7 +10,8 @@ const destinations:Record<Exclude<StoryStageId,'transmissions'|'investigation'|'
  auxiliary:{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Use the engineering power panel to restore auxiliary distribution.'},
  coolant:{name:'COOLANT BYPASS VALVE',room:'ENGINEERING',x:12.1,z:-37.5,instruction:'Find the coolant bypass valve and restore flow. Keep clear of the damaged regulator.'},
  'life-support':{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and stabilize the life-support regulator.'},
- relay:{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and energize the outbound communications relay.'}
+ relay:{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and energize the outbound communications relay.'},
+ 'pod-record':{name:'ESCAPE POD LAUNCH CHECKLIST',room:'ESCAPE POD BAY',x:-12.25,z:-172.65,instruction:'Use the elevator to reach the lower deck, follow the aft service corridor to the Escape Pod Bay, and preserve the clipped launch-checklist fragment. It documents preparation; it is not a second launch record.'}
 };
 const recordings=[
  {id:'quarters-01',name:'CREW QUARTERS VOICE NOTE',room:'CREW QUARTERS',x:-8,z:-9},
@@ -27,6 +28,7 @@ const chapters:Record<StoryStageId,{chapter:number;title:string}>={
  'life-support':{chapter:2,title:'RESTORE THE VESSEL'},
  relay:{chapter:3,title:'OPEN THE CHANNEL'},
  transmissions:{chapter:4,title:'CREW RECORDS'},
+ 'pod-record':{chapter:4,title:'CREW RECORDS'},
  investigation:{chapter:5,title:'INCIDENT RECONSTRUCTION'},
  complete:{chapter:5,title:'INCIDENT RECONSTRUCTION'}
 };
