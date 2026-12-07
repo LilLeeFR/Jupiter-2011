@@ -23,6 +23,7 @@ export function validateSaveEnvelope(value:unknown):ValidatedSaveEnvelope|null{
  for(const key of ['dialogueSeen','cutscenesSeen','foundRecordings'] as const){
   if(value[key]!==undefined&&!stringArray(value[key]))return null;
  }
+ if(isRecord(value.checkpoint)&&value.checkpoint.deck!==undefined&&value.checkpoint.deck!=='upper'&&value.checkpoint.deck!=='lower')return null;
  if(value.openDoors!==undefined&&!stringArray(value.openDoors))return null;
  return value as ValidatedSaveEnvelope;
 }
