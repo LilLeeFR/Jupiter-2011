@@ -1345,3 +1345,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,214/1,214 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (2.06s). Existing Three.js >500 kB chunk-size advisory remains non-fatal.
 - Latest verified deployment: dep-dcbdkss9v7es738tnfn0 LIVE for commit 6f6cff7f7a6bd7b63f5791e9d44d1a7618d0a327.
 - Manual browser acceptance of elevator travel both directions, empty-cabin call, power lockout, physical shaft collision, save/reload with player and elevator on different decks, sound/light presentation, controller/touch and visual layout remains NOT RUN.
+
+
+## Part 38 — Elevator cabin/deck surface alignment (implemented and production-verified)
+- Added shared `ELEVATOR_CABIN_BASE_Y=-0.14`; with the 0.28 m floor mesh, the cabin floor top aligns with upper-deck Y=0 and lower-deck Y=-8.
+- Reused the shared origin in WorldBuilder and all runtime setup, travel, reset and save-restore paths.
+- Added a unit regression test for both deck elevations and updated integration assertions to validate the shared-origin wiring.
+- Final production gate: **1,215/1,215 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.02s. Existing Three.js >500 kB advisory remains non-fatal.
+- LIVE Render deployment: `dep-dcbdp0niu5ks738aqcj0`, deployed commit `2b82038f3dc091dd554cfd3ce4db5c5bfa0e0903`.
+- Manual browser acceptance remains NOT RUN for physical elevator boarding, travel, gate/collision clearance, power lockout, save restoration, sound/light, controller/touch and responsive layout.
