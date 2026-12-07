@@ -948,3 +948,19 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 - [x] Part 36: optional lower-deck field survey is connected to live HUD wayfinding without replacing or gating the main campaign objective.
 - [ ] Manually verify all six inspection destinations, arrival cues and survey completion in a live browser.
+
+
+## Part 37 — True vertical lower deck and functional elevator
+- [x] Move the aft deck and its six compartments to a distinct vertical level below the upper deck.
+- [x] Translate lower-deck collision volumes with the lower-deck geometry.
+- [x] Keep lower-deck chunks hidden while the player occupies the upper deck, and restore upper-deck chunks on return.
+- [x] Add a physical elevator shaft, moving cabin, upper/lower landing gates, landing call panels and cabin controls.
+- [x] Animate the cabin between the two deck elevations and carry the player only when riding inside.
+- [x] Support empty-cabin calls without transporting the player.
+- [x] Require auxiliary distribution before any elevator panel can operate.
+- [x] Add cabin travel audio and a moving cabin light; preserve door/confirmation feedback.
+- [x] Persist the player's checkpoint deck and the elevator's current landing independently; accept legacy save versions 15–17.
+- [x] Keep hostile navigation/perception and hostile audio/animation processing separated by deck.
+- [x] Add integration coverage for power interlocks, motor audio/light, checkpoint restoration and independent elevator landing persistence.
+- [ ] Manually verify both travel directions, empty-cabin calls, interlock behavior, shaft collision, and save/reload with player/elevator on different decks.
+- [ ] Manually verify lower-deck route accessibility, chunk transitions, controller/touch interaction and visual/audio presentation.
