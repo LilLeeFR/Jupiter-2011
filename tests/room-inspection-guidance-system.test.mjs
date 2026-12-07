@@ -19,8 +19,8 @@ test('waypoint resolver advances after each inspection and skips completed rooms
  let state=initialRoomInspection();
  state=inspectRoomEvidence(state,'armory-rack-audit');
  const target=resolveRoomInspectionWaypoint(state,{x:-12.25,z:-128.65},0);
- assert.equal(target?.id,'cargo-restraint-audit');
- assert.equal(target?.room,'CARGO BAY');
+ assert.equal(target?.id,'security-buffer-audit');
+ assert.equal(target?.room,'SECURITY');
 });
 test('waypoint selection remains stable for invalid player coordinates and heading',()=>{
  const target=resolveRoomInspectionWaypoint(initialRoomInspection(),{x:NaN,z:Infinity},NaN);
