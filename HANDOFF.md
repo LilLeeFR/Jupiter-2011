@@ -941,3 +941,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Save formats and campaign data are unchanged.
 - Production gate: **1,233/1,233 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.58s.
 - Render deployment `dep-dcbe75fb9u1s73fndvhg` is LIVE for commit `c329c49bfa217923507dc584547cd7ee909136b7`.
+
+
+## Part 45 handoff — recovered anomaly reports in chronology context
+- Added `src/game/MissionEvidenceContextSystem.ts` to derive a temporal context panel from the canonical `RecordingSystem` catalog and the existing `incident-recording` dossier event.
+- The resolver includes only recordings with valid timestamps earlier than the dossier's 2011-08-29 07:30 entry and sorts them by their own timestamps.
+- The timeline panel shows each record's timestamp, title, speaker and location. It explicitly calls them earlier anomaly reports, not proof of the incident or a shared cause.
+- The resolver intentionally returns no evidence context for First Contact, Ambush or other chronology entries because the available source material does not establish those direct links.
+- Added eight tests covering all four current records, timestamp boundaries, invalid values, ordering, no-result behavior, scope and catalog immutability.
+- Production build/deployment and manual browser acceptance remain pending at the time of this handoff entry.
