@@ -13,3 +13,8 @@ export const missionTimeline:TimelineEvent[]=[
  {id:'recorder-recovery',date:'2016',title:'Recorder recovered',detail:'The recovered-recorder framing places the discovery of the flight recorder in 2016.',source:'Selected Fanon dossier summary',certainty:'dossier'}
 ];
 export function getTimelineEvent(id:string){return missionTimeline.find(event=>event.id===id)??null;}
+
+/** Return no event details until the complete evidence archive is recovered. */
+export function timelineEventsForArchive(archiveComplete:boolean):TimelineEvent[]{
+ return archiveComplete?missionTimeline:[];
+}
