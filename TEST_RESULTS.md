@@ -1561,3 +1561,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript project build passed; Vite production build passed in 1.66s. Existing Three.js >500 kB chunk advisory remains non-fatal.
 - Render deployment dep-dcbe19eq1p3s73ff8ia0 is LIVE for commit e51700acce7e6088131c4f48e7749112f8d26db1.
 - Manual browser acceptance remains NOT RUN: actual browser voice duration, subtitle synchronization, camera pause/resume, audio-disabled behavior, skip during speech and controller/touch.
+
+## 2026-12-07 — Part 42 cinematic character identity and presentation
+- Added canonical cinematic speaker labels for Case D. Baker, Forrest Waldron, Joseph J. Bartolozzi and Nicholas Stewart.
+- Added cue-synchronized speaker attribution to the cinematic overlay and a neutral pre-cue placeholder.
+- Added polite live-region semantics for speaker and dialogue text.
+- Added four tests for exact mappings, catalog speaker coverage, runtime updates, accessibility markup and styling.
+- Final Render production gate: **1,230 tests, 1,230 passed, 0 failed, 0 skipped**.
+- TypeScript project build passed; Vite production build passed in 1.71s. Existing Three.js >500 kB chunk advisory remains non-fatal.
+- Render deployment dep-dcbe2vd9pp7s73fveesg is LIVE for commit 27f23fc0de403b5da2d44db50205892f8edba645.
+- Manual browser acceptance remains NOT RUN: all seven scenes, speaker-to-voice alignment, subtitle settings, responsive layout and screen-reader announcements.
