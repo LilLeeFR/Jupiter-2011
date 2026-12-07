@@ -59,6 +59,7 @@
 
 
 .story-briefing{display:block;margin-top:.55rem;color:#82958d;font-size:8px;line-height:1.55;letter-spacing:.04em;max-width:44rem}
+.survey-objective{display:block;margin-top:10px;padding-top:8px;border-top:1px solid rgba(151,179,170,.22);color:#a7b99f!important;font-size:8px!important;letter-spacing:.12em}.hud aside #survey-destination{color:#b8c8bf;font-size:9px;font-weight:600;line-height:1.5;margin-top:3px}
 .cinematic{position:absolute;z-index:120;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:clamp(24px,6vw,80px);background:linear-gradient(180deg,rgba(2,5,7,.12) 0%,rgba(2,5,7,.08) 35%,rgba(2,5,7,.88) 100%);pointer-events:auto;text-align:center}
 .cinematic.hidden{display:none!important}
 .cinematic>small{color:#c08a6c;font:600 9px/1.5 monospace;letter-spacing:.22em}
