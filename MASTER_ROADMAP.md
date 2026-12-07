@@ -1066,3 +1066,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add regression tests for partial recovery, singular wording and empty discovery state.
 - [x] Production verification: **1,244/1,244 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.82s. Render deployment `dep-dcbegg9ikr3c738bett0` LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
 - [ ] Manually verify partial-evidence visibility, final-four-record display, responsive layout and save/reload behavior in a live browser.
+
+
+## Part 47 — evidence-gated Mission Chronology
+- [x] Audit timeline content visibility separately from the disabled review controls.
+- [x] Keep all chronology dates and descriptions hidden until the maintenance case and four crew recordings are recovered.
+- [x] Display a clear sealed-archive message before the five-file evidence gate is met.
+- [x] Reveal the existing 11 entries unchanged once the evidence archive is complete.
+- [x] Preserve chronology IDs, source/certainty labels, review state, save schema and campaign progression.
+- [x] Add automated coverage for sealed visibility, full reveal and non-mutation.
+- [x] Production gate for code commit `d65521b8411a6961669966d713ffaf802a5fc486`: 1,247/1,247 tests passed, TypeScript passed, Vite build passed in 2.01s.
+- [ ] Manually verify fresh/partial/full evidence states, reload persistence, keyboard navigation and tablet layout.
