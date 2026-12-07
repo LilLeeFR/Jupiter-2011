@@ -231,11 +231,11 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const cabinPanel=new T.Mesh(new T.BoxGeometry(.24,.72,.08),panel);cabinPanel.position.set(1.78,1.05,-1.45);elevatorCabin.add(cabinPanel);
  const cabinPanelTarget=createInteractionHitbox(elevatorCabin,1.72,1.05,-1.45,.85,1.25,.8);
  interactables.push({mesh:cabinPanelTarget,action:'elevator',name:'Elevator cabin controls',detail:'Select the opposite deck and ride the lift between landings.',elevatorDeck:'lower',elevatorCall:false});
- const upperCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);upperCallPanel.position.set(3.05,.25,-109.85);scene.add(upperCallPanel);
- const upperCallTarget=createInteractionHitbox(scene,3.05,.25,-109.85,.9,1.35,.9);
+ const upperCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);upperCallPanel.position.set(3.05,.25,-108.55);galleryGroup.add(upperCallPanel);
+ const upperCallTarget=createInteractionHitbox(galleryGroup,3.05,.25,-108.55,.9,1.35,.9);
  interactables.push({mesh:upperCallTarget,action:'elevator',name:'Upper-deck elevator call panel',detail:'Call the lift to the upper landing.',elevatorDeck:'upper',elevatorCall:true});
- const lowerCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);lowerCallPanel.position.set(3.05,-7.75,-109.85);lowerDeckRoot.add(lowerCallPanel);
- const lowerCallTarget=createInteractionHitbox(lowerDeckRoot,3.05,.25,-109.85,.9,1.35,.9);
+ const lowerCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);lowerCallPanel.position.set(3.05,.25,-111);aftServiceCorridorGroups[0].group.add(lowerCallPanel);
+ const lowerCallTarget=createInteractionHitbox(aftServiceCorridorGroups[0].group,3.05,.25,-111,.9,1.35,.9);
  interactables.push({mesh:lowerCallTarget,action:'elevator',name:'Lower-deck elevator call panel',detail:'Call the lift to the lower landing.',elevatorDeck:'lower',elevatorCall:true});
  const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
  return {scene,colliders,interactables,elevatorCabin,lowerDeckRoot,elevatorShaft,roomLights,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...allRooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
