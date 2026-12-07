@@ -36,7 +36,7 @@ test('dialogue cue selection follows the cinematic timeline',()=>{
  assert.notEqual(early.cueIndex,late.cueIndex);
 });
 test('cinematic catalog contains the opening, relay and archive narrative transitions',()=>{
- assert.deepEqual(cutsceneCatalog.map(x=>x.id),['recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','archive-reconstruction']);
+ assert.deepEqual(cutsceneCatalog.map(x=>x.id),['recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','archive-reconstruction','final-archive-ending']);
 });
 
 test('incident reconstruction preserves the selected dossier beats and uncertainty',()=>{
@@ -49,4 +49,15 @@ test('incident reconstruction preserves the selected dossier beats and uncertain
  assert.match(scene.cues[3].text,/presumed dead.*missing.*disputed/);
  assert.ok(scene.cues.every(cue=>cue.speaker==='nicholas'));
  assert.equal(sampleCutscene('incident-reconstruction',10).cue?.title,'RECORD LIMIT // UNRESOLVED');
+});
+
+test('final archive ending has a dedicated ten-second payoff and preserves the single selected outcome',()=>{
+ const scene=getCutscene('final-archive-ending');
+ assert.equal(scene.duration,10);assert.equal(scene.cues.length,4);
+ assert.match(scene.cues[0].text,/All four post-incident fragments are preserved/);
+ assert.match(scene.cues[1].text,/Case D\. Baker escaping in the pod/);
+ assert.match(scene.cues[1].text,/does not create alternate survivor outcomes/);
+ assert.match(scene.cues[2].text,/origin remains|unauthenticated|Do not answer/);
+ assert.match(scene.cues[3].text,/no unsupported explanation/);
+ assert.equal(sampleCutscene('final-archive-ending',10).progress,1);
 });
