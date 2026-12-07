@@ -935,3 +935,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 
 - [x] Part 35: six lower-deck rooms now have separate interactive environmental inspection stations and persistent journal notes.
 - [ ] Manually inspect all six physical stations and verify journal persistence/reload in browser.
+
+
+## Part 36 — Optional lower-deck survey wayfinding
+- Connected the six room inspections added in Part 35 to a distinct optional field-survey objective in the in-game mission HUD. The primary campaign objective, chapter, destination and instructions remain unchanged; the survey appears as a secondary task only after auxiliary distribution is online and the player enters the aft/lower service deck.
+- Added a nearest-uninspected-station resolver using the actual six inspection hitbox coordinates. It provides room name, inspection title, relative direction and distance, advances to the next nearest remaining station after each discovery, and reports a completed survey when all six are inspected.
+- Added an explicit arrival cue when the player is already at the target, preventing a misleading behind/ahead direction at zero distance. Malformed coordinates/headings are sanitized; saved inspection state remains the single source of completion truth.
+- Added a compact HUD readout styled separately from the mandatory campaign objective. This keeps the main narrative route intact while giving the player a clear optional destination during lower-deck exploration.
+- Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
+- Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
+- Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
+
+- [x] Part 36: optional lower-deck field survey is connected to live HUD wayfinding without replacing or gating the main campaign objective.
+- [ ] Manually verify all six inspection destinations, arrival cues and survey completion in a live browser.
