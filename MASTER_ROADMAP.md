@@ -964,3 +964,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add integration coverage for power interlocks, motor audio/light, checkpoint restoration and independent elevator landing persistence.
 - [ ] Manually verify both travel directions, empty-cabin calls, interlock behavior, shaft collision, and save/reload with player/elevator on different decks.
 - [ ] Manually verify lower-deck route accessibility, chunk transitions, controller/touch interaction and visual/audio presentation.
+
+
+## Part 38 — Elevator cabin/deck surface alignment
+- [x] Audit the current elevator geometry, runtime origin, player platform test, save restoration and integration assertions.
+- [x] Establish one shared cabin base-height constant.
+- [x] Align the cabin floor top with upper-deck Y=0.
+- [x] Preserve the same floor alignment at lower-deck Y=-8.
+- [x] Use the shared origin during initial scene construction.
+- [x] Use the shared origin during elevator travel and player carry.
+- [x] Use the shared origin during fresh-game reset and save restoration.
+- [x] Add a regression test for both deck floor elevations.
+- [x] Update integration assertions and correct two stale expectations found by the first full build.
+- [x] Verify the complete production build and live Render deployment: 1,215/1,215 tests passed, TypeScript passed, Vite passed.
+- [ ] Manually verify cabin boarding/exit, floor/gate alignment, both travel directions, shaft collision, empty-cabin calls, power lockout, save/reload and device controls in a browser.
