@@ -700,3 +700,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added encounter-gated, save-persistent scene delivery, one-time crew task responses and relationship signals.
 - Added automated dialogue, scene, task, relationship and runtime integration tests.
 - Production gate: 1,154/1,154 tests, TypeScript and Vite passed.
+
+
+## 0.3.24 — Chapter 1 and Chapter 2 narrative expansion
+- Added a persistent Chapter 1 diagnostics-read event, Case/Nicholas CAPCOM scene and queued Case task acknowledgement.
+- Added an additional Chapter 2 Darren/Mateo engineering handoff on life-support stabilization.
+- Added Case/Nicholas and Darren/Mateo relationship progression.
+- Added regression tests for runtime wiring, queued scene delivery, task responses and relationship arcs.
+- Production gate: 1,159/1,159 tests, TypeScript and Vite passed.
