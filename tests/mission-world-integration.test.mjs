@@ -78,3 +78,27 @@ test('final fragment collection triggers the single-ending cinematic only after 
  assert.ok(main.includes('postgameArchiveComplete:postgameComplete(postgameState)'),'runtime resolver must receive the complete archive fact');
  assert.ok(main.includes("['final-archive-ending',facts.postgameArchiveComplete===true]"),'ending cinematic must be gated on complete archive state');
 });
+
+import {missionTimeline} from '../src/game/MissionTimelineSystem.ts';
+import {incidentReconstructionComplete,initialIncidentReconstruction,reviewIncidentEvent} from '../src/game/IncidentReconstructionSystem.ts';
+import {campaignChapters} from '../src/game/CampaignDirectorSystem.ts';
+import {cutsceneCatalog} from '../src/game/CinematicDirectorSystem.ts';
+
+test('full campaign narrative acceptance has five chapters, eleven chronology entries and seven cinematic beats',()=>{
+ assert.deepEqual(campaignChapters.map(chapter=>chapter.number),[1,2,3,4,5]);
+ assert.equal(missionTimeline.length,11);
+ assert.equal(new Set(missionTimeline.map(event=>event.id)).size,11);
+ assert.equal(cutsceneCatalog.length,7);
+ assert.ok(campaignChapters.every(chapter=>chapter.sourceBasis.length>20));
+ assert.ok(missionTimeline.every(event=>event.source.length>0&&['dossier','version-dependent','contradictory'].includes(event.certainty)));
+});
+test('incident reconstruction cannot advance as complete until all eleven entries are reviewed',()=>{
+ let state=initialIncidentReconstruction();
+ assert.equal(incidentReconstructionComplete(state),false);
+ for(const event of missionTimeline.slice(0,-1))state=reviewIncidentEvent(state,event.id,true);
+ assert.equal(state.reviewed.length,10);
+ assert.equal(incidentReconstructionComplete(state),false);
+ state=reviewIncidentEvent(state,missionTimeline.at(-1).id,true);
+ assert.equal(state.reviewed.length,11);
+ assert.equal(incidentReconstructionComplete(state),true);
+});
