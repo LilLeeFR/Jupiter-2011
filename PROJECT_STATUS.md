@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 5c0d31482649c094f2aa22700571d8a428cb170c (Part 35 interactive lower-deck environmental inspections; 1,179/1,179 tests, TypeScript and Vite production build passed).  
-**Latest verified gameplay deployment:** Part 35 revision `5c0d31482649c094f2aa22700571d8a428cb170c` is included in Render deployment `dep-dcbd98ivrdfs73eev1fg` (LIVE; deployed branch commit `5c0d31482649c094f2aa22700571d8a428cb170c`). The current live `main` includes six interactive lower-deck inspections, six unlockable evidence cross-references, complete 15-zone survey mapping and 1,179 passing automated tests.
+**Latest verified gameplay/source revision:** 6a1ce220092c1b1262dcbcb6d707dfe82ecbd428 (Part 36 optional lower-deck inspection wayfinding; 1,186/1,186 tests, TypeScript and Vite production build passed).  
+**Latest verified gameplay deployment:** Part 36 revision `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428` and integration test commit `038c65a5b3bf705999edeb019773e7053807176b` are included in Render deployment `dep-dcbdccviu5ks738agl00` (LIVE). The current live `main` includes six interactive lower-deck inspections with optional nearest-station HUD guidance, six unlockable evidence cross-references, complete 15-zone survey mapping and 1,186 passing automated tests.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1323,3 +1323,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,179/1,179 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.69s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
 - Verified source commit `5c0d31482649c094f2aa22700571d8a428cb170c` in LIVE Render deployment `dep-dcbd98ivrdfs73eev1fg`.
 - Manual browser interaction, physical station reachability, journal save/reload, controller/touch and visual-layout acceptance remain NOT RUN.
+
+
+## Part 36 — Optional lower-deck survey wayfinding
+- Connected the six room inspections added in Part 35 to a distinct optional field-survey objective in the in-game mission HUD. The primary campaign objective, chapter, destination and instructions remain unchanged; the survey appears as a secondary task only after auxiliary distribution is online and the player enters the aft/lower service deck.
+- Added a nearest-uninspected-station resolver using the actual six inspection hitbox coordinates. It provides room name, inspection title, relative direction and distance, advances to the next nearest remaining station after each discovery, and reports a completed survey when all six are inspected.
+- Added an explicit arrival cue when the player is already at the target, preventing a misleading behind/ahead direction at zero distance. Malformed coordinates/headings are sanitized; saved inspection state remains the single source of completion truth.
+- Added a compact HUD readout styled separately from the mandatory campaign objective. This keeps the main narrative route intact while giving the player a clear optional destination during lower-deck exploration.
+- Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
+- Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
+- Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
