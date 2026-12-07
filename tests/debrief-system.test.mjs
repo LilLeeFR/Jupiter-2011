@@ -5,7 +5,7 @@ test('debrief starts at evidence review',()=>assert.equal(initialDebrief().step,
 test('archive gate prevents entering debrief before all files are recovered',()=>assert.deepEqual(advanceDebrief(initialDebrief(),false),initialDebrief()));
 test('evidence review advances to chronology',()=>assert.equal(advanceDebrief(initialDebrief(),true).step,'chronology'));
 test('chronology advances to investigator assessment',()=>{let s=initialDebrief();s=advanceDebrief(s,true);s=advanceDebrief(s,true,true);assert.equal(s.step,'assessment');});
-test('assessment advances to closing statement',()=>{let s=initialDebrief();for(let i=0;i<3;i++)s=advanceDebrief(s,true);assert.equal(s.step,'closing');});
+test('assessment advances to closing statement',()=>{let s=initialDebrief();for(let i=0;i<3;i++)s=advanceDebrief(s,true,i>=1);assert.equal(s.step,'closing');});
 test('closing step seals a complete debrief',()=>{let s=initialDebrief();for(let i=0;i<4;i++)s=advanceDebrief(s,true,true);assert.equal(s.closed,true);assert.equal(debriefIsComplete(s),true);});
 test('closed debrief cannot advance again',()=>{let s=initialDebrief();for(let i=0;i<5;i++)s=advanceDebrief(s,true,true);assert.equal(s.visited.length,4);assert.equal(s.closed,true);});
 test('restored state sanitizes unknown steps and visited values',()=>assert.deepEqual(restoreDebrief({step:'hack',visited:['evidence','bogus'],closed:true}),{step:'chronology',visited:['evidence'],closed:false}));
