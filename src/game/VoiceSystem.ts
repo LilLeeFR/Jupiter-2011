@@ -1,7 +1,7 @@
+import {getCrewRecord} from './CrewSystem.ts';
 export type CrewVoiceId='case'|'forrest'|'mateo'|'joseph'|'darren'|'nicholas';
 export type VoiceProfile={id:CrewVoiceId;label:string;pitch:number;rate:number;preferredVoice:string[];radio:boolean;};
 export type VoiceLine={speaker:CrewVoiceId;text:string;};
-import {getCrewRecord} from './CrewSystem.ts';
 export function voiceSpeakerLabel(id:CrewVoiceId):string{return getCrewRecord(id).name.toUpperCase();}
 export function isCrewVoiceId(value:unknown):value is CrewVoiceId{return typeof value==='string'&&Object.prototype.hasOwnProperty.call(voiceProfiles,value);}
 export const voiceProfiles:Record<CrewVoiceId,VoiceProfile>={
