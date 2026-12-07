@@ -1292,3 +1292,17 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
 - Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
 - Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
+
+
+## Part 37 — True vertical lower deck and functional elevator
+- Re-audited the latest main branch rather than restarting the existing work. Confirmed the aft rooms were being reparented under a lower-deck root at Y = -8, with lower-deck collision boxes translated by the same offset.
+- Verified the elevator state machine supports upper/lower landings, bounded smooth travel, closed landing gates while moving, player transport when inside the cabin, and empty-cabin calls from either landing.
+- Added an auxiliary-power interlock to all three elevator controls: the upper landing call panel, lower landing call panel and cabin selector. The runtime rejects operation until engineering.auxiliary is restored.
+- Generalized createInteractionHitbox to accept any Three.js Object3D parent. This fixes the cabin and lower landing controls being children of moving/chunked groups and ensures their hitboxes follow their owning objects.
+- Added a low-level synthesized elevator motor loop, started and stopped with travel, and a point light attached to the cabin so the light moves through the shaft with the lift.
+- Expanded the save envelope to version 18. It now records the player's safe checkpoint deck and the elevator's current landing independently. Empty-cabin arrival triggers a save; versions 15–17 remain accepted and derive an initial elevator landing from the saved player deck when the new field is absent.
+- Verified the existing deck-aware chunk visibility and recent hostile AI/audio/animation deck separation work. Lower-deck rooms remain hidden from the upper deck even at identical X/Z coordinates.
+- During integration, caught and corrected three issues before final verification: a stale save test assertion, a Scene-only hitbox helper signature that rejected Group parents at TypeScript compile time, and a malformed test string introduced during the save-version assertion update. These are resolved in the final passing branch state.
+- Final production verification: **1,214/1,214 tests passed, 0 failed**; TypeScript project build (tsc -b) passed; Vite production build passed in 2.06s. The existing Three.js >500 kB chunk-size advisory remains non-fatal.
+- Latest verified Render deployment: dep-dcbdkss9v7es738tnfn0 LIVE for 6f6cff7f7a6bd7b63f5791e9d44d1a7618d0a327.
+- Manual browser acceptance remains NOT RUN: physical elevator traversal in both directions, empty-cabin calling, auxiliary-power denial/release, shaft collision, different player/elevator deck save restore, audio/light presentation, controller/touch and responsive visual layout.
