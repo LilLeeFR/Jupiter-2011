@@ -1,5 +1,5 @@
-import {getCrewMemory,isCrewMemoryId,type CrewMemoryId} from './CrewMemorySystem.ts';
-import {forensicEntries,isForensicId,type ForensicId} from './ForensicEvidenceSystem.ts';
+import {getCrewMemory,isCrewMemoryId} from './CrewMemorySystem.ts';
+import {forensicEntries,isForensicId} from './ForensicEvidenceSystem.ts';
 
 export type CrewMemoryForensicContext={
  heading:string;
