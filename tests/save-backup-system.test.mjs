@@ -59,3 +59,20 @@ test('invalid save entries are rejected before storage is mutated',()=>{
  const s=storage({'jupiter2011-save-v1':'old',thirdParty:'keep'});const before=s.snapshot();
  assert.equal(replaceSaveEntries(s,{'other':'not-jupiter'}),false);assert.deepEqual(s.snapshot(),before);
 });
+
+test('export and import UI handlers use the tested storage helpers',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {fileURLToPath}=await import('node:url');
+ const main=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
+ assert.ok(main.includes('const entries=collectSaveEntries(localStorage)'),'export must use the guarded storage reader');
+ assert.ok(main.includes('if(!replaceSaveEntries(localStorage,backup.entries))'),'import must use the tested replacement transaction');
+ assert.ok(main.includes('SAVE BACKUP COULD NOT BE RESTORED. CURRENT PROGRESS WAS ROLLED BACK WHEN POSSIBLE.'),'failed import must report rollback status');
+});
+test('storage helpers and import transaction are both connected to the active backup format',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {fileURLToPath}=await import('node:url');
+ const source=await readFile(fileURLToPath(new URL('../src/game/SaveBackupSystem.ts',import.meta.url)),'utf8');
+ assert.ok(source.includes('createSaveBackup(input)'),'storage replacement must validate the complete backup');
+ assert.ok(source.includes('const previous=collectSaveEntries(storage)'),'replacement must snapshot the existing game data');
+ assert.ok(source.includes('for(const [key,value] of Object.entries(previous))storage.setItem(key,value)'),'replacement must restore the prior data after a failed write');
+});
