@@ -99,6 +99,13 @@ test('main cinematic continuation delegates to the pending resolver instead of r
  assert.match(source,/if\(e\.code==='Escape'\)\{[\s\S]*startNextPendingCutscene\(\);\}/,'closing panels with Escape must also resume an eligible pending cinematic');
 });
 
+test('cinematic voice playback holds the camera timeline until each cue finishes',async()=>{
+ const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
+ assert.match(source,/speechPending:boolean/,'playback state must track whether a spoken cue is still active');
+ assert.match(source,/advanceCinematicElapsed\(state\.elapsed,dt,state\.speechPending,12\)/,'camera time must pause while spoken dialogue is pending');
+ assert.match(source,/audio\.speakLines\(\[\{speaker:sample\.cue\.speaker,text:sample\.cue\.text\}\],voiceProfile,\(\)=>\{if\(activeCutscene===state\)state\.speechPending=false;\}\)/,'speech completion must release only its own active cinematic');
+ assert.match(source,/cinematic-skip'\)\.addEventListener\('click',\(\)=>finishCutscene\(\)\)/,'skip must still terminate the current sequence and its pending speech');
+});
 test('final ending cinematic stays locked until the complete postgame archive is preserved',()=>{
  const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
  const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction'];
