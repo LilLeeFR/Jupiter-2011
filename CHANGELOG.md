@@ -708,3 +708,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added Case/Nicholas and Darren/Mateo relationship progression.
 - Added regression tests for runtime wiring, queued scene delivery, task responses and relationship arcs.
 - Production gate: 1,159/1,159 tests, TypeScript and Vite passed.
+
+
+## 0.3.25 — Environmental exploration and evidence cross-referencing
+- Added six unlockable forensic cross-reference analyses with explicit player review and separate persistence.
+- Added cautious analyst prompts that compare recovered records without asserting unsupported incident facts.
+- Fixed lower-deck exploration mapping so all six aft compartments increment their own survey records instead of being counted as the generic command deck.
+- Corrected the Vessel Survey panel's initial count to 15 zones and updated its investigation instructions.
+- Production gate: 1,171/1,171 tests, TypeScript and Vite passed.
