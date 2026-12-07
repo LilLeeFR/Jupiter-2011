@@ -36,7 +36,7 @@ test('dialogue cue selection follows the cinematic timeline',()=>{
  assert.notEqual(early.cueIndex,late.cueIndex);
 });
 test('cinematic catalog contains the opening, relay and archive narrative transitions',()=>{
- assert.deepEqual(cutsceneCatalog.map(x=>x.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','archive-reconstruction','final-archive-ending']);
+ assert.deepEqual(cutsceneCatalog.map(x=>x.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction','archive-reconstruction','final-archive-ending']);
 });
 
 test('incident reconstruction preserves the selected dossier beats and uncertainty',()=>{
@@ -70,4 +70,17 @@ test('prelaunch prologue preserves the selected dossier dates and source limitat
  assert.match(crew.cues[1].text,/original adaptation dialogue, not source audio/);
  assert.match(launch.cues[2].text,/no supplied exact times/);
  for(const scene of [planning,crew,launch])assert.ok(scene.cues.every(cue=>cue.text.length>20));
+});
+
+test('incident beat cinematics preserve the selected dossier order without inventing missing actions or times',()=>{
+ const first=getCutscene('first-contact-reconstruction'),ambush=getCutscene('ambush-reconstruction'),survival=getCutscene('survival-reconstruction');
+ assert.ok(first.duration>=7&&ambush.duration>=8&&survival.duration>=8);
+ assert.match(first.label,/FIRST CONTACT.*TIME NOT GIVEN/);
+ assert.match(first.cues[0].text,/Darren Watkins Jr\..*outside the Camera Room/);
+ assert.match(first.cues[1].text,/does not invent/);
+ assert.match(ambush.cues[0].text,/Joseph J\. Bartolozzi.*group of seven Keis/);
+ assert.match(ambush.cues[1].text,/loss of communications/);
+ assert.match(survival.cues[0].text,/Case D\. Baker.*near the armory.*escape-pod departure/);
+ assert.match(survival.cues[2].text,/presumed dead.*missing.*disputed/);
+ assert.ok([first,ambush,survival].every(scene=>scene.cues.every(cue=>cue.speaker==='nicholas'||cue.speaker==='case')));
 });

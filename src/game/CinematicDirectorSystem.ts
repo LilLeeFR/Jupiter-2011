@@ -1,4 +1,4 @@
-export type CutsceneId='mission-planning'|'crew-announcement'|'launch-and-orbit'|'recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction'|'incident-reconstruction'|'final-archive-ending';
+export type CutsceneId='mission-planning'|'crew-announcement'|'launch-and-orbit'|'recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction'|'incident-reconstruction'|'first-contact-reconstruction'|'ambush-reconstruction'|'survival-reconstruction'|'final-archive-ending';
 export type CutsceneSpeaker='nicholas'|'case'|'joseph'|'forrest';
 export type CutsceneKeyframe={at:number;position:readonly [number,number,number];lookAt:readonly [number,number,number]};
 export type CutsceneCue={at:number;speaker:CutsceneSpeaker;title:string;text:string};
@@ -81,6 +81,35 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:6.6,speaker:'nicholas',title:'RETURN PULSE // ORIGIN UNRESOLVED',text:'The final trace remains unauthenticated. Preserve the recording. Do not answer it.'},
   {at:8.7,speaker:'nicholas',title:'ARCHIVE STATUS // CLOSED TO NEW CLAIMS',text:'The report is sealed. The evidence remains available for review, but no unsupported explanation will be added.'}
  ]}
+
+ {id:'first-contact-reconstruction',duration:8,label:'INCIDENT REVIEW // FIRST CONTACT // TIME NOT GIVEN',keyframes:[
+  {at:0,position:[-2.8,1.55,4.4],lookAt:[-2.8,.3,-3.5]},
+  {at:2.5,position:[-3.6,1.25,1.3],lookAt:[-3.1,.3,-5.5]},
+  {at:5.5,position:[-2.2,1.05,-1.4],lookAt:[-2.5,.3,-7]},
+  {at:8,position:[0,0,0],lookAt:[0,.2,-5]}
+ ],cues:[
+  {at:.2,speaker:'nicholas',title:'FIRST CONTACT // TIME NOT GIVEN',text:'The selected dossier names First Contact as the opening incident beat and places Darren Watkins Jr. outside the Camera Room. It does not provide an exact time or a complete sequence.'},
+  {at:4.1,speaker:'nicholas',title:'RECORD LIMIT // FIRST CONTACT',text:'This reconstruction preserves only the location and role stated in the dossier. It does not invent what was said, what was seen, or what happened inside the room.'}
+ ]},
+ {id:'ambush-reconstruction',duration:9,label:'INCIDENT REVIEW // AMBUSH // VERSION-DEPENDENT',keyframes:[
+  {at:0,position:[2.8,1.65,4.6],lookAt:[2.8,.25,-4]},
+  {at:2.8,position:[1.4,1.3,1.4],lookAt:[3.4,.25,-6]},
+  {at:6,position:[3.5,1.05,-1.7],lookAt:[1.6,.25,-8]},
+  {at:9,position:[0,0,0],lookAt:[0,.2,-5]}
+ ],cues:[
+  {at:.2,speaker:'nicholas',title:'AMBUSH // VERSION-DEPENDENT',text:'The selected fanon dossier describes Joseph J. Bartolozzi and a group of seven Keis in the Ambush beat. This is the account preserved by this adaptation, not a verified event.'},
+  {at:4.4,speaker:'nicholas',title:'COMMUNICATIONS // LOSS RECORDED',text:'The dossier summary records a loss of communications after this beat. It does not establish the precise actions, positions, or timing, so this reconstruction adds none.'}
+ ]},
+ {id:'survival-reconstruction',duration:9,label:'INCIDENT REVIEW // SURVIVAL // SELECTED DOSSIER',keyframes:[
+  {at:0,position:[-1.8,1.55,4.5],lookAt:[-1.8,.25,-4]},
+  {at:2.8,position:[-2.9,1.25,1.4],lookAt:[-2.5,.25,-6]},
+  {at:6,position:[-1.2,1.05,-1.8],lookAt:[-1.6,.25,-8]},
+  {at:9,position:[0,0,0],lookAt:[0,.2,-5]}
+ ],cues:[
+  {at:.2,speaker:'nicholas',title:'SURVIVAL // CASE D. BAKER',text:'The selected dossier places Case D. Baker near the armory during the Survival beat, then records an escape-pod departure.'},
+  {at:4.2,speaker:'case',title:'OUTCOME // SINGLE SELECTED ENDING',text:'This adaptation follows the dossier’s one selected outcome: Case escapes in the pod. No alternate survivor route is created.'},
+  {at:7,speaker:'nicholas',title:'OTHER CREW // STATUS UNRESOLVED',text:'Forrest and Darren remain listed as presumed dead, Mateo as missing, and Joseph as disputed. These labels are preserved without converting uncertainty into confirmed outcomes.'}
+ ]},
 ];
 export function isCutsceneId(value:unknown):value is CutsceneId{return typeof value==='string'&&cutsceneCatalog.some(item=>item.id===value);}
 export function getCutscene(id:CutsceneId):CutsceneDefinition{return cutsceneCatalog.find(item=>item.id===id)!;}

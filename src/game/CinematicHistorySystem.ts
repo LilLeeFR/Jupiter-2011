@@ -1,5 +1,13 @@
 import {isCutsceneId,type CutsceneId} from './CinematicDirectorSystem.ts';
-export function restoreCutsceneHistory(value:unknown):CutsceneId[]{if(!Array.isArray(value))return [];return [...new Set(value.filter(isCutsceneId))];}
+const legacyIncidentSequence:readonly CutsceneId[]=['first-contact-reconstruction','ambush-reconstruction','survival-reconstruction'];
+export function restoreCutsceneHistory(value:unknown):CutsceneId[]{
+ if(!Array.isArray(value))return [];
+ const restored=new Set<CutsceneId>(value.filter(isCutsceneId));
+ // Saves that completed the original combined incident reconstruction have already
+ // completed this narrative beat. Do not replay the expanded sequence on those saves.
+ if(restored.has('incident-reconstruction'))for(const id of legacyIncidentSequence)restored.add(id);
+ return [...restored];
+}
 export function hasSeenCutscene(history:unknown,id:CutsceneId):boolean{return restoreCutsceneHistory(history).includes(id);}
 export function markCutsceneSeen(history:unknown,id:CutsceneId):CutsceneId[]{const safe=restoreCutsceneHistory(history);return safe.includes(id)?safe:[...safe,id];}
 
@@ -19,7 +27,9 @@ export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFact
   ['life-support-stable',facts.lifeSupportStable===true],
   ['relay-return',facts.relayOnline===true],
   ['archive-reconstruction',facts.allRecordingsRecovered===true&&facts.podRecordRecovered===true],
-  ['incident-reconstruction',facts.incidentReviewReady===true],
+  ['first-contact-reconstruction',facts.incidentReviewReady===true],
+  ['ambush-reconstruction',facts.incidentReviewReady===true],
+  ['survival-reconstruction',facts.incidentReviewReady===true],
   ['final-archive-ending',facts.postgameArchiveComplete===true]
  ];
  return eligible.find(([id,ready])=>ready&&!seen.includes(id))?.[0]??null;

@@ -20,7 +20,7 @@ test('corrupt history never makes an unknown cutscene appear played',()=>{
 test('incident reconstruction cinematic is recognized by persistent history',()=>{
  const seen=markCutsceneSeen([],'incident-reconstruction');
  assert.equal(hasSeenCutscene(seen,'incident-reconstruction'),true);
- assert.deepEqual(restoreCutsceneHistory(['incident-reconstruction','unknown']),['incident-reconstruction']);
+ assert.deepEqual(restoreCutsceneHistory(['incident-reconstruction','unknown']),['incident-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction']);
 });
 
 test('an interrupted cutscene is not recorded as seen',()=>{
@@ -72,7 +72,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
   sequence.push(next);
   history=recordCutsceneCompletion(history,next,true);
  }
- assert.deepEqual(sequence,['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction','final-archive-ending']);
+ assert.deepEqual(sequence,['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction','final-archive-ending']);
  assert.equal(resolvePendingCutscene(history,facts),null);
 });
 test('pending cinematic chain waits for later story facts rather than skipping ahead',()=>{
@@ -112,7 +112,7 @@ test('cinematic voice playback holds the camera timeline until each cue finishes
 });
 test('final ending cinematic stays locked until the complete postgame archive is preserved',()=>{
  const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
- const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction'];
+ const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction'];
  assert.equal(resolvePendingCutscene(prior,facts),null);
  assert.equal(resolvePendingCutscene(prior,{...facts,postgameArchiveComplete:true}),'final-archive-ending');
  assert.equal(resolvePendingCutscene([...prior,'final-archive-ending'],{...facts,postgameArchiveComplete:true}),null);
@@ -127,4 +127,20 @@ test('fresh-session cinematic entry uses the ordered resolver instead of bypassi
  const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
  assert.match(source,/startNextPendingCutscene\(\);/);
  assert.doesNotMatch(source,/if\(fresh\)startCutscene\('recovery-opening'\)/);
+});
+
+test('legacy completed incident reconstruction migrates to the three expanded beats without replay',()=>{
+ const history=restoreCutsceneHistory(['recovery-opening','incident-reconstruction']);
+ assert.equal(hasSeenCutscene(history,'first-contact-reconstruction'),true);
+ assert.equal(hasSeenCutscene(history,'ambush-reconstruction'),true);
+ assert.equal(hasSeenCutscene(history,'survival-reconstruction'),true);
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
+ assert.equal(resolvePendingCutscene(history,facts),null);
+});
+test('new incident beat cinematics play in First Contact, Ambush, Survival order after the archive review gate',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
+ let history=['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction'];
+ const sequence=[];
+ for(let i=0;i<3;i++){const next=resolvePendingCutscene(history,facts);sequence.push(next);history=recordCutsceneCompletion(history,next,true);}
+ assert.deepEqual(sequence,['first-contact-reconstruction','ambush-reconstruction','survival-reconstruction']);
 });
