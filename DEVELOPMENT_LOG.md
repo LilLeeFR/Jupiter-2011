@@ -1282,3 +1282,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Production verification: **1,179/1,179 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.69s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
 - Verified source commit `5c0d31482649c094f2aa22700571d8a428cb170c` in LIVE Render deployment `dep-dcbd98ivrdfs73eev1fg`.
 - Manual browser interaction, physical station reachability, journal save/reload, controller/touch and visual-layout acceptance remain NOT RUN.
+
+
+## Part 36 — Optional lower-deck survey wayfinding
+- Connected the six room inspections added in Part 35 to a distinct optional field-survey objective in the in-game mission HUD. The primary campaign objective, chapter, destination and instructions remain unchanged; the survey appears as a secondary task only after auxiliary distribution is online and the player enters the aft/lower service deck.
+- Added a nearest-uninspected-station resolver using the actual six inspection hitbox coordinates. It provides room name, inspection title, relative direction and distance, advances to the next nearest remaining station after each discovery, and reports a completed survey when all six are inspected.
+- Added an explicit arrival cue when the player is already at the target, preventing a misleading behind/ahead direction at zero distance. Malformed coordinates/headings are sanitized; saved inspection state remains the single source of completion truth.
+- Added a compact HUD readout styled separately from the mandatory campaign objective. This keeps the main narrative route intact while giving the player a clear optional destination during lower-deck exploration.
+- Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
+- Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
+- Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
