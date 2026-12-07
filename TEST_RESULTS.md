@@ -1704,3 +1704,16 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbgu4ek1f9s73dsgbk0` is LIVE for commit `3b186dd44573671d089c3cfa62d651f23433a1c6`.
 - Manual browser interaction, collision/raycast, cutscene playback/skip, save/reload, keyboard/screen-reader, tablet and controller acceptance: NOT RUN.
 - Scope boundary: this adds an ordered 2016 investigator archive route. It does not yet implement the undocumented 2011 incident as a fully playable crew-era campaign.
+
+
+## Part 55 — playable pre-launch and departure
+- Added `CrewEraMissionSystem` tests for strict chronological progression, out-of-order/duplicate/unknown rejection, restoration sanitization, guidance and source-qualified checkpoint content.
+- Added world-integration checks that stations exist in their intended existing room/deck chunks and waypoints match physical target coordinates.
+- Added main-runtime assertions for physical interaction panel, explicit PRESERVE action and recovery-opening gate.
+- Added cinematic-history coverage proving recovery-opening remains pending until `crewEraComplete` is true.
+- Initial production attempt: 1,293 tests, 1,291 passed, 2 failed (restore ordering and test wording). Both defects were corrected.
+- Intermediate corrected production gate: 1,293/1,293 passed; TypeScript and Vite passed.
+- Final expanded-panel production gate: 1,294/1,294 passed, 0 failed; TypeScript passed; Vite passed in 1.75s (95 modules transformed).
+- Render `dep-dcbh5jgae00c73fe4f70` is LIVE for commit `da059e6499c9b3e4c6636c9700153fdd01b34559`.
+- Manual browser, room-door, panel, preserve, reload/resume, controller/touch and assistive-technology acceptance: NOT RUN.
+- No undocumented planning decisions, transit events or crew actions were added.

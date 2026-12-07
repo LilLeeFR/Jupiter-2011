@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), 12 active triggered cinematic sequences (three-scene source-qualified prelaunch prologue, opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, separate First Contact/Ambush/Survival incident-review beats and final archive ending), with the retired combined incident scene retained only for legacy save-history recognition, four new encounter-gated early-campaign crew scenes (maintenance packet, first transmission, Chapter 1 diagnostics/CAPCOM and Chapter 2 engineering handoff), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, 12 active triggered cinematic sequences, four encounter-gated early-campaign crew scenes, source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated. Part 55 adds a first-person pre-launch/departure segment with ordered physical 2009 planning, 2010 crew-announcement and 2011 launch/orbit dossier checkpoints between the prologue cinematics and the 2016 recovery frame. The playable First Contact/Ambush/Survival crew-era sequence, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -1151,3 +1151,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Production gate: **1,286/1,286 tests passed**, TypeScript passed, Vite build passed in 1.63s (94 modules transformed); Render deployment `dep-dcbgu4ek1f9s73dsgbk0` LIVE.
 - [ ] Manually verify the three stations in a browser, including their raycast approach, cutscene playback/skip, HUD transition, save/reload and keyboard/controller/touch access.
 - [ ] Continue beyond archive reconstruction toward the actual playable incident-era campaign. This part does not claim undocumented 2011 actions as playable canon.
+
+
+## Part 55 — playable pre-launch / departure sequence
+- [x] Gate the 2016 recovery opening behind three pre-launch physical checkpoints.
+- [x] Add Navigation planning, Crew Quarters roster and Command Deck launch/orbit stations in existing world chunks.
+- [x] Add readable source-qualified panels and explicit PRESERVE action.
+- [x] Add chronological progression, destination guidance, strict restoration and separate local persistence.
+- [x] Preserve old saves that already completed the 2016 recovery opening.
+- [x] Add automated coverage for stage order, corrupt/out-of-order state, waypoints, panel content, source boundaries and cinematic gating.
+- [x] Production gate: 1,294/1,294 tests, TypeScript and Vite passed; Render `dep-dcbh5jgae00c73fe4f70` LIVE.
+- [ ] Manually verify prologue transition, room door access, panel reading/preserve, reload/resume and 2016 recovery transition.
+- [ ] Continue into playable incident-era scenes only where source facts support them; keep adaptation separate from claimed source events.

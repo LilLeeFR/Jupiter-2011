@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `3b186dd44573671d089c3cfa62d651f23433a1c6` (Part 54 physical incident reconstruction stations, Chapter 5 routing and corrected cinematic progression).  
-**Latest verified Render code deployment:** `dep-dcbgu4ek1f9s73dsgbk0` (LIVE) for gameplay commit `3b186dd44573671d089c3cfa62d651f23433a1c6`. The subsequent documentation-only revision is also deployed LIVE.
+**Latest verified gameplay/source revision:** `da059e6499c9b3e4c6636c9700153fdd01b34559` (Part 55 playable pre-launch checkpoints and source-qualified panels).  
+**Latest verified Render code deployment:** `dep-dcbh5jgae00c73fe4f70` (LIVE) for gameplay commit `da059e6499c9b3e4c6636c9700153fdd01b34559`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -22,7 +22,7 @@
 | 6. Enemy systems | In progress | Existing Stalker encounter now uses save-compatible archetype tuning; seven distinct Key profiles (Stalker, Swarm, Mimic, Ceiling, Hunter, Giant, Dormant) define separate senses, alert response, pursuit/search speed, damage and hiding inspection (including longer Giant inspections with restored timers). Direct player-noise hearing is attenuated by pressure-door acoustics. Existing path refresh remains throttled to 5 Hz; full navmesh, actual multi-entity Swarm, Mimic voice deception, Ceiling traversal, Giant encounter, canon-verified behaviors and manual acceptance remain incomplete |
 | 7. Survival gameplay | In progress | Health, medkits, flashlight battery, vent air, coolant/pressure hazards and inventory are integrated. Part 8 adds continuous sprint with a 0.9-second post-exertion recovery delay, slower stamina recovery while walking than standing still, exhaustion HUD feedback and schema v14 persistence, plus the separate Part 9 cabin-atmosphere reserve in schema v15; broader supply placement and manual balance/playthrough acceptance remain |
 | 8. Engineering gameplay | In progress | Physical fuse replacement, auxiliary-bus restoration, coolant-bypass repair, life-support and relay interlocks; cabin backup oxygen now drains while life support is offline and recovers after regulator restoration; schema v15 migration and regression tests |
-| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, a three-scene prelaunch prologue, 12 active ordered triggered cinematics (plus the retained legacy combined incident definition for save migration), and debrief gates are integrated; the complete playable incident sequence and full manual campaign acceptance remain incomplete |
+| 9. Narrative and lore | In progress | Five-chapter objective map, directional guidance, four recoverable adaptation transmissions, source-qualified chronology, a three-scene prelaunch prologue followed by a first-person playable 2009–2011 planning/crew/launch checkpoint sequence, 12 active ordered triggered cinematics, incident review and debrief gates; playable incident-era sequence and manual campaign acceptance remain incomplete |
 | 10. Audio and visual polish | In progress | Procedural low-frequency spacecraft ambience, radio static bursts, door motors and confirmation tones; player audio toggle and persistence |
 | 11–14 | Not started | See MASTER_ROADMAP.md |
 
@@ -1493,3 +1493,14 @@ This milestone completes the reliability foundation for the existing objective g
 - This is a 2016 investigator's physical archive-reconstruction route, not a playable reenactment of undocumented 2011 actions. The source dossier's unknown timing and action details remain unresolved.
 - Final production gate: **1,286/1,286 tests passed**, TypeScript passed, Vite production build passed in 1.63s (94 modules transformed). Render deployment `dep-dcbgu4ek1f9s73dsgbk0` is LIVE.
 - Manual browser interaction, collision/raycast, cinematic skip/reload, station accessibility, controller/touch and save/reload acceptance remain NOT RUN.
+
+
+## Part 55 — playable pre-launch and departure sequence
+- First-person exploration follows the planning, crew-announcement and launch/orbit cinematics and precedes the 2016 recovery frame.
+- Three physical checkpoints are embedded in existing Navigation, Crew Quarters and Command Deck chunks. Each opens a readable source-qualified dossier panel and requires explicit preservation.
+- Objective order: planning 2009-02-04 → crew announcement 2010-11-29 → launch 2011-03-23 / Jupiter orbit 2011-03-26.
+- The recovery-opening cinematic is gated behind all three checkpoints. Legacy saves that already recorded the recovery-opening scene migrate as pre-launch-complete.
+- Progress uses `jupiter2011-crew-era-v1`; existing save envelope/schema is unchanged.
+- Latest verified code commit `da059e6499c9b3e4c6636c9700153fdd01b34559`; Render `dep-dcbh5jgae00c73fe4f70` LIVE; 1,294/1,294 tests passed, TypeScript passed, Vite build passed in 1.75s (95 modules transformed).
+- Manual browser interaction, door access, panel reading/preserve, reload/resume and full 2011→2016 transition remain NOT RUN.
+- Adaptation boundary: physical stations are original game presentation, not assertions about undocumented planning decisions, transit events or crew actions.

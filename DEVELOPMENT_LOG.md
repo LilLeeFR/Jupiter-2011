@@ -1516,3 +1516,17 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 8. Final production gate for correction commit `3b186dd44573671d089c3cfa62d651f23433a1c6`: **1,286 tests passed, 0 failed**; TypeScript passed; Vite production build passed in 1.63s (94 modules transformed).
 9. Render deployment `dep-dcbgu4ek1f9s73dsgbk0` verified **LIVE** for commit `3b186dd44573671d089c3cfa62d651f23433a1c6`.
 10. Manual browser interaction, station raycast/collision, cutscene playback/skip, persistence, controller/touch and assistive-technology acceptance remain NOT RUN. This route is an investigator's archive reconstruction, not a playable reenactment of the undocumented 2011 incident actions.
+
+
+## 2026-12-07 — Part 55: playable pre-launch and departure sequence
+1. Re-audited the dossier's planning, crew-announcement and launch/orbit dates, existing cinematics, roster, room chunks, save flow and pending-cutscene resolver.
+2. Added `CrewEraMissionSystem` with three ordered objectives: planning (2009-02-04), crew announcement (2010-11-29), and launch/Jupiter orbit (2011-03-23 / 2011-03-26). Restoration accepts only a contiguous chronological prefix.
+3. Added physical dossier stations to existing Navigation, Crew Quarters and Command Deck chunks. Each opens a readable source-qualified panel and requires explicit preservation.
+4. Gated the 2016 recovery-opening cinematic until all three checkpoints are preserved. Legacy saves already containing `recovery-opening` migrate to completed prelaunch state; storage migration is guarded.
+5. Added HUD guidance and separate `jupiter2011-crew-era-v1` persistence without changing the save envelope/schema.
+6. Stations are original gameplay presentation, not claims about undocumented planning decisions, transit actions or dialogue.
+7. Initial production attempt found two test failures (restore order and test wording); both were corrected. The next run passed 1,293/1,293.
+8. Expanded each checkpoint into a readable source-qualified panel with explicit PRESERVE action; updated title-screen language to introduce the reconstruction.
+9. Final production gate for `da059e6499c9b3e4c6636c9700153fdd01b34559`: 1,294 tests passed, 0 failed; TypeScript passed; Vite passed in 1.75s (95 modules transformed).
+10. Render `dep-dcbh5jgae00c73fe4f70` verified LIVE.
+11. Manual browser interaction, room access, panel/preserve, reload/resume and 2011→2016 transition remain NOT RUN.

@@ -864,3 +864,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added strict ordered progress persistence without changing the save envelope/schema; legacy scene history remains compatible.
 - Production gate: 1,286/1,286 tests passed; TypeScript passed; Vite production build passed in 1.63s (94 modules transformed); Render LIVE.
 - Manual gameplay/device acceptance remains outstanding. These are present-day archive reconstruction objectives, not invented playable actions from the 2011 event.
+
+
+## 2026-12-07 — Part 55
+- Added a first-person pre-launch/departure segment between the 2011 prologue cinematics and the 2016 recovery frame.
+- Added ordered physical dossier checkpoints for planning (2009-02-04), crew announcement (2010-11-29), and launch/Jupiter orbit (2011-03-23 / 2011-03-26).
+- Each checkpoint opens a readable source-qualified panel and requires explicit preservation.
+- Recovery-opening cinematic is gated until all three checkpoints are preserved; legacy recovery saves migrate safely.
+- Added separate validated progress persistence without changing the existing save envelope.
+- Production gate: 1,294/1,294 tests passed; TypeScript passed; Vite build passed in 1.75s (95 modules transformed); Render LIVE.
+- Manual gameplay/device acceptance remains outstanding. Adaptation boundaries are documented in `LORE_BIBLE.md`.
