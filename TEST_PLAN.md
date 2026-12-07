@@ -694,3 +694,21 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Verify the shaft cannot be entered/fallen through while the cabin is away or travelling.
 - [ ] Save/reload with the player and elevator on different decks; verify both restore to their saved locations.
 - [ ] Verify chunk transitions, audio/light, physical hitboxes, controller/touch and responsive HUD in a browser.
+
+
+## Part 39 — lower-deck campaign acceptance
+Automated coverage:
+- [x] Four crew transmissions must be recovered before the lower-deck objective becomes active.
+- [x] Malformed or truthy non-boolean checklist state cannot bypass the mission gate.
+- [x] The checklist gate must complete before final investigation can begin.
+- [x] Story guidance points to the existing Escape Pod Bay checklist station.
+- [x] World integration verifies the aft-room, checklist ID and inspection-station placement.
+- [x] Chapter 4 includes the lower-deck stage while the five-chapter campaign order remains unchanged.
+
+Manual browser acceptance still required:
+- [ ] Complete the four crew transmissions in a fresh save and verify the HUD switches to the lower-deck checklist objective.
+- [ ] Verify the upper call panel, elevator boarding, travel and lower landing gate.
+- [ ] Follow the aft service corridor to the Escape Pod Bay and confirm the checklist station is visible and interactable.
+- [ ] Inspect the checklist and confirm the HUD immediately advances to Chapter 5 / final investigation.
+- [ ] Reload with the checklist already inspected and confirm the objective does not reappear.
+- [ ] Verify controller, touch and responsive HUD behavior during the lower-deck mission.
