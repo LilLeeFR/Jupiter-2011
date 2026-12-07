@@ -787,3 +787,18 @@ Manual browser acceptance:
 - [ ] Confirm the full-name caption matches the audible voice and clears after speech.
 - [ ] Toggle subtitles off/on and confirm captions respect the existing preference.
 - [ ] Verify mobile layout and assistive-technology announcements.
+
+## Part 44 — final debrief chronology gate
+Automated coverage:
+- [x] Evidence section can advance to chronology after the five-file archive is complete.
+- [x] Chronology section cannot advance when chronology proof is false.
+- [x] Chronology section cannot advance when the proof argument is omitted.
+- [x] Chronology section advances only when explicit proof is true.
+- [x] Assessment and closing sections retain their existing order.
+- [x] Restored debrief progress remains canonicalized by the existing restore logic.
+- [ ] Full production test/build gate and Render deployment verification.
+Manual acceptance:
+- [ ] Fresh save: recover five files, review all 11 chronology entries, then complete the four debrief sections.
+- [ ] Attempt to continue the chronology debrief before all entries are reviewed; confirm it remains locked.
+- [ ] Save/reload partway through chronology review and confirm reviewed entries persist.
+- [ ] Save/reload during the debrief and confirm the next valid step is restored.
