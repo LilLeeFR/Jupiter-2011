@@ -926,3 +926,10 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Production gate: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s.
 - Render deployment `dep-dcbe2vd9pp7s73fveesg` is LIVE for commit `27f23fc0de403b5da2d44db50205892f8edba645`.
 - Manual browser acceptance remains outstanding: verify all seven scenes, the identity-to-voice mapping, subtitles on/off, responsive small-screen layout and screen-reader announcements.
+
+## Part 43 handoff — full crew names in dialogue subtitles
+- The ordinary dialogue subtitle system previously showed internal voice IDs such as CASE and NICHOLAS, while cinematic captions showed full names.
+- `voiceSpeakerLabel` now obtains the display name from `CrewSystem.getCrewRecord`, keeping one canonical roster as the source of truth.
+- `resolveDialogueSubtitle` uses that full name for known crew voice IDs. Unknown identifiers keep the existing uppercase/normalized fallback, and spoken text sanitization remains unchanged.
+- Regression tests cover all six crew identities and compare every voice label against the canonical roster.
+- Final production build and deployment verification pending.
