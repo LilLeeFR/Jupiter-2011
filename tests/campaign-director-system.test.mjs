@@ -13,6 +13,7 @@ test('chapter resolver keeps restoration and relay milestones in separate chapte
  assert.equal(campaignChapterForStage('investigation').id,'reconstruction');
  assert.equal(campaignChapterForStage('complete').id,'reconstruction');
 });
+test('Chapter 4 archive cinematic follows the mandatory lower-deck checklist',()=>{const chapter=campaignChapters.find(item=>item.id==='records');assert.ok(chapter);assert.match(chapter.storyTrigger,/lower-deck checklist.*mandatory.*Once it is preserved.*archive-reconstruction/i);assert.match(chapter.conclusion,/transmissions, lower-deck checklist and archive-reconstruction cinematic/);});
 test('chapter objective and summary are populated and stable',()=>{
  const result=campaignChapterProgress('transmissions');
  assert.equal(result.chapter,4);
