@@ -1583,4 +1583,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Changed the default chronology-completion argument in `advanceDebrief` to `false`.
 - Updated valid progression tests to supply explicit chronology proof.
 - Added a regression test proving an omitted proof cannot advance the chronology section.
-- Production tests/build and Render deployment verification pending.
+- Final production run: **1,233 tests, 1,233 passed, 0 failed**.
+- TypeScript project build passed; Vite production build passed in 1.58s.
+- Render deployment dep-dcbe75fb9u1s73fndvhg is LIVE for commit c329c49bfa217923507dc584547cd7ee909136b7.
+- Initial run exposed two happy-path tests that had not been updated to pass explicit chronology proof; both were corrected and the full follow-up run passed.
