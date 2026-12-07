@@ -224,6 +224,13 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  for(const side of [-1,1]){const wallMesh=new T.Mesh(new T.BoxGeometry(.18,8.5,6.2),shaftWall);wallMesh.position.set(side*2.48,-5.65,-113);wallMesh.castShadow=true;elevatorShaft.add(wallMesh);const rail=new T.Mesh(new T.CylinderGeometry(.055,.055,8.1,10),shaftRail);rail.position.set(side*2.22,-5.65,-113);elevatorShaft.add(rail);}
  const backWall=new T.Mesh(new T.BoxGeometry(4.9,8.5,.18),shaftWall);backWall.position.set(0,-5.65,-116.05);elevatorShaft.add(backWall);
  const upperLintel=new T.Mesh(new T.BoxGeometry(4.8,.24,.28),warn);upperLintel.position.set(0,.02,-110.1);elevatorShaft.add(upperLintel);
+ const upperGate=new T.Group();upperGate.name='upper-elevator-landing-gate';upperGate.position.set(0,-.15,-110.12);galleryGroup.add(upperGate);
+ const upperGateLeaf=new T.Mesh(new T.BoxGeometry(4.35,2.7,.12),shaftWall);upperGateLeaf.position.y=1.35;upperGate.add(upperGateLeaf);
+ const lowerGate=new T.Group();lowerGate.name='lower-elevator-landing-gate';lowerGate.position.set(0,-.15,-110.12);aftServiceCorridorGroups[0].group.add(lowerGate);
+ const lowerGateLeaf=new T.Mesh(new T.BoxGeometry(4.35,2.7,.12),shaftWall);lowerGateLeaf.position.y=1.35;lowerGate.add(lowerGateLeaf);
+ const elevatorUpperGateCollider={box:new T.Box3(new T.Vector3(-2.2,-.2,-110.2),new T.Vector3(2.2,2.5,-110.04)),active:false};
+ const elevatorLowerGateCollider={box:new T.Box3(new T.Vector3(-2.2,-8.2,-110.2),new T.Vector3(2.2,-5.5,-110.04)),active:true};
+ colliders.push(elevatorUpperGateCollider,elevatorLowerGateCollider);
  const elevatorCabin=new T.Group();elevatorCabin.name='vertical-deck-elevator-cabin';elevatorCabin.position.set(0,-1.65,-113);scene.add(elevatorCabin);
  const cabinFloor=new T.Mesh(new T.BoxGeometry(4.35,.28,5.55),elevatorFloor);cabinFloor.position.y=0;cabinFloor.receiveShadow=true;elevatorCabin.add(cabinFloor);
  for(const side of [-1,1]){const rail=new T.Mesh(new T.BoxGeometry(.12,1.45,5.3),shaftRail);rail.position.set(side*2.08,.82,0);elevatorCabin.add(rail);const post=new T.Mesh(new T.BoxGeometry(.16,2.55,.16),shaftRail);post.position.set(side*2.08,1.3,2.45);elevatorCabin.add(post);}
@@ -237,6 +244,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const lowerCallPanel=new T.Mesh(new T.BoxGeometry(.28,.78,.12),panel);lowerCallPanel.position.set(3.05,.25,-111);aftServiceCorridorGroups[0].group.add(lowerCallPanel);
  const lowerCallTarget=createInteractionHitbox(aftServiceCorridorGroups[0].group,3.05,.25,-111,.9,1.35,.9);
  interactables.push({mesh:lowerCallTarget,action:'elevator',name:'Lower-deck elevator call panel',detail:'Call the lift to the lower landing.',elevatorDeck:'lower',elevatorCall:true});
+ scene.updateMatrixWorld(true);
  const instancingStats=instanceStaticBoxes(scene,boxMeshes,protectedBoxMeshes);
- return {scene,colliders,interactables,elevatorCabin,lowerDeckRoot,elevatorShaft,roomLights,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...allRooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
+ return {scene,colliders,interactables,elevatorCabin,lowerDeckRoot,elevatorShaft,upperGate,lowerGate,elevatorUpperGateCollider,elevatorLowerGateCollider,roomLights,crewApparitions,coolantAlarmLight,coolantSteam,galleryLight,galleryEmergencyLights,gallerySwitches,worldChunks,instancingStats,boxMeshes,corridorLights,protectedBoxMeshes,materialStats:{uniqueMaterials:materialCache.size,cacheHits:materialCache.cacheHits},staticShadowStats:{casters:staticShadowCasters,excluded:staticShadowExcluded,total:staticShadowCasters+staticShadowExcluded},roomNames:[...allRooms.map(r=>({minZ:r[1]-7,maxZ:r[1]+7,name:r[2]})),{minZ:-103,maxZ:-82,name:'FORWARD OBSERVATION GALLERY'}]};
 }
