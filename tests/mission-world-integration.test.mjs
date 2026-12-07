@@ -30,6 +30,7 @@ test('every fixed campaign waypoint matches a real world interaction target',asy
  }
 });
 
+test('the mandatory lower-deck campaign waypoint matches the physical escape-pod checklist station',async()=>{const [world,story]=await Promise.all([readSource('../src/game/WorldBuilder.ts'),readSource('../src/game/StoryCampaignSystem.ts')]);const guidance=resolveStoryGuidance('pod-record',{x:0,z:-113});assert.deepEqual(guidance.target,{x:-12.25,z:-172.65});assert.ok(story.includes("x:-12.25,z:-172.65"));assert.ok(world.includes("[-1,-168,'ESCAPE POD BAY','escape']"));assert.ok(world.includes("kind==='escape'?'escape-pod-checklist'"));assert.ok(world.includes('const ix=side*12.25,iz=z-4.65'));assert.ok(world.includes("action:'inspection',name:'Room inspection // '+name"));});
 test('each story transmission has a physical recorder at the guidance catalog position',async()=>{
  const [world,story]=await Promise.all([readSource('../src/game/WorldBuilder.ts'),readSource('../src/game/StoryCampaignSystem.ts')]);
  const positions={
