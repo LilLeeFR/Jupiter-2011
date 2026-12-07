@@ -13,7 +13,7 @@ export function missionStage(facts:MissionFacts):MissionStage{
  if(facts?.engineering?.lifeSupport!==true)return {id:'life-support',title:'LIFE SUPPORT // REGULATOR',objective:'Stabilize the life-support regulator.',progress:0,total:1,complete:false};
  if(facts?.engineering?.relay!==true)return {id:'relay',title:'COMMUNICATIONS // RELAY',objective:'Bring the outbound communications relay online.',progress:0,total:1,complete:false};
  if(recordings<required)return {id:'transmissions',title:'INVESTIGATION // CREW TRANSMISSIONS',objective:'Recover the remaining crew transmissions and reconstruct the final hours.',progress:recordings,total:required,complete:false};
- if(facts.finalReview){
+ if(facts?.finalReview){
   const review=facts.finalReview,fragmentRequired=count(review.postgameFragmentsRequired,100),fragmentRecovered=count(review.postgameFragmentsRecovered,fragmentRequired);
   const gates=[review.evidenceComplete===true,review.chronologyComplete===true,review.debriefComplete===true,review.galleryPowerComplete===true];
   const progress=gates.filter(Boolean).length+fragmentRecovered,total=gates.length+fragmentRequired;
