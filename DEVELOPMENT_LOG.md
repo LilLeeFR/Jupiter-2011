@@ -1460,3 +1460,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 4. Kept the original forensic and personal-memory records independent. No new discovery, save key, save migration, mission gate, chronology, ending or evidence content was introduced.
 5. Added regression tests for positive navigation, each independent recovery gate, cross-compartment denial, lower-deck records with no memory counterpart, invalid IDs and resolver-limited targets.
 6. Browser interaction and assistive-technology acceptance remain open; automated production verification follows.
+
+## Part 50 — production verification
+1. Render ran the full production test gate: **1,265/1,265 tests passed, 0 failed**.
+2. TypeScript project build passed; Vite production build passed in 2.05s with 92 modules transformed. The existing Three.js chunk-size advisory is non-fatal.
+3. Render deployment `dep-dcbfho0ae00c73favh8g` verified LIVE for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
+4. No manual browser/device or assistive-technology acceptance is claimed.

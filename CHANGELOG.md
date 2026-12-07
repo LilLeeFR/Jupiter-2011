@@ -826,3 +826,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added discovery-gated, same-compartment context between personal crew memories and physical forensic records.
 - The context appears only after both records have been recovered, preserves independent source histories, and explicitly avoids implying shared time, authorship, action or cause.
 - Added eight automated tests; final production gate passed 1,255/1,255 tests, TypeScript and Vite builds. Render LIVE at `dep-dcbeoqae8djc739jbcjg`.
+
+
+## Part 50 — 2026-12-07
+- Added accessible, guarded navigation from recovered forensic records to matching recovered crew memories.
+- Preserved independent discovery requirements and existing save/progression behavior.
+- Verified 1,265 tests, TypeScript and Vite production build; Render deployment is LIVE.

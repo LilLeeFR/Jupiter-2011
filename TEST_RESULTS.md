@@ -1647,3 +1647,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - The action rechecks both independent recovery sets at click time and opens the existing memory viewer; it cannot unlock evidence.
 - Added two regression tests covering both gates, same-compartment eligibility, invalid/lower-deck records and resolver-limited links.
 - Production test/build/deployment verification pending.
+
+
+## Part 50 — actionable bidirectional crew-memory archive navigation
+- **1,265 tests passed, 0 failed** on Render.
+- TypeScript project build: PASS.
+- Vite production build: PASS in 2.05s (92 modules transformed).
+- Render deployment `dep-dcbfho0ae00c73favh8g`: LIVE for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
+- Existing Three.js chunk-size advisory remains non-fatal. Manual browser, keyboard/screen-reader, iPad/controller and save/reload acceptance remains outstanding.

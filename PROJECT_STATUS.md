@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** Part 50 source commit pending production verification. Latest verified baseline before Part 50: `df4f5fb76b6a21199f340d0a8c34d1dbbd1b80d8` (Part 49, 1,263/1,263 tests; TypeScript and Vite production build passed).  
-**Latest verified Render deployment before Part 50:** `dep-dcbfb96k1f9s73dpd3jg` (LIVE), serving docs commit `9be1904e83825401373657236a3fdba43f9946ce`; Part 49 source/test commit is included. Part 50 automated verification and deployment are pending.
+**Latest verified gameplay/source revision:** `7dbabed6b5715ce386bd4450cf02ad2473beabd0` (Part 50 actionable bidirectional crew-memory archive navigation; 1,265/1,265 tests, TypeScript and Vite production build passed).  
+**Latest verified Render deployment:** `dep-dcbfho0ae00c73favh8g` (LIVE) for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1454,3 +1454,10 @@ This milestone completes the reliability foundation for the existing objective g
 - Added eight tests. Production gate: **1,255/1,255 passed, 0 failed**; TypeScript project build and Vite production build passed. Render deployment `dep-dcbeoqae8djc739jbcjg` is LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
 - Two early deploy attempts exposed unused type imports in the new module; removed them and verified the corrected commit live. No test failures remained in the final production gate.
 - Manual browser/device acceptance remains NOT RUN for all six location pairings, memory playback, responsive layout, keyboard/screen-reader behavior and save/reload.
+
+
+## Part 50 verification
+- Forensic archive reverse links are actionable only when both same-compartment source records are already recovered. Opening a link displays the existing crew-memory record and does not alter discovery or campaign progression.
+- Production gate: **1,265/1,265 tests passed**, TypeScript passed, Vite production build passed in 2.05s (92 modules transformed).
+- Render deployment `dep-dcbfho0ae00c73favh8g` is LIVE for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
+- Manual browser/device and assistive-technology acceptance remains outstanding.

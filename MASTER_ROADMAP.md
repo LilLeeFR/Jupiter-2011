@@ -1110,3 +1110,7 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add regression coverage for both discovery gates, same-compartment matching, lower-deck records without memory counterparts, invalid IDs and resolver-limited links.
 - [ ] Manually verify archive-to-memory navigation, close/return behavior, keyboard focus, screen-reader announcements, narrow tablet layout and save/reload in a browser.
 - Production test/build/deployment results are recorded below after Render verification.
+
+- Final Render build for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`: **1,265 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.05s (92 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
+- Render deployment `dep-dcbfho0ae00c73favh8g` verified **LIVE** for source commit `7dbabed6b5715ce386bd4450cf02ad2473beabd0`.
+- Browser interaction, keyboard/screen-reader, tablet and save/reload acceptance remain unverified.

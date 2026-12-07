@@ -995,3 +995,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The action revalidates both recovery states and exact compartment match before opening the existing crew-memory viewer. It does not recover records or alter save/progression state.
 - Added `canOpenForensicCrewMemory` and two regression tests. Automated production results and Render status are recorded in the Part 50 completion note once verified.
 - Manual browser, keyboard/screen-reader, tablet and save/reload acceptance remain required.
+
+
+## Part 50 — latest verified handoff
+- Source commit: `7dbabed6b5715ce386bd4450cf02ad2473beabd0` on `main`.
+- Forensic archive cards now provide guarded `OPEN RECOVERED MEMORY` links for independently recovered records in the same authored compartment.
+- The click handler revalidates the forensic and memory discovery sets before opening the existing memory viewer. It does not change discovery, save schema, mission progression, chronology or ending.
+- Production verification: **1,265/1,265 tests passed**, TypeScript passed, Vite build passed in 2.05s (92 modules transformed).
+- Render deployment `dep-dcbfho0ae00c73favh8g` is LIVE for the source commit.
+- Manual browser, screen-reader, keyboard, tablet/controller and save/reload acceptance remain NOT RUN.
