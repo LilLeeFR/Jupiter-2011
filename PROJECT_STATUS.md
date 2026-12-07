@@ -1378,3 +1378,14 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,221/1,221 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.76s. Existing Three.js chunk-size advisory remains non-fatal.
 - LIVE Render deployment: dep-dcbduhhikr3c738b0ojg, commit 16c9e8da99d415740aa99f951e3fea5a8b716f10.
 - Manual browser acceptance remains NOT RUN for the complete fourth-transmission → lower-deck checklist → journal dismissal → cinematic sequence, skip behavior, save/reload and controller/touch.
+
+## Part 41 — dialogue-aware cinematic playback (implemented and production-verified)
+- Fixed a timing defect in which cinematic cues were scheduled at fixed camera timestamps even when the preceding spoken line had not finished.
+- Added a bounded playback clock that holds cinematic elapsed time while a cue's AudioManager speech is pending.
+- The cue completion callback releases only the same active cinematic instance, preventing a late callback from changing a later scene.
+- Camera interpolation resumes after the voice finishes. When audio is disabled or speech synthesis is unavailable, the clock continues normally.
+- Skip still completes the active scene, cancels pending speech and preserves the existing one-time cutscene history/progression behavior.
+- Added clock unit tests for hold/resume, safe delta and duration bounds, invalid values and no backwards movement, plus runtime integration assertions.
+- Production verification: **1,226/1,226 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.66s. Existing Three.js >500 kB chunk advisory remains non-fatal.
+- LIVE Render deployment: dep-dcbe19eq1p3s73ff8ia0, commit e51700acce7e6088131c4f48e7749112f8d26db1.
+- Manual browser acceptance remains NOT RUN for actual voice duration, subtitles, camera pause/resume, audio-disabled behavior, skip during speech and controller/touch.
