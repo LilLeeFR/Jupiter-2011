@@ -134,9 +134,9 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [x] Fragment recovery requires both unlock and debrief completion.
 - [x] Duplicate fragment recovery does not change state.
 - [x] Unknown fragment IDs are rejected during restoration.
-- [x] Postgame progress remains bounded and completes at three fragments.
+- [x] Postgame progress remains bounded and completes at all four fragments.
 - [ ] Walk the player through the gate and validate collision/door occupancy behavior.
-- [ ] Interact with all three discoveries in-world and reload between discoveries.
+- [ ] Interact with all four archive fragments in-world and reload between discoveries.
 - [ ] Validate the observation room location label and touch layout on physical hardware.
 
 
@@ -610,3 +610,12 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Confirm the escape-pod register states one launch consistent with the selected ending and does not unlock an alternate outcome.
 - [ ] Verify all twelve records persist after Continue, export/import backup, and New Recovery reset.
 - [ ] Verify each station remains hidden behind its room door and is excluded from raycasts while its room chunk is hidden.
+
+
+## Final archive-ending cinematic — Part 31
+- [x] Final cinematic is registered as the seventh authored scene.
+- [x] Pending-scene resolver gates it on all four post-game fragments.
+- [x] Final-fragment collection requests ordered pending-scene playback.
+- [x] Automated acceptance covers five chapters, 11 chronology entries and seven cinematic beats.
+- [ ] Play the final fragment collection in a real browser and verify the 10-second cinematic, subtitles, speech, skip behavior and return to the archive panel.
+- [ ] Reload before the fourth fragment, after the fourth fragment, and after ending playback; verify the ending cannot be bypassed or replayed unintentionally.
