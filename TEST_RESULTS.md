@@ -1577,7 +1577,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Updated ordinary dialogue subtitles to use full crew names for all six voice IDs.
 - Preserved the existing fallback for non-roster labels and the spoken-text sanitizer.
 - Added tests for six full-name captions and voice/roster identity consistency.
-- Production test/build and Render deployment verification pending.
+- Final production run: **1,241 tests, 1,241 passed, 0 failed**. TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` is LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`.
+- Two intermediate deployment attempts caught timestamp-parser syntax issues; the parser was simplified and the final full gate passed.
 
 ## Part 44 — debrief chronology gate hardening
 - Changed the default chronology-completion argument in `advanceDebrief` to `false`.
