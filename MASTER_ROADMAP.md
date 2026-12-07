@@ -1044,3 +1044,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Production verification: 1,233/1,233 tests passed, 0 failed; TypeScript project build passed; Vite production build passed in 1.58s.
 - [x] Render deployment LIVE: dep-dcbe75fb9u1s73fndvhg, commit c329c49bfa217923507dc584547cd7ee909136b7.
 - [ ] Manual fresh-save and restored-save acceptance pending.
+
+
+## Part 45 — recovered evidence and chronology context
+- [x] Audit the 11 dossier chronology entries against the four timestamped crew recordings.
+- [x] Add a cautious timeline context panel showing the four recovered anomaly reports that predate the dossier's 2011-08-29 07:30 incident recording.
+- [x] Preserve each record's own timestamp, speaker and location; sort by the record's timestamp rather than UI input order.
+- [x] Explicitly state that temporal precedence does not establish a shared cause, prove the incident sequence or verify the incident events.
+- [x] Keep the panel scoped to the incident-recording entry; do not attach unsupported records to First Contact, Ambush or Survival.
+- [x] Add regression tests for chronology scope, timestamp ordering, malformed values, empty results and uncertainty wording.
+- [ ] Verify timeline panel layout and record readability in a live browser on desktop and tablet.
+- [ ] Production test/build and Render deployment verification pending.
