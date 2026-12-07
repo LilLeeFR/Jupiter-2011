@@ -905,3 +905,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Production gate on commit `16c9e8da99d415740aa99f951e3fea5a8b716f10`: **1,221/1,221 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.76s.
 - Render deployment `dep-dcbduhhikr3c738b0ojg` is LIVE at https://jupiter-2011-last-transmission.onrender.com.
 - Manual browser verification remains outstanding: fresh-save sequence, journal close/escape, cutscene timing and skip, saved-session recovery, existing checklist credit and controller/touch.
+
+## Part 41 handoff — spoken cinematic cues no longer cut each other off
+- The prior runtime advanced camera time on every frame and started each cue at its authored timestamp, regardless of whether the previous speech synthesis utterance had finished. Long lines could be interrupted by the next cue.
+- Added src/game/CinematicPlaybackSystem.ts with a bounded elapsed-time clock. While a spoken cue is pending, elapsed time is held at its current value; when the cue completes, camera interpolation resumes.
+- Main runtime now tracks speechPending per active cinematic and passes an AudioManager completion callback for each cue. The callback releases only its own active cinematic instance.
+- If speech is disabled or the browser has no speech synthesis, AudioManager returns false and the cinematic continues without waiting.
+- Skip still finishes the scene, stops the active speech and records the scene once; the existing pending-cutscene resolver remains responsible for story order.
+- Added four clock tests and a runtime wiring regression test.
+- Final production gate on commit e51700acce7e6088131c4f48e7749112f8d26db1: **1,226/1,226 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.66s.
+- Render deployment dep-dcbe19eq1p3s73ff8ia0 is LIVE at https://jupiter-2011-last-transmission.onrender.com.
+- Manual browser acceptance remains outstanding: verify actual voice duration, subtitles, camera pause/resume, disabled-audio fallback, skip during speech and controller/touch.
