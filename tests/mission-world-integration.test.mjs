@@ -57,3 +57,13 @@ test('maintenance evidence prerequisite is wired through the runtime objective a
  assert.ok(main.includes('activateCircuit(engineering,circuit,terminalRead,faults,logFound)'),'every circuit activation must receive the evidence prerequisite');
  assert.ok(main.includes("if(!logFound){toast('ACCESS DENIED — RECOVER THE SEALED MAINTENANCE CASE BEFORE ENGINEERING.')"),'the physical engineering panel must explain the blocked story gate');
 });
+
+test('runtime mission completion is gated by the full Chapter 5 investigation and post-game archive',async()=>{
+ const main=await readSource('../src/main.ts');
+ const calls=[...main.matchAll(/missionStage\(\{[^}]*finalReview:\{/g)];
+ assert.equal(calls.length,2,'both mission HUD resolvers must use the final-review state');
+ for(const fact of ['evidenceComplete:investigationComplete','chronologyComplete:incidentReconstructionComplete','debriefComplete:debriefIsComplete','galleryPowerComplete:galleryPower.complete','postgameFragmentsRecovered:postgameState.recovered.length','postgameFragmentsRequired:postgameFragments.length']){
+  assert.ok(main.includes(fact),fact+' must feed the campaign completion gate');
+ }
+ assert.ok(main.includes("stage.id==='investigation'||stage.id==='complete'"),'Chapter 5 must use the dynamic archive guidance');
+});
