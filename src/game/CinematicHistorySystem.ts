@@ -5,7 +5,7 @@ export function markCutsceneSeen(history:unknown,id:CutsceneId):CutsceneId[]{con
 
 export function recordCutsceneCompletion(history:unknown,id:CutsceneId,completed:boolean):CutsceneId[]{return completed?markCutsceneSeen(history,id):restoreCutsceneHistory(history);}
 
-export type PendingCutsceneFacts={started:boolean;maintenanceCaseRecovered:boolean;lifeSupportStable:boolean;relayOnline:boolean;allRecordingsRecovered:boolean;incidentReviewReady:boolean};
+export type PendingCutsceneFacts={started:boolean;maintenanceCaseRecovered:boolean;lifeSupportStable:boolean;relayOnline:boolean;allRecordingsRecovered:boolean;incidentReviewReady:boolean;postgameArchiveComplete?:boolean};
 export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFacts):CutsceneId|null{
  if(facts?.started!==true)return null;
  const seen=restoreCutsceneHistory(history);
@@ -15,7 +15,8 @@ export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFact
   ['life-support-stable',facts.lifeSupportStable===true],
   ['relay-return',facts.relayOnline===true],
   ['archive-reconstruction',facts.allRecordingsRecovered===true],
-  ['incident-reconstruction',facts.incidentReviewReady===true]
+  ['incident-reconstruction',facts.incidentReviewReady===true],
+  ['final-archive-ending',facts.postgameArchiveComplete===true]
  ];
  return eligible.find(([id,ready])=>ready&&!seen.includes(id))?.[0]??null;
 }
