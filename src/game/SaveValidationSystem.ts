@@ -1,0 +1,28 @@
+export type ValidatedSaveEnvelope=Record<string,unknown>&{
+ version:15|16;
+ started:boolean;
+ dialogueSeen?:string[];
+ cutscenesSeen?:string[];
+ foundRecordings?:string[];
+ openDoors?:string[];
+};
+const isRecord=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
+const stringArray=(value:unknown):value is string[]=>Array.isArray(value)&&value.every(item=>typeof item==='string');
+const optionalBoolean=(value:unknown)=>value===undefined||typeof value==='boolean';
+const optionalRecord=(value:unknown)=>value===undefined||value===null||isRecord(value);
+export function validateSaveEnvelope(value:unknown):ValidatedSaveEnvelope|null{
+ if(!isRecord(value))return null;
+ if(value.version!==15&&value.version!==16)return null;
+ if(typeof value.started!=='boolean')return null;
+ for(const key of ['power','medkitFound','batteryCellFound','logFound','terminalRead'] as const){
+  if(!optionalBoolean(value[key]))return null;
+ }
+ for(const key of ['engineering','faults','pressureBreach','atmosphere','survival','enemy','checkpoint'] as const){
+  if(!optionalRecord(value[key]))return null;
+ }
+ for(const key of ['dialogueSeen','cutscenesSeen','foundRecordings'] as const){
+  if(value[key]!==undefined&&!stringArray(value[key]))return null;
+ }
+ if(value.openDoors!==undefined&&!stringArray(value.openDoors))return null;
+ return value as ValidatedSaveEnvelope;
+}
