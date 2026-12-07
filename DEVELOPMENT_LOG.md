@@ -1402,3 +1402,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 6. The first two automated deployment attempts exposed timestamp-parser syntax issues (initially over-escaped regex delimiters, then a parser ambiguity around the middle-dot separator). Replaced the parser with explicit separator normalization and strict date/time validation; no permissive parsing fallback was added.
 7. Final production gate: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s.
 8. Render deployment `dep-dcbedi7n46os73eukj10` verified LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`. Manual browser acceptance remains pending.
+
+
+## Part 46 — discovery-gated chronology context
+1. Reviewed the Part 45 evidence-context resolver and its runtime call site.
+2. Found that `renderTimeline()` passed the full static `recordings` catalog instead of the player's recovered set, revealing all four reports prematurely.
+3. Changed the runtime to filter records through `foundRecordings.has(record.id)` before deriving the context panel.
+4. Updated the resolver's description to reflect the number of recovered records actually supplied, including singular wording; empty discovery yields no context.
+5. Added three regression tests for partial recovery, singular copy and empty discovery.
+6. Production gate: **1,244/1,244 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.82s. The existing Three.js >500 kB chunk advisory remains non-fatal.
+7. Render deployment `dep-dcbegg9ikr3c738bett0` verified LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`. Manual browser acceptance remains pending.
