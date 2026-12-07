@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanSpokenText,parseVoiceLog,voiceProfile,voiceProfiles} from '../src/game/VoiceSystem.ts';
+import {cleanSpokenText,parseVoiceLog,voiceProfile,voiceProfiles,voiceSpeakerLabel} from '../src/game/VoiceSystem.ts';
+import {crewRoster} from '../src/game/CrewSystem.ts';
 import {recordings} from '../src/game/RecordingSystem.ts';
 test('voice profiles give every crew member a distinct original delivery profile',()=>{
  const profiles=Object.values(voiceProfiles);
@@ -109,4 +110,9 @@ test('speech watchdog scales with length and remains bounded for malformed rates
 test('voice matching safely ignores incomplete browser voice entries',()=>{
  const voices=[null,{name:'No language'},{lang:'en-US'},{name:'Daniel',lang:'en-GB'}];
  assert.equal(selectSpeechVoice(voiceProfile('case'),voices)?.name,'Daniel');
+});
+
+test('voice speaker labels are sourced from the canonical crew roster',()=>{
+ assert.equal(crewRoster.length,Object.keys(voiceProfiles).length);
+ for(const member of crewRoster)assert.equal(voiceSpeakerLabel(member.id),member.name.toUpperCase());
 });
