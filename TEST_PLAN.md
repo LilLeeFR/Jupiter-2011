@@ -676,3 +676,21 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Manually walk the lower deck and compare each displayed direction/distance with the physical station.
 - [ ] Verify optional survey appears/disappears correctly on deck entry/exit and does not replace the mandatory campaign objective.
 - [ ] Verify HUD layout at desktop, iPad/touch and controller resolutions.
+
+
+## Part 37 — Vertical lower deck and elevator
+- [x] Lower-deck geometry is parented below the upper deck at Y = -8.
+- [x] Lower-deck collision volumes use the same vertical offset.
+- [x] Chunk visibility is deck-aware at identical horizontal coordinates.
+- [x] Elevator state tests cover travel, return travel, empty-cabin calls, busy-state rejection and malformed restore.
+- [x] All landing/cabin controls require auxiliary distribution.
+- [x] Integration tests cover the auxiliary-power interlock.
+- [x] Elevator motor audio starts/stops with travel and the cabin carries its point light.
+- [x] Save version 18 stores the elevator landing separately from the player's deck and accepts legacy versions 15–17.
+- [x] Integration tests cover checkpoint restore and independent elevator landing persistence.
+- [ ] Manually ride from upper to lower deck and back; verify cabin alignment with both floors.
+- [ ] Manually call an empty cabin from both landings and verify the player stays on the calling deck.
+- [ ] Verify panels remain disabled before auxiliary distribution and become usable after restoration.
+- [ ] Verify the shaft cannot be entered/fallen through while the cabin is away or travelling.
+- [ ] Save/reload with the player and elevator on different decks; verify both restore to their saved locations.
+- [ ] Verify chunk transitions, audio/light, physical hitboxes, controller/touch and responsive HUD in a browser.
