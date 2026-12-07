@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {crewSceneCatalog,initialCrewSceneState,restoreCrewSceneState,resolveCrewScenes,crewSceneProgress,requeueUndeliveredCrewScenes} from '../src/game/CrewSceneSystem.ts';
-test('scene catalog uses distinct speakers and known onboard crew',()=>{for(const s of crewSceneCatalog){assert.notEqual(s.lines[0].speaker,s.lines[1].speaker);assert.equal(s.members.length,2);assert.ok(!s.members.includes('nicholas-echo'));}});
+test('scene catalog uses distinct speakers and known onboard crew',()=>{for(const s of crewSceneCatalog){assert.notEqual(s.lines[0].speaker,s.lines[1].speaker);assert.equal(s.members.length,2);if(s.id!=='diagnostics-channel-check')assert.ok(!s.members.includes('nicholas-echo'));}});
 test('scene waits for both echoes and its mission event',()=>{const r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'fuse-restored');assert.equal(r.scenes.length,0);});
 test('scene unlocks when second participant is discovered after event',()=>{let r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'fuse-restored');r=resolveCrewScenes(['case-echo','darren-echo'],r.state);assert.equal(r.scenes[0]?.id,'fuse-team-check');});
 test('scene unlocks when event occurs after both participants',()=>{const r=resolveCrewScenes(['case-echo','darren-echo'],initialCrewSceneState(),'fuse-restored');assert.equal(r.scenes[0]?.id,'fuse-team-check');});
@@ -45,4 +45,18 @@ test('first transmission scene requires Forrest and Mateo and preserves the orig
  assert.equal(r.scenes.length,0);
  r=resolveCrewScenes(['forrest-echo','mateo-echo'],r.state);
  assert.equal(r.scenes[0]?.id,'first-transmission-review');assert.match(r.scenes[0].lines[0].text,/no complete reply/);
+});
+
+test('Chapter 1 diagnostics event queues a CAPCOM scene until Case and Nicholas echoes are known',()=>{
+ let r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'diagnostics-read');
+ assert.equal(r.scenes.length,0);assert.deepEqual(r.state.events,['diagnostics-read']);
+ r=resolveCrewScenes(['case-echo','nicholas-echo'],r.state);
+ assert.equal(r.scenes[0]?.id,'diagnostics-channel-check');
+ assert.match(r.scenes[0].lines[1].text,/CAPCOM-side receipt/);
+ assert.deepEqual(resolveCrewScenes(['case-echo','nicholas-echo'],r.state).scenes,[]);
+});
+test('Chapter 2 life-support event can deliver both medical and engineering perspectives',()=>{
+ const r=resolveCrewScenes(['mateo-echo','case-echo','darren-echo'],initialCrewSceneState(),'life-support-online');
+ assert.deepEqual(r.scenes.map(scene=>scene.id),['life-support-handoff','life-support-engineering-handoff']);
+ assert.match(r.scenes[1].lines[0].text,/pressure cycle/);
 });
