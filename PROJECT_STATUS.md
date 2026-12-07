@@ -3,7 +3,7 @@
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
 **Latest verified gameplay/source revision:** 9c963858f9906a28af4f5cc9ac00af903fe76f78 (Part 29 debrief progression save integrity; 1,136/1,136 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcbcqp463mjs73b0tftg — LIVE (commit 9c963858f9906a28af4f5cc9ac00af903fe76f78; 1,136/1,136 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay deployment:** dep-dcbcqp463mjs73b0tftg — LIVE (commit 9c963858f9906a28af4f5cc9ac00af903fe76f78; 1,136/1,136 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
