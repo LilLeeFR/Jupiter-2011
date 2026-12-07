@@ -1546,3 +1546,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Manual browser playthrough and device/accessibility acceptance remain NOT RUN.
 
 - Follow-up waypoint acceptance regression: after the three First Contact analysis passes are preserved, the objective and compass destination now advance from the analysis bench to the physical First Contact archive station. Added a focused regression test. Final gate: **1,300/1,300 tests passed**, TypeScript passed, Vite built in 1.92s, Render deployment `dep-dcbhed60tbcc73935vq0` LIVE for `779b2670a542d413a646863465c19e594f85623e`.
+
+
+## Part 57 — fail-closed campaign progression
+- Campaign progression now treats missing incident-beat history as incomplete and begins at First Contact instead of falling through to completion.
+- Incident beats are accepted only as a contiguous First Contact → Ambush → Survival sequence; later saved entries cannot skip an earlier beat.
+- First Contact fieldwork accepts only a contiguous location-anchor → subject-reference → time-uncertainty prefix.
+- Missing final-review facts keep the investigation active. Missing fragment-count metadata defaults to the four required post-game fragments; explicit requirements cannot be reduced below four.
+- Added regression coverage for missing proofs, out-of-order beats and passes, missing final review, and fragment-count fallback.
+- Production gate: **1,305/1,305 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.69s (96 modules transformed).
+- Render deployment: `dep-dcbhik3bc2fs739iith0` — **LIVE** for main revision `c1ec117e98d7f51816f2904bcfab18fc804326e4`.
+- Manual browser playthrough, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
