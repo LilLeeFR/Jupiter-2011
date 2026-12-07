@@ -161,3 +161,19 @@ test('six lower-deck room inspection stations are interactive and journal-backed
   assert.ok(inspection.includes("id:'"+id+"'"),id+' journal entry exists');
  }
 });
+
+test('optional lower-deck survey guidance is connected to the live mission HUD',async()=>{
+ const [main,html,css,guidance]=await Promise.all([
+  readSource('../src/main.ts'),readSource('../index.html'),readSource('../src/style.css'),readSource('../src/game/RoomInspectionGuidanceSystem.ts')
+ ]);
+ assert.ok(main.includes('resolveRoomInspectionWaypoint'));
+ assert.ok(main.includes('inspectionSurveyVisible'));
+ assert.ok(main.includes("OPTIONAL LOWER-DECK SURVEY // "));
+ assert.ok(main.includes("surveyWaypoint.title.toUpperCase()"));
+ assert.ok(main.includes("$('survey-destination').textContent=surveyLine"));
+ assert.ok(html.includes('id="survey-objective"'));
+ assert.ok(html.includes('id="survey-destination"'));
+ assert.ok(css.includes('.survey-objective'));
+ assert.ok(guidance.includes("x:-12.25,z:-128.65"));
+ assert.ok(guidance.includes("x:12.25,z:-172.65"));
+});
