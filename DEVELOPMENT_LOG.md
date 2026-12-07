@@ -1306,3 +1306,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Final production verification: **1,214/1,214 tests passed, 0 failed**; TypeScript project build (tsc -b) passed; Vite production build passed in 2.06s. The existing Three.js >500 kB chunk-size advisory remains non-fatal.
 - Latest verified Render deployment: dep-dcbdkss9v7es738tnfn0 LIVE for 6f6cff7f7a6bd7b63f5791e9d44d1a7618d0a327.
 - Manual browser acceptance remains NOT RUN: physical elevator traversal in both directions, empty-cabin calling, auxiliary-power denial/release, shaft collision, different player/elevator deck save restore, audio/light presentation, controller/touch and responsive visual layout.
+
+
+## Part 38 — Elevator cabin/deck surface alignment
+1. Rechecked the actual `main` branch, current Part 37 handoff, package scripts, source implementation and Render service/deployment configuration.
+2. Audited `DeckElevatorSystem.ts`, `WorldBuilder.ts`, `PlayerController.ts`, elevator integration tests and all runtime cabin positioning paths in `main.ts`.
+3. Compared the cabin floor geometry with the player platform elevation, lower-deck transform and shaft/landing arrangement.
+4. Identified a mismatch: the cabin floor was still based at Y=-1.65 while the player and deck system use upper Y=0 and lower Y=-8.
+5. Added `ELEVATOR_CABIN_BASE_Y=-0.14` as the single source of truth; the cabin floor box's top face is now at the deck surface.
+6. Updated the constructed cabin and every runtime placement path (travel interpolation, initial setup, fresh reset and save restore) to use the shared constant.
+7. Added a unit regression assertion proving the cabin floor top aligns at both Y=0 and Y=-8.
+8. Updated source-level integration assertions. The first full run found two stale assertions hard-coded to the former -1.65 value; corrected both without weakening the assertions.
+9. Verified the final Render production gate: 1,215 tests passed, 0 failed; TypeScript project build passed; Vite production build passed in 2.02s. The Three.js chunk-size advisory remains non-fatal.
+10. Updated handoff, status, roadmap, changelog and test documentation; verified the gameplay/test changes are on `main` and Render is LIVE. Manual browser acceptance remains pending.
