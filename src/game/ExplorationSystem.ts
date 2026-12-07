@@ -36,3 +36,24 @@ export function discoverExploration(state:ExplorationState,id:unknown):Explorati
 export function explorationProgress(state:ExplorationState):number{return restoreExploration(state).discovered.length/explorationEntries.length;}
 export function explorationComplete(state:ExplorationState):boolean{return restoreExploration(state).discovered.length===explorationEntries.length;}
 export function getExplorationEntry(id:unknown){return isExplorationId(id)?explorationEntries.find(entry=>entry.id===id)??null:null;}
+
+const roomExplorationIds:Record<string,ExplorationId>={
+ 'CREW QUARTERS':'crew-quarters',
+ 'NAVIGATION':'navigation',
+ 'MEDICAL BAY':'medical-bay',
+ 'ENGINEERING':'engineering',
+ 'STORAGE':'storage',
+ 'SIGNAL LAB':'signal-lab',
+ 'FORWARD OBSERVATION GALLERY':'observation-gallery',
+ 'ARMORY':'armory',
+ 'CARGO BAY':'cargo-bay',
+ 'SECURITY':'security',
+ 'AIRLOCK':'airlock',
+ 'ESCAPE POD BAY':'escape-pod-bay',
+ 'AUXILIARY POWER':'auxiliary-power'
+};
+export function explorationIdForRoom(roomName:unknown,playerZ:number,ventActive=false):ExplorationId{
+ if(ventActive)return 'transit-spine';
+ if(typeof roomName==='string'&&roomExplorationIds[roomName])return roomExplorationIds[roomName];
+ return Number.isFinite(playerZ)&&playerZ< -70?'command-deck':'transit-spine';
+}
