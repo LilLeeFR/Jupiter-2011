@@ -1334,3 +1334,17 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 10. The first partial auto-deploys exposed stale assertions in the test suite; updated the campaign and progression expectations. The final complete production run passed **1,219/1,219 tests, 0 failed**; TypeScript project build passed; Vite production build passed in 1.63s. No tests were skipped or removed. The existing Three.js chunk-size advisory remains non-fatal.
 11. Verified Render deployment dep-dcbdrtfja79c73ap09c0 is LIVE for commit 9091ac23210115727b50df8e64b5fbfec4d93e4c.
 12. Manual browser acceptance remains pending: physical elevator boarding/travel, lower-deck corridor and room access, checklist interaction and HUD transition, save/reload, controller/touch and responsive layout.
+
+
+## Part 40 — cinematic and mission-transition synchronization
+1. Audited the cinematic catalog/history, pending-cutscene resolver, campaign director, recording interaction, inspection interaction and UI close handlers.
+2. Found two paths that could violate the new Chapter 4 order: the resolver treated all transmissions as sufficient, and the final transmission interaction directly called the archive cinematic without consulting the resolver.
+3. Added the existing Escape Pod Bay checklist state as a second eligibility fact. Archive reconstruction now requires all four transmissions AND the mandatory checklist inspection.
+4. Removed the direct cutscene start from the final-transmission interaction. The resolver remains the single source of cutscene eligibility.
+5. Deferred cinematic handoff until the recording or environmental-inspection journal closes, either through its close button or Escape. This prevents the cinematic overlay from appearing underneath an open journal.
+6. Updated Chapter 4's story trigger and conclusion to describe the new order: final transmission, lower-deck checklist, archive-reconstruction cinematic, final review.
+7. Preserved existing save compatibility and cutscene history; an already-inspected checklist remains credited and unseen eligible cinematics can resume on saved-session startup.
+8. Added regression tests for both cutscene prerequisites, blocked early archive playback, journal dismissal handoff, no direct trigger bypass and campaign narrative ordering.
+9. The first test runs exposed stale assumptions in two cinematic resolver tests; corrected the fixtures and reran the complete production gate. Final result: **1,221/1,221 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.76s. Existing Three.js >500 kB warning remains non-fatal.
+10. Verified Render deployment `dep-dcbduhhikr3c738b0ojg` is LIVE for commit `16c9e8da99d415740aa99f951e3fea5a8b716f10`.
+11. Manual browser acceptance remains pending for the full mission/cinematic sequence, close/escape behavior, skip, save/reload, prior checklist credit and controller/touch.
