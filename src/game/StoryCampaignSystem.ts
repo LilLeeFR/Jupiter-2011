@@ -1,9 +1,9 @@
-export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'complete';
+export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'investigation'|'complete';
 export type StoryPosition={x:number;z:number};
 export type StoryGuidance={chapter:number;chapterCount:number;chapterTitle:string;destination:string;instruction:string;direction:string;distance:number|null;target:{x:number;z:number}|null;};
 
 type Destination={name:string;room:string;x:number;z:number;instruction:string};
-const destinations:Record<Exclude<StoryStageId,'transmissions'|'complete'>,Destination>={
+const destinations:Record<Exclude<StoryStageId,'transmissions'|'investigation'|'complete'>,Destination>={
  diagnostics:{name:'COMMUNICATIONS TERMINAL',room:'TRANSIT SPINE',x:-3.9,z:-3,instruction:'Follow the transit spine to the communications terminal and read its local diagnostics.'},
  evidence:{name:'SEALED EQUIPMENT CASE',room:'CREW QUARTERS ACCESS',x:-2.8,z:-17,instruction:'Continue down the spine and inspect the sealed equipment case beside the crew-quarters access.'},
  fuse:{name:'AUXILIARY FUSE RACK',room:'ENGINEERING',x:11.5,z:-31.5,instruction:'Enter Engineering and locate the auxiliary fuse rack. Replace the failed fuse before restoring the bus.'},
@@ -27,6 +27,7 @@ const chapters:Record<StoryStageId,{chapter:number;title:string}>={
  'life-support':{chapter:2,title:'RESTORE THE VESSEL'},
  relay:{chapter:3,title:'OPEN THE CHANNEL'},
  transmissions:{chapter:4,title:'CREW RECORDS'},
+ investigation:{chapter:5,title:'INCIDENT RECONSTRUCTION'},
  complete:{chapter:5,title:'INCIDENT RECONSTRUCTION'}
 };
 function directionCue(dx:number,dz:number,yaw:number):string{
@@ -51,7 +52,7 @@ export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,r
  const safePosition={x:Number.isFinite(position?.x)?position.x:0,z:Number.isFinite(position?.z)?position.z:0};
  const safeYaw=Number.isFinite(yaw)?yaw:0;
  const chapter=chapters[stage];
- if(stage==='complete'){
+ if(stage==='complete'||stage==='investigation'){
   if(postgame?.unlocked===true){
    if(postgame.galleryPowerComplete!==true){const target={x:-3.25,z:-97},distance=distanceTo(safePosition,target);return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'OBSERVATION ARRAY POWER CONSOLE',instruction:'Proceed to the forward observation gallery. Isolate, route and stabilize the array before recovering its final cached trace.',direction:directionCue(target.x-safePosition.x,target.z-safePosition.z,safeYaw),distance,target};}
    const next=postgameDestinations.find(item=>!postgame.recovered.includes(item.id));
