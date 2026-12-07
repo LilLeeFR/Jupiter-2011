@@ -2,6 +2,8 @@ export type CutsceneId='recovery-opening'|'maintenance-case-review'|'life-suppor
 export type CutsceneSpeaker='nicholas'|'case'|'joseph'|'forrest';
 export type CutsceneKeyframe={at:number;position:readonly [number,number,number];lookAt:readonly [number,number,number]};
 export type CutsceneCue={at:number;speaker:CutsceneSpeaker;title:string;text:string};
+const cutsceneSpeakerLabels:Record<CutsceneSpeaker,string>={case:'CASE D. BAKER',forrest:'FORREST WALDRON',joseph:'JOSEPH J. BARTOLOZZI',nicholas:'NICHOLAS STEWART'};
+export function cutsceneSpeakerLabel(speaker:CutsceneSpeaker):string{return cutsceneSpeakerLabels[speaker];}
 export type CutsceneDefinition={id:CutsceneId;duration:number;label:string;keyframes:readonly CutsceneKeyframe[];cues:readonly CutsceneCue[]};
 export type CutsceneSample={progress:number;position:{x:number;y:number;z:number};lookAt:{x:number;y:number;z:number};cue:CutsceneCue|null;cueIndex:number};
 export const cutsceneCatalog:readonly CutsceneDefinition[]=[
