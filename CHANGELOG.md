@@ -846,3 +846,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added legacy cutscene-history migration so saves that completed the old combined reconstruction do not replay the expanded beats.
 - Production verification: 1,272/1,272 tests passed; TypeScript and Vite production builds passed; Render deployment `dep-dcbgmirbc2fs73ab1nng` LIVE.
 - Manual browser/device acceptance remains outstanding; the playable incident campaign is not yet complete.
+
+
+## Part 53 — 2026-12-07
+- Added a physical incident reconstruction terminal to the forward observation gallery.
+- Added an `incident-archive` campaign stage after the lower-deck escape-pod checklist; the stage directs the player to activate the terminal before the final investigation phase.
+- Terminal activation requires all five primary evidence records and opens the existing 11-entry source-qualified chronology. Menu access remains a reference shortcut and cannot bypass mission progression.
+- Added strict station-state restore/activation logic and independent persistence; no save-envelope schema change.
+- Final production gate: 1,278/1,278 tests passed, TypeScript passed, Vite production build passed in 1.70s; Render deployment LIVE.
+- Manual gameplay acceptance remains outstanding. This is not yet a playable reenactment of the 2011 incident.

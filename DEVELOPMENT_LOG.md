@@ -1490,3 +1490,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 7. Render deployment `dep-dcbgmirbc2fs73ab1nng` verified **LIVE** for source/test commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`.
 8. The existing Three.js chunk-size advisory remains non-fatal. Browser playback, spoken cue timing, subtitles, skip/resume, keyboard/screen-reader, tablet/controller and save/reload acceptance remain NOT RUN.
 9. This completes an archival incident-review sequence only. The full playable 2011 incident campaign and end-to-end campaign acceptance remain incomplete.
+
+
+## Part 53 — physical incident archive station and mission progression
+1. Audited the Part 52 campaign resolver, mission facts, Chapter 5 destination guidance, 11-entry chronology, forward observation gallery chunk and runtime interaction dispatch before editing.
+2. Added a physical incident reconstruction terminal to the existing forward observation gallery chunk. Its geometry is grouped with the gallery's door-aware chunk; the station adds no new render loop or background update.
+3. Added a dedicated mission stage after the mandatory lower-deck escape-pod checklist. The player is directed to the terminal and must activate it before the final investigation stage becomes current.
+4. Activation is gated by all five primary evidence files (maintenance case plus four crew transmissions). It opens the existing 11-entry source-qualified chronology. The old menu shortcut remains usable for reference but does not set the mission gate.
+5. Added `IncidentArchiveStationSystem.ts` for strict boolean restoration and evidence-gated activation. The access record is persisted in its own local-storage key and reset on a fresh recovery session; no save envelope/schema migration was needed.
+6. Preserved the selected dossier's unknown incident times, disputed crew statuses, single ending and unresolved signal origin. No unverified incident actions were invented. This feature is an in-world archive mission interaction, not a playable reenactment of the 2011 incident.
+7. Initial Render production attempts exposed stale campaign stage expectations and reference-identity assertions in the new station tests. Those failures were corrected; the final run is the only passing result reported.
+8. Final Render build for commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61`: **1,278 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.70s (93 modules transformed).
+9. Render deployment `dep-dcbgqn60tbcc73d2308g` verified **LIVE** for commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61`.
+10. Manual browser, collision/raycast, timeline, save/reload, screen-reader, tablet and controller acceptance remain NOT RUN. The playable incident-era campaign remains incomplete.

@@ -1126,3 +1126,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Production gate: **1,269/1,269 tests passed**, TypeScript passed, Vite production build passed in 1.70s (92 modules transformed). Render deployment `dep-dcbfvjoae00c73fbro00` LIVE for `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
 - [ ] Manually verify the three scenes, voice/subtitle timing, skip, interrupted playback and fresh/legacy save behavior in a browser.
 - [ ] Continue building the playable 2011 incident sequence; this archival prologue is not a substitute for playable prelaunch and incident missions.
+
+
+## Part 53 — in-world incident archive mission gate
+- [x] Add a physical incident reconstruction terminal inside the forward observation gallery's existing door-aware render chunk.
+- [x] Gate terminal activation on preservation of the maintenance case and all four primary crew transmissions; the campaign's lower-deck checklist prerequisite remains earlier in the sequence.
+- [x] Add a distinct `incident-archive` mission stage with a physical destination waypoint and Chapter 5 narrative ownership.
+- [x] Persist and validate station access independently; reset it for a fresh recovery session without changing the save envelope schema.
+- [x] Keep the existing menu timeline as a read-only shortcut; it does not bypass the new physical campaign gate.
+- [x] Add mission-stage, guidance, station-state and runtime integration regression tests.
+- [x] Production gate: 1,278/1,278 tests, TypeScript and Vite production build passed; Render deployment `dep-dcbgqn60tbcc73d2308g` LIVE.
+- [ ] Manually verify reaching and interacting with the station, its collision/raycast target, archive opening, reload persistence and controller/touch accessibility.
+- [ ] Continue implementing connected playable incident-era mission sequences. This terminal is an in-world archive interaction, not a playable 2011 incident reenactment.

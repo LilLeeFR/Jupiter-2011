@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d` (Part 52 expanded incident-review cinematics; 1,272/1,272 tests, TypeScript and Vite production build passed).  
-**Latest verified Render deployment:** `dep-dcbgn6kipgvc73ang67g` (LIVE) for repository commit `f55f296d2a3d6d551636e9667075dd1dc5bc5fa7` (documentation revision; includes the verified Part 52 source commit).
+**Latest verified gameplay/source revision:** `2d5a3ce3c5e43500a702a12ab0d9c1cb0bf19294` (Part 53 physical incident archive terminal and mission gate; verified with 1,278/1,278 tests, TypeScript and Vite production build).  
+**Latest verified Render deployment:** `dep-dcbgqn60tbcc73d2308g` (LIVE) for repository commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61` (Part 53 code and test corrections).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -49,6 +49,13 @@
 - The three scenes are eligible only after the incident-review progression gate. Existing saves that recorded the prior combined `incident-reconstruction` scene are restored as having completed all three expanded beats, preventing replay. No save-schema change was made.
 - Production verification: 1,272/1,272 tests passed; TypeScript project build passed; Vite production build passed in 2.27s. Render deployment `dep-dcbgmirbc2fs73ab1nng` is LIVE.
 - Manual browser playback, speech/subtitle timing, skip/resume, accessibility and device acceptance remain NOT RUN.
+
+## Part 53 latest verified work
+- Added a physical incident reconstruction terminal to the forward observation gallery. After the maintenance case, four crew transmissions and lower-deck escape-pod checklist are preserved, the mission HUD directs the player to this station; activating it opens the existing 11-entry source-qualified chronology archive.
+- The station access state is validated and persisted separately. It cannot be activated before all five primary evidence files are recovered. Fresh recovery sessions reset the access gate. The existing timeline menu remains available for reference but does not satisfy the physical mission gate.
+- No incident timestamps, actions, crew outcomes, canon, ending, or save envelope schema were changed. The station opens the dossier chronology; it is not yet a playable reenactment of the 2011 incident.
+- Final production gate: 1,278/1,278 tests passed; TypeScript project build passed; Vite production build passed in 1.70s (93 modules transformed). Render deployment `dep-dcbgqn60tbcc73d2308g` is LIVE.
+- Manual browser interaction, route accessibility, collision/raycast acceptance, timeline open/close, save/reload, controller, tablet and screen-reader testing remain NOT RUN.
 
 ## Verification boundaries
 - Engineering restoration now requires physical fuse replacement, auxiliary-bus restoration, coolant-bypass opening, life-support stabilization and relay activation. Circuit and fault state is saved in schema v6; older saves infer completed repairs from existing auxiliary/life-support progress.

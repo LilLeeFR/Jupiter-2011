@@ -1025,3 +1025,16 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Manual browser playback, audio/subtitle timing, skip/resume, keyboard/screen-reader, tablet/controller and save/reload acceptance remain NOT RUN.
 - Important boundary: Part 52 improves the post-evidence archival reconstruction. It does not complete the playable 2011 incident campaign or the full narrative.
 - Next authorized development part: Part 53. Continue from the latest verified `main` revision and prioritize converting the remaining incident narrative into connected, actually playable mission progression rather than adding unrelated archive-only polish.
+
+
+## Part 53 — physical incident archive mission gate
+- Physical station: `Incident reconstruction terminal` in the forward observation gallery, inside the existing `observation-gallery` chunk.
+- Mission stage: `incident-archive`, after the lower-deck escape-pod checklist and before final investigation. HUD guidance targets the station at x=0, z=-104.
+- Activation gate: maintenance case plus all four primary crew transmissions. The station then opens the existing 11-entry source-qualified chronology. The title/menu timeline remains available as a reference shortcut but does not set the mission gate.
+- State module: `src/game/IncidentArchiveStationSystem.ts`; independent local-storage key `jupiter2011-incident-archive-station-v1`; strict boolean restore and fresh-session reset. No save-envelope schema change.
+- Source commit: `2d5a3ce3c5e43500a702a12ab0d9c1cb0bf19294`; test corrections: `4d44d1208a1b7120b366e4716ef050a47b318372` and `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61` on `main`.
+- Final production gate: **1,278/1,278 tests passed**, TypeScript passed, Vite production build passed in 1.70s (93 modules transformed).
+- Render deployment: `dep-dcbgqn60tbcc73d2308g`, status **LIVE**.
+- Manual browser, collision/raycast, timeline, save/reload, keyboard/screen-reader, tablet and controller acceptance remain NOT RUN.
+- Important boundary: this adds an in-world archive mission objective; it does not yet provide a playable reenactment of the 2011 incident or complete the campaign.
+- Next part should continue from the latest verified `main` revision and prioritize connected playable incident-era story progression without inventing details that the selected dossier leaves unknown.

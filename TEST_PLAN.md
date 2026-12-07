@@ -901,3 +901,21 @@ Manual acceptance still required:
 - [ ] Reload during and after the sequence; confirm interrupted scenes can resume and completed scenes do not replay.
 - [ ] Load a pre-Part-52 save with the old combined scene recorded; confirm the expanded beats are skipped.
 - [ ] Verify keyboard, screen-reader, controller and tablet interactions.
+
+
+## Part 53 — physical incident archive terminal acceptance
+Automated coverage:
+- [x] The new mission stage follows the mandatory lower-deck escape-pod checklist and precedes final investigation.
+- [x] Story guidance points to the terminal in the forward observation gallery.
+- [x] The terminal cannot be activated before the maintenance case and all four crew transmissions are preserved.
+- [x] Access state restores only a strict boolean and persists independently; fresh recovery sessions reset the gate.
+- [x] Activating the terminal opens the existing source-qualified 11-entry chronology; menu shortcut does not satisfy the physical stage.
+- [x] Final production gate: 1,278/1,278 tests, TypeScript and Vite production build passed; Render deployment LIVE.
+
+Manual acceptance still required:
+- [ ] Reach the terminal through the forward observation bulkhead and confirm its chunk is visible before approach without pop-in.
+- [ ] Confirm its interaction prompt/raycast works from the intended approach and the console collider does not obstruct access.
+- [ ] Verify activation is denied before all five primary evidence files are recovered.
+- [ ] Verify activation opens the chronology, closes/returns cleanly and leaves the HUD objective consistent.
+- [ ] Reload after activation; confirm the mission stage does not regress and the chronology review state remains intact.
+- [ ] Verify keyboard/mouse, controller, touch and screen-reader access.

@@ -1677,3 +1677,16 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbgmirbc2fs73ab1nng` is LIVE for commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`.
 - Manual browser, voice/subtitle, skip/resume, save/reload, screen-reader, iPad and controller acceptance: NOT RUN.
 - Scope boundary: these are archive reconstructions, not playable incident missions. Full playable 2011 incident implementation remains open.
+
+
+## Part 53 — physical incident archive mission gate
+- Added `IncidentArchiveStationSystem` tests for initial sealed state, evidence-gated activation, idempotence and malformed-state restoration.
+- Added mission progression tests for the new mandatory `incident-archive` stage and Story Guidance tests for the physical gallery waypoint.
+- Added integration coverage for the in-world target, runtime interaction handler, independent persistence and source-evidence activation gate.
+- Two initial production attempts failed: first due to a stale Chapter 5 stage expectation and an incorrect reference-identity assertion in the new pure-state tests; both were corrected before final verification.
+- Final production run: **1,278 tests, 1,278 passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS in 1.70s (93 modules transformed). Existing Three.js chunk-size advisory remains non-fatal.
+- Render deployment `dep-dcbgqn60tbcc73d2308g` is LIVE for commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61`.
+- Manual browser, collision/raycast, save/reload, screen-reader, tablet and controller acceptance: NOT RUN.
+- Scope boundary: terminal interaction launches the source-qualified archive chronology; connected playable 2011 incident missions are still outstanding.
