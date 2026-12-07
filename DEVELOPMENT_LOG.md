@@ -1209,3 +1209,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added five regression tests for recognized/trusted thresholds, pair isolation, unknown/duplicate signals and resolver behavior after sanitization. Updated the progress test to model a legitimately earned full state.
 - Production deployment `dep-dcbco04ipgvc73bf1eb0` LIVE for commit `0f4978e149de9b7671f1bda99cb4dafc363fe360`. Production test command, TypeScript and Vite passed; Vite build completed in 2.08s. Existing Three.js chunk-size advisory remains non-fatal.
 - Initial CI caught a stale test assumption and failed; the test was corrected and the subsequent full production build passed. Manual browser backup import/reload and dialogue replay acceptance remain NOT RUN.
+
+
+## 2026-12-07 — Part 29 debrief progression save integrity
+- Re-verified the latest Part 28 repository state and the Render static-site service configuration before changes.
+- Audited DebriefSystem.ts and its integration with post-game archive unlocks. Found that restore trusted the saved active step independently of the ordered visited milestones.
+- Reworked restoreDebrief to reject malformed roots, sanitize known milestones, retain only a contiguous ordered prefix, derive the next step from that prefix, and derive completion from all four completed steps.
+- Added five regression tests covering skipped chronology, closing without prerequisites, completed-state round trip, malformed array roots, and stale completion flags.
+- The first integrated test run caught one stale assertion that expected the old step instead of the next unvisited step. Corrected the assertion and reran the complete production gate.
+- Final result: 1,136/1,136 tests passed, 0 failed; TypeScript passed; Vite production build passed in 1.98s. Existing Three.js chunk-size advisory remains non-fatal.
+- Render deployment dep-dcbcqp463mjs73b0tftg is LIVE for commit 9c963858f9906a28af4f5cc9ac00af903fe76f78.
+- Manual browser save/reload and debrief UI acceptance remain NOT RUN.
