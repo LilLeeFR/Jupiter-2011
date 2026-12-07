@@ -1571,3 +1571,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - TypeScript project build passed; Vite production build passed in 1.71s. Existing Three.js >500 kB chunk advisory remains non-fatal.
 - Render deployment dep-dcbe2vd9pp7s73fveesg is LIVE for commit 27f23fc0de403b5da2d44db50205892f8edba645.
 - Manual browser acceptance remains NOT RUN: all seven scenes, speaker-to-voice alignment, subtitle settings, responsive layout and screen-reader announcements.
+
+## Part 43 — canonical dialogue subtitle attribution
+- Added a canonical voice speaker label resolver backed by CrewSystem.
+- Updated ordinary dialogue subtitles to use full crew names for all six voice IDs.
+- Preserved the existing fallback for non-roster labels and the spoken-text sanitizer.
+- Added tests for six full-name captions and voice/roster identity consistency.
+- Production test/build and Render deployment verification pending.
