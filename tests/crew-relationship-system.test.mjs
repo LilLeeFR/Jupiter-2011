@@ -31,3 +31,10 @@ test('early evidence scenes contribute distinct relationship milestones for thei
  const first=resolveCrewRelationships(null,['scene:first-transmission-review']);
  assert.equal(first.beats[0]?.id,'forrest-joseph-recognized');
 });
+
+test('Chapter 1 CAPCOM exchange and Chapter 2 engineering handoff advance their own relationship arcs',()=>{
+ const a=resolveCrewRelationships(null,['scene:diagnostics-channel-check']);
+ assert.equal(a.beats[0]?.id,'case-nicholas-recognized');
+ const b=resolveCrewRelationships(null,['scene:life-support-engineering-handoff']);
+ assert.equal(b.beats[0]?.id,'darren-mateo-recognized');
+});
