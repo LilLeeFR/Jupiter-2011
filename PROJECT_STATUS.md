@@ -1399,3 +1399,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s. Existing Three.js >500 kB chunk advisory remains non-fatal.
 - LIVE Render deployment: dep-dcbe2vd9pp7s73fveesg, deployed commit 27f23fc0de403b5da2d44db50205892f8edba645.
 - Manual browser acceptance remains NOT RUN for all seven cinematic scenes, speaker/voice alignment, subtitle settings, responsive layout and screen-reader announcements.
+
+## Part 43 — canonical names in all spoken dialogue subtitles (implementation committed; deployment verification pending)
+- Dialogue subtitles previously rendered the internal voice IDs (for example, CASE or NICHOLAS), while the cinematic archive attribution used full canonical names.
+- Added a voice-speaker label resolver that reads names from the existing CrewSystem roster, rather than duplicating a second list of names.
+- Known spoken dialogue now displays the same full names as cinematic cues for all six roster members: Case D. Baker, Forrest Waldron, Mateo O. Algo, Joseph J. Bartolozzi, Darren Watkins Jr. and Nicholas Stewart.
+- Unknown non-roster identifiers retain the prior normalized fallback, and the existing spoken-text sanitizer is unchanged.
+- Added regression tests for all six labels and roster/voice consistency.
+- Production tests/build and final Render deployment have not yet been verified for the documentation-updated HEAD. Browser acceptance has not been performed.
