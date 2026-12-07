@@ -36,7 +36,7 @@ test('dialogue cue selection follows the cinematic timeline',()=>{
  assert.notEqual(early.cueIndex,late.cueIndex);
 });
 test('cinematic catalog contains the opening, relay and archive narrative transitions',()=>{
- assert.deepEqual(cutsceneCatalog.map(x=>x.id),['recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','archive-reconstruction','final-archive-ending']);
+ assert.deepEqual(cutsceneCatalog.map(x=>x.id),['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','incident-reconstruction','archive-reconstruction','final-archive-ending']);
 });
 
 test('incident reconstruction preserves the selected dossier beats and uncertainty',()=>{
@@ -60,4 +60,14 @@ test('final archive ending has a dedicated ten-second payoff and preserves the s
  assert.match(scene.cues[2].text,/origin remains|unauthenticated|Do not answer/);
  assert.match(scene.cues[3].text,/no unsupported explanation/);
  assert.equal(sampleCutscene('final-archive-ending',10).progress,1);
+});
+
+test('prelaunch prologue preserves the selected dossier dates and source limitations',()=>{
+ const planning=getCutscene('mission-planning'),crew=getCutscene('crew-announcement'),launch=getCutscene('launch-and-orbit');
+ assert.equal(planning.duration,8);assert.equal(crew.duration,8);assert.equal(launch.duration,9);
+ assert.match(planning.cues[0].title,/2009-02-04/);assert.match(crew.cues[0].title,/2010-11-29/);assert.match(launch.cues[0].title,/2011-03-23/);assert.match(launch.cues[1].title,/2011-03-26/);
+ assert.match(planning.cues[0].text,/fan-created dossier.*not an independently verified mission record/);
+ assert.match(crew.cues[1].text,/original adaptation dialogue, not source audio/);
+ assert.match(launch.cues[2].text,/no supplied exact times/);
+ for(const scene of [planning,crew,launch])assert.ok(scene.cues.every(cue=>cue.text.length>20));
 });

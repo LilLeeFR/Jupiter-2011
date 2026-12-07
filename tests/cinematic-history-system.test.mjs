@@ -37,12 +37,16 @@ test('a naturally completed or deliberately skipped cutscene is recorded once',(
 test('interrupted opening cinematic is selected again when a saved session resumes',()=>{
  assert.equal(resolvePendingCutscene([],{
   started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true
- }),'recovery-opening');
+ }),'mission-planning');
 });
 test('pending cinematic resolver selects the earliest eligible unseen story beat',()=>{
  const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
- assert.equal(resolvePendingCutscene(['recovery-opening'],facts),'maintenance-case-review');
- assert.equal(resolvePendingCutscene(['recovery-opening','maintenance-case-review','life-support-stable'],facts),'relay-return');
+ assert.equal(resolvePendingCutscene([],facts),'mission-planning');
+ assert.equal(resolvePendingCutscene(['mission-planning'],facts),'crew-announcement');
+ assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement'],facts),'launch-and-orbit');
+ assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit'],facts),'recovery-opening');
+ assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],facts),'maintenance-case-review');
+ assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable'],facts),'relay-return');
 });
 test('archive reconstruction waits for both all crew transmissions and the mandatory lower-deck checklist',()=>{const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:false,incidentReviewReady:false};const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return'];assert.equal(resolvePendingCutscene(prior,base),null);assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:true}),'archive-reconstruction');assert.equal(resolvePendingCutscene(prior,{...base,allRecordingsRecovered:false,podRecordRecovered:true}),null);});
 test('pending cinematic resolver respects story progression gates',()=>{
@@ -68,7 +72,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
   sequence.push(next);
   history=recordCutsceneCompletion(history,next,true);
  }
- assert.deepEqual(sequence,['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction','final-archive-ending']);
+ assert.deepEqual(sequence,['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction','final-archive-ending']);
  assert.equal(resolvePendingCutscene(history,facts),null);
 });
 test('pending cinematic chain waits for later story facts rather than skipping ahead',()=>{
@@ -112,4 +116,15 @@ test('final ending cinematic stays locked until the complete postgame archive is
  assert.equal(resolvePendingCutscene(prior,facts),null);
  assert.equal(resolvePendingCutscene(prior,{...facts,postgameArchiveComplete:true}),'final-archive-ending');
  assert.equal(resolvePendingCutscene([...prior,'final-archive-ending'],{...facts,postgameArchiveComplete:true}),null);
+});
+
+test('legacy saves that already completed the 2016 opening do not replay the new prelaunch prologue',()=>{
+ const history=['recovery-opening'];const facts={started:true,maintenanceCaseRecovered:false,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,podRecordRecovered:false,incidentReviewReady:false};
+ assert.equal(resolvePendingCutscene(history,facts),null);
+ assert.equal(resolvePendingCutscene([...history,'maintenance-case-review'],facts),null);
+});
+test('fresh-session cinematic entry uses the ordered resolver instead of bypassing the prologue',async()=>{
+ const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
+ assert.match(source,/startNextPendingCutscene\(\);/);
+ assert.doesNotMatch(source,/if\(fresh\)startCutscene\('recovery-opening'\)/);
 });

@@ -9,7 +9,11 @@ export type PendingCutsceneFacts={started:boolean;maintenanceCaseRecovered:boole
 export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFacts):CutsceneId|null{
  if(facts?.started!==true)return null;
  const seen=restoreCutsceneHistory(history);
+ const prelaunchEligible=!seen.includes('recovery-opening');
  const eligible:readonly [CutsceneId,boolean][]=[
+  ['mission-planning',prelaunchEligible],
+  ['crew-announcement',prelaunchEligible],
+  ['launch-and-orbit',prelaunchEligible],
   ['recovery-opening',true],
   ['maintenance-case-review',facts.maintenanceCaseRecovered===true],
   ['life-support-stable',facts.lifeSupportStable===true],
