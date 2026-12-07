@@ -776,3 +776,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added bounded playback-clock and runtime integration tests.
 - Production gate: 1,226/1,226 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbe19eq1p3s73ff8ia0 LIVE.
 - Manual browser acceptance remains outstanding.
+
+## Part 42 — cinematic character identity and presentation
+- Cinematic dialogue cues now identify the speaking crew member by canonical full name.
+- Added accessible live speaker and dialogue caption elements with matching archive-style presentation.
+- Preserved cue text, dialogue timing, voice profiles and existing subtitle preferences.
+- Added four regression tests for identity mapping, runtime updates and accessible presentation.
+- Production gate: 1,230/1,230 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbe2vd9pp7s73fveesg LIVE.
+- Manual browser acceptance remains outstanding.
