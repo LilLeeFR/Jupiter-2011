@@ -41,3 +41,15 @@ The deploy is confirmed live by Render. Interactive gameplay has not yet been ma
 - TypeScript compilation and Vite production build passed.
 - Existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser interaction and full campaign playthrough have not been performed.
+
+
+## Latest verified playable pre-launch deployment — 2026-12-07
+- Gameplay source commit: `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.
+- Gameplay deployment: `dep-dcbh7bkipgvc73aodr30` — Render status LIVE.
+- Final documentation revision: `90b9d2aaa7eb470501964814fc46fc45815f7650` — Render deployment `dep-dcbh803m8hqs73ch2k20` LIVE.
+- Build pipeline: `npm ci && npm run build` (`npm test && tsc -b && vite build`).
+- Automated tests: **1,295 passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS in 1.77s (95 modules transformed).
+- The Three.js bundle-size advisory remains non-fatal.
+- Manual browser interaction and full campaign playthrough remain NOT RUN.
