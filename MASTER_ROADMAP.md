@@ -1056,3 +1056,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [ ] Verify timeline panel layout and record readability in a live browser on desktop and tablet.
 - [x] Production gate: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`.
 - [ ] Verify timeline panel layout and record readability in a live browser on desktop and tablet.
+
+
+## Part 46 — chronology reveals only player-recovered evidence
+- [x] Audit the Mission Chronology panel against the live recovered-recording set.
+- [x] Filter temporal-context records through the player's recovered recording IDs before rendering the panel.
+- [x] Make the context description accurately count one or multiple recovered records; show no panel when none are recovered.
+- [x] Preserve original timestamps, speaker/location attribution, temporal-only framing and the no-causation caveat.
+- [x] Add regression tests for partial recovery, singular wording and empty discovery state.
+- [x] Production verification: **1,244/1,244 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.82s. Render deployment `dep-dcbegg9ikr3c738bett0` LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
+- [ ] Manually verify partial-evidence visibility, final-four-record display, responsive layout and save/reload behavior in a live browser.
