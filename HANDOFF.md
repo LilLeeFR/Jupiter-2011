@@ -877,3 +877,18 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Verified source commits: `754446e3dc2e0ebadd49e98e5ba507395978bf87`, `f1b99ff99c0ffbf6db7be051a595fbb72283cc7e`, `5994ba0e96cead377208c54141bc32c5bdddf0b6`, `3502562aea51128367693178f0ca90065f61b6da`, `52dec144174588262182355f64cf865385c0034c`, and `2b82038f3dc091dd554cfd3ce4db5c5bfa0e0903`.
 - Production deployment `dep-dcbdp0niu5ks738aqcj0` is LIVE at https://jupiter-2011-last-transmission.onrender.com.
 - Manual browser acceptance remains NOT RUN: elevator boarding/exit, both directions, landing-gate clearance, shaft collision, empty-cabin calls, power lockout, separate player/elevator save restoration, cabin sound/light, controller/touch and visual layout.
+
+
+## Part 39 handoff — mandatory lower-deck Escape Pod Bay campaign record
+- The main campaign previously moved directly from four recovered crew transmissions to Chapter 5 final investigation. The six lower-deck inspection stations existed, but all were optional environmental survey entries.
+- Added a mandatory pod-record mission stage after all four transmissions and before final investigation. It requires the existing escape-pod-checklist inspection record in the lower-deck Escape Pod Bay.
+- The objective directs the player to use the elevator, travel along the aft service corridor and preserve the clipped launch-checklist fragment.
+- Added physical waypoint guidance at X=-12.25, Z=-172.65. This matches the Escape Pod Bay's existing inspection hitbox placement under the lower-deck root at Y=-8.
+- Kept the objective inside Chapter 4 / CREW RECORDS; Chapter 5 / INCIDENT RECONSTRUCTION remains unchanged. The campaign now has 11 playable stages across the same five chapters.
+- The checklist wording preserves the selected Fanon dossier outcome: it is a preparation observation, not a second launch record, does not add a new incident beat and does not change Case D. Baker's single-survivor outcome or the disputed statuses of other crew.
+- Runtime objective and guidance read the existing persisted jupiter2011-room-inspections-v1 record. Existing players who already inspected the Escape Pod Bay checklist satisfy the new gate without losing progress; the other five room inspections remain optional.
+- After recording the checklist, the runtime immediately refreshes the objective and waypoint HUD.
+- Added regression coverage for strict progression gating, malformed inspection values, guidance coordinates, physical room/station correspondence and Chapter 4 coverage.
+- Final production gate on commit 9091ac23210115727b50df8e64b5fbfec4d93e4c: **1,219/1,219 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.63s. Existing Three.js >500 kB advisory remains non-fatal.
+- Render deployment dep-dcbdrtfja79c73ap09c0 is LIVE at https://jupiter-2011-last-transmission.onrender.com.
+- Manual browser acceptance remains NOT RUN: fresh-save campaign traversal to the elevator, both elevator directions, lower-deck corridor access, Escape Pod Bay door/inspection interaction, HUD progression after inspection, save/reload and controller/touch behavior.
