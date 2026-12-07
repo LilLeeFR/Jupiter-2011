@@ -20,3 +20,21 @@ test('chronology review is required before advancing the chronology debrief sect
  assert.deepEqual(advanceDebrief(s,true,false),s);
  assert.equal(advanceDebrief(s,true,true).step,'assessment');
 });
+
+test('restoration rejects a debrief that skips the chronology step',()=>{
+ assert.deepEqual(restoreDebrief({step:'closing',visited:['evidence','assessment','closing'],closed:true}),{step:'chronology',visited:['evidence'],closed:false});
+});
+test('restoration rejects a closing milestone without its prerequisites',()=>{
+ assert.deepEqual(restoreDebrief({step:'closing',visited:['closing'],closed:true}),initialDebrief());
+});
+test('restoration preserves a legitimately completed debrief',()=>{
+ let state=initialDebrief();
+ for(let i=0;i<4;i++)state=advanceDebrief(state,true);
+ assert.deepEqual(restoreDebrief(JSON.parse(JSON.stringify(state))),state);
+});
+test('malformed array save roots cannot restore a sealed debrief',()=>{
+ assert.deepEqual(restoreDebrief(['evidence','chronology','assessment','closing']),initialDebrief());
+});
+test('a complete visited sequence is canonicalized as sealed even if its flag is stale',()=>{
+ assert.deepEqual(restoreDebrief({step:'evidence',visited:['evidence','chronology','assessment','closing'],closed:false}),{step:'closing',visited:['evidence','chronology','assessment','closing'],closed:true});
+});
