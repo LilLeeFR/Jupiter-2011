@@ -685,3 +685,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Campaign completion now requires the five primary evidence files, 11 chronology entries, sealed debrief, observation-array power and all four post-game fragments.
 - Added Chapter 5 mapping, dynamic archive guidance and runtime mission-state wiring.
 - Production gate: 1,143/1,143 tests, TypeScript and Vite passed.
+
+
+## 0.3.22 — Final archive-ending cinematic
+- Added a seventh 10-second ending cinematic, triggered only after all four post-game archive fragments are preserved.
+- Final ending reiterates the selected single adaptation outcome, preserves disputed crew statuses and leaves the return-pulse origin unresolved.
+- Added full narrative acceptance coverage for five chapters, 11 chronology entries and seven ordered cinematic beats.
+- Production gate: 1,148/1,148 tests, TypeScript and Vite passed.
