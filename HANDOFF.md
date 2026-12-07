@@ -1077,3 +1077,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - QA: 1,300/1,300 tests, TypeScript and Vite passed. Manual browser/device acceptance remains NOT RUN.
 
 - After preserving all three passes, the waypoint changes from the analysis bench to the separate First Contact archive station.
+
+## Part 57 — latest verified handoff
+- Main revision: `c1ec117e98d7f51816f2904bcfab18fc804326e4`.
+- Render deployment: `dep-dcbhik3bc2fs739iith0` — LIVE.
+- Campaign progression fails closed when incident-beat or final-review proof is missing.
+- Incident beats and First Contact fieldwork require contiguous ordered progress; out-of-order saved IDs cannot skip mandatory steps.
+- Automated verification: 1,305/1,305 tests passed; TypeScript and Vite production build passed (1.69s).
+- Manual browser, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
+- Next part: Part 58 — continue the connected incident investigation route, auditing Ambush and Survival gates and the handoff into the final evidence review without inventing undocumented incident actions.
