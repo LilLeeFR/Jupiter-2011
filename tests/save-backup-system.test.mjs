@@ -74,7 +74,8 @@ test('storage helpers and import transaction are both connected to the active ba
  const {fileURLToPath}=await import('node:url');
  const source=await readFile(fileURLToPath(new URL('../src/game/SaveBackupSystem.ts',import.meta.url)),'utf8');
  assert.ok(source.includes('createSaveBackup(input)'),'storage replacement must validate the complete backup');
- assert.ok(source.includes('const previous=collectSaveEntries(storage)'),'replacement must snapshot the existing game data');
+ assert.ok(source.includes('const snapshot=readSaveSnapshot(storage)'),'replacement must snapshot the existing game data');
+ assert.ok(source.includes('const previous=snapshot.entries;'),'replacement must retain the complete prior namespaced entries, including an empty namespace');
  assert.ok(source.includes('for(const [key,value] of Object.entries(previous))storage.setItem(key,value)'),'replacement must restore the prior data after a failed write');
 });
 
