@@ -13,4 +13,4 @@ test('autosave writes a safe player checkpoint and restore applies it after door
  assert.ok(main.includes('type Save={version:17;checkpoint:PlayerCheckpoint;'),'checkpoint schema must advance while accepting older saves without checkpoint data');
 });
 
-test('save loader restores elevator location from a deck-aware checkpoint',async()=>{const main=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');assert.ok(main.includes('deckElevator=initialDeckElevator(checkpoint.deck)'));assert.ok(main.includes('elevatorCabin.position.y=-1.65+player.verticalOffset'));assert.ok(main.includes('version:17,checkpoint:lastSafeCheckpoint'));});
+test('save loader restores elevator location from a deck-aware checkpoint',async()=>{const main=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');assert.ok(main.includes('deckElevator=initialDeckElevator(checkpoint.deck)'));assert.ok(main.includes('elevatorCabin.position.y=-1.65+elevatorVerticalOffset(deckElevator)'));assert.ok(main.includes('version:17,checkpoint:lastSafeCheckpoint'));});
