@@ -24,3 +24,47 @@ export function parseSaveBackup(raw:unknown):SaveBackup|null{
  if(!isRecord(parsed)||parsed.format!==SAVE_BACKUP_FORMAT||parsed.version!==SAVE_BACKUP_VERSION)return null;
  return createSaveBackup(parsed.entries);
 }
+
+export type SaveStorageLike={
+ length:number;
+ key(index:number):string|null;
+ getItem(key:string):string|null;
+ setItem(key:string,value:string):void;
+ removeItem(key:string):void;
+};
+export function collectSaveEntries(storage:SaveStorageLike):Record<string,string>|null{
+ try{
+  const entries:Record<string,string>={};
+  for(let i=0;i<storage.length;i++){
+   const key=storage.key(i);
+   if(key?.startsWith('jupiter2011-')){
+    const value=storage.getItem(key);
+    if(value!==null)entries[key]=value;
+   }
+  }
+  return Object.keys(entries).length?entries:null;
+ }catch{return null;}
+}
+export function replaceSaveEntries(storage:SaveStorageLike,input:unknown):boolean{
+ const backup=createSaveBackup(input);
+ if(!backup)return false;
+ const previous=collectSaveEntries(storage);
+ if(!previous)return false;
+ try{
+  for(let i=storage.length-1;i>=0;i--){
+   const key=storage.key(i);
+   if(key?.startsWith('jupiter2011-'))storage.removeItem(key);
+  }
+  for(const [key,value] of Object.entries(backup.entries))storage.setItem(key,value);
+  return true;
+ }catch{
+  try{
+   for(let i=storage.length-1;i>=0;i--){
+    const key=storage.key(i);
+    if(key?.startsWith('jupiter2011-'))storage.removeItem(key);
+   }
+   for(const [key,value] of Object.entries(previous))storage.setItem(key,value);
+  }catch{}
+  return false;
+ }
+}

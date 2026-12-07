@@ -1,8 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSaveBackup,parseSaveBackup,SAVE_BACKUP_FORMAT,SAVE_BACKUP_MAX_BYTES,SAVE_BACKUP_VERSION} from '../src/game/SaveBackupSystem.ts';
+import {createSaveBackup,parseSaveBackup,collectSaveEntries,replaceSaveEntries,SAVE_BACKUP_FORMAT,SAVE_BACKUP_MAX_BYTES,SAVE_BACKUP_VERSION} from '../src/game/SaveBackupSystem.ts';
 
-test('backup includes only namespaced string save entries',()=>{const b=createSaveBackup({'jupiter2011-save-v1':'{}','jupiter2011-settings-v1':'{"audio":true}',other:'ignore', 'jupiter2011-invalid':4});assert.ok(b);assert.deepEqual(Object.keys(b.entries),['jupiter2011-save-v1','jupiter2011-settings-v1']);});
+const storage=(initial={})=>{
+ const values=new Map(Object.entries(initial));
+ let failNextSet=false,failNextRemove=false,failNextRead=false;
+ return {
+  get length(){return values.size;},
+  key(index){return [...values.keys()][index]??null;},
+  getItem(key){if(failNextRead){failNextRead=false;throw new Error('read denied');}return values.get(key)??null;},
+  setItem(key,value){if(failNextSet){failNextSet=false;throw new Error('quota');}values.set(key,String(value));},
+  removeItem(key){if(failNextRemove){failNextRemove=false;throw new Error('storage denied');}values.delete(key);},
+  snapshot(){return Object.fromEntries(values);},
+  failSet(){failNextSet=true;},
+  failRemove(){failNextRemove=true;},
+  failRead(){failNextRead=true;}
+ };
+};
+
+test('backup includes only namespaced string save entries',()=>{const b=createSaveBackup({'jupiter2011-save-v1':'{}','jupiter2011-settings-v1':'{"audio":true}',other:'ignore','jupiter2011-invalid':4});assert.ok(b);assert.deepEqual(Object.keys(b.entries),['jupiter2011-save-v1','jupiter2011-settings-v1']);});
 test('backup has an explicit format and version',()=>{const b=createSaveBackup({'jupiter2011-save-v1':'{}'});assert.equal(b?.format,SAVE_BACKUP_FORMAT);assert.equal(b?.version,SAVE_BACKUP_VERSION);});
 test('empty or malformed entry collections cannot be backed up',()=>{for(const value of [null,undefined,[],{},'bad',4])assert.equal(createSaveBackup(value),null);});
 test('backup parser round-trips a valid save bundle',()=>{const b=createSaveBackup({'jupiter2011-save-v1':'{"health":90}','jupiter2011-forensic-v1':'{"recovered":[]}'});assert.ok(b);assert.deepEqual(parseSaveBackup(JSON.stringify(b)),b);});
@@ -12,5 +28,34 @@ test('backup parser rejects non-string and oversized values',()=>{const bad={for
 test('backup parser rejects oversized files',()=>{assert.equal(parseSaveBackup(' '.repeat(SAVE_BACKUP_MAX_BYTES+1)),null);});
 test('backup caps entry count and key length',()=>{const many={};for(let i=0;i<65;i++)many['jupiter2011-key-'+i]='x';assert.equal(createSaveBackup(many),null);const longKey='jupiter2011-'+ 'x'.repeat(130);assert.equal(createSaveBackup({[longKey]:'x'}),null);});
 test('backup creation never mutates source entries',()=>{const source={'jupiter2011-save-v1':'{}',other:'x'};const before={...source};createSaveBackup(source);assert.deepEqual(source,before);});
-
 test('backup size limits count UTF-8 bytes rather than JavaScript characters',()=>{assert.equal(createSaveBackup({'jupiter2011-save-v1':'€'.repeat(Math.ceil(SAVE_BACKUP_MAX_BYTES/3))}),null);});
+
+test('save entry collection reads only game keys and leaves unrelated storage untouched',()=>{
+ const s=storage({'jupiter2011-save-v1':'{}','jupiter2011-settings-v1':'{"audio":true}',thirdParty:'keep'});
+ assert.deepEqual(collectSaveEntries(s),{'jupiter2011-save-v1':'{}','jupiter2011-settings-v1':'{"audio":true}'});
+ assert.equal(s.snapshot().thirdParty,'keep');
+});
+test('save entry collection fails closed when storage reads are blocked',()=>{
+ const s=storage({'jupiter2011-save-v1':'{}'});s.failRead();assert.equal(collectSaveEntries(s),null);
+});
+test('save import replaces only Jupiter entries and preserves unrelated site storage',()=>{
+ const s=storage({'jupiter2011-save-v1':'old','jupiter2011-old':'remove',thirdParty:'keep'});
+ assert.equal(replaceSaveEntries(s,{'jupiter2011-save-v1':'new','jupiter2011-settings-v1':'prefs'}),true);
+ assert.deepEqual(s.snapshot(),{'jupiter2011-save-v1':'new','jupiter2011-settings-v1':'prefs',thirdParty:'keep'});
+});
+test('save import rolls back the original keys after a quota failure',()=>{
+ const s=storage({'jupiter2011-save-v1':'old','jupiter2011-settings-v1':'old-prefs',thirdParty:'keep'});
+ const before=s.snapshot();s.failSet();
+ assert.equal(replaceSaveEntries(s,{'jupiter2011-save-v1':'new','jupiter2011-extra':'new-extra'}),false);
+ assert.deepEqual(s.snapshot(),before);
+});
+test('save import rolls back after a removal failure',()=>{
+ const s=storage({'jupiter2011-save-v1':'old','jupiter2011-settings-v1':'old-prefs',thirdParty:'keep'});
+ const before=s.snapshot();s.failRemove();
+ assert.equal(replaceSaveEntries(s,{'jupiter2011-save-v1':'new'}),false);
+ assert.deepEqual(s.snapshot(),before);
+});
+test('invalid save entries are rejected before storage is mutated',()=>{
+ const s=storage({'jupiter2011-save-v1':'old',thirdParty:'keep'});const before=s.snapshot();
+ assert.equal(replaceSaveEntries(s,{'other':'not-jupiter'}),false);assert.deepEqual(s.snapshot(),before);
+});
