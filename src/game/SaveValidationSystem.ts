@@ -1,5 +1,5 @@
 export type ValidatedSaveEnvelope=Record<string,unknown>&{
- version:15|16|17;
+ version:15|16|17|18;
  started:boolean;
  dialogueSeen?:string[];
  cutscenesSeen?:string[];
@@ -12,7 +12,7 @@ const optionalBoolean=(value:unknown)=>value===undefined||typeof value==='boolea
 const optionalRecord=(value:unknown)=>value===undefined||value===null||isRecord(value);
 export function validateSaveEnvelope(value:unknown):ValidatedSaveEnvelope|null{
  if(!isRecord(value))return null;
- if(value.version!==15&&value.version!==16&&value.version!==17)return null;
+ if(value.version!==15&&value.version!==16&&value.version!==17&&value.version!==18)return null;
  if(typeof value.started!=='boolean')return null;
  for(const key of ['power','medkitFound','batteryCellFound','logFound','terminalRead'] as const){
   if(!optionalBoolean(value[key]))return null;
@@ -25,5 +25,6 @@ export function validateSaveEnvelope(value:unknown):ValidatedSaveEnvelope|null{
  }
  if(isRecord(value.checkpoint)&&value.checkpoint.deck!==undefined&&value.checkpoint.deck!=='upper'&&value.checkpoint.deck!=='lower')return null;
  if(value.openDoors!==undefined&&!stringArray(value.openDoors))return null;
+ if(value.elevatorDeck!==undefined&&value.elevatorDeck!=='upper'&&value.elevatorDeck!=='lower')return null;
  return value as ValidatedSaveEnvelope;
 }
