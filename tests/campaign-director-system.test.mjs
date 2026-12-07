@@ -51,3 +51,5 @@ test('Chapter 1 begins with the source-qualified prelaunch chronology before the
  assert.match(chapter.storyTrigger,/2009-02-04.*2010-11-29.*2011-03-23.*2011-03-26.*before the 2016 recovery-record opening/);
  assert.match(chapter.sourceBasis,/adaptation/);
 });
+
+test('Chapter 1 narrative records the playable pre-launch segment and its source boundary',()=>{const chapter=campaignChapters.find(item=>item.id==='recovery');assert.match(chapter.narrativePurpose,/first-person pre-launch\/departure exploration segment/i);assert.match(chapter.storyTrigger,/three physical, ordered dossier checkpoints/i);assert.match(chapter.storyTrigger,/not claims about undocumented crew actions/i);});

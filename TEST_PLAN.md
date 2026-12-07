@@ -942,3 +942,17 @@ Manual acceptance still required:
 - [ ] Reload after each beat and verify ordered progress persists; verify a fresh recovery resets the route.
 - [ ] Test keyboard/mouse, controller, touch and screen-reader access.
 - [ ] Confirm the archive station interactions do not imply undocumented incident actions or settle disputed character outcomes.
+
+
+## Part 55 — pre-launch sequence manual acceptance
+- [ ] Start a fresh campaign and confirm the planning, crew-announcement and launch/orbit prologue cinematics play in order.
+- [ ] Confirm the 2016 recovery opening does not play before the three physical checkpoints are preserved.
+- [ ] Follow the Navigation waypoint, open the planning panel, inspect its source limitation and preserve the checkpoint.
+- [ ] Follow the Crew Quarters waypoint, verify the five flight-crew names and Nicholas Stewart's ground-side CAPCOM / Flight Director role, then preserve the checkpoint.
+- [ ] Follow the Command Deck waypoint, verify both dossier dates and the explicit absence of invented transit events, then preserve the checkpoint.
+- [ ] Verify each panel can be closed without completing the objective and reopened later.
+- [ ] Reload after each checkpoint and verify the next chronological objective restores correctly.
+- [ ] Verify completing launch/orbit triggers the 2016 recovery-opening cinematic and existing Chapter 1 objective.
+- [ ] Verify existing saves with a recorded recovery-opening scene do not get forced back into the new pre-launch sequence.
+- [ ] Test keyboard/mouse, touch and controller interaction; confirm panel focus and screen-reader announcements.
+- [ ] Confirm no undocumented planning decisions, transit events or crew outcomes are implied.

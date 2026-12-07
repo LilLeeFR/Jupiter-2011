@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, fifteen mission stages and twelve active cinematic sequences, four new encounter-gated early crew scenes, six unlockable forensic cross-reference analyses, six interactive lower-deck environmental inspection stations with optional nearest-station HUD wayfinding and complete 15-zone survey mapping, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person campaign slice, not a finished game. It includes a first-person pre-launch/departure segment with ordered physical dossier checkpoints for planning, crew announcement and launch/Jupiter orbit, followed by the 2016 recovery investigation. The five-chapter campaign director, fifteen recovery/investigation mission stages, twelve active cinematic sequences, crew scenes, forensic cross-references, lower-deck inspections, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; the playable incident-era sequence, manual acceptance and final campaign completion remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -9,10 +9,10 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay/source commit: `3b186dd44573671d089c3cfa62d651f23433a1c6` (Part 54 ordered incident reconstruction route and Chapter 5 routing).
-- Latest verified test/integration commit: `3b186dd44573671d089c3cfa62d651f23433a1c6`.
-- Latest verified gameplay LIVE deployment: `dep-dcbgu4ek1f9s73dsgbk0`.
-- Latest verified Render build: **1,286/1,286 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.63s`, 94 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified gameplay/source commit: `da059e6499c9b3e4c6636c9700153fdd01b34559` (Part 55 playable pre-launch checkpoints and source-qualified panels).
+- Latest verified test/integration commit: `da059e6499c9b3e4c6636c9700153fdd01b34559`.
+- Latest verified gameplay LIVE deployment: `dep-dcbh5jgae00c73fe4f70`.
+- Latest verified Render build: **1,294/1,294 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.75s`, 95 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -1051,3 +1051,15 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Render deployment: `dep-dcbgu4ek1f9s73dsgbk0`, status **LIVE** for commit `3b186dd44573671d089c3cfa62d651f23433a1c6`.
 - Manual browser, station raycast/collision, cutscene playback/skip, save/reload, keyboard/screen-reader, tablet and controller acceptance remain NOT RUN.
 - Next part should extend this connected investigation route toward playable crew-era missions only where the selected dossier supplies enough reliable detail; do not invent exact incident actions or times.
+
+
+## Part 55 — playable pre-launch/departure route
+- New mission module: `src/game/CrewEraMissionSystem.ts`.
+- Separate progress key: `jupiter2011-crew-era-v1`; no save-envelope/schema migration.
+- Physical checkpoints: Navigation planning record at (13.15, -14.6); Crew Quarters announcement at (-13.15, -14.6); Command Deck launch/orbit record at (0, -75.2).
+- Each station opens a source-qualified dossier panel and requires explicit PRESERVE. Objectives are strictly ordered.
+- Recovery-opening cinematic is gated until all three checkpoints are complete. Legacy saves already containing `recovery-opening` are migrated as complete.
+- Source boundary: stations present only the selected dossier's 2009 planning date, 2010 roster and 2011 launch/orbit dates. No unsupported planning decisions, transit actions or dialogue are asserted.
+- Final production gate: 1,294/1,294 tests passed; TypeScript passed; Vite build passed in 1.75s (95 modules transformed).
+- Gameplay deployment `dep-dcbh5jgae00c73fe4f70` is LIVE.
+- Manual browser/device acceptance remains NOT RUN. Next, continue toward a playable First Contact sequence without inventing undocumented actions.
