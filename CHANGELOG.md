@@ -890,3 +890,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Production gate: **1,305/1,305 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.69s (96 modules transformed).
 - Render deployment: `dep-dcbhik3bc2fs739iith0` — **LIVE** for main revision `c1ec117e98d7f51816f2904bcfab18fc804326e4`.
 - Manual browser playthrough, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
+
+
+## Part 58 — physical incident station prerequisite enforcement
+- Found and closed a physical-interaction bypass: the First Contact reconstruction station previously checked archive access and beat order, but did not independently require completion of all three First Contact analysis passes.
+- Added `canActivateIncidentBeat` as a fail-closed authorization gate used directly by the world interaction handler. First Contact now requires archive access, the correct beat order, and a complete location-anchor → subject-reference → time-uncertainty fieldwork sequence.
+- Ambush and Survival still require the immediately preceding beat; all three stations require the physical archive terminal to have been accessed. Invalid IDs and non-boolean prerequisite values fail closed.
+- Added three regression tests for the First Contact fieldwork lock, sequential Ambush/Survival station access, and malformed/unknown input.
+- One intermediate production build caught an obsolete unused import after the new gate was wired in; removed it before final verification.
+- Final production gate: **1,308/1,308 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.68s).
+- Render deployment: `dep-dcbhk7mc6qcc73c5fv8g` — **LIVE** for code revision `5c793de050f57aec5abef8101fce438617b79d16`.
+- Manual browser interaction, station collision/raycast reachability, cinematic skip/resume, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
