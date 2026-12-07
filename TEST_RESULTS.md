@@ -1721,3 +1721,7 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Chapter 1 narrative integration initially exposed a TypeScript string syntax issue (apostrophe in a single-quoted narrative) and a legacy phrase-compatibility assertion. Both were corrected.
 - Final build after the Chapter 1 integration: **1,295/1,295 tests passed, 0 failed**; TypeScript passed; Vite production build passed in 1.55s (95 modules transformed).
 - Render deployment `dep-dcbh7bkipgvc73aodr30` is LIVE for commit `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.
+
+
+## Part 56 verification correction
+- Initial Render test run exposed three stale integration assertions that still expected the old direct-to-station First Contact objective and the previous nested mission-fact shape. The implementation was not marked complete; the assertions and fact contract are being aligned to the new analysis-bench objective before the next production gate.
