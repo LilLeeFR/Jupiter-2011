@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `da059e6499c9b3e4c6636c9700153fdd01b34559` (Part 55 playable pre-launch checkpoints and source-qualified panels).  
-**Latest verified Render code deployment:** `dep-dcbh5jgae00c73fe4f70` (LIVE) for gameplay commit `da059e6499c9b3e4c6636c9700153fdd01b34559`.
+**Latest verified gameplay/source revision:** `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91` (Part 55 playable pre-launch checkpoints, source-qualified panels and Chapter 1 narrative integration).  
+**Latest verified Render code deployment:** `dep-dcbh7bkipgvc73aodr30` (LIVE) for gameplay commit `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1504,3 +1504,5 @@ This milestone completes the reliability foundation for the existing objective g
 - Latest verified code commit `da059e6499c9b3e4c6636c9700153fdd01b34559`; Render `dep-dcbh5jgae00c73fe4f70` LIVE; 1,294/1,294 tests passed, TypeScript passed, Vite build passed in 1.75s (95 modules transformed).
 - Manual browser interaction, door access, panel reading/preserve, reload/resume and full 2011→2016 transition remain NOT RUN.
 - Adaptation boundary: physical stations are original game presentation, not assertions about undocumented planning decisions, transit events or crew actions.
+
+- Final Chapter 1 narrative integration commit: `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`; Render `dep-dcbh7bkipgvc73aodr30` LIVE; **1,295/1,295 tests passed**, TypeScript passed, Vite build passed in 1.55s (95 modules transformed).

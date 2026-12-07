@@ -1530,3 +1530,5 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 9. Final production gate for `da059e6499c9b3e4c6636c9700153fdd01b34559`: 1,294 tests passed, 0 failed; TypeScript passed; Vite passed in 1.75s (95 modules transformed).
 10. Render `dep-dcbh5jgae00c73fe4f70` verified LIVE.
 11. Manual browser interaction, room access, panel/preserve, reload/resume and 2011→2016 transition remain NOT RUN.
+
+12. Follow-up Chapter 1 narrative integration preserved the campaign chronology contract used by existing tests. Two intermediate builds exposed a quote syntax issue and then an existing narrative-phrase assertion; both were corrected without weakening the test. Final run passed **1,295/1,295**, TypeScript passed, Vite passed in 1.55s (95 modules), Render `dep-dcbh7bkipgvc73aodr30` LIVE for commit `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.

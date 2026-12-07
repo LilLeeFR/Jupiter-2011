@@ -9,10 +9,10 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay/source commit: `da059e6499c9b3e4c6636c9700153fdd01b34559` (Part 55 playable pre-launch checkpoints and source-qualified panels).
-- Latest verified test/integration commit: `da059e6499c9b3e4c6636c9700153fdd01b34559`.
-- Latest verified gameplay LIVE deployment: `dep-dcbh5jgae00c73fe4f70`.
-- Latest verified Render build: **1,294/1,294 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.75s`, 95 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified gameplay/source commit: `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91` (Part 55 playable pre-launch checkpoints and Chapter 1 narrative integration).
+- Latest verified test/integration commit: `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.
+- Latest verified gameplay LIVE deployment: `dep-dcbh7bkipgvc73aodr30`.
+- Latest verified Render build: **1,295/1,295 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.55s`, 95 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.
@@ -1063,3 +1063,7 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Final production gate: 1,294/1,294 tests passed; TypeScript passed; Vite build passed in 1.75s (95 modules transformed).
 - Gameplay deployment `dep-dcbh5jgae00c73fe4f70` is LIVE.
 - Manual browser/device acceptance remains NOT RUN. Next, continue toward a playable First Contact sequence without inventing undocumented actions.
+
+- Final Part 55 source revision: `0ba754f825cf5aeb9771dd456dc7bdf0e1798c91`.
+- Final Render deployment: `dep-dcbh7bkipgvc73aodr30`, status LIVE.
+- Final production verification: 1,295/1,295 tests passed; TypeScript passed; Vite built in 1.55s (95 modules transformed).
