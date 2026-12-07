@@ -12,7 +12,7 @@ const objectives:Record<CrewEraObjectiveId,{title:string;destination:string;inst
 export function isCrewEraObjectiveId(value:unknown):value is CrewEraObjectiveId{return typeof value==='string'&&validIds.has(value);}
 export function initialCrewEraMission():CrewEraMissionState{return {completed:[]};}
 export function completeCrewEraMission():CrewEraMissionState{return {completed:[...crewEraSequence]};}
-export function restoreCrewEraMission(value:unknown):CrewEraMissionState{if(!value||typeof value!=='object')return initialCrewEraMission();const raw=(value as {completed?:unknown}).completed;if(!Array.isArray(raw))return initialCrewEraMission();const supplied=new Set(raw.filter(isCrewEraObjectiveId)),completed:CrewEraObjectiveId[]=[];for(const id of crewEraSequence){if(!supplied.has(id))break;completed.push(id);}return {completed};}
+export function restoreCrewEraMission(value:unknown):CrewEraMissionState{if(!value||typeof value!=='object')return initialCrewEraMission();const raw=(value as {completed?:unknown}).completed;if(!Array.isArray(raw))return initialCrewEraMission();const supplied=raw.filter(isCrewEraObjectiveId),completed:CrewEraObjectiveId[]=[];for(let index=0;index<crewEraSequence.length;index++){const id=crewEraSequence[index];if(supplied[index]!==id)break;completed.push(id);}return {completed};}
 export function nextCrewEraObjective(state:unknown):CrewEraObjectiveId|null{return crewEraSequence[restoreCrewEraMission(state).completed.length]??null;}
 export function crewEraMissionComplete(state:unknown):boolean{return nextCrewEraObjective(state)===null;}
 export function canCompleteCrewEraObjective(state:unknown,id:unknown):id is CrewEraObjectiveId{return isCrewEraObjectiveId(id)&&nextCrewEraObjective(state)===id;}

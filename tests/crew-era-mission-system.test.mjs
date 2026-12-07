@@ -36,5 +36,5 @@ test('guidance always points to the next physical checkpoint and sanitizes inval
 test('checkpoint copy is clearly framed as game adaptation rather than new canon',()=>{
  const guide=resolveCrewEraGuidance(initialCrewEraMission(),{x:0,z:0});
  assert.match(guide.instruction,/selected dossier supplies the date/i);
- assert.match(guide.instruction,/does not add mission decisions/i);
+ assert.match(guide.instruction,/not the decisions made that day/i);
 });
