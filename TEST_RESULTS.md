@@ -1601,3 +1601,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Final production run: **1,244 tests, 1,244 passed, 0 failed**. TypeScript project build passed; Vite production build passed in 1.82s.
 - Render deployment `dep-dcbegg9ikr3c738bett0` is LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
 - Existing Three.js chunk-size warning remains non-fatal. Browser acceptance is not yet recorded.
+
+
+## Part 47 — evidence-gated chronology visibility
+- Added a pure archive visibility policy and connected it to the live Mission Chronology renderer.
+- Before all five primary evidence files are recovered, the UI shows a sealed notice and no event dates or descriptions. After completion, all 11 canonical entries are shown unchanged.
+- Added tests for incomplete archive, completed archive and timeline immutability.
+- Final code gate: **1,247 tests, 1,247 passed, 0 failed**. TypeScript project build passed; Vite production build passed in 2.01s.
+- Render deployment for code commit `d65521b8411a6961669966d713ffaf802a5fc486` was initiated automatically; final deployment verification follows the documentation commit.
+- Existing Three.js chunk-size advisory remains non-fatal. Browser acceptance has not been performed.
