@@ -1,4 +1,4 @@
-export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'incident-archive'|'investigation'|'complete';
+export type StoryStageId='diagnostics'|'evidence'|'fuse'|'auxiliary'|'coolant'|'life-support'|'relay'|'transmissions'|'pod-record'|'incident-archive'|'first-contact'|'ambush'|'survival'|'investigation'|'complete';
 export type StoryPosition={x:number;z:number};
 export type StoryGuidance={chapter:number;chapterCount:number;chapterTitle:string;destination:string;instruction:string;direction:string;distance:number|null;target:{x:number;z:number}|null;};
 
@@ -11,6 +11,9 @@ const destinations:Record<Exclude<StoryStageId,'transmissions'|'investigation'|'
  coolant:{name:'COOLANT BYPASS VALVE',room:'ENGINEERING',x:12.1,z:-37.5,instruction:'Find the coolant bypass valve and restore flow. Keep clear of the damaged regulator.'},
  'life-support':{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and stabilize the life-support regulator.'},
  'incident-archive':{name:'INCIDENT RECONSTRUCTION TERMINAL',room:'FORWARD OBSERVATION GALLERY',x:0,z:-104,instruction:'Enter the forward observation gallery and activate the incident reconstruction terminal. Review all 11 source-qualified chronology entries; exact incident times and disputed outcomes remain unresolved.'},
+ 'first-contact':{name:'FIRST CONTACT ARCHIVE STATION',room:'FORWARD OBSERVATION GALLERY',x:3.15,z:-101.2,instruction:'Review the First Contact record at the gallery station. The dossier places Darren outside the Camera Room; it does not document the complete event.'},
+ ambush:{name:'AMBUSH / SIGNAL INTERRUPTION STATION',room:'SIGNAL LAB',x:11.2,z:-54,instruction:'Proceed to the Signal Lab and review the Ambush record. Preserve the dossier’s account of Joseph, seven Keis and the communications loss without inventing positions or actions.'},
+ survival:{name:'SURVIVAL / ARMORY ARCHIVE STATION',room:'ARMORY',x:-11.2,z:-123,instruction:'Proceed to the lower-deck Armory and review the Survival record. The selected dossier places Case near the armory before the recorded escape-pod departure.'},
  relay:{name:'ENGINEERING POWER PANEL',room:'ENGINEERING',x:13.8,z:-34,instruction:'Return to the engineering power panel and energize the outbound communications relay.'},
  'pod-record':{name:'ESCAPE POD LAUNCH CHECKLIST',room:'ESCAPE POD BAY',x:-12.25,z:-172.65,instruction:'Use the elevator to reach the lower deck, follow the aft service corridor to the Escape Pod Bay, and preserve the clipped launch-checklist fragment. It documents preparation; it is not a second launch record.'}
 };

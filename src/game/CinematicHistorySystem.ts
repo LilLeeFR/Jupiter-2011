@@ -27,9 +27,6 @@ export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFact
   ['life-support-stable',facts.lifeSupportStable===true],
   ['relay-return',facts.relayOnline===true],
   ['archive-reconstruction',facts.allRecordingsRecovered===true&&facts.podRecordRecovered===true],
-  ['first-contact-reconstruction',facts.incidentReviewReady===true],
-  ['ambush-reconstruction',facts.incidentReviewReady===true],
-  ['survival-reconstruction',facts.incidentReviewReady===true],
   ['final-archive-ending',facts.postgameArchiveComplete===true]
  ];
  return eligible.find(([id,ready])=>ready&&!seen.includes(id))?.[0]??null;

@@ -72,7 +72,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
   sequence.push(next);
   history=recordCutsceneCompletion(history,next,true);
  }
- assert.deepEqual(sequence,['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction','final-archive-ending']);
+ assert.deepEqual(sequence,['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','final-archive-ending']);
  assert.equal(resolvePendingCutscene(history,facts),null);
 });
 test('pending cinematic chain waits for later story facts rather than skipping ahead',()=>{
@@ -144,3 +144,5 @@ test('new incident beat cinematics play in First Contact, Ambush, Survival order
  for(let i=0;i<3;i++){const next=resolvePendingCutscene(history,facts);sequence.push(next);history=recordCutsceneCompletion(history,next,true);}
  assert.deepEqual(sequence,['first-contact-reconstruction','ambush-reconstruction','survival-reconstruction']);
 });
+
+test('incident beat reconstructions are no longer auto-played by the pending cinematic queue',()=>{const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};const history=['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction'];assert.equal(resolvePendingCutscene(history,facts),null);});
