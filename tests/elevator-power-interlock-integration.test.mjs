@@ -17,3 +17,15 @@ test('elevator interaction refuses operation until auxiliary distribution is res
  assert.ok(main.includes('ELEVATOR POWER INTERLOCK'));
  assert.ok(main.indexOf("nearby.requiresAuxiliary&&!engineering.auxiliary")<main.indexOf("const requestedDeck=nearby.elevatorDeck"));
 });
+
+test('elevator travel drives a mechanical audio loop and cabin indicator light',async()=>{
+ const [main,audio,world]=await Promise.all([
+  readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8'),
+  readFile(fileURLToPath(new URL('../src/game/AudioManager.ts',import.meta.url)),'utf8'),
+  readFile(fileURLToPath(new URL('../src/game/WorldBuilder.ts',import.meta.url)),'utf8')
+ ]);
+ assert.ok(audio.includes('setElevatorTravel(active:boolean)'));
+ assert.ok(main.includes('audio.setElevatorTravel(true)'));
+ assert.ok(main.includes('audio.setElevatorTravel(false)'));
+ assert.ok(world.includes('new T.PointLight(0x91b9c1,2.1,8,2)'));
+});
