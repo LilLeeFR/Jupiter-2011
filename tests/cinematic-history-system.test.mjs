@@ -60,7 +60,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
  const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
  let history=[];
  const sequence=[];
- for(let i=0;i<6;i++){
+ for(let i=0;i<7;i++){
   const next=resolvePendingCutscene(history,facts);
   if(!next)break;
   sequence.push(next);
@@ -91,4 +91,12 @@ test('main cinematic continuation delegates to the pending resolver instead of r
  assert.doesNotMatch(helper,/startNextPendingCutscene\(\)/);
  assert.match(source,/else\{startNextPendingCutscene\(\);\}/,'saved-session resume must use the same resolver helper');
  assert.match(source,/if\(finished&&completed\)startNextPendingCutscene\(\);/,'completed and skipped cinematic playback must request the next eligible beat only after completion');
+});
+
+test('final ending cinematic stays locked until the complete postgame archive is preserved',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
+ const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction'];
+ assert.equal(resolvePendingCutscene(prior,facts),null);
+ assert.equal(resolvePendingCutscene(prior,{...facts,postgameArchiveComplete:true}),'final-archive-ending');
+ assert.equal(resolvePendingCutscene([...prior,'final-archive-ending'],{...facts,postgameArchiveComplete:true}),null);
 });
