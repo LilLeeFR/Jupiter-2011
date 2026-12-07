@@ -5,6 +5,7 @@ import {createPlayerCheckpoint,restorePlayerCheckpoint} from '../src/game/SaveCh
 test('checkpoint stores finite in-hull player coordinates and normalized facing',()=>{
  const checkpoint=createPlayerCheckpoint({x:4.5,z:-83.25},Math.PI*3);
  assert.ok(checkpoint);
+ assert.equal(checkpoint.deck,'upper');
  assert.equal(checkpoint.x,4.5);
  assert.equal(checkpoint.z,-83.25);
  assert.ok(Math.abs(checkpoint.yaw-Math.PI)<1e-9);
@@ -20,3 +21,7 @@ test('checkpoint restore rejects tampered coordinate and yaw fields',()=>{
  assert.equal(restorePlayerCheckpoint({x:99,z:0,yaw:0}),null);
  assert.equal(restorePlayerCheckpoint({x:0,z:0,yaw:'north'}),null);
 });
+
+test('checkpoint records the selected lower deck and restores it safely',()=>{const checkpoint=createPlayerCheckpoint({x:2,z:-143},Math.PI/4,'lower');assert.deepEqual(checkpoint,{x:2,z:-143,yaw:Math.PI/4,deck:'lower'});assert.deepEqual(restorePlayerCheckpoint(checkpoint),checkpoint);});
+test('legacy checkpoint without a deck migrates to the upper deck',()=>{assert.deepEqual(restorePlayerCheckpoint({x:0,z:8,yaw:0}),{x:0,z:8,yaw:0,deck:'upper'});});
+test('checkpoint rejects an unknown deck identifier',()=>{assert.equal(createPlayerCheckpoint({x:0,z:-140},0,'engineering'),null);assert.equal(restorePlayerCheckpoint({x:0,z:-140,yaw:0,deck:'engineering'}),null);});
