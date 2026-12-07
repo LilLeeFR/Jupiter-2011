@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), seven triggered cinematic sequences (opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, incident reconstruction and final archive ending), two new encounter-gated early-campaign crew scenes (maintenance packet and first transmission), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), seven triggered cinematic sequences (opening recovery, maintenance review, life-support stable, relay return, archive reconstruction, incident reconstruction and final archive ending), four new encounter-gated early-campaign crew scenes (maintenance packet, first transmission, Chapter 1 diagnostics/CAPCOM and Chapter 2 engineering handoff), source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -901,3 +901,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Connect early story scenes to task responses and relationship progression.
 - [x] Production gate: 1,154/1,154 tests, TypeScript and Vite PASS; Render deployment dep-dcbd2a8ic9ks7383lhhg LIVE.
 - [ ] Manually verify scene delivery, browser speech/subtitles, save/reload and encounter ordering.
+
+
+## Part 33 — Chapter 1 and Chapter 2 narrative expansion
+- [x] Chapter 1 terminal read records a persistent diagnostics-read event and queues a Case/Nicholas CAPCOM scene until both echoes are encountered.
+- [x] Chapter 1 task acknowledgement keeps the original ship diagnostic snapshot separate from the ground-side CAPCOM receipt.
+- [x] Chapter 2 life-support restoration can deliver an additional Darren/Mateo engineering handoff focused on pressure-cycle validation and medical sample comparison.
+- [x] Add Case/Nicholas and Darren/Mateo relationship arcs.
+- [x] Production gate: 1,159/1,159 tests, TypeScript and Vite PASS; Render deployment dep-dcbd4roae00c73f3432g LIVE.
+- [ ] Manually verify Chapter 1/2 pacing, scene order, browser speech/subtitles, save/reload and device input.
