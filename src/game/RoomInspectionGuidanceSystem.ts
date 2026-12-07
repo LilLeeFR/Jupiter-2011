@@ -18,7 +18,7 @@ function direction(dx:number,dz:number,yaw:number){
 }
 export function resolveRoomInspectionWaypoint(state:RoomInspectionState,position:{x:number;z:number},yaw=0):InspectionWaypoint|null{
  const safe=restoreRoomInspection(state),x=Number.isFinite(position?.x)?position.x:0,z=Number.isFinite(position?.z)?position.z:0,heading=Number.isFinite(yaw)?yaw:0;
- const remaining=roomInspectionEntries.filter(entry=>!safe.inspected.includes(entry.id)).map(entry=>{const target=stationPositions[entry.id],dx=target.x-x,dz=target.z-z;return {id:entry.id,title:entry.title,room:entry.room,x:target.x,z:target.z,distance:Math.hypot(dx,dz),direction:direction(dx,dz,heading)};}).sort((a,b)=>a.distance-b.distance);
+ const remaining=roomInspectionEntries.filter(entry=>!safe.inspected.includes(entry.id)).map(entry=>{const target=stationPositions[entry.id],dx=target.x-x,dz=target.z-z;return {id:entry.id,title:entry.title,room:entry.room,x:target.x,z:target.z,distance:Math.hypot(dx,dz),direction:Math.hypot(dx,dz)<=.75?'AT LOCATION':direction(dx,dz,heading)};}).sort((a,b)=>a.distance-b.distance);
  return remaining[0]??null;
 }
 export function inspectionSurveyVisible(position:{x:number;z:number},auxiliaryOnline:boolean):boolean{
