@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {missionStage,missionProgress} from '../src/game/MissionProgressionSystem.ts';
 import {emptyEngineering,emptyFaults} from '../src/game/EngineeringSystem.ts';
-const base=()=>({terminalRead:false,evidenceRecovered:true,recordingsRecovered:0,recordingsRequired:4,engineering:emptyEngineering(),faults:emptyFaults()});
+const base=()=>({terminalRead:false,evidenceRecovered:true,recordingsRecovered:0,recordingsRequired:4,podRecordRecovered:false,engineering:emptyEngineering(),faults:emptyFaults()});
 test('diagnostics are the first mandatory mission stage',()=>assert.equal(missionStage(base()).id,'diagnostics'));
 test('maintenance evidence is required before engineering',()=>{const f=base();f.terminalRead=true;f.evidenceRecovered=false;assert.equal(missionStage(f).id,'evidence');});
 test('fuse repair gates auxiliary distribution',()=>{const f=base();f.terminalRead=true;assert.equal(missionStage(f).id,'fuse');});
@@ -10,8 +10,10 @@ test('auxiliary bus must be restored after fuse installation',()=>{const f=base(
 test('coolant bypass follows auxiliary power',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;assert.equal(missionStage(f).id,'coolant');});
 test('life support regulator follows coolant restoration',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;assert.equal(missionStage(f).id,'life-support');});
 test('communications relay follows life support',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;assert.equal(missionStage(f).id,'relay');});
-test('all transmissions become the final investigation objective',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;assert.equal(missionStage(f).id,'transmissions');});
-test('recovery is complete only when all transmissions are found',()=>{const f=base();Object.assign(f,{terminalRead:true});f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;assert.equal(missionStage(f).id,'complete');});
+test('all transmissions unlock the mandatory lower-deck escape-pod record objective',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;assert.equal(missionStage(f).id,'pod-record');assert.equal(missionStage(f).complete,false);});
+test('the lower-deck objective cannot be bypassed by truthy malformed inspection state',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;f.podRecordRecovered='yes';assert.equal(missionStage(f).id,'pod-record');});
+test('the lower-deck record unlocks final review only after the four crew transmissions',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=3;f.podRecordRecovered=true;assert.equal(missionStage(f).id,'transmissions');f.recordingsRecovered=4;assert.equal(missionStage(f).id,'investigation');});
+test('recovery is complete only when all transmissions and the lower-deck record are found',()=>{const f=base();Object.assign(f,{terminalRead:true,podRecordRecovered:true});f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;assert.equal(missionStage(f).id,'complete');});
 test('recording progress is clamped to required count',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=99;assert.equal(missionStage(f).progress,4);});
 test('mission progress remains finite and bounded',()=>{assert.equal(missionProgress(base()),0);const f=base();f.recordingsRecovered=Infinity;assert.equal(missionProgress(f),0);});
 
@@ -37,7 +39,7 @@ test('malformed engineering and fault containers fail closed at the first unavai
 test('recording progress never exceeds the normalized required count',()=>{
  const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;
  f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;
- f.recordingsRequired=4;f.recordingsRecovered=400;
+ f.recordingsRequired=4;f.recordingsRecovered=400;f.podRecordRecovered=true;
  const stage=missionStage(f);
  assert.equal(stage.id,'complete');
  assert.equal(stage.progress,4);
@@ -50,7 +52,7 @@ test('null or malformed mission facts safely return the opening objective',()=>{
  assert.equal(missionStage({}).id,'diagnostics');
 });
 
-const completedSystems=()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;return f;};
+const completedSystems=()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;f.podRecordRecovered=true;return f;};
 const finalReview=(overrides={})=>({evidenceComplete:false,chronologyComplete:false,debriefComplete:false,galleryPowerComplete:false,postgameFragmentsRecovered:0,postgameFragmentsRequired:4,...overrides});
 test('all transmissions recovered do not falsely complete the campaign before final review',()=>{
  const f=completedSystems();f.finalReview=finalReview();
