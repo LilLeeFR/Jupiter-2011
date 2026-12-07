@@ -664,3 +664,15 @@ Do not mark an item passed until its test has actually been performed. Source-re
 - [ ] Confirm station hitboxes are reachable and do not overlap forensic evidence targets or obstruct room traversal.
 - [ ] Reload after inspecting each station and verify the journal retains all six observations without changing forensic or campaign state.
 - [ ] Verify journal readability and interaction on desktop, iPad/touch and controller layouts.
+
+
+## Optional lower-deck inspection guidance — Part 36
+- [x] HUD shows a separate optional survey objective only when auxiliary power is online and the player is inside the aft/lower service deck.
+- [x] Waypoint resolver selects the nearest uninspected station from the six authored hitbox coordinates.
+- [x] Guidance advances when an inspection is recorded and reports completion after all six.
+- [x] At-location guidance avoids a false compass direction when within the arrival threshold.
+- [x] Unit tests cover visibility gates, nearest station, advancing waypoint, invalid coordinates, completion and empty remaining list.
+- [x] Integration test verifies the resolver and optional HUD are wired into the active game.
+- [ ] Manually walk the lower deck and compare each displayed direction/distance with the physical station.
+- [ ] Verify optional survey appears/disappears correctly on deck entry/exit and does not replace the mandatory campaign objective.
+- [ ] Verify HUD layout at desktop, iPad/touch and controller resolutions.
