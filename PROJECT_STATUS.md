@@ -1366,3 +1366,15 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,219/1,219 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.63s. Three.js chunk-size advisory remains non-fatal.
 - LIVE Render deployment: dep-dcbdrtfja79c73ap09c0, commit 9091ac23210115727b50df8e64b5fbfec4d93e4c.
 - Manual browser acceptance remains NOT RUN for elevator travel, lower-deck route, checklist interaction, immediate HUD advancement, save/reload and device controls.
+
+
+## Part 40 — cinematic / lower-deck mission synchronization (implemented and production-verified)
+- Archive-reconstruction is now gated on both all four crew transmissions and the mandatory Escape Pod Bay checklist record.
+- Removed the direct cutscene trigger from the final transmission interaction; all eligibility is resolved through the persistent pending-cutscene resolver.
+- Playback is deferred until the recording or environmental-inspection journal closes, including Escape-key dismissal, so the cinematic cannot start underneath an open journal.
+- Existing saves with the checklist already inspected satisfy the gate. Pending cutscenes remain resumable through the existing saved history.
+- Chapter 4 narrative now states that the lower-deck checklist is completed before the archive-reconstruction cinematic and final review.
+- Regression coverage added for the lower-deck gate, both prerequisites, UI dismissal handoff and Chapter 4 story order.
+- Production verification: **1,221/1,221 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.76s. Existing Three.js chunk-size advisory remains non-fatal.
+- LIVE Render deployment: dep-dcbduhhikr3c738b0ojg, commit 16c9e8da99d415740aa99f951e3fea5a8b716f10.
+- Manual browser acceptance remains NOT RUN for the complete fourth-transmission → lower-deck checklist → journal dismissal → cinematic sequence, skip behavior, save/reload and controller/touch.
