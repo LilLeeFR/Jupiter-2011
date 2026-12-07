@@ -1333,3 +1333,15 @@ This milestone completes the reliability foundation for the existing objective g
 - Production verification: **1,186/1,186 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.52s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
 - Gameplay source commit: `6a1ce220092c1b1262dcbcb6d707dfe82ecbd428`; latest test/integration commit: `038c65a5b3bf705999edeb019773e7053807176b`. Verified in LIVE Render deployment `dep-dcbdccviu5ks738agl00`.
 - Manual browser acceptance of the six route cues, interaction reachability, save/reload, visual layout and controller/touch remains NOT RUN.
+
+
+## Current verified state — Part 37
+- True lower-deck separation is implemented in the world scene: the six aft compartments and aft service corridor are parented under a lower-deck root at Y = -8; their collision volumes are translated to match.
+- The vertical elevator has a shaft, moving cabin, upper/lower landing gates, call panels, cabin controls, smooth 4.5-second travel, player carry, and empty-cabin calling.
+- Elevator operation is interlocked on restored auxiliary distribution. Both landing call panels and cabin controls share the same requirement.
+- Cabin travel now has a subdued synthesized motor loop and a moving cabin point light; door and confirmation cues remain active.
+- Player checkpoint and elevator landing are saved independently in save version 18. Versions 15–17 remain accepted; older saves derive the initial elevator landing from the player's saved deck.
+- World chunks, hostile pathfinding/perception, and hostile audio/animation updates are deck-aware.
+- Production verification: **1,214/1,214 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (2.06s). Existing Three.js >500 kB chunk-size advisory remains non-fatal.
+- Latest verified deployment: dep-dcbdkss9v7es738tnfn0 LIVE for commit 6f6cff7f7a6bd7b63f5791e9d44d1a7618d0a327.
+- Manual browser acceptance of elevator travel both directions, empty-cabin call, power lockout, physical shaft collision, save/reload with player and elevator on different decks, sound/light presentation, controller/touch and visual layout remains NOT RUN.
