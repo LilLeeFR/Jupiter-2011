@@ -45,7 +45,7 @@ test('cross-reference progress only completes after all six analyses',()=>{
 test('cross-reference conclusions preserve evidence uncertainty and the single ending',()=>{
  const joined=forensicCrossReferences.map(item=>item.finding+' '+item.question).join(' ').toLowerCase();
  assert.ok(joined.includes('does not prove'));
- assert.ok(joined.includes('does not identify'));
+ assert.ok(joined.includes('do not identify'));
  assert.ok(joined.includes('selected campaign'));
  assert.ok(joined.includes('cannot establish'));
 });
