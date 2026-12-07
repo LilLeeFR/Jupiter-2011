@@ -1391,3 +1391,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 6. No persistence schema, mission content or canonical story outcome changed.
 7. The first production test run exposed two older happy-path tests that still relied on the permissive default. Updated those tests to pass explicit chronology proof; the follow-up full gate passed **1,233/1,233 tests, 0 failed**. TypeScript passed and Vite production build completed in 1.58s.
 8. Render deployment `dep-dcbe75fb9u1s73fndvhg` verified LIVE for commit `c329c49bfa217923507dc584547cd7ee909136b7`.
+
+
+## Part 45 — evidence chronology context
+1. Audited the canonical 11-entry mission timeline and four recovered crew recordings.
+2. Confirmed that the four recorder timestamps (2011-08-28 22:14:06; 2011-08-29 00:31:52; 02:08:19; 03:42:11) precede the dossier's 2011-08-29 07:30 incident-recording entry.
+3. Added a pure resolver that presents those records as temporally earlier anomaly reports without claiming they prove or explain the incident.
+4. Added a timeline context panel preserving each record's own timestamp, title, speaker and location. Other chronology entries receive no unsupported links.
+5. Added eight automated regression tests. Production verification and browser acceptance pending.
