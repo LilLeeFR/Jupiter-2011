@@ -10,7 +10,7 @@ Stages follow the user's approved 14-stage specification. Completion requires im
 6. **Enemy systems:** lore-verified Key taxonomy, perception, navigation, search and encounter tuning.
 7. **Survival gameplay:** justified equipment, ammunition, medical resources, health/stamina/battery resources and inventory.
 8. **Engineering gameplay:** interactive power, life support, communications and machinery tasks.
-9. **Narrative and lore (in progress):** source audit, five detailed chapter records, nine mission stages, five triggered cinematic sequences, source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
+9. **Narrative and lore (in progress):** source audit, five detailed chapter records, ten mission states (including a distinct final-investigation state and a separate fully-complete state), five triggered cinematic sequences, source-qualified chronology, 11-entry interactive incident review, evidence review, selected single ending and post-game archive are integrated; complete playable incident sequence, remaining story events and full-campaign acceptance testing remain open.
 10. **Audio and visual polish:** original/licensed audio, lighting, VHS effects, accessibility.
 11. **Save and investigation:** versioned persistence, evidence archive, post-game investigation.
 12. **Testing and optimization:** automated tests, complete playthroughs, desktop/mobile profiling and fixes.
@@ -30,6 +30,16 @@ A stage remains in progress until acceptance criteria are tested. Record exact c
 - [x] Implement full crew behavior, relationship-driven scenes, animation and dialogue performance. (Implementation complete; browser/device validation and final recorded performances remain open.)
 - [x] Cross-check the event chronology against the selected fan dossier and document unresolved contradictions in the lore bible.
 
+
+
+
+## Part 30 — Chapter 5 completion gate
+- [x] Keep Chapter 5 in an explicit final-investigation state after all four transmissions are recovered.
+- [x] Require all five primary evidence files, all 11 chronology entries, the sealed four-step debrief, restored observation-array power and all four post-game fragments before the campaign can report complete.
+- [x] Keep dynamic evidence/chronology/debrief/gallery/archive guidance active during final review.
+- [x] Add mission progression, chapter mapping, guidance and runtime-wiring regression coverage.
+- [x] Production gate: 1,143/1,143 tests, TypeScript and Vite PASS; Render deployment dep-dcbcsv15gl4c73c1jgvg LIVE for 29a47d75220a71a8e428f78ec2bcffa829c495c6.
+- [ ] Complete manual browser playthrough and verify cinematic transitions, save/reload, controller and touch progression.
 
 ## Stage 10 — Audio and visual polish (in progress)
 - [x] Procedural low-frequency spacecraft ambience and filtered ventilation noise.
