@@ -1354,3 +1354,15 @@ This milestone completes the reliability foundation for the existing objective g
 - Final production gate: **1,215/1,215 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.02s. Existing Three.js >500 kB advisory remains non-fatal.
 - LIVE Render deployment: `dep-dcbdp0niu5ks738aqcj0`, deployed commit `2b82038f3dc091dd554cfd3ce4db5c5bfa0e0903`.
 - Manual browser acceptance remains NOT RUN for physical elevator boarding, travel, gate/collision clearance, power lockout, save restoration, sound/light, controller/touch and responsive layout.
+
+
+## Part 39 — mandatory lower-deck campaign integration (implemented and production-verified)
+- Added a mandatory lower-deck pod-record mission stage after all four crew transmissions and before Chapter 5 final investigation.
+- Reused the existing Escape Pod Bay inspection record; the new waypoint is X=-12.25, Z=-172.65 and matches the physical lower-deck inspection station.
+- Chapter 4 / CREW RECORDS now includes the elevator trip and launch-checklist preservation. Chapter 5 and the five-chapter campaign structure remain intact.
+- The checklist is explicitly a recovery-era preparation observation; it does not create a second launch record or change the selected single-survivor outcome.
+- Existing inspection persistence is reused. Players who previously inspected the checklist retain credit; the other five lower-deck survey stations remain optional.
+- Added progression, malformed-state, guidance and world-integration regression tests.
+- Production verification: **1,219/1,219 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.63s. Three.js chunk-size advisory remains non-fatal.
+- LIVE Render deployment: dep-dcbdrtfja79c73ap09c0, commit 9091ac23210115727b50df8e64b5fbfec4d93e4c.
+- Manual browser acceptance remains NOT RUN for elevator travel, lower-deck route, checklist interaction, immediate HUD advancement, save/reload and device controls.
