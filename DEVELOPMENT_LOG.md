@@ -1412,3 +1412,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 5. Added three regression tests for partial recovery, singular copy and empty discovery.
 6. Production gate: **1,244/1,244 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.82s. The existing Three.js >500 kB chunk advisory remains non-fatal.
 7. Render deployment `dep-dcbegg9ikr3c738bett0` verified LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`. Manual browser acceptance remains pending.
+
+
+## Part 47 — chronology spoiler gate
+1. Audited the timeline renderer against the existing five-file investigation archive gate.
+2. Found that chronology dates and descriptions rendered unconditionally even though review buttons were disabled before evidence completion.
+3. Added `timelineEventsForArchive(archiveComplete)` as a pure visibility policy and wired the renderer to show a sealed message until the maintenance case and four crew recordings are recovered.
+4. Kept the existing 11 timeline records, source labels, certainty classifications, reviewed IDs, temporal evidence context and progression gates unchanged.
+5. Added three regression tests covering locked state, complete reveal and canonical list immutability.
+6. Production gate for code commit `d65521b8411a6961669966d713ffaf802a5fc486`: **1,247/1,247 tests passed, 0 failed**; TypeScript passed; Vite production build completed in 2.01s. Three.js >500 kB advisory remains non-fatal.
+7. Manual browser verification has not been performed; fresh-save, partial recovery, complete recovery, reload and responsive/keyboard acceptance remain open.
