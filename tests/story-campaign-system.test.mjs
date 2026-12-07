@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveStoryGuidance} from '../src/game/StoryCampaignSystem.ts';
 
 test('story guidance maps every playable mission stage to a destination or archive action',()=>{
- for(const stage of ['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','investigation','complete']){
+ for(const stage of ['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','pod-record','investigation','complete']){
   const result=resolveStoryGuidance(stage,{x:0,z:0});
   assert.ok(result.chapter>=1&&result.chapter<=5);
   assert.ok(result.chapterTitle.length>0);
@@ -12,6 +12,7 @@ test('story guidance maps every playable mission stage to a destination or archi
   assert.ok(result.direction.length>0);
  }
 });
+test('lower-deck campaign guidance targets the physical Escape Pod Bay checklist station',()=>{const result=resolveStoryGuidance('pod-record',{x:0,z:-113});assert.equal(result.chapter,4);assert.equal(result.chapterTitle,'CREW RECORDS');assert.equal(result.destination,'ESCAPE POD LAUNCH CHECKLIST');assert.deepEqual(result.target,{x:-12.25,z:-172.65});assert.match(result.instruction,/elevator.*lower deck/i);});
 test('guidance reports the communications terminal as the opening destination',()=>{
  const result=resolveStoryGuidance('diagnostics',{x:0,z:0});
  assert.equal(result.destination,'COMMUNICATIONS TERMINAL');
