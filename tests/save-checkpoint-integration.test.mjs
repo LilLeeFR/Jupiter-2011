@@ -6,9 +6,11 @@ import {fileURLToPath} from 'node:url';
 test('autosave writes a safe player checkpoint and restore applies it after door state',async()=>{
  const main=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
  assert.ok(main.includes('checkpoint:PlayerCheckpoint'),'save schema must carry a typed player checkpoint');
- assert.ok(main.includes('createPlayerCheckpoint({x:player.position.x,z:player.position.z},player.facingYaw)'),'autosave must capture player location and heading');
+ assert.ok(main.includes('createPlayerCheckpoint({x:player.position.x,z:player.position.z},player.facingYaw,player.currentDeck)'),'autosave must capture player location and heading');
  assert.ok(main.includes('if(!hideState.hidden&&!ventState.active)'),'unsafe hiding/vent states must not replace the last safe checkpoint');
  assert.ok(main.includes('player.restoreCheckpoint(checkpoint,colliders)'),'load must restore through player collision validation');
  assert.ok(main.indexOf('i.collider.active=false;}const checkpoint=restorePlayerCheckpoint(d.checkpoint)')>=0,'restore must apply saved open-door collision state before validating the player checkpoint');
- assert.ok(main.includes('type Save={version:16;checkpoint:PlayerCheckpoint;'),'checkpoint schema must advance while accepting older saves without checkpoint data');
+ assert.ok(main.includes('type Save={version:17;checkpoint:PlayerCheckpoint;'),'checkpoint schema must advance while accepting older saves without checkpoint data');
 });
+
+test('save loader restores elevator location from a deck-aware checkpoint',async()=>{const main=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');assert.ok(main.includes('deckElevator=initialDeckElevator(checkpoint.deck)'));assert.ok(main.includes('elevatorCabin.position.y=-1.65+player.verticalOffset'));assert.ok(main.includes('version:17,checkpoint:lastSafeCheckpoint'));});
