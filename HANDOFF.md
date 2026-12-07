@@ -916,3 +916,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Final production gate on commit e51700acce7e6088131c4f48e7749112f8d26db1: **1,226/1,226 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.66s.
 - Render deployment dep-dcbe19eq1p3s73ff8ia0 is LIVE at https://jupiter-2011-last-transmission.onrender.com.
 - Manual browser acceptance remains outstanding: verify actual voice duration, subtitles, camera pause/resume, disabled-audio fallback, skip during speech and controller/touch.
+
+## Part 42 handoff — cinematic dialogue now identifies the speaking crew member
+- Added `cutsceneSpeakerLabel` to `src/game/CinematicDirectorSystem.ts`, with explicit canonical mappings for Case D. Baker, Forrest Waldron, Joseph J. Bartolozzi and Nicholas Stewart.
+- The cinematic runtime updates `#cinematic-speaker` at the same time as each cue's title and text. A neutral source-identification placeholder is shown before the first cue.
+- Added a dedicated speaker line between the cinematic title and the existing dialogue text. The speaker and dialogue elements are polite live regions; the existing general subtitle preferences are not changed.
+- Added styling that uses the existing muted amber archive accent and monospace treatment.
+- Added four automated regression tests for the canonical names, all cue speakers, runtime update wiring, live-region markup and styling.
+- Production gate: **1,230/1,230 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.71s.
+- Render deployment `dep-dcbe2vd9pp7s73fveesg` is LIVE for commit `27f23fc0de403b5da2d44db50205892f8edba645`.
+- Manual browser acceptance remains outstanding: verify all seven scenes, the identity-to-voice mapping, subtitles on/off, responsive small-screen layout and screen-reader announcements.
