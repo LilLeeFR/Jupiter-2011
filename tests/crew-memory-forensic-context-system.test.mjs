@@ -78,6 +78,10 @@ test('each recovered forensic record resolves only memories from its own compart
  const {resolveForensicCrewMemoryContext}=await import('../src/game/CrewMemoryForensicContextSystem.ts');
  for(const record of forensicEntries){
   const same=crewMemoryEntries.filter(memory=>memory.location===record.location);
+  if(!same.length){
+   assert.equal(resolveForensicCrewMemoryContext(record.id,[record.id],[]),null);
+   continue;
+  }
   assert.equal(same.length,2);
   const result=resolveForensicCrewMemoryContext(record.id,[record.id],same.map(memory=>memory.id));
   assert.deepEqual(result?.memories.map(memory=>memory.id),same.map(memory=>memory.id));

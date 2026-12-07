@@ -1442,3 +1442,5 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 4. Added restrained archive styling. No save keys, save schema, mission gates, evidence IDs, chronology or ending changed.
 5. Added eight regression tests for dual-discovery gating, all six location mappings, partial recovery, unrelated locations, invalid IDs, uncertainty wording and non-mutation.
 6. A local clone/build could not be run because outbound DNS resolution for github.com failed in this environment. Render's production test/build is the authoritative gate for this part and will be recorded after deployment.
+
+7. The first Render test run exposed an incorrect expectation in the catalog-wide test: six lower-deck forensic records have no crew-memory counterpart. Corrected the test to assert no reverse link for those records and to require both memories only in the six crew-memory compartments. This preserves the intended non-inference rule.

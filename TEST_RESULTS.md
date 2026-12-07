@@ -1631,3 +1631,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - [x] Add eight regression tests for dual-discovery gating, all six compartments, partial recovery, unrelated locations, invalid IDs, uncertainty wording, and non-mutation.
 - [ ] Verify both directions of the archive context in a live browser, including save/reload, keyboard navigation, screen-reader behavior and narrow tablet layout.
 - Production test/build/deployment results will be appended after the Render run.
+
+
+## Part 49 — first production test correction
+- Initial Render test run: **1,263 tests, 1,262 passed, 1 failed**. The failing assertion incorrectly expected every one of the 12 forensic records to have two associated crew memories.
+- Repository audit confirmed the six lower-deck forensic records are intentionally not paired with crew memories. Corrected the test to expect no reverse context for those six and exactly two eligible memories for each of the six established memory compartments.
+- Corrected production rerun pending.
