@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 65ebe787663f71548635bb1362c057463fbb2e30 (Part 27 post-game archive dependency reconciliation; 1,126/1,126 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcbcmfe7bikc73atgo10 — LIVE (commit 65ebe787663f71548635bb1362c057463fbb2e30; 1,126/1,126 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** 0f4978e149de9b7671f1bda99cb4dafc363fe360 (Part 28 crew-relationship save reconciliation; production test suite, TypeScript and Vite build passed).  
+**Latest verified deployment:** dep-dcbco04ipgvc73bf1eb0 — LIVE (commit 0f4978e149de9b7671f1bda99cb4dafc363fe360; production test suite, TypeScript and Vite build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1222,3 +1222,25 @@ This milestone completes the reliability foundation for the existing objective g
 8. Added six regression tests covering gating, normalization and integration order.
 9. Ran the full test, TypeScript and Vite production gates successfully.
 10. Verified the gameplay commit deployed LIVE on Render. Manual browser acceptance remains outstanding.
+
+
+## Part 28 — Crew relationship save reconciliation (implemented and production-verified)
+- Audited saved crew memories, relationship milestones, cinematic history, forensic evidence and mission progression. Found that relationship restore accepted any known milestone ID independently of the shared signals that should have earned it.
+- A corrupted or inconsistent save could therefore display a trusted crew relationship while preserving only one shared signal, or borrow a signal from another pair. The live resolver requires two distinct pair-specific signals for the trusted milestone.
+- Updated relationship restoration to normalize valid pair-specific signals first, then retain only saved milestones whose pair has met the exact recognition/trust threshold. Unknown IDs, duplicate signals and unrelated pair signals cannot satisfy those thresholds.
+- Existing valid history remains stable; previously earned milestones remain delivered and are not replayed. Inconsistent unearned milestones are removed and may be earned normally later when their real signals arrive.
+- Added five regression tests for threshold reconciliation, pair isolation, duplicate/unknown signals, and resolver behavior after sanitization.
+- Production deployment: `dep-dcbco04ipgvc73bf1eb0` LIVE for commit `0f4978e149de9b7671f1bda99cb4dafc363fe360`. Full production test command, TypeScript check and Vite build passed; Vite completed in 2.08s. The pre-existing Three.js 506.50 kB chunk-size advisory remains non-fatal.
+- The first run exposed one outdated test that treated unearned milestones as valid; it was corrected to provide the full valid signal set. The subsequent production deployment passed. Manual browser backup import and crew dialogue replay acceptance remain NOT RUN.
+
+### Ten-step implementation record
+1. Re-verified GitHub `main` HEAD and current Render deployment.
+2. Inspected crew memory, relationship, cinematic-history, forensic and mission-progress restore modules.
+3. Traced relationship save schema and identified that milestone restoration checked IDs but not earning conditions.
+4. Compared restore behavior with the live resolver's one-signal recognition and two-signal trust thresholds.
+5. Added pair-aware milestone validation using only the signals belonging to the milestone's own crew pair.
+6. Preserved valid recognized/trusted history and catalog order while removing unearned entries.
+7. Ensured unknown and duplicate signals cannot inflate the relationship state or satisfy thresholds.
+8. Added five focused regression tests, including a corrected progress test for a fully earned state.
+9. Ran the full production test command, TypeScript project check and Vite build; corrected the one stale test assumption and reran.
+10. Verified the resulting deployment LIVE on Render. Manual browser acceptance remains outstanding.

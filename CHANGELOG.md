@@ -665,3 +665,9 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Startup restores gallery power before dependent post-game archive state.
 - Malformed post-game roots fail closed; unknown and duplicate fragment IDs are normalized.
 - Added six regression tests for restore dependencies and normalization.
+
+
+## 0.3.19 — Crew relationship save integrity
+- Restored crew relationship milestones are now checked against their pair-specific shared-signal thresholds.
+- A trusted milestone requires two distinct valid signals from its own crew pair; unrelated, unknown or duplicate signals cannot qualify.
+- Added five regression tests and corrected the full-progress fixture to represent a legitimately earned state.

@@ -1200,3 +1200,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Updated `restorePostgame(value, debriefComplete, galleryPowerComplete)` to reject malformed array roots, gate archive unlock on a sealed debrief, and discard `signal-echo` unless gallery power is complete. Unknown and duplicate IDs remain normalized to the catalog.
 - Added six regression tests, including a source integration assertion for restore ordering.
 - Final production gate: **1,126/1,126 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`1.97s`). Gameplay commit `65ebe787663f71548635bb1362c057463fbb2e30`; Render deployment `dep-dcbcmfe7bikc73atgo10` LIVE. Manual browser backup/import acceptance remains NOT RUN.
+
+
+## 2026-12-07 — Part 28 crew relationship save reconciliation
+- The relationship save restore path accepted known `seenBeats` regardless of whether the saved pair-specific shared signals had earned the milestone. A corrupted save could report a trusted relationship with only one qualifying signal, or a signal from another pair.
+- Updated `restoreCrewRelationships` to sanitize signals first, calculate each saved beat's own pair signal score, and retain recognized milestones only with at least one distinct valid signal and trusted milestones only with at least two.
+- The live resolver already used these thresholds; restoration now matches it. Valid earned history is preserved, while unearned saved beats are removed so they can be earned normally rather than falsely recorded as delivered.
+- Added five regression tests for recognized/trusted thresholds, pair isolation, unknown/duplicate signals and resolver behavior after sanitization. Updated the progress test to model a legitimately earned full state.
+- Production deployment `dep-dcbco04ipgvc73bf1eb0` LIVE for commit `0f4978e149de9b7671f1bda99cb4dafc363fe360`. Production test command, TypeScript and Vite passed; Vite build completed in 2.08s. Existing Three.js chunk-size advisory remains non-fatal.
+- Initial CI caught a stale test assumption and failed; the test was corrected and the subsequent full production build passed. Manual browser backup import/reload and dialogue replay acceptance remain NOT RUN.

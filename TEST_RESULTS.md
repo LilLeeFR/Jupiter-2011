@@ -1415,3 +1415,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbcmfe7bikc73atgo10`: LIVE for gameplay commit `65ebe787663f71548635bb1362c057463fbb2e30`.
 - Existing Three.js chunk-size advisory (>500 kB) remains non-fatal.
 - Manual browser import/reload and full post-game collection acceptance: NOT RUN.
+
+
+## 2026-12-07 — Part 28 crew relationship integrity
+- Relationship restoration now requires pair-specific earning evidence for every saved milestone.
+- Recognition is retained only with at least one valid signal from that pair; trusted status requires at least two distinct valid signals from the same pair.
+- Unknown signals, duplicate signals and signals from other crew pairs cannot satisfy the thresholds.
+- Added five regression tests; updated the full-progress test to include the complete valid signal catalog.
+- Render production build `dep-dcbco04ipgvc73bf1eb0`: LIVE for `0f4978e149de9b7671f1bda99cb4dafc363fe360`. The configured build command completed its test suite and TypeScript check before Vite; Vite completed in 2.08s.
+- Existing Three.js chunk-size advisory (>500 kB) remains non-fatal.
+- Manual browser restore, backup import and crew dialogue replay acceptance: NOT RUN.
