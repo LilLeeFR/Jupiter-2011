@@ -939,4 +939,5 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The runtime already passes `incidentReconstructionComplete(incidentReconstruction)` and keeps its explicit toast/guard; this patch makes the underlying progression function safe by default as well.
 - Updated existing successful-path tests to pass `true` explicitly and added a regression proving an omitted third argument cannot bypass the chronology gate.
 - Save formats and campaign data are unchanged.
-- Production tests/build and Render deployment verification pending.
+- Production gate: **1,233/1,233 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.58s.
+- Render deployment `dep-dcbe75fb9u1s73fndvhg` is LIVE for commit `c329c49bfa217923507dc584547cd7ee909136b7`.
