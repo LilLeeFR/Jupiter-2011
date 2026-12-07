@@ -768,3 +768,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Updated Chapter 4 narrative order and added resolver/UI/campaign regression tests.
 - Production gate: 1,221/1,221 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbduhhikr3c738b0ojg LIVE.
 - Manual browser acceptance remains outstanding.
+
+## Part 41 — dialogue-aware cinematic playback
+- Cinematic camera time now pauses while each spoken cue is active, preventing later cues from cutting off earlier dialogue.
+- Camera interpolation resumes after speech completion; no-speech environments continue without waiting.
+- Skip still cancels active speech and preserves one-time progression.
+- Added bounded playback-clock and runtime integration tests.
+- Production gate: 1,226/1,226 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbe19eq1p3s73ff8ia0 LIVE.
+- Manual browser acceptance remains outstanding.
