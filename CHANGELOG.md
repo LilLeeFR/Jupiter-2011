@@ -855,3 +855,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added strict station-state restore/activation logic and independent persistence; no save-envelope schema change.
 - Final production gate: 1,278/1,278 tests passed, TypeScript passed, Vite production build passed in 1.70s; Render deployment LIVE.
 - Manual gameplay acceptance remains outstanding. This is not yet a playable reenactment of the 2011 incident.
+
+
+## Part 54 — 2026-12-07
+- Added three mandatory physical incident-reconstruction stations to the Forward Observation Gallery, Signal Lab and lower-deck Armory.
+- Added ordered First Contact, Ambush and Survival mission states with wayfinding, explicit station interaction and matching source-qualified cinematic playback.
+- Removed these scenes from automatic cutscene playback; player must travel to and activate each station. Skipping a scene deliberately counts as completion, preserving the existing skip behavior.
+- Added strict ordered progress persistence without changing the save envelope/schema; legacy scene history remains compatible.
+- Production gate: 1,286/1,286 tests passed; TypeScript passed; Vite production build passed in 1.63s (94 modules transformed); Render LIVE.
+- Manual gameplay/device acceptance remains outstanding. These are present-day archive reconstruction objectives, not invented playable actions from the 2011 event.

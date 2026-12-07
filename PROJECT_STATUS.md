@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `2d5a3ce3c5e43500a702a12ab0d9c1cb0bf19294` (Part 53 physical incident archive terminal and mission gate; verified with 1,278/1,278 tests, TypeScript and Vite production build).  
-**Latest verified Render deployment:** `dep-dcbgqn60tbcc73d2308g` (LIVE) for repository commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61` (Part 53 code and test corrections).
+**Latest verified gameplay/source revision:** `1fccc98df8264c0df29948135df2189bee077371` (Part 54 ordered physical incident reconstruction stations and mission-state persistence).  
+**Latest verified Render deployment:** `dep-dcbgu4ek1f9s73dsgbk0` (LIVE) for repository commit `3b186dd44573671d089c3cfa62d651f23433a1c6` (Part 54 chapter routing and cinematic progression corrections).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1483,3 +1483,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Final production gate: **1,269/1,269 tests passed**, TypeScript project build passed, Vite production build passed in 1.70s (92 modules transformed).
 - Render deployment `dep-dcbfvjoae00c73fbro00` is LIVE for source commit `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
 - Manual browser playback, subtitle timing, voice output, skip/reload behavior, keyboard/screen-reader and tablet/controller acceptance remain NOT RUN. This prologue does not yet constitute the complete playable 2011 incident campaign.
+
+
+## Part 54 — ordered physical incident reconstruction missions
+- Added three mandatory first-person archive stations in existing world chunks: First Contact in the Forward Observation Gallery, Ambush / signal interruption in the Signal Lab, and Survival in the lower-deck Armory.
+- Each station triggers its matching source-qualified cinematic; completion or deliberate skip records the corresponding beat and advances the objective/destination guidance. Stations cannot be activated out of order.
+- The three incident-review cinematics were removed from the automatic pending-cutscene queue so they now depend on physical player interaction. Existing legacy cutscene history remains recognized; old saves can mark previously seen beats complete when reaching the matching station.
+- Added a separate validated local-storage state (`jupiter2011-incident-beats-v1`), reset on a fresh recovery. No save envelope/schema migration.
+- This is a 2016 investigator's physical archive-reconstruction route, not a playable reenactment of undocumented 2011 actions. The source dossier's unknown timing and action details remain unresolved.
+- Final production gate: **1,286/1,286 tests passed**, TypeScript passed, Vite production build passed in 1.63s (94 modules transformed). Render deployment `dep-dcbgu4ek1f9s73dsgbk0` is LIVE.
+- Manual browser interaction, collision/raycast, cinematic skip/reload, station accessibility, controller/touch and save/reload acceptance remain NOT RUN.

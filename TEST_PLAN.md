@@ -919,3 +919,26 @@ Manual acceptance still required:
 - [ ] Verify activation opens the chronology, closes/returns cleanly and leaves the HUD objective consistent.
 - [ ] Reload after activation; confirm the mission stage does not regress and the chronology review state remains intact.
 - [ ] Verify keyboard/mouse, controller, touch and screen-reader access.
+
+
+## Part 54 — physical incident reconstruction stations
+Automated coverage:
+- [x] Mission stage advances from First Contact to Ambush to Survival only in that order.
+- [x] Invalid, unknown, duplicate or non-contiguous saved beat state fails closed.
+- [x] Wayfinding targets the gallery, Signal Lab and lower-deck Armory stations.
+- [x] Each station is authored inside an existing render chunk and carries a matching incident-beat interaction ID.
+- [x] Matching cutscene completion or skip records the mission beat; out-of-order interaction is blocked.
+- [x] Pending cinematic queue does not automatically start the three incident-review scenes.
+- [x] Legacy cutscene history still recognizes the previously completed three-scene sequence.
+- [x] Final production gate: 1,286/1,286 tests, TypeScript and Vite production build passed; Render deployment LIVE.
+
+Manual acceptance still required:
+- [ ] Reach the gallery First Contact station and verify its prompt/raycast target.
+- [ ] Complete or skip First Contact and verify HUD guidance advances to Signal Lab.
+- [ ] Verify Ambush remains locked before First Contact and becomes available afterward.
+- [ ] Complete or skip Ambush and verify guidance advances to lower-deck Armory.
+- [ ] Verify the Armory station is reachable on the lower deck and does not interfere with existing Armory evidence/inspection targets.
+- [ ] Complete or skip Survival and verify final-investigation guidance resumes.
+- [ ] Reload after each beat and verify ordered progress persists; verify a fresh recovery resets the route.
+- [ ] Test keyboard/mouse, controller, touch and screen-reader access.
+- [ ] Confirm the archive station interactions do not imply undocumented incident actions or settle disputed character outcomes.

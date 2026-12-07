@@ -1503,3 +1503,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 8. Final Render build for commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61`: **1,278 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.70s (93 modules transformed).
 9. Render deployment `dep-dcbgqn60tbcc73d2308g` verified **LIVE** for commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61`.
 10. Manual browser, collision/raycast, timeline, save/reload, screen-reader, tablet and controller acceptance remain NOT RUN. The playable incident-era campaign remains incomplete.
+
+
+## Part 54 — ordered physical incident reconstruction missions
+1. Audited the Part 53 mission gate, Chapter 5 stage resolver, cinematic catalog/history, pending-scene queue, Forward Observation Gallery, Signal Lab and lower-deck Armory before changes.
+2. Added `IncidentBeatMissionSystem` to restore a strictly contiguous ordered state for First Contact, Ambush and Survival. Unknown IDs, malformed arrays and out-of-order completions fail closed.
+3. Added three physical archive stations to existing door-aware world chunks: First Contact in the Forward Observation Gallery, Ambush / signal interruption in the Signal Lab, and Survival in the lower-deck Armory. The station descriptions explicitly identify these as 2016 archive interactions, not a recreation of undocumented incident actions.
+4. Added three mandatory Chapter 5 mission stages with actual waypoint guidance. Each station starts its corresponding existing source-qualified cinematic; the objective is completed only after natural playback or deliberate skip. Later stations remain locked until the prior beat is completed.
+5. Removed the three incident-review scenes from the automatic pending-cinematic queue. They now require player movement and interaction. Existing legacy history remains compatible; if a legacy save already saw a scene, its station credits that beat when reached.
+6. Persisted the ordered progress under `jupiter2011-incident-beats-v1`; fresh recovery sessions reset the state. No save-envelope/schema migration.
+7. First Render run exposed five stale/incorrect assertions: old mission-stage expectations and the previous auto-play cinematic sequence, plus missing Chapter 5 mappings for the new stages. Corrected the chapter map and expectations before final verification.
+8. Final production gate for correction commit `3b186dd44573671d089c3cfa62d651f23433a1c6`: **1,286 tests passed, 0 failed**; TypeScript passed; Vite production build passed in 1.63s (94 modules transformed).
+9. Render deployment `dep-dcbgu4ek1f9s73dsgbk0` verified **LIVE** for commit `3b186dd44573671d089c3cfa62d651f23433a1c6`.
+10. Manual browser interaction, station raycast/collision, cutscene playback/skip, persistence, controller/touch and assistive-technology acceptance remain NOT RUN. This route is an investigator's archive reconstruction, not a playable reenactment of the undocumented 2011 incident actions.

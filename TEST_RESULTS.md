@@ -1690,3 +1690,17 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbgqn60tbcc73d2308g` is LIVE for commit `31686a68c7b16b2f5cc3e57cf0ab800fb4297d61`.
 - Manual browser, collision/raycast, save/reload, screen-reader, tablet and controller acceptance: NOT RUN.
 - Scope boundary: terminal interaction launches the source-qualified archive chronology; connected playable 2011 incident missions are still outstanding.
+
+
+## Part 54 — ordered physical incident reconstruction route
+- Added `IncidentBeatMissionSystem` tests for the ordered First Contact → Ambush → Survival progression, out-of-order rejection, malformed-state restoration and cinematic-to-beat mapping.
+- Added mission progression tests for the three mandatory stages after the physical incident archive terminal.
+- Added Story Guidance tests for the three station waypoints and world integration checks that stations are attached to the existing gallery, Signal Lab and Armory chunks.
+- Updated cinematic history tests to verify the three incident scenes no longer auto-play and instead require physical station activation.
+- Initial production attempt: **1,286 tests, 1,281 passed, 5 failed** due to outdated expected stage/cinematic sequencing and missing Chapter 5 stage mappings. These were corrected.
+- Final production run: **1,286 tests, 1,286 passed, 0 failed**.
+- TypeScript project build: PASS.
+- Vite production build: PASS in 1.63s (94 modules transformed). Existing Three.js chunk-size advisory remains non-fatal.
+- Render deployment `dep-dcbgu4ek1f9s73dsgbk0` is LIVE for commit `3b186dd44573671d089c3cfa62d651f23433a1c6`.
+- Manual browser interaction, collision/raycast, cutscene playback/skip, save/reload, keyboard/screen-reader, tablet and controller acceptance: NOT RUN.
+- Scope boundary: this adds an ordered 2016 investigator archive route. It does not yet implement the undocumented 2011 incident as a fully playable crew-era campaign.

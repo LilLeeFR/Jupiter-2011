@@ -1138,3 +1138,16 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Production gate: 1,278/1,278 tests, TypeScript and Vite production build passed; Render deployment `dep-dcbgqn60tbcc73d2308g` LIVE.
 - [ ] Manually verify reaching and interacting with the station, its collision/raycast target, archive opening, reload persistence and controller/touch accessibility.
 - [ ] Continue implementing connected playable incident-era mission sequences. This terminal is an in-world archive interaction, not a playable 2011 incident reenactment.
+
+
+## Part 54 — ordered incident reconstruction route
+- [x] Add three ordered mission states after physical incident archive access: First Contact, Ambush and Survival.
+- [x] Add physical stations inside the existing Forward Observation Gallery, Signal Lab and lower-deck Armory render chunks.
+- [x] Route each station to its matching source-qualified cinematic; mark progress only when playback completes or is deliberately skipped.
+- [x] Block out-of-order station activation and preserve progress independently with strict restoration of the contiguous completed sequence.
+- [x] Remove these three cutscenes from the automatic pending queue so they require explicit player interaction.
+- [x] Keep legacy completed-scene history compatible; a previously seen beat is credited when the player reaches its station.
+- [x] Add tests for ordered state progression, corrupt-state restoration, mission gating, story guidance, world station placement and cinematic queue behavior.
+- [x] Production gate: **1,286/1,286 tests passed**, TypeScript passed, Vite build passed in 1.63s (94 modules transformed); Render deployment `dep-dcbgu4ek1f9s73dsgbk0` LIVE.
+- [ ] Manually verify the three stations in a browser, including their raycast approach, cutscene playback/skip, HUD transition, save/reload and keyboard/controller/touch access.
+- [ ] Continue beyond archive reconstruction toward the actual playable incident-era campaign. This part does not claim undocumented 2011 actions as playable canon.

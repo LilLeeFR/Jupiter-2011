@@ -1038,3 +1038,16 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Manual browser, collision/raycast, timeline, save/reload, keyboard/screen-reader, tablet and controller acceptance remain NOT RUN.
 - Important boundary: this adds an in-world archive mission objective; it does not yet provide a playable reenactment of the 2011 incident or complete the campaign.
 - Next part should continue from the latest verified `main` revision and prioritize connected playable incident-era story progression without inventing details that the selected dossier leaves unknown.
+
+
+## Part 54 — ordered incident reconstruction route
+- Source implementation commit: `1fccc98df8264c0df29948135df2189bee077371`.
+- Chapter routing / cinematic progression correction commit: `3b186dd44573671d089c3cfa62d651f23433a1c6` on `main`.
+- New state module: `src/game/IncidentBeatMissionSystem.ts`; local-storage key `jupiter2011-incident-beats-v1`; no save-envelope/schema migration.
+- Physical stations: First Contact in the Forward Observation Gallery at x=3.15, z=-101.2; Ambush / signal interruption in the Signal Lab at x=11.2, z=-54; Survival in the lower-deck Armory at x=-11.2, z=-123.
+- Each station plays its existing matching source-qualified reconstruction cinematic. The mission records completion after playback or deliberate skip; stations are ordered and later stations remain locked.
+- These are physical 2016 investigator archive objectives, not a playable reenactment of unsupported 2011 actions. The selected dossier's unknown timestamps and disputed outcomes remain unresolved.
+- Production gate: **1,286/1,286 tests passed**, TypeScript passed, Vite production build passed in 1.63s (94 modules transformed).
+- Render deployment: `dep-dcbgu4ek1f9s73dsgbk0`, status **LIVE** for commit `3b186dd44573671d089c3cfa62d651f23433a1c6`.
+- Manual browser, station raycast/collision, cutscene playback/skip, save/reload, keyboard/screen-reader, tablet and controller acceptance remain NOT RUN.
+- Next part should extend this connected investigation route toward playable crew-era missions only where the selected dossier supplies enough reliable detail; do not invent exact incident actions or times.
