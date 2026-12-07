@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, ten cinematic sequences, four new encounter-gated early crew scenes, six unlockable forensic cross-reference analyses, six interactive lower-deck environmental inspection stations with optional nearest-station HUD wayfinding and complete 15-zone survey mapping, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, fifteen mission stages and twelve active cinematic sequences, four new encounter-gated early crew scenes, six unlockable forensic cross-reference analyses, six interactive lower-deck environmental inspection stations with optional nearest-station HUD wayfinding and complete 15-zone survey mapping, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -9,10 +9,10 @@
 - Render URL: https://jupiter-2011-last-transmission.onrender.com
 - Render service: `srv-dc8qeo3m8hqs73c6hde0`
 - Auto-deploy from `main`: enabled
-- Latest verified gameplay/source commit: `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd` (Part 51 chronological prelaunch archival prologue).
-- Latest verified test/integration commit: `27d4e892bdf90f1cd68bd59cf5afea3754a09ebd`.
-- Latest verified LIVE deployment: `dep-dcbfvjoae00c73fbro00`.
-- Latest verified Render build: **1,269/1,269 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.70s`, 92 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
+- Latest verified gameplay/source commit: `3b186dd44573671d089c3cfa62d651f23433a1c6` (Part 54 ordered incident reconstruction route and Chapter 5 routing).
+- Latest verified test/integration commit: `3b186dd44573671d089c3cfa62d651f23433a1c6`.
+- Latest verified gameplay LIVE deployment: `dep-dcbgu4ek1f9s73dsgbk0`.
+- Latest verified Render build: **1,286/1,286 Node tests passed**, TypeScript compilation passed, Vite production build passed (`✓ built in 1.63s`, 94 modules transformed). The existing Three.js chunk-size advisory remains non-fatal.
 
 ## Implemented systems
 - Vite + TypeScript + Three.js first-person scene, procedural transit spine, six provisional side rooms and command/flight deck.

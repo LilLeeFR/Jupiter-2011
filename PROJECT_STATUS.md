@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** `1fccc98df8264c0df29948135df2189bee077371` (Part 54 ordered physical incident reconstruction stations and mission-state persistence).  
-**Latest verified Render deployment:** `dep-dcbgu4ek1f9s73dsgbk0` (LIVE) for repository commit `3b186dd44573671d089c3cfa62d651f23433a1c6` (Part 54 chapter routing and cinematic progression corrections).
+**Latest verified gameplay/source revision:** `3b186dd44573671d089c3cfa62d651f23433a1c6` (Part 54 physical incident reconstruction stations, Chapter 5 routing and corrected cinematic progression).  
+**Latest verified Render code deployment:** `dep-dcbgu4ek1f9s73dsgbk0` (LIVE) for gameplay commit `3b186dd44573671d089c3cfa62d651f23433a1c6`. The subsequent documentation-only revision is also deployed LIVE.
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
