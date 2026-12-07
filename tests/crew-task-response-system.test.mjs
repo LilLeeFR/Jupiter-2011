@@ -26,3 +26,13 @@ test('all pending responses unlock in stable catalog order',()=>{const a=resolve
 test('played response history survives a later task completion',()=>{const a=resolveCrewTaskResponses(['darren-echo'],[],[],'fuse-restored');const b=resolveCrewTaskResponses(['darren-echo','joseph-echo'],a.events,a.played,'relay-online');assert.deepEqual(b.played,['fuse-restored','relay-online']);});
 test('unknown discovered echo IDs cannot unlock responses',()=>{const a=resolveCrewTaskResponses(['invented-echo'],[],[],'fuse-restored');assert.equal(a.responses.length,0);assert.deepEqual(a.events,['fuse-restored']);});
 test('restoring task history is deterministic across duplicate and malformed entries',()=>assert.deepEqual(restoreCrewTaskResponses(['life-support-online','life-support-online',null,'relay-online']),['life-support-online','relay-online']));
+
+test('early evidence events retain their crew responses until the relevant echo is encountered',()=>{
+ const packet=resolveCrewTaskResponses([],[],[],'maintenance-case-recovered');
+ assert.deepEqual(packet.events,['maintenance-case-recovered']);assert.equal(packet.responses.length,0);
+ const packetReply=resolveCrewTaskResponses(['darren-echo'],packet.events,[]);
+ assert.equal(packetReply.responses[0]?.crew,'darren');
+ const first=resolveCrewTaskResponses([],[],[],'first-transmission-recovered');
+ const firstReply=resolveCrewTaskResponses(['joseph-echo'],first.events,[]);
+ assert.equal(firstReply.responses[0]?.crew,'joseph');
+});
