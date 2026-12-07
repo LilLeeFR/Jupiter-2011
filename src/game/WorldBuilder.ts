@@ -221,11 +221,11 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  // Elevator shaft spans the upper connector landing and the physically lowered aft-deck landing.
  const elevatorShaft=new T.Group();elevatorShaft.name='vertical-deck-elevator-shaft';scene.add(elevatorShaft);
  const shaftWall=mat(0x263237,.82,.52),shaftRail=mat(0x718184,.88,.34),elevatorFloor=mat(0x39464a,.76,.48);
- for(const side of [-1,1]){const wallMesh=new T.Mesh(new T.BoxGeometry(.18,8.5,6.2),shaftWall);wallMesh.position.set(side*2.48,-5.65,-113);wallMesh.castShadow=true;elevatorShaft.add(wallMesh);const rail=new T.Mesh(new T.CylinderGeometry(.055,.055,8.1,10),shaftRail);rail.position.set(side*2.22,-5.65,-113);elevatorShaft.add(rail);}
- const backWall=new T.Mesh(new T.BoxGeometry(4.9,8.5,.18),shaftWall);backWall.position.set(0,-5.65,-116.05);elevatorShaft.add(backWall);
+ for(const side of [-1,1]){const wallMesh=new T.Mesh(new T.BoxGeometry(.18,8.5,6.2),shaftWall);wallMesh.position.set(side*2.48,-5.65,-113);wallMesh.castShadow=true;elevatorShaft.add(wallMesh);colliders.push({box:new T.Box3().setFromObject(wallMesh),active:true});const rail=new T.Mesh(new T.CylinderGeometry(.055,.055,8.1,10),shaftRail);rail.position.set(side*2.22,-5.65,-113);elevatorShaft.add(rail);}
+ const backWall=new T.Mesh(new T.BoxGeometry(4.9,8.5,.18),shaftWall);backWall.position.set(0,-5.65,-116.05);elevatorShaft.add(backWall);colliders.push({box:new T.Box3().setFromObject(backWall),active:true});
  const upperLintel=new T.Mesh(new T.BoxGeometry(4.8,.24,.28),warn);upperLintel.position.set(0,.02,-110.1);elevatorShaft.add(upperLintel);
  const upperGate=new T.Group();upperGate.name='upper-elevator-landing-gate';upperGate.position.set(0,-.15,-110.12);galleryGroup.add(upperGate);
- const upperGateLeaf=new T.Mesh(new T.BoxGeometry(4.35,2.7,.12),shaftWall);upperGateLeaf.position.y=1.35;upperGate.add(upperGateLeaf);
+ const upperGateLeaf=new T.Mesh(new T.BoxGeometry(4.35,2.7,.12),shaftWall);upperGateLeaf.position.y=1.35;upperGate.add(upperGateLeaf);upperGate.position.x=4.6;
  const lowerGate=new T.Group();lowerGate.name='lower-elevator-landing-gate';lowerGate.position.set(0,-.15,-110.12);aftServiceCorridorGroups[0].group.add(lowerGate);
  const lowerGateLeaf=new T.Mesh(new T.BoxGeometry(4.35,2.7,.12),shaftWall);lowerGateLeaf.position.y=1.35;lowerGate.add(lowerGateLeaf);
  const elevatorUpperGateCollider={box:new T.Box3(new T.Vector3(-2.2,-.2,-110.2),new T.Vector3(2.2,2.5,-110.04)),active:false};
