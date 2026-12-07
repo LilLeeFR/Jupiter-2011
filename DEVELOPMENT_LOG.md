@@ -1272,3 +1272,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Updated the survey panel instructions and corrected its initial zone count from 9 to 15. Added unit and integration tests for cross-reference unlock/review/persistence safety and all six lower-deck room mappings.
 - Two intermediate Render builds exposed a mismatched uncertainty assertion and a TypeScript narrowing issue; both were corrected. Final production verification: **1,171/1,171 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (2.39s). The existing Three.js >500 kB advisory remains non-fatal.
 - Verified gameplay source commit `1a0c36001932c06ecd1ec5f669fee9bfca04359f` in LIVE Render deployment `dep-dcbd7fu8bjmc73ac05t0`. Manual browser exploration, cross-reference UI review, save/reload and controller/touch acceptance remain NOT RUN.
+
+
+## Part 35 — Interactive lower-deck environmental inspections
+- Added six physical, interactable environmental inspection stations in Armory, Cargo Bay, Security, Airlock, Escape Pod Bay and Auxiliary Power. These are separate from the forensic pickup stations, so each lower-deck compartment now has a room observation as well as its forensic record.
+- Added six original room-specific inspection notes: rack seal audit, cargo restraint rail, security console buffer, inner airlock seal, escape-pod checklist fragment and auxiliary distribution bus. Notes describe what the player can observe and explicitly preserve the limits of what that observation proves.
+- Added a dedicated room-inspection state system with duplicate prevention, safe save restoration, invalid-ID filtering and completion tracking. Inspection results persist in their own local save key and appear in the Vessel Survey journal under a separate six-entry section.
+- Interaction is wired through the existing proximity/raycast target system, uses the established audio feedback, and returns the player to the updated survey journal. Existing forensic pickups, evidence cross-references, crew memory and campaign progress are not overwritten.
+- Production verification: **1,179/1,179 tests passed, 0 failed**; TypeScript compilation passed; Vite production build passed (`✓ built in 1.69s`). The existing Three.js >500 kB chunk advisory remains non-fatal.
+- Verified source commit `5c0d31482649c094f2aa22700571d8a428cb170c` in LIVE Render deployment `dep-dcbd98ivrdfs73eev1fg`.
+- Manual browser interaction, physical station reachability, journal save/reload, controller/touch and visual-layout acceptance remain NOT RUN.
