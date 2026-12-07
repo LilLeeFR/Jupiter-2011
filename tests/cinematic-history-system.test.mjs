@@ -57,7 +57,7 @@ test('pending cinematic resolver waits for a started session and validates saved
 });
 
 test('pending cutscenes drain in story order after each completed cinematic',()=>{
- const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true};
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true};
  let history=[];
  const sequence=[];
  for(let i=0;i<7;i++){
@@ -66,7 +66,7 @@ test('pending cutscenes drain in story order after each completed cinematic',()=
   sequence.push(next);
   history=recordCutsceneCompletion(history,next,true);
  }
- assert.deepEqual(sequence,['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction']);
+ assert.deepEqual(sequence,['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction','final-archive-ending']);
  assert.equal(resolvePendingCutscene(history,facts),null);
 });
 test('pending cinematic chain waits for later story facts rather than skipping ahead',()=>{
