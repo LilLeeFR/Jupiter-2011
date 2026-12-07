@@ -741,3 +741,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Extended save version 18 to persist the player deck and elevator landing independently while retaining versions 15–17 compatibility.
 - Fixed interaction hitboxes to support moving/chunked Object3D parents.
 - Production gate: 1,214/1,214 tests, TypeScript and Vite passed.
+
+
+## Part 38 — Elevator cabin alignment
+- Added a shared cabin base-height constant and aligned the rendered cabin floor surface with the upper and lower deck walking planes.
+- Updated construction, movement, reset and save-restore positioning to use the shared origin.
+- Added upper/lower floor alignment coverage and refreshed runtime integration assertions.
+- Production gate: 1,215/1,215 tests passed; TypeScript and Vite production build passed. Render deployment `dep-dcbdp0niu5ks738aqcj0` LIVE.
+- Physical browser acceptance is still outstanding.
