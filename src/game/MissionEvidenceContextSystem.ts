@@ -9,9 +9,10 @@ export type PreIncidentEvidenceContext={
 };
 
 function timestampValue(value:string):number|null{
- const match=/^(\d{4}-\d{2}-\d{2})\s*(?:\/\/|·)\s*(\d{2}:\d{2})(?::(\d{2}))?/.exec(value.trim());
- if(!match)return null;
- const parsed=Date.parse(match[1]+'T'+match[2]+':'+(match[3]??'00')+'Z');
+ const parts=value.trim().replace(' // ',' ').replace(' · ',' ').split(/\s+/);
+ if(parts.length<2||!/^\d{4}-\d{2}-\d{2}$/.test(parts[0])||! /^\d{2}:\d{2}(?::\d{2})?$/.test(parts[1]))return null;
+ const time=parts[1].length===5?parts[1]+':00':parts[1];
+ const parsed=Date.parse(parts[0]+'T'+time+'Z');
  return Number.isFinite(parsed)?parsed:null;
 }
 
