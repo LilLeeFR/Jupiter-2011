@@ -3,7 +3,7 @@
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
 **Latest verified gameplay/source revision:** `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d` (Part 52 expanded incident-review cinematics; 1,272/1,272 tests, TypeScript and Vite production build passed).  
-**Latest verified Render deployment:** `dep-dcbgmirbc2fs73ab1nng` (LIVE) for source commit `f0666f90cfc88ad4f33c11ddbcf64cb4a982415d`.
+**Latest verified Render deployment:** `dep-dcbgn6kipgvc73ang67g` (LIVE) for repository commit `f55f296d2a3d6d551636e9667075dd1dc5bc5fa7` (documentation revision; includes the verified Part 52 source commit).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
