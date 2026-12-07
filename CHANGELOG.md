@@ -784,3 +784,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added four regression tests for identity mapping, runtime updates and accessible presentation.
 - Production gate: 1,230/1,230 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbe2vd9pp7s73fveesg LIVE.
 - Manual browser acceptance remains outstanding.
+
+## Part 43 — dialogue subtitle identity
+- Dialogue subtitles now show canonical full crew names instead of internal voice IDs.
+- Names are resolved from the shared crew roster to prevent identity drift.
+- Unknown speaker fallback and spoken-text sanitization are preserved.
+- Added six-speaker attribution and roster-consistency regression coverage.
+- Production verification pending.
