@@ -9,7 +9,7 @@ export type PreIncidentEvidenceContext={
 };
 
 function timestampValue(value:string):number|null{
- const match=/^(\\d{4}-\\d{2}-\\d{2})\\s*(?:\\/\\/|·)\\s*(\\d{2}:\\d{2})(?::(\\d{2}))?/.exec(value.trim());
+ const match=/^(\d{4}-\d{2}-\d{2})\s*(?:\/\/|·)\s*(\d{2}:\d{2})(?::(\d{2}))?/.exec(value.trim());
  if(!match)return null;
  const parsed=Date.parse(match[1]+'T'+match[2]+':'+(match[3]??'00')+'Z');
  return Number.isFinite(parsed)?parsed:null;
@@ -39,7 +39,7 @@ export function resolvePreIncidentEvidenceContext(
  if(!records.length)return null;
  return {
   heading:'RECOVERED ANOMALY REPORTS // BEFORE INCIDENT RECORDING',
-  description:'These four recovered crew records carry timestamps earlier than the dossier’s 07:30 incident recording. They preserve separate observations made on different ship systems.',
+  description:'The recovered crew records shown here carry timestamps earlier than the dossier’s 07:30 incident recording. They preserve separate observations made on different ship systems.',
   caveat:'TEMPORAL CONTEXT ONLY: these records do not establish a shared cause, prove the incident sequence, or verify what happened during the recording. Their device timestamps and source limitations remain independent.',
   records
  };
