@@ -750,3 +750,22 @@ Manual browser acceptance still required:
 - [ ] Disable audio and confirm scenes continue at normal camera timing.
 - [ ] Skip while speech is active and confirm no delayed speech or duplicate scene.
 - [ ] Verify controller/touch skip interaction and responsive cinematic overlay.
+
+## Part 42 — cinematic character attribution acceptance
+Automated coverage:
+- [x] Case D. Baker resolves to the canonical speaker label.
+- [x] Forrest Waldron resolves to the canonical speaker label.
+- [x] Joseph J. Bartolozzi resolves to the canonical speaker label.
+- [x] Nicholas Stewart resolves to the canonical speaker label.
+- [x] Every authored cinematic cue uses a known speaker identity.
+- [x] Runtime updates speaker attribution with the matching cue.
+- [x] Speaker and dialogue captions expose polite live-region semantics.
+- [x] Speaker attribution styling exists in the cinematic visual system.
+- [x] Full production gate: 1,230/1,230 tests, TypeScript and Vite passed.
+
+Manual browser acceptance still required:
+- [ ] Play all seven cinematic scenes and confirm each speaker label matches the audible character.
+- [ ] Confirm speaker attribution changes at each cue without stale names between scenes.
+- [ ] Toggle general dialogue subtitles off and on; confirm the cinematic attribution and dialogue caption remain readable and not duplicated awkwardly.
+- [ ] Check narrow desktop and mobile/tablet layouts for clipping or overlap.
+- [ ] Check screen-reader announcements for speaker and dialogue changes without repeated announcement loops.
