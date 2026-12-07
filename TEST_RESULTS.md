@@ -1519,3 +1519,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Three intermediate integration failures were corrected before this final passing build: stale save-test expectation, Scene-only hitbox parent typing, and a malformed test assertion during save-version migration.
 - Manual browser acceptance is still NOT RUN: physical traversal, both landing doors, shaft collision, power lockout, empty-cabin operation, independent deck/elevator save restoration, motor sound/light, controller/touch and responsive layout.
 - Existing Three.js >500 kB chunk-size advisory remains non-fatal.
+
+
+## 2026-12-07 — Part 38 elevator cabin/deck alignment
+- Added `ELEVATOR_CABIN_BASE_Y=-0.14`; the 0.28 m cabin floor now has its top face aligned to Y=0 (upper deck) and Y=-8 (lower deck).
+- Added a unit regression test for both elevations and updated the mission-world and save-checkpoint integration assertions for the shared runtime origin.
+- First integrated run: 1,215 tests total, 1,213 passed and 2 failed because the two integration tests still expected the former literal -1.65 offset. Both expectations were updated to assert the shared constant; no production feature tests were disabled or skipped.
+- Final Render production run: **1,215/1,215 passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.02s.
+- Render deployment `dep-dcbdp0niu5ks738aqcj0` is LIVE for commit `2b82038f3dc091dd554cfd3ce4db5c5bfa0e0903`.
+- The existing Three.js >500 kB chunk-size advisory remains non-fatal.
+- Manual browser/device acceptance remains NOT RUN: boarding/exit, both travel directions, gate and shaft collision, empty-cabin calls, power interlock, independent player/elevator save restoration, motor audio/light, controller/touch and responsive layout.
