@@ -177,3 +177,29 @@ test('hull boundary clearance applies to the rear and side of the player body',(
 });
 
 test('player collision hull permits the aft service wing but blocks beyond its end wall',()=>{const p=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));assert.equal(p.blocked(0,-179,false,[]),false);assert.equal(p.blocked(0,-181,false,[]),true);});
+
+test('safe checkpoint restoration resumes position and facing without carrying velocity',()=>{
+ const camera=new THREE.PerspectiveCamera(72,1,.08,120),player=new PlayerController(camera);
+ player.update(.05,frame({moveY:1}),[]);
+ const checkpoint={x:4.25,z:-42.5,yaw:Math.PI/2};
+ assert.equal(player.restoreCheckpoint(checkpoint,[]),true);
+ assert.ok(Math.abs(player.position.x-4.25)<1e-9);
+ assert.ok(Math.abs(player.position.z+42.5)<1e-9);
+ assert.ok(Math.abs(player.facingYaw-Math.PI/2)<1e-9);
+ assert.ok(Math.abs(camera.rotation.y-Math.PI/2)<1e-9);
+ player.update(.016,frame(),[]);
+ assert.ok(Math.abs(player.position.x-4.25)<1e-9);
+ assert.ok(Math.abs(player.position.z+42.5)<1e-9);
+});
+test('checkpoint restore rejects a position inside an active collider without moving the player',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ const before=player.position.clone();
+ const wall={box:new THREE.Box3(new THREE.Vector3(3,-1,-43),new THREE.Vector3(5,1,-42)),active:true};
+ assert.equal(player.restoreCheckpoint({x:4,z:-42.5,yaw:1},[wall]),false);
+ assert.ok(player.position.distanceTo(before)<1e-9);
+});
+test('checkpoint restore rejects positions outside the spacecraft hull',()=>{
+ const player=new PlayerController(new THREE.PerspectiveCamera(72,1,.08,120));
+ assert.equal(player.restoreCheckpoint({x:30,z:-42,yaw:0},[]),false);
+ assert.deepEqual(player.position.toArray(),[0,.45,8]);
+});
