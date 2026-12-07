@@ -968,3 +968,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Added three tests for pre-recovery hiding, full archive reveal and non-mutation of the canonical event list.
 - Code commit `d65521b8411a6961669966d713ffaf802a5fc486` passed **1,247/1,247 tests**, TypeScript project build and Vite production build (2.01s). The non-fatal Three.js chunk-size advisory remains.
 - Browser acceptance is still required for fresh/partial/full evidence states, reload persistence, keyboard focus and tablet responsiveness.
+
+
+## Part 48 handoff — location-only context between crew memories and forensic records
+- New module: `src/game/CrewMemoryForensicContextSystem.ts`.
+- `resolveCrewMemoryForensicContext(memoryId, recoveredMemories, recoveredForensics)` returns context only when the selected memory is recovered and a forensic record from the exact same compartment is also recovered.
+- This maps the 12 personal memories across six compartments to the corresponding physical forensic record without creating a new story event or save state.
+- The crew-memory panel adds a compact accessible context section. It names the separately recovered record and explicitly states that shared location does not establish shared time, author, action or cause.
+- Eight regression tests cover locked states, all six location mappings, both memories per location, mismatched compartments, invalid identifiers, uncertainty language and non-mutation.
+- Production gate: **1,255/1,255 tests passed, 0 failed**; TypeScript and Vite production builds passed. Render deployment `dep-dcbeoqae8djc739jbcjg` LIVE for `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
+- Manual browser verification remains outstanding: inspect all six links, ensure unrecovered evidence remains hidden, test playback, reload, keyboard focus, assistive technology and tablet layout.
