@@ -749,3 +749,13 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added upper/lower floor alignment coverage and refreshed runtime integration assertions.
 - Production gate: 1,215/1,215 tests passed; TypeScript and Vite production build passed. Render deployment `dep-dcbdp0niu5ks738aqcj0` LIVE.
 - Physical browser acceptance is still outstanding.
+
+
+## Part 39 — lower-deck campaign integration
+- Added a mandatory Escape Pod Bay launch-checklist recovery objective after all four crew transmissions and before final investigation.
+- Added elevator/lower-deck waypoint guidance matching the existing physical inspection station.
+- Extended Chapter 4 while preserving the five-chapter campaign and the selected continuity's single-survivor outcome.
+- Reused existing inspection persistence; prior checklist discoveries remain credited and the other lower-deck inspections remain optional.
+- Added progression, guidance, campaign and physical-world regression tests.
+- Production gate: 1,219/1,219 tests passed; TypeScript and Vite production builds passed. Render deployment dep-dcbdrtfja79c73ap09c0 LIVE.
+- Manual browser acceptance remains outstanding.
