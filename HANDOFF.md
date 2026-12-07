@@ -866,3 +866,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - createInteractionHitbox now accepts T.Object3D, allowing hitboxes to remain parented to moving cabin or streamed deck groups.
 - Verified: 1,214/1,214 automated tests, TypeScript project build and Vite production build. Render deployment dep-dcbdkss9v7es738tnfn0 is LIVE at https://jupiter-2011-last-transmission.onrender.com.
 - Not yet accepted manually: elevator traversal/alignment, shaft fall prevention, empty-cabin calls, auxiliary-power lockout, separate player/elevator save restoration, audio/light in-browser, controller/touch and responsive visual layout.
+
+
+## Part 38 — Elevator cabin/deck surface alignment (implemented and production-verified)
+- A focused source audit found that the cabin's rendered floor was positioned at the old vertical origin (-1.65), while the player platform test, player deck offsets and lower-deck root use the actual deck elevations (0 and -8). This left the cabin floor visually below the intended landing plane.
+- Added the shared `ELEVATOR_CABIN_BASE_Y = -0.14` constant. Because the cabin floor box is 0.28 m thick, its upper surface now aligns with Y=0 on the upper deck and Y=-8 on the lower deck.
+- Applied the same shared origin to world construction, elevator movement, initial setup, new-game reset and save restoration. The cabin and player now use one consistent vertical reference throughout the lifecycle.
+- Added a focused unit test for upper/lower floor-surface alignment and updated the two integration tests that assert the runtime wiring.
+- The first integrated run exposed two stale source-string assertions that still expected the old literal origin. They were corrected; the final production gate passed **1,215/1,215 tests, 0 failed**, TypeScript project build and Vite production build (2.02s). The existing Three.js >500 kB advisory remains non-fatal.
+- Verified source commits: `754446e3dc2e0ebadd49e98e5ba507395978bf87`, `f1b99ff99c0ffbf6db7be051a595fbb72283cc7e`, `5994ba0e96cead377208c54141bc32c5bdddf0b6`, `3502562aea51128367693178f0ca90065f61b6da`, `52dec144174588262182355f64cf865385c0034c`, and `2b82038f3dc091dd554cfd3ce4db5c5bfa0e0903`.
+- Production deployment `dep-dcbdp0niu5ks738aqcj0` is LIVE at https://jupiter-2011-last-transmission.onrender.com.
+- Manual browser acceptance remains NOT RUN: elevator boarding/exit, both directions, landing-gate clearance, shaft collision, empty-cabin calls, power lockout, separate player/elevator save restoration, cabin sound/light, controller/touch and visual layout.
