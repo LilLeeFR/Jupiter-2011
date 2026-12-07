@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 0f4978e149de9b7671f1bda99cb4dafc363fe360 (Part 28 crew-relationship save reconciliation; production test suite, TypeScript and Vite build passed).  
-**Latest verified deployment:** dep-dcbco04ipgvc73bf1eb0 — LIVE (commit 0f4978e149de9b7671f1bda99cb4dafc363fe360; production test suite, TypeScript and Vite build passed).
+**Latest verified gameplay/source revision:** 9c963858f9906a28af4f5cc9ac00af903fe76f78 (Part 29 debrief progression save integrity; 1,136/1,136 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcbcqp463mjs73b0tftg — LIVE (commit 9c963858f9906a28af4f5cc9ac00af903fe76f78; 1,136/1,136 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1244,3 +1244,13 @@ This milestone completes the reliability foundation for the existing objective g
 8. Added five focused regression tests, including a corrected progress test for a fully earned state.
 9. Ran the full production test command, TypeScript project check and Vite build; corrected the one stale test assumption and reran.
 10. Verified the resulting deployment LIVE on Render. Manual browser acceptance remains outstanding.
+
+
+## Part 29 — Debrief progression save integrity (implemented and production-verified)
+- Audited the debrief restore path and found that saved step values were accepted independently of the completed visited milestones. A malformed save could jump directly to closing or restore a closed state without the prerequisite investigation steps.
+- restoreDebrief now rejects non-object and array roots, filters unknown step IDs, retains only the contiguous completed prefix in canonical order, derives the next active step from that prefix, and considers the debrief closed only when all four steps are present.
+- Legitimately completed debriefs remain complete after reload; skipped, unknown, or incomplete milestone claims cannot skip the evidence → chronology → assessment → closing sequence.
+- Added five regression tests for skipped chronology, unearned closing, valid completed-state round trip, malformed array roots, and stale completion flags.
+- The first integrated build exposed a stale test expectation that still expected the old active step after restoring one completed milestone. The assertion was updated to expect the next unvisited step; the final production gate passed.
+- Final Render deployment: dep-dcbcqp463mjs73b0tftg LIVE for commit 9c963858f9906a28af4f5cc9ac00af903fe76f78. Automated suite: 1,136/1,136 passed, 0 failed; TypeScript project build passed; Vite production build passed in 1.98s. The existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser save/reload, debrief UI traversal, and cross-device acceptance remain NOT RUN.
