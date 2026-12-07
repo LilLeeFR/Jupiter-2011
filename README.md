@@ -2,7 +2,7 @@
 
 A browser-based first-person analog science-fiction horror project.
 
-**Current status:** The repository contains an expanded playable Vite/TypeScript/Three.js spacecraft slice with five campaign chapters, ten mission states, five cinematic sequences, crew records, investigation/debrief and a single selected adaptation ending. This is not yet a finished campaign, and the selected Fanon continuity is not official canon.
+**Current status:** The repository contains an expanded playable Vite/TypeScript/Three.js spacecraft slice with five campaign chapters, ten mission states, six cinematic sequences, crew records, investigation/debrief and a single selected adaptation ending. This is not yet a finished campaign, and the selected Fanon continuity is not official canon.
 
 ## Development
 Node.js 20.19+ (or 22.12+); run `npm install`, `npm run dev`, `npm run typecheck`, and `npm run build`.
