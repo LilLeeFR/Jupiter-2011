@@ -820,3 +820,20 @@ Manual acceptance:
 - [ ] Verify all four timestamps, speaker labels and locations are readable without clipping.
 - [ ] Verify responsive layout on tablet/small viewport and keyboard navigation through the timeline.
 - [ ] Confirm the panel appears only with the incident-recording entry and does not alter review progress.
+
+
+## Part 46 — discovery-gated chronology
+Automated coverage:
+- [x] Only the supplied recovered-record set can appear in chronology context.
+- [x] Partial discovery preserves original timestamp order and correct record attribution.
+- [x] Singular and plural context descriptions match the number of recovered records.
+- [x] Empty discovery produces no context panel.
+- [x] Existing chronology scope and no-causation caveat remain intact.
+- [x] Production gate: 1,244/1,244 tests passed, 0 failed; TypeScript and Vite builds passed; Render LIVE at dep-dcbegg9ikr3c738bett0.
+
+Manual acceptance:
+- [ ] Recover only the first crew recording and confirm only that record appears in the chronology context.
+- [ ] Recover a second recording and confirm only those two appear, sorted by timestamp.
+- [ ] Recover all four and confirm the full context appears without duplicate entries.
+- [ ] Reload the game and confirm recovered-record visibility matches the restored save.
+- [ ] Check desktop/tablet layout, keyboard focus and chronology review progress.
