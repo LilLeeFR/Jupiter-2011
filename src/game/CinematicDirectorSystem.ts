@@ -82,7 +82,7 @@ export const cutsceneCatalog:readonly CutsceneDefinition[]=[
   {at:8.7,speaker:'nicholas',title:'ARCHIVE STATUS // CLOSED TO NEW CLAIMS',text:'The report is sealed. The evidence remains available for review, but no unsupported explanation will be added.'}
  ]}
 
- {id:'first-contact-reconstruction',duration:8,label:'INCIDENT REVIEW // FIRST CONTACT // TIME NOT GIVEN',keyframes:[
+ ,{id:'first-contact-reconstruction',duration:8,label:'INCIDENT REVIEW // FIRST CONTACT // TIME NOT GIVEN',keyframes:[
   {at:0,position:[-2.8,1.55,4.4],lookAt:[-2.8,.3,-3.5]},
   {at:2.5,position:[-3.6,1.25,1.3],lookAt:[-3.1,.3,-5.5]},
   {at:5.5,position:[-2.2,1.05,-1.4],lookAt:[-2.5,.3,-7]},
