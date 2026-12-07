@@ -1444,3 +1444,13 @@ This milestone completes the reliability foundation for the existing objective g
 - Added three regression tests for sealed visibility, full reveal and canonical timeline immutability.
 - Production gate for code commit `d65521b8411a6961669966d713ffaf802a5fc486`: **1,247/1,247 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.01s. Existing Three.js chunk-size advisory remains non-fatal.
 - Manual browser acceptance remains pending: verify locked message on a fresh save, reveal after all five files, partial-save reload behavior, keyboard navigation and tablet layout.
+
+
+## Part 48 — crew memory / forensic location context (implemented and production-verified)
+- Added `CrewMemoryForensicContextSystem` to connect a personal memory to a physical forensic record only when both are recovered and their authored compartment labels match exactly.
+- All 12 crew memories now have a same-compartment comparison path across six locations. The memory panel only displays the related recovered record; it does not expose an unrecovered item.
+- The panel labels the relationship as a location match only and explicitly says the records may differ in time, author, action and reason. No causation, chronology, crew fate or new lore is inferred.
+- No save keys, schema version, evidence identifiers or campaign progression gates changed.
+- Added eight tests. Production gate: **1,255/1,255 passed, 0 failed**; TypeScript project build and Vite production build passed. Render deployment `dep-dcbeoqae8djc739jbcjg` is LIVE for code commit `4c84ac1b689a157e4f8c08b593d1894da2bd3840`.
+- Two early deploy attempts exposed unused type imports in the new module; removed them and verified the corrected commit live. No test failures remained in the final production gate.
+- Manual browser/device acceptance remains NOT RUN for all six location pairings, memory playback, responsive layout, keyboard/screen-reader behavior and save/reload.
