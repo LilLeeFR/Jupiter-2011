@@ -48,5 +48,5 @@ test('Chapter 1 begins with the source-qualified prelaunch chronology before the
  const chapter=campaignChapters.find(item=>item.id==='recovery');assert.ok(chapter);
  assert.match(chapter.narrativePurpose,/mission planning.*crew announcement.*launch.*Jupiter orbit.*2016 recovery operator/i);
  assert.match(chapter.storyTrigger,/2009-02-04.*2010-11-29.*2011-03-23.*2011-03-26.*before the 2016 recovery-record opening/);
- assert.match(chapter.sourceBasis,/fan-created/);
+ assert.match(chapter.sourceBasis,/adaptation/);
 });
