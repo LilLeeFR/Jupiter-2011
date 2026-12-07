@@ -1319,3 +1319,18 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 8. Updated source-level integration assertions. The first full run found two stale assertions hard-coded to the former -1.65 value; corrected both without weakening the assertions.
 9. Verified the final Render production gate: 1,215 tests passed, 0 failed; TypeScript project build passed; Vite production build passed in 2.02s. The Three.js chunk-size advisory remains non-fatal.
 10. Updated handoff, status, roadmap, changelog and test documentation; verified the gameplay/test changes are on `main` and Render is LIVE. Manual browser acceptance remains pending.
+
+
+## Part 39 — lower-deck campaign integration
+1. Audited the current main branch, Chapter 4/5 campaign director, mission progression, story guidance, lower-deck room geometry, inspection stations and persisted inspection state.
+2. Confirmed that all six aft-deck rooms and their inspection stations existed, but none was a mandatory campaign objective; the main campaign transitioned from four crew transmissions directly to final investigation.
+3. Selected the existing Escape Pod Bay launch-checklist inspection as the required lower-deck record. Its authored note already states that the checklist documents preparation, is not a second launch record and does not change the single-survivor outcome.
+4. Added strict podRecordRecovered mission fact and a pod-record stage after all four transmissions and before final review.
+5. Added Chapter 4 guidance to the physical checklist station at X=-12.25, Z=-172.65, reached by the elevator and aft service corridor. The waypoint matches the existing world placement calculation.
+6. Extended Chapter 4 / CREW RECORDS narrative, interactions, discoveries, transition and source-basis documentation. Kept the five-chapter structure and Chapter 5 / INCIDENT RECONSTRUCTION unchanged.
+7. Connected both runtime mission resolvers to the existing jupiter2011-room-inspections-v1 state. Existing players who have already inspected the checklist satisfy the new gate; no save schema migration or deletion of progress is needed.
+8. Updated the inspection interaction to refresh the mission objective and waypoint HUD immediately after the checklist is preserved.
+9. Added regression coverage for mandatory stage ordering, strict boolean gating, final-review transition, physical waypoint coordinates, inspection-station mapping and chapter-stage coverage.
+10. The first partial auto-deploys exposed stale assertions in the test suite; updated the campaign and progression expectations. The final complete production run passed **1,219/1,219 tests, 0 failed**; TypeScript project build passed; Vite production build passed in 1.63s. No tests were skipped or removed. The existing Three.js chunk-size advisory remains non-fatal.
+11. Verified Render deployment dep-dcbdrtfja79c73ap09c0 is LIVE for commit 9091ac23210115727b50df8e64b5fbfec4d93e4c.
+12. Manual browser acceptance remains pending: physical elevator boarding/travel, lower-deck corridor and room access, checklist interaction and HUD transition, save/reload, controller/touch and responsive layout.
