@@ -1,7 +1,7 @@
 # Handoff
 
 ## Project state
-**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, six cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
+**JUPITER 2011: THE LAST TRANSMISSION** is an expanded playable Three.js first-person spacecraft slice, not a finished campaign. The five-chapter campaign director, ten mission states, seven cinematic sequences, evidence/debrief flow, post-game archive, engineering/survival systems and hostile prototype are implemented to varying degrees; manual acceptance and the complete source-attributed incident campaign remain outstanding.
 
 ## Repository and live deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -326,7 +326,7 @@ The four-part incident debrief is LIVE in Render deployment dep-dc9cql6g51as73aq
 
 
 ## Latest continuation point — post-incident exploration gallery
-PostgameSystem.ts adds a debrief-gated optional archive with three fragments: window-log, flight-recorder and crew-memorial. WorldBuilder adds a connected forward observation gallery behind a real pressure-door collider; main.ts enforces debrief completion, persists fragments independently, renders the archive panel and tracks progress. Ten automated tests were added. Production verification pending. Next: verify the latest Render build, then expand postgame exploration with further interactive environmental storytelling. Manual traversal, touch and save/reload QA remain outstanding.
+Initial archive implementation used three fragments; the current archive has four: window-log, flight-recorder, crew-memorial and signal-echo. The fourth requires observation-array power. The archive is debrief-gated and persists fragments independently. Part 31 adds a seventh cinematic after all four are preserved. Current Part 31 production verification: 1,148/1,148 tests, TypeScript and Vite PASS; Render deployment dep-dcbd0kk9v7es738sgd80 LIVE. Manual traversal, ending playback, touch and save/reload QA remain outstanding.
 
 
 ## Post-incident exploration gallery — production verification
@@ -794,3 +794,14 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Two intermediate automatic builds failed during incremental commits: one ran before the new StoryStageId was present, and another ran before the campaign-stage expectation was updated. The final complete branch build passed; these were corrected integration-order issues, not left unresolved.
 - Render deployment dep-dcbcsv15gl4c73c1jgvg is LIVE for gameplay commit 29a47d75220a71a8e428f78ec2bcffa829c495c6.
 - Manual full-campaign browser playthrough, cinematic sequencing, save/reload across all final-review stages, controller and touch acceptance remain NOT RUN.
+
+
+## Part 31 — Dedicated final archive ending cinematic and narrative acceptance
+- Added a seventh, 10-second final archive-ending cinematic with four timed dialogue cues. It presents the selected Case D. Baker escape-pod ending as this game's single adaptation outcome, preserves disputed crew statuses and leaves the return-pulse origin unresolved.
+- The new cinematic is gated on all four post-game archive fragments being preserved. The fourth-fragment interaction requests the shared pending-cinematic resolver, so any earlier eligible unseen story scenes still play in authored order before the final ending.
+- Expanded cinematic history coverage to verify the final scene remains locked before archive completion, plays once after completion and appears as the seventh/last beat in the ordered cinematic chain.
+- Added full narrative acceptance checks for five chapters, 11 unique source-qualified chronology entries, all seven cinematic beats and the requirement to review every chronology entry before reconstruction is complete.
+- Automated production suite: **1,148/1,148 passed, 0 failed**. TypeScript PASS. Vite production build PASS (1.71s). Existing Three.js >500 kB chunk advisory remains non-fatal.
+- Two intermediate automatic builds failed on stale/incorrect acceptance assertions during incremental commits; both assertions were corrected. The final complete build passed.
+- Render deployment dep-dcbd0kk9v7es738sgd80 is LIVE for 2f1dfc14f0fba93c98039c9c4f96144fef040365.
+- Manual full-campaign playthrough, ending playback/audio in browser, save/reload at each stage, iPad and controller acceptance remain NOT RUN.
