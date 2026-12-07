@@ -29,7 +29,9 @@ export function restoreCrewRelationships(value:unknown):CrewRelationshipState{
  if(!value||typeof value!=='object')return initialCrewRelationships();
  const raw=value as {signals?:unknown;seenBeats?:unknown};
  const signals=Array.isArray(raw.signals)?[...new Set(raw.signals.filter((v):v is string=>typeof v==='string'&&validSignals.has(v)))]:[];
- const seenBeats=Array.isArray(raw.seenBeats)?[...new Set(raw.seenBeats.filter((v):v is string=>typeof v==='string'&&validBeats.has(v)))]:[];
+ const savedBeats=Array.isArray(raw.seenBeats)?[...new Set(raw.seenBeats.filter((v):v is string=>typeof v==='string'&&validBeats.has(v)))]:[];
+ const signalSet=new Set(signals);
+ const seenBeats=savedBeats.filter(id=>{const pair=pairs.find(candidate=>candidate.beats.some(beat=>beat.id===id));const beat=pair?.beats.find(candidate=>candidate.id===id);if(!pair||!beat)return false;const score=pair.signals.filter(signal=>signalSet.has(signal)).length;return score>=(beat.stage==='recognized'?1:2);});
  return {signals,seenBeats};
 }
 export function resolveCrewRelationships(value:unknown,newSignals:unknown):CrewRelationshipResult{
