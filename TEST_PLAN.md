@@ -813,6 +813,7 @@ Automated coverage:
 - [x] Other chronology entries receive no unsupported evidence links.
 - [x] Empty inputs produce no panel and the source catalog is not mutated.
 - [x] UI copy explicitly avoids causal and sequence claims.
+- [x] Production gate: 1,241/1,241 tests passed, 0 failed; TypeScript and Vite production builds passed; Render LIVE at dep-dcbedi7n46os73eukj10.
 
 Manual acceptance:
 - [ ] Open the Mission Chronology archive and inspect the added context panel on desktop.
