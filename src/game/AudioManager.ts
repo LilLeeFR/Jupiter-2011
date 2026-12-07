@@ -18,6 +18,8 @@ export class AudioManager{
  private speechToken=0;
  private speechTimer:ReturnType<typeof setTimeout>|null=null;
  private coolantSource:AudioBufferSourceNode|null=null;
+ private elevatorMotor:OscillatorNode|null=null;
+ private elevatorMotorGain:GainNode|null=null;
  private coolantGain:GainNode|null=null;
  private roomTone:OscillatorNode|null=null;
  private roomHarmonic:OscillatorNode|null=null;
@@ -47,7 +49,7 @@ export class AudioManager{
    void this.context.resume();return true;
   }catch{return false;}
  }
- setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){this.clearSoundCaption();this.stopSpeech();this.setCoolantLeak(false);if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
+ setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled){this.setElevatorTravel(false);this.clearSoundCaption();this.stopSpeech();this.setCoolantLeak(false);if(this.context&&this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.035);return;}this.start();if(this.context&&this.master)this.master.gain.setTargetAtTime(.58,this.context.currentTime,.035);}
  setRoomAmbience(room:AmbientRoom,danger=0){
   if(!this.enabled)return;
   if(!this.context&&!this.start())return;
@@ -79,6 +81,7 @@ export class AudioManager{
   this.roomHarmonicGain!.gain.setTargetAtTime(this.roomHarmonicTarget*(this.dialogueDucking?.28:1),now,1.1);
   this.activeRoom=room;this.activeRoomDanger=level;
  }
+ setElevatorTravel(active:boolean){if(!active){const c=this.context;if(c&&this.elevatorMotor&&this.elevatorMotorGain){const now=c.currentTime;this.elevatorMotorGain.gain.setTargetAtTime(.0001,now,.08);try{this.elevatorMotor.stop(now+.42);}catch{}this.elevatorMotor=null;this.elevatorMotorGain=null;}return;}if(!this.enabled||(!this.context&&!this.start())||this.elevatorMotor)return;const c=this.context;if(!c||!this.master)return;const osc=c.createOscillator(),filter=c.createBiquadFilter(),gain=c.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(46,c.currentTime);osc.frequency.linearRampToValueAtTime(54,c.currentTime+1.2);filter.type='lowpass';filter.frequency.value=150;filter.Q.value=.7;gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.linearRampToValueAtTime(.012,c.currentTime+.35);osc.connect(filter).connect(gain).connect(this.master);osc.start();this.elevatorMotor=osc;this.elevatorMotorGain=gain;this.active.push(osc);}
  setCoolantLeak(active:boolean){const c=this.context;if(!c||!this.master||!this.noise)return;if(!active&&this.coolantSource){this.coolantGain?.gain.setTargetAtTime(.0001,c.currentTime,.08);try{this.coolantSource.stop(c.currentTime+.4);}catch{}this.coolantSource=null;this.coolantGain=null;return;}if(active&&this.enabled&&!this.coolantSource){const source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=this.noise;source.loop=true;filter.type='bandpass';filter.frequency.value=620;filter.Q.value=.42;gain.gain.value=.0001;source.connect(filter).connect(gain).connect(this.master);source.start();gain.gain.setTargetAtTime(.026,c.currentTime,.18);this.coolantSource=source;this.coolantGain=gain;}}
  setDialogueDucking(active:boolean){this.dialogueDucking=active;if(!this.context)return;const now=this.context.currentTime,mix=resolveAudioMix({dialogueActive:active,danger:this.activeRoomDanger<0?0:this.activeRoomDanger,roomTone:this.roomToneTarget,roomNoise:this.roomNoiseTarget});this.roomToneGain?.gain.setTargetAtTime(mix.tone,now,.18);this.roomNoiseGain?.gain.setTargetAtTime(mix.noise,now,.18);this.roomHarmonicGain?.gain.setTargetAtTime(this.roomHarmonicTarget*(active?.28:1),now,.18);}
  private speechCompletion:((delivered:boolean)=>void)|null=null;
@@ -150,5 +153,5 @@ export class AudioManager{
  }
  alarmPulse(){const c=this.context;if(!c||!this.master||!this.enabled)return;this.emitSoundCaption('alarm');const now=c.currentTime;for(const [frequency,offset] of [[740,0],[560,.22]] as const){const osc=c.createOscillator(),gain=c.createGain();osc.type='square';osc.frequency.setValueAtTime(frequency,now+offset);gain.gain.setValueAtTime(.0001,now+offset);gain.gain.exponentialRampToValueAtTime(.018,now+offset+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.16);osc.connect(gain).connect(this.master);osc.start(now+offset);osc.stop(now+offset+.18);}}
  confirm(){const c=this.context;if(!c||!this.master||!this.enabled)return;const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(520,c.currentTime);osc.frequency.exponentialRampToValueAtTime(780,c.currentTime+.12);gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.025,c.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.2);osc.connect(gain).connect(this.master);osc.start();osc.stop(c.currentTime+.22);}
- dispose(){this.clearSoundCaption();this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;this.coolantSource=null;this.coolantGain=null;this.roomTone=null;this.roomHarmonic=null;this.roomHarmonicGain=null;this.roomHarmonicFilter=null;this.roomHarmonicTarget=0;this.roomToneGain=null;this.roomNoiseGain=null;this.roomNoiseFilter=null;this.roomToneFilter=null;this.activeRoom=null;this.activeRoomDanger=-1;this.roomToneTarget=0;this.roomNoiseTarget=0;this.dialogueDucking=false;}
+ dispose(){this.clearSoundCaption();this.stopSpeech();for(const node of this.active){try{node.stop();}catch{}}this.active=[];if(this.speechTimer!==null){clearTimeout(this.speechTimer);this.speechTimer=null;}if(this.context){void this.context.close();this.context=null;}this.master=null;this.noise=null;this.coolantSource=null;this.coolantGain=null;this.elevatorMotor=null;this.elevatorMotorGain=null;this.roomTone=null;this.roomHarmonic=null;this.roomHarmonicGain=null;this.roomHarmonicFilter=null;this.roomHarmonicTarget=0;this.roomToneGain=null;this.roomNoiseGain=null;this.roomNoiseFilter=null;this.roomToneFilter=null;this.activeRoom=null;this.activeRoomDanger=-1;this.roomToneTarget=0;this.roomNoiseTarget=0;this.dialogueDucking=false;}
 }
