@@ -1540,3 +1540,7 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - The player must preserve the location anchor, subject/role reference and unresolved time/sequence passes before the existing First Contact cinematic station becomes the next objective.
 - Reused the established dossier panel and preserve control. Progress is stored separately and reset on a new recovery; no save-envelope migration.
 - All copy distinguishes the selected fan-created dossier from verified canon and avoids inventing event actions or timings.
+
+- Production verification: **1,299/1,299 tests passed, 0 failed**; `tsc -b` passed; Vite production build passed in 1.71s. Render deployment `dep-dcbhd1sipgvc73bunndg` reached LIVE for commit `34fd62460303db4ff7082c6a3868bf5b7c48412b`.
+- A first production attempt correctly exposed stale integration expectations and a missing resolver import; those were fixed in follow-up commits and the final full production gate passed. No failed attempt is represented as a successful deployment.
+- Manual browser playthrough and device/accessibility acceptance remain NOT RUN.

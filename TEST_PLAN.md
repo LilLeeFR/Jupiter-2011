@@ -956,3 +956,10 @@ Manual acceptance still required:
 - [ ] Verify existing saves with a recorded recovery-opening scene do not get forced back into the new pre-launch sequence.
 - [ ] Test keyboard/mouse, touch and controller interaction; confirm panel focus and screen-reader announcements.
 - [ ] Confirm no undocumented planning decisions, transit events or crew outcomes are implied.
+
+
+## Part 56 final status
+- [x] Automated state-machine order, malformed restoration and source-boundary tests.
+- [x] Production regression suite, TypeScript and Vite build.
+- [ ] Manual inspection of the three consoles and their proximity to the existing archive station.
+- [ ] Manual save/reload and keyboard, touch, controller and screen-reader acceptance.

@@ -1163,3 +1163,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Production gate: 1,294/1,294 tests, TypeScript and Vite passed; Render `dep-dcbh5jgae00c73fe4f70` LIVE.
 - [ ] Manually verify prologue transition, room door access, panel reading/preserve, reload/resume and 2016 recovery transition.
 - [ ] Continue into playable incident-era scenes only where source facts support them; keep adaptation separate from claimed source events.
+
+
+## Part 56 production gate
+- [x] Three ordered First Contact fieldwork consoles, explicit preservation and gated transition to the existing First Contact archive scene.
+- [x] Regression tests updated for the new objective and mission fact contract.
+- [x] Production gate: **1,299/1,299 tests passed**, TypeScript project build passed, Vite production build passed in 1.71s; Render deployment `dep-dcbhd1sipgvc73bunndg` LIVE for `34fd62460303db4ff7082c6a3868bf5b7c48412b`.
+- [ ] Manual browser and device acceptance.
