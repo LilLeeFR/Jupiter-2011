@@ -1407,3 +1407,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Unknown non-roster identifiers retain the prior normalized fallback, and the existing spoken-text sanitizer is unchanged.
 - Added regression tests for all six labels and roster/voice consistency.
 - Production tests/build and final Render deployment have not yet been verified for the documentation-updated HEAD. Browser acceptance has not been performed.
+
+## Part 44 — final debrief chronology gate (implementation committed; production verification pending)
+- Hardened `advanceDebrief`: chronology completion now defaults to `false`, rather than permissively assuming completion when callers omit the argument.
+- The runtime already passes the actual `incidentReconstructionComplete` value and retains its explicit user-facing gate; that behavior is unchanged.
+- Updated debrief tests to provide explicit chronology proof for valid advancement and added a regression test that omission of proof leaves the chronology step unchanged.
+- No save keys, debrief step IDs, chronology IDs, dialogue, or campaign facts were changed.
+- Production test/build and Render verification pending.
+- Manual acceptance pending for a fresh save, all 11 chronology entries, valid debrief progression and restored progress.
