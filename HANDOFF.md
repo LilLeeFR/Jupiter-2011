@@ -1095,3 +1095,7 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Production gate: 1,308/1,308 tests passed; TypeScript and Vite production build passed.
 - Manual browser/device and accessibility acceptance remain outstanding.
 - Next part: Part 59 — audit and improve the chronology-to-final-debrief handoff, including persistence and the post-game unlock boundary without weakening evidence gates.
+
+
+## Latest handoff update — Part 59
+The post-game archive now requires literal boolean debrief proof to restore or unlock. Return-pulse fragment recovery additionally requires literal boolean gallery-power proof. Invalidating the debrief prerequisite revokes stale archive access and its recovered-fragment state; the final epilogue remains unavailable after revocation. Latest verified main commit: 045569589f65608efea55ce9dacccfd2654708e9. Render deployment dep-dcbhm473l46c738b5ef0 is LIVE. Production verification: 1,311 tests, zero failures, TypeScript and Vite build passed. Manual browser playthrough and accessibility/device acceptance remain outstanding.
