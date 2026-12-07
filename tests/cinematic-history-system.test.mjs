@@ -92,7 +92,9 @@ test('main cinematic continuation delegates to the pending resolver instead of r
  assert.doesNotMatch(helper,/startNextPendingCutscene\(\)/);
  assert.match(source,/else\{startNextPendingCutscene\(\);\}/,'saved-session resume must use the same resolver helper');
  assert.match(source,/if\(finished&&completed\)startNextPendingCutscene\(\);/,'completed and skipped cinematic playback must request the next eligible beat only after completion');
- assert.match(source,/if\(id==='escape-pod-checklist'\)startNextPendingCutscene\(\);/,'preserving the mandatory lower-deck checklist must request the newly eligible archive cinematic');
+ assert.match(source,/if\(b\.dataset\.close==='exploration-panel'\)startNextPendingCutscene\(\);/,'closing the inspection journal must request the newly eligible archive cinematic');
+ assert.match(source,/if\(foundRecordings\.size===recordings\.length\)startNextPendingCutscene\(\);/,'the final transmission must ask the gated resolver rather than directly starting the archive cinematic');
+ assert.match(source,/if\(e\.code==='Escape'\)\{[\s\S]*startNextPendingCutscene\(\);\}/,'closing panels with Escape must also resume an eligible pending cinematic');
 });
 
 test('final ending cinematic stays locked until the complete postgame archive is preserved',()=>{
