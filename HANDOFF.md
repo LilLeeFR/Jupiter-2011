@@ -949,4 +949,4 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - The timeline panel shows each record's timestamp, title, speaker and location. It explicitly calls them earlier anomaly reports, not proof of the incident or a shared cause.
 - The resolver intentionally returns no evidence context for First Contact, Ambush or other chronology entries because the available source material does not establish those direct links.
 - Added eight tests covering all four current records, timestamp boundaries, invalid values, ordering, no-result behavior, scope and catalog immutability.
-- Production build/deployment and manual browser acceptance remain pending at the time of this handoff entry.
+- Production gate: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` is LIVE for commit `19521c052bb6acf6730ccec2a75c3b945230136b`. Manual browser acceptance remains outstanding for timeline panel layout, record readability, tablet responsiveness and keyboard navigation.
