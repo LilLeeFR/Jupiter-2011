@@ -1594,3 +1594,10 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added `MissionEvidenceContextSystem` and rendered its result below the incident-recording chronology entry.
 - Added eight automated tests covering earlier-record selection, timestamp boundary handling, malformed timestamps, sorting, scope, empty results and non-mutation.
 - Production test/build and Render deployment verification pending.
+
+
+## Part 46 — discovery-gated chronology
+- Added three regression tests covering partial evidence discovery, singular context wording and empty discovery state.
+- Final production run: **1,244 tests, 1,244 passed, 0 failed**. TypeScript project build passed; Vite production build passed in 1.82s.
+- Render deployment `dep-dcbegg9ikr3c738bett0` is LIVE for commit `ba17ea57265206e0d6a7533d31f7781e055f9161`.
+- Existing Three.js chunk-size warning remains non-fatal. Browser acceptance is not yet recorded.
