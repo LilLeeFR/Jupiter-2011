@@ -724,3 +724,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added safe inspection-state restoration, duplicate prevention, invalid-ID filtering and completion tracking.
 - Kept environmental observations separate from forensic evidence and the campaign chronology.
 - Production gate: 1,179/1,179 tests, TypeScript and Vite passed.
+
+
+## 0.3.27 — Optional lower-deck survey wayfinding
+- Added an optional lower-deck field-survey objective to the HUD, separate from the primary campaign objective.
+- Added nearest-uninspected-room navigation with room, station, direction and distance.
+- Added an explicit at-location cue and safe handling of invalid coordinates/headings.
+- The optional task appears only after auxiliary power is online and the player enters the lower service deck.
+- Production gate: 1,186/1,186 tests, TypeScript and Vite passed.
