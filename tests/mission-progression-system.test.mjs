@@ -79,4 +79,4 @@ test('final-review fragment counts are finite and bounded',()=>{
  assert.equal(missionStage(g).progress,0);
 });
 
-test('the incident chronology requires activating the physical gallery archive after all primary evidence is recovered',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;f.podRecordRecovered=true;f.incidentArchiveAccessed=false;assert.equal(missionStage(f).id,'incident-archive');f.incidentArchiveAccessed=true;assert.equal(missionStage(f).id,'investigation');});
+test('the incident chronology requires activating the physical gallery archive after all primary evidence is recovered',()=>{const f=base();f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;f.recordingsRecovered=4;f.podRecordRecovered=true;f.incidentArchiveAccessed=false;assert.equal(missionStage(f).id,'incident-archive');f.incidentArchiveAccessed=true;f.finalReview=finalReview();assert.equal(missionStage(f).id,'investigation');});

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveStoryGuidance} from '../src/game/StoryCampaignSystem.ts';
 
 test('story guidance maps every playable mission stage to a destination or archive action',()=>{
- for(const stage of ['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','pod-record','investigation','complete']){
+ for(const stage of ['diagnostics','evidence','fuse','auxiliary','coolant','life-support','relay','transmissions','pod-record','incident-archive','investigation','complete']){
   const result=resolveStoryGuidance(stage,{x:0,z:0});
   assert.ok(result.chapter>=1&&result.chapter<=5);
   assert.ok(result.chapterTitle.length>0);
@@ -129,3 +129,5 @@ test('the investigation stage remains inside Chapter 5 and uses archive guidance
  const result=resolveStoryGuidance('investigation',{x:0,z:0},[],0,{unlocked:false,galleryPowerComplete:false,recovered:[],evidenceComplete:false,chronologyComplete:false,debriefStep:'evidence'});
  assert.equal(result.chapter,5);assert.equal(result.chapterTitle,'INCIDENT RECONSTRUCTION');assert.equal(result.destination,'INVESTIGATION EVIDENCE BOARD');
 });
+
+test('incident archive guidance points to the physical forward observation terminal',()=>{const result=resolveStoryGuidance('incident-archive',{x:0,z:-90});assert.equal(result.chapter,5);assert.equal(result.chapterTitle,'INCIDENT RECONSTRUCTION');assert.equal(result.destination,'INCIDENT RECONSTRUCTION TERMINAL');assert.deepEqual(result.target,{x:0,z:-104});assert.match(result.instruction,/all 11 source-qualified chronology entries/i);});
