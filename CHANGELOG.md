@@ -692,3 +692,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Final ending reiterates the selected single adaptation outcome, preserves disputed crew statuses and leaves the return-pulse origin unresolved.
 - Added full narrative acceptance coverage for five chapters, 11 chronology entries and seven ordered cinematic beats.
 - Production gate: 1,148/1,148 tests, TypeScript and Vite passed.
+
+
+## 0.3.23 — Early-campaign crew storytelling
+- Added Case/Darren maintenance-packet dialogue and a paired archival scene.
+- Added Forrest/Mateo first-transmission dialogue and a paired evidence-comparison scene.
+- Added encounter-gated, save-persistent scene delivery, one-time crew task responses and relationship signals.
+- Added automated dialogue, scene, task, relationship and runtime integration tests.
+- Production gate: 1,154/1,154 tests, TypeScript and Vite passed.
