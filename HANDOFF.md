@@ -773,3 +773,13 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Playback starts once when the player advances from the chronology section after all 11 timeline entries are reviewed. Existing validated cutscene history persists the new ID.
 - Render deployment `dep-dcadlcoae00c73du3su0` is LIVE for gameplay commit `7d644b1661e237400f87f909aa990ef05220941c`; 1,046/1,046 tests passed, TypeScript and Vite passed.
 - Manual browser camera/narration/subtitle/skip/save acceptance remains NOT RUN.
+
+
+## Part 29 — Debrief progression save integrity (implemented and production-verified)
+- Audited the debrief restore path and found that saved step values were accepted independently of the completed visited milestones. A malformed save could jump directly to closing or restore a closed state without the prerequisite investigation steps.
+- restoreDebrief now rejects non-object and array roots, filters unknown step IDs, retains only the contiguous completed prefix in canonical order, derives the next active step from that prefix, and considers the debrief closed only when all four steps are present.
+- Legitimately completed debriefs remain complete after reload; skipped, unknown, or incomplete milestone claims cannot skip the evidence → chronology → assessment → closing sequence.
+- Added five regression tests for skipped chronology, unearned closing, valid completed-state round trip, malformed array roots, and stale completion flags.
+- The first integrated build exposed a stale test expectation that still expected the old active step after restoring one completed milestone. The assertion was updated to expect the next unvisited step; the final production gate passed.
+- Final Render deployment: dep-dcbcqp463mjs73b0tftg LIVE for commit 9c963858f9906a28af4f5cc9ac00af903fe76f78. Automated suite: 1,136/1,136 passed, 0 failed; TypeScript project build passed; Vite production build passed in 1.98s. The existing Three.js chunk-size advisory remains non-fatal.
+- Manual browser save/reload, debrief UI traversal, and cross-device acceptance remain NOT RUN.
