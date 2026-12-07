@@ -1424,4 +1424,4 @@ This milestone completes the reliability foundation for the existing objective g
 - The caveat explicitly preserves independent device/source limitations and states that temporal precedence does not establish a shared cause or the incident sequence.
 - The panel is scoped only to the incident-recording chronology entry; First Contact, Ambush and Survival receive no unsupported evidence links.
 - Added eight automated tests for ordering, malformed timestamps, scope, empty results, non-mutation and uncertainty language.
-- Production test/build and Render deployment verification pending. Manual browser acceptance pending for timeline layout, readability and responsive behavior.
+- Production verification: **1,241/1,241 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 2.16s. Render deployment `dep-dcbedi7n46os73eukj10` is **LIVE** for commit `19521c052bb6acf6730ccec2a75c3b945230136b`. Manual browser acceptance remains pending for timeline layout, readability and responsive behavior.
