@@ -113,3 +113,12 @@ test('early campaign physical evidence and first transmission trigger their own 
  assert.ok(dialogue.includes("id:'case-maintenance-case'")&&dialogue.includes("id:'forrest-first-transmission'"));
  assert.ok(scenes.includes("id:'maintenance-packet-chain'")&&scenes.includes("id:'first-transmission-review'"));
 });
+
+test('Chapter 1 terminal read and Chapter 2 life-support event are wired to contextual crew scenes',async()=>{
+ const main=await readSource('../src/main.ts');
+ const scenes=await readSource('../src/game/CrewSceneSystem.ts');
+ const relationships=await readSource('../src/game/CrewRelationshipSystem.ts');
+ assert.ok(main.includes("crewMessage('capcom-standby','diagnostics-read')"));
+ assert.ok(scenes.includes("id:'diagnostics-channel-check'")&&scenes.includes("id:'life-support-engineering-handoff'"));
+ assert.ok(relationships.includes("id:'case-nicholas'")&&relationships.includes("id:'darren-mateo'"));
+});
