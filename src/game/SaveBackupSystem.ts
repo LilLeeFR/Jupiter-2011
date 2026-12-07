@@ -32,7 +32,7 @@ export type SaveStorageLike={
  setItem(key:string,value:string):void;
  removeItem(key:string):void;
 };
-export function collectSaveEntries(storage:SaveStorageLike):Record<string,string>|null{
+function readSaveSnapshot(storage:SaveStorageLike):{ok:true;entries:Record<string,string>}|{ok:false}{
  try{
   const entries:Record<string,string>={};
   for(let i=0;i<storage.length;i++){
@@ -42,14 +42,19 @@ export function collectSaveEntries(storage:SaveStorageLike):Record<string,string
     if(value!==null)entries[key]=value;
    }
   }
-  return Object.keys(entries).length?entries:null;
- }catch{return null;}
+  return {ok:true,entries};
+ }catch{return {ok:false};}
+}
+export function collectSaveEntries(storage:SaveStorageLike):Record<string,string>|null{
+ const snapshot=readSaveSnapshot(storage);
+ return snapshot.ok&&Object.keys(snapshot.entries).length?snapshot.entries:null;
 }
 export function replaceSaveEntries(storage:SaveStorageLike,input:unknown):boolean{
  const backup=createSaveBackup(input);
  if(!backup)return false;
- const previous=collectSaveEntries(storage);
- if(!previous)return false;
+ const snapshot=readSaveSnapshot(storage);
+ if(!snapshot.ok)return false;
+ const previous=snapshot.entries;
  try{
   for(let i=storage.length-1;i>=0;i--){
    const key=storage.key(i);

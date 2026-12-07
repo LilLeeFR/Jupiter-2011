@@ -4,15 +4,16 @@ import {createSaveBackup,parseSaveBackup,collectSaveEntries,replaceSaveEntries,S
 
 const storage=(initial={})=>{
  const values=new Map(Object.entries(initial));
- let failNextSet=false,failNextRemove=false,failNextRead=false;
+ let failNextSet=false,failSetAt=Infinity,setCalls=0,failNextRemove=false,failNextRead=false;
  return {
   get length(){return values.size;},
   key(index){return [...values.keys()][index]??null;},
   getItem(key){if(failNextRead){failNextRead=false;throw new Error('read denied');}return values.get(key)??null;},
-  setItem(key,value){if(failNextSet){failNextSet=false;throw new Error('quota');}values.set(key,String(value));},
+  setItem(key,value){setCalls++;if(failNextSet||setCalls===failSetAt){failNextSet=false;throw new Error('quota');}values.set(key,String(value));},
   removeItem(key){if(failNextRemove){failNextRemove=false;throw new Error('storage denied');}values.delete(key);},
   snapshot(){return Object.fromEntries(values);},
   failSet(){failNextSet=true;},
+  failSetAfter(successfulWrites){failSetAt=setCalls+successfulWrites+1;},
   failRemove(){failNextRemove=true;},
   failRead(){failNextRead=true;}
  };
@@ -75,4 +76,37 @@ test('storage helpers and import transaction are both connected to the active ba
  assert.ok(source.includes('createSaveBackup(input)'),'storage replacement must validate the complete backup');
  assert.ok(source.includes('const previous=collectSaveEntries(storage)'),'replacement must snapshot the existing game data');
  assert.ok(source.includes('for(const [key,value] of Object.entries(previous))storage.setItem(key,value)'),'replacement must restore the prior data after a failed write');
+});
+
+test('save backup imports into a fresh browser with no existing Jupiter keys',()=>{
+ const s=storage({thirdParty:'keep',analytics:'also keep'});
+ assert.equal(collectSaveEntries(s),null);
+ assert.equal(replaceSaveEntries(s,{'jupiter2011-save-v1':'{"started":true}','jupiter2011-settings-v1':'{"audio":false}'}),true);
+ assert.deepEqual(s.snapshot(),{
+  'jupiter2011-save-v1':'{"started":true}',
+  'jupiter2011-settings-v1':'{"audio":false}',
+  thirdParty:'keep',
+  analytics:'also keep'
+ });
+});
+test('fresh-browser import rolls back partially written keys after a quota failure',()=>{
+ const s=storage({thirdParty:'keep'});
+ s.failSetAfter(1);
+ assert.equal(replaceSaveEntries(s,{'jupiter2011-save-v1':'new-save','jupiter2011-settings-v1':'new-settings'}),false);
+ assert.deepEqual(s.snapshot(),{thirdParty:'keep'});
+});
+test('save import refuses to mutate storage when the initial snapshot cannot be read',()=>{
+ const s=storage({'jupiter2011-save-v1':'old',thirdParty:'keep'});
+ const before=s.snapshot();
+ s.failRead();
+ assert.equal(replaceSaveEntries(s,{'jupiter2011-save-v1':'new'}),false);
+ assert.deepEqual(s.snapshot(),before);
+});
+test('storage snapshot distinguishes an empty game namespace from a denied read',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {fileURLToPath}=await import('node:url');
+ const source=await readFile(fileURLToPath(new URL('../src/game/SaveBackupSystem.ts',import.meta.url)),'utf8');
+ assert.ok(source.includes('function readSaveSnapshot(storage:SaveStorageLike)'));
+ assert.ok(source.includes('if(!snapshot.ok)return false;'));
+ assert.ok(source.includes('const previous=snapshot.entries;'));
 });
