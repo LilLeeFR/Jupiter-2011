@@ -978,3 +978,17 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Update integration assertions and correct two stale expectations found by the first full build.
 - [x] Verify the complete production build and live Render deployment: 1,215/1,215 tests passed, TypeScript passed, Vite passed.
 - [ ] Manually verify cabin boarding/exit, floor/gate alignment, both travel directions, shaft collision, empty-cabin calls, power lockout, save/reload and device controls in a browser.
+
+
+## Part 39 — mandatory lower-deck campaign integration
+- [x] Audit the current five-chapter campaign, six lower-deck inspection stations, elevator and inspection persistence.
+- [x] Add a mandatory Escape Pod Bay record stage after all four crew transmissions and before final investigation.
+- [x] Keep the stage inside Chapter 4 / CREW RECORDS without changing the five-chapter structure or Chapter 5 reconstruction.
+- [x] Route the objective through the elevator and aft service corridor to the existing checklist inspection station.
+- [x] Match guidance coordinates to the physical room/station placement at X=-12.25, Z=-172.65.
+- [x] Reuse existing inspection persistence so previous players retain credit and no save migration is required.
+- [x] Refresh objective and waypoint HUD immediately after checklist inspection.
+- [x] Preserve dossier uncertainty and the single selected escape-pod outcome; do not invent a second launch record.
+- [x] Add strict progression, malformed-state, story-guidance, campaign-director and physical-world integration tests.
+- [x] Production verification: 1,219/1,219 tests passed; TypeScript and Vite production builds passed; Render deployment LIVE.
+- [ ] Manually verify the full mission route in a browser, including elevator operation, lower-deck traversal, physical checklist interaction, HUD advancement, save/reload and controller/touch.
