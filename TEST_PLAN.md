@@ -852,3 +852,23 @@ Manual acceptance:
 - [ ] Recover all five primary evidence files; verify all 11 entries and review actions appear.
 - [ ] Reload before and after evidence completion; verify the gate follows restored evidence state.
 - [ ] Check keyboard focus, screen-reader announcement of the sealed message and desktop/tablet layout.
+
+
+## Part 48 — crew memory / forensic location context acceptance
+Automated coverage:
+- [x] No context appears until the selected personal memory and same-location forensic record are both recovered.
+- [x] Every memory maps only to the forensic record from its exact authored compartment.
+- [x] Both personal memory entries for a crew member compartment can reference the same independently recovered physical record.
+- [x] A record from a different compartment cannot create a link.
+- [x] Invalid memory and forensic IDs fail closed.
+- [x] Context language explicitly limits the relationship to shared location and preserves independent source histories.
+- [x] Resolver does not mutate discovery arrays or canonical catalogs.
+- [x] Production gate: 1,255/1,255 tests, TypeScript and Vite passed; Render LIVE.
+
+Manual browser acceptance still required:
+- [ ] Recover each memory and its matching forensic record; confirm the context appears only after both are found.
+- [ ] Recover an unrelated forensic record and confirm it does not appear in the memory context.
+- [ ] Confirm all six compartment mappings and both memory entries per location.
+- [ ] Confirm the panel remains readable with keyboard navigation, screen reader, small desktop and tablet widths.
+- [ ] Play and stop memory voice playback with the context visible; verify no overlapping or duplicated speech.
+- [ ] Reload with partial and complete discoveries and verify the same context appears without resetting or revealing undiscovered records.
