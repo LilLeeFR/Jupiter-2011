@@ -1086,3 +1086,12 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 - Automated verification: 1,305/1,305 tests passed; TypeScript and Vite production build passed (1.69s).
 - Manual browser, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
 - Next part: Part 58 — continue the connected incident investigation route, auditing Ambush and Survival gates and the handoff into the final evidence review without inventing undocumented incident actions.
+
+## Part 58 handoff
+- Latest code revision: `5c793de050f57aec5abef8101fce438617b79d16`.
+- Render deployment `dep-dcbhk7mc6qcc73c5fv8g` is LIVE.
+- First Contact station activation now independently requires the three ordered physical analysis passes, archive access and the correct beat order.
+- Ambush and Survival retain strict previous-beat ordering and archive-access requirements.
+- Production gate: 1,308/1,308 tests passed; TypeScript and Vite production build passed.
+- Manual browser/device and accessibility acceptance remain outstanding.
+- Next part: Part 59 — audit and improve the chronology-to-final-debrief handoff, including persistence and the post-game unlock boundary without weakening evidence gates.
