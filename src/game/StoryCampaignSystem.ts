@@ -58,7 +58,7 @@ const postgameDestinations=[
  {id:'crew-memorial',name:'UNSENT CREW MEMORIAL',room:'FORWARD OBSERVATION GALLERY',x:0,z:-86.5,instruction:'Review and preserve the unfinished crew memorial without assigning unverified outcomes.'},
  {id:'signal-echo',name:'CACHED RETURN-PULSE TRACE',room:'FORWARD OBSERVATION GALLERY',x:3.25,z:-99,instruction:'Recover the cached return-pulse trace. Its origin remains unverified.'}
 ] as const;
-export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,recoveredRecordingIds:readonly string[]=[],yaw=0,postgame?:PostgameGuidanceState):StoryGuidance{
+export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,recoveredRecordingIds:readonly string[]=[],yaw=0,postgame?:PostgameGuidanceState,firstContactReviewComplete=false):StoryGuidance{
  const safePosition={x:Number.isFinite(position?.x)?position.x:0,z:Number.isFinite(position?.z)?position.z:0};
  const safeYaw=Number.isFinite(yaw)?yaw:0;
  const chapter=chapters[stage];
@@ -86,7 +86,7 @@ export function resolveStoryGuidance(stage:StoryStageId,position:StoryPosition,r
   if(!next)return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:'INCIDENT TIMELINE / CREW ARCHIVE',instruction:'All listed transmissions are recovered. Review the incident timeline and crew archive.',direction:'ARCHIVE ACCESS',distance:null,target:null};
   return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:next.name,instruction:'Recover the remaining crew transmissions. The next recorder is in '+next.room+'.',direction:directionCue(next.x-safePosition.x,next.z-safePosition.z,safeYaw),distance:next.distance,target:{x:next.x,z:next.z}};
  }
- const target=destinations[stage];
+ const target=stage==='first-contact'&&firstContactReviewComplete?{name:'FIRST CONTACT ARCHIVE STATION',room:'FORWARD OBSERVATION GALLERY',x:3.15,z:-101.2,instruction:'The three analysis passes are preserved. Review the source-qualified First Contact reconstruction at the archive station; the exact time and complete sequence remain unknown.'}:destinations[stage];
  const distance=distanceTo(safePosition,target);
  return {chapter:chapter.chapter,chapterCount:5,chapterTitle:chapter.title,destination:target.name,instruction:target.instruction,direction:directionCue(target.x-safePosition.x,target.z-safePosition.z,safeYaw),distance,target:{x:target.x,z:target.z}};
 }
