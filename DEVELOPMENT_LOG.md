@@ -1348,3 +1348,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 9. The first test runs exposed stale assumptions in two cinematic resolver tests; corrected the fixtures and reran the complete production gate. Final result: **1,221/1,221 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.76s. Existing Three.js >500 kB warning remains non-fatal.
 10. Verified Render deployment `dep-dcbduhhikr3c738b0ojg` is LIVE for commit `16c9e8da99d415740aa99f951e3fea5a8b716f10`.
 11. Manual browser acceptance remains pending for the full mission/cinematic sequence, close/escape behavior, skip, save/reload, prior checklist credit and controller/touch.
+
+## Part 41 — dialogue-aware cinematic playback
+1. Audited all seven cinematic cue timelines, cue text lengths, character voice rates, radio pre-roll/interline delays and the AudioManager speech watchdog.
+2. Confirmed the runtime previously advanced the camera independently of voice playback. Fixed cue timestamps could start a new utterance before the previous line finished, causing AudioManager to cancel the previous utterance.
+3. Added a pure playback-clock module with finite-value handling, frame-delta bounds, duration bounds and a speech-pending hold.
+4. Added a per-cinematic speechPending flag. Each cue's AudioManager completion callback releases the hold only if its original cinematic is still the active instance.
+5. Preserved the no-audio fallback: if speech synthesis is disabled or unavailable, the audio manager returns false and the cinematic timeline keeps moving.
+6. Preserved skip and completion behavior. The active scene is cleared before stopping speech, so the cancellation callback cannot mutate the completed scene; normal completion still records history and resolves the next pending story beat.
+7. Added unit tests for pause/resume, duration and delta clamps, NaN handling and monotonic time, plus source-level integration assertions for callback ownership and skip wiring.
+8. The first full build caught a strict floating-point equality in a test (2.4499999999999997 versus 2.45); changed that assertion to a tight tolerance. No runtime workaround or test removal was used.
+9. Final production gate on commit e51700acce7e6088131c4f48e7749112f8d26db1: **1,226/1,226 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed in 1.66s. Existing Three.js >500 kB warning remains non-fatal.
+10. Verified Render deployment dep-dcbe19eq1p3s73ff8ia0 is LIVE.
+11. Manual browser acceptance remains pending for real browser speech/camera synchronization, no-audio fallback, skip, subtitle display and device controls.
