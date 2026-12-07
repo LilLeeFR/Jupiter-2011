@@ -638,3 +638,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Added guarded collection of Jupiter save entries for export.
 - Centralized import replacement and rollback, preserving unrelated localStorage keys and restoring the previous Jupiter key set when a write/removal fails where possible.
 - Added storage failure-injection and UI integration regression tests.
+
+
+## 0.3.15 — Safe player checkpoint persistence
+- Added version-16 player position and facing checkpoint data with validation and yaw normalization.
+- Restores checkpoints only when within hull bounds and clear of active collision geometry; preserves older saves without checkpoints.
+- Retains the last safe standing location instead of overwriting it during hiding or vent traversal.
+- Added checkpoint and runtime integration regression tests.

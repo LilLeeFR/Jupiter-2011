@@ -1164,3 +1164,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added simulated Storage tests for blocked reads, quota/write failures, removal failures, unrelated keys, invalid input and rollback. Added source integration tests verifying the actual UI invokes the helpers.
 - Gameplay commit `7721f533269b78af30f9bad0deede3679105b25a`: **1,096/1,096 tests passed, 0 failed**; TypeScript PASS; Vite PASS (`1.57s`). Render deployment `dep-dcbbn84ipgvc73bd5oh0` LIVE.
 - Browser file-picker/download, cross-profile import, Safari/iPad and real quota-exhaustion acceptance remain NOT RUN. Rollback is best-effort when browser storage continues rejecting writes.
+
+
+## 2026-12-07 — Part 24 safe player checkpoint persistence
+- Re-audited the actual main branch's version-15 Save type, five-second autosave loop, PlayerController and Continue path. The autosave persisted campaign flags and systems but omitted player x/z and facing yaw, so reloads restarted at the default constructor spawn.
+- Added `SaveCheckpointSystem` to validate finite coordinates within the playable hull and normalize heading. Save schema advances to version 16; older saves without checkpoint data remain supported and safely use the original spawn.
+- Added PlayerController safe-checkpoint validation and restoration. It checks current active collision geometry and hull limits before applying position, yaw, camera transform and zero velocity; rejected checkpoints leave the player unchanged.
+- Wired autosave to preserve the last safe standing checkpoint. Hiding and vent traversal do not overwrite it. Load restores saved open-door collider state before testing the checkpoint so valid positions near open doors are not rejected by stale closed-door collision.
+- Added unit and integration coverage for valid/invalid checkpoint values, legacy fallback, yaw normalization, camera restore, collision/hull rejection, velocity reset and main save/load wiring.
+- Gameplay commit `e2c161127990d76baa7a11c4eab9fa5b4fbf6694`: **1,104/1,104 tests passed, 0 failed**; TypeScript PASS; Vite PASS (`1.55s`). Render deployment `dep-dcbcd6gae00c73f1qdgg` LIVE.
+- Existing Three.js 506.50 kB chunk-size advisory remains. Browser reload at real room positions, hide/vent checkpoint behavior, Safari/iPad and controller acceptance remain NOT RUN.

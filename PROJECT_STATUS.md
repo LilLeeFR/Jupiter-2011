@@ -2,8 +2,8 @@
 
 **Project:** JUPITER 2011: THE LAST TRANSMISSION  
 **Branch:** main  
-**Latest verified gameplay/source revision:** 7721f533269b78af30f9bad0deede3679105b25a (Part 23 save-backup transaction safety; 1,096/1,096 tests, TypeScript and Vite production build passed).  
-**Latest verified deployment:** dep-dcbbn84ipgvc73bd5oh0 — LIVE (commit 7721f533269b78af30f9bad0deede3679105b25a; 1,096/1,096 tests, TypeScript and Vite production build passed).
+**Latest verified gameplay/source revision:** e2c161127990d76baa7a11c4eab9fa5b4fbf6694 (Part 24 validated player checkpoint persistence; 1,104/1,104 tests, TypeScript and Vite production build passed).  
+**Latest verified deployment:** dep-dcbcd6gae00c73f1qdgg — LIVE (commit e2c161127990d76baa7a11c4eab9fa5b4fbf6694; 1,104/1,104 tests, TypeScript and Vite production build passed).
 
 ## Repository and deployment
 - Repository: https://github.com/LilLeeFR/Jupiter-2011
@@ -1136,3 +1136,25 @@ This milestone completes the reliability foundation for the existing objective g
 8. Added failure-injection tests for read, removal and quota errors.
 9. Added UI integration tests to prevent the controls bypassing the helpers.
 10. Ran the production gate and deployed the verified result. Manual browser/device tests remain outstanding.
+
+
+## Part 24 — Safe player checkpoint persistence (implemented and production-verified)
+- The main save schema previously stored mission facts, doors, enemy and survival state but omitted player coordinates and heading. The five-second autosave therefore preserved campaign progress while every page reload resumed the player at the constructor spawn.
+- Added version 16 checkpoint data with finite, hull-bounded x/z coordinates and normalized yaw. Legacy saves without checkpoint data continue to load at the established spawn.
+- PlayerController now validates checkpoint clearance against current active colliders and hull bounds before restoring position, camera orientation and zero velocity. Invalid or obstructed checkpoints fail closed without moving the player.
+- Save captures only a safe standing position; entering a hiding spot or maintenance vent cannot overwrite the last safe checkpoint. Door states are restored before checkpoint collision validation so an opened doorway remains traversable.
+- Added unit tests for checkpoint parsing, invalid/tampered values, legacy save fallback, orientation restoration, collision rejection, hull rejection and velocity reset; added main-runtime integration assertions.
+- Production gate: **1,104/1,104 tests passed, 0 failed**, TypeScript PASS, Vite PASS (`1.55s`). Render deployment `dep-dcbcd6gae00c73f1qdgg` LIVE for gameplay commit `e2c161127990d76baa7a11c4eab9fa5b4fbf6694`. Three.js chunk-size advisory remains.
+- Manual browser reload at multiple rooms, doorway/vent/hiding edge cases, Safari/iPad and controller acceptance remain NOT RUN. Checkpoint persistence does not yet add a lower deck/elevator; those remain separate roadmap work.
+
+### Ten-step implementation record
+1. Rechecked actual main-branch save schema, periodic autosave cadence and Continue flow.
+2. Confirmed the save payload omitted player position and facing yaw, despite five-second autosaves.
+3. Confirmed PlayerController initializes at the title spawn and had no safe restore API.
+4. Added a versioned, typed checkpoint record with strict finite-value and hull-bound validation.
+5. Normalized saved yaw to a stable signed angle.
+6. Added collision-aware PlayerController restore and safe-position checks.
+7. Wired autosave to retain the last safe standing checkpoint, excluding active hiding and vent traversal.
+8. Restored saved doors before validating checkpoint collision so open doors remain passable.
+9. Preserved compatibility with legacy version-15 saves that have no checkpoint and added regression tests for all paths.
+10. Ran the full production gate and verified Render LIVE. Manual browser/device acceptance remains outstanding.

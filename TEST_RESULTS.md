@@ -1367,3 +1367,16 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Existing Three.js chunk-size advisory remains; production build succeeded.
 - Browser download/file-picker, clean-profile import, Safari/iPad and physical storage quota failure tests: NOT RUN.
 - Rollback is best-effort if browser storage continues rejecting writes during recovery; the importer does not reload after a failed transaction.
+
+
+## Part 24 — safe player checkpoint persistence
+- Added checkpoint serialization with strict finite coordinate validation, conservative playable-hull bounds and normalized yaw.
+- Added PlayerController restoration of position, facing, camera and zero velocity, rejected when the saved point is outside the hull or overlaps an active collider.
+- Confirmed old version-15 saves without a checkpoint remain loadable at the default spawn.
+- Confirmed autosave retains the last safe standing position rather than saving while hidden or traversing the vent. Saved doors are applied before checkpoint collision validation.
+- Added checkpoint unit tests and main save/load integration assertions.
+- Full suite: **1,104 passed, 0 failed**.
+- TypeScript project check: PASS.
+- Vite production build: PASS (`✓ built in 1.55s`).
+- Render deployment `dep-dcbcd6gae00c73f1qdgg`: LIVE for gameplay commit `e2c161127990d76baa7a11c4eab9fa5b4fbf6694`.
+- Manual browser reload/room-position, hiding/vent, Safari/iPad and controller tests: NOT RUN.
