@@ -1529,3 +1529,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render deployment `dep-dcbdp0niu5ks738aqcj0` is LIVE for commit `2b82038f3dc091dd554cfd3ce4db5c5bfa0e0903`.
 - The existing Three.js >500 kB chunk-size advisory remains non-fatal.
 - Manual browser/device acceptance remains NOT RUN: boarding/exit, both travel directions, gate and shaft collision, empty-cabin calls, power interlock, independent player/elevator save restoration, motor audio/light, controller/touch and responsive layout.
+
+
+## 2026-12-07 — Part 39 lower-deck campaign integration
+- Added mandatory pod-record stage after the four crew transmissions and before final investigation.
+- The stage is backed by the existing persisted escape-pod-checklist inspection in the Escape Pod Bay; no new save schema or destructive migration is required.
+- Added a physical guidance target at X=-12.25, Z=-172.65, matching the existing aft-room inspection station and elevator-accessible lower-deck route.
+- Added tests for stage order, strict boolean gating, final-review transition, waypoint guidance, physical placement and campaign chapter coverage.
+- Final Render production gate: **1,219 tests, 1,219 passed, 0 failed, 0 skipped**.
+- TypeScript project build passed; Vite production build passed in 1.63s. Existing Three.js >500 kB chunk advisory remains non-fatal.
+- Render deployment dep-dcbdrtfja79c73ap09c0 is LIVE for commit 9091ac23210115727b50df8e64b5fbfec4d93e4c.
+- Manual browser/device acceptance remains NOT RUN: elevator boarding/travel, lower-deck corridor and Escape Pod Bay access, checklist interaction, immediate HUD advancement, save/reload and controller/touch.
