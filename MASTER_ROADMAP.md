@@ -910,3 +910,15 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add Case/Nicholas and Darren/Mateo relationship arcs.
 - [x] Production gate: 1,159/1,159 tests, TypeScript and Vite PASS; Render deployment dep-dcbd4roae00c73f3432g LIVE.
 - [ ] Manually verify Chapter 1/2 pacing, scene order, browser speech/subtitles, save/reload and device input.
+
+
+## Part 34 — Environmental exploration and evidence cross-referencing
+- Added six evidence-pair cross-references. Each analysis becomes available only after the player has physically recovered both original records, and the player must explicitly review it in the Vessel Survey journal. Reviewed comparisons persist separately from the original forensic collection.
+- Added cautious analyst prompts and conclusions for habitation/storage, navigation/security clocks, medical/engineering, signal/airlock, armory/cargo and escape/auxiliary-power records. The comparisons preserve source limitations and do not invent a culprit, cause, extra escape outcome or alternate ending.
+- Fixed an existing exploration-mapping defect: the six lower-deck rooms were present in the 15-zone survey catalog, but runtime zone selection mapped them to the generic command deck. Added a centralized room-name resolver so Armory, Cargo Bay, Security, Airlock, Escape Pod Bay and Auxiliary Power now each record their own survey discovery. Maintenance vents and corridor fallbacks retain their prior behavior.
+- Updated the survey panel instructions and corrected its initial zone count from 9 to 15. Added unit and integration tests for cross-reference unlock/review/persistence safety and all six lower-deck room mappings.
+- Two intermediate Render builds exposed a mismatched uncertainty assertion and a TypeScript narrowing issue; both were corrected. Final production verification: **1,171/1,171 tests passed, 0 failed**; TypeScript PASS; Vite production build PASS (2.39s). The existing Three.js >500 kB advisory remains non-fatal.
+- Verified gameplay source commit `1a0c36001932c06ecd1ec5f669fee9bfca04359f` in LIVE Render deployment `dep-dcbd7fu8bjmc73ac05t0`. Manual browser exploration, cross-reference UI review, save/reload and controller/touch acceptance remain NOT RUN.
+
+- [x] Part 34: six physical evidence pairs unlock explicit journal cross-reference reviews; the six aft compartments now resolve to distinct survey zones.
+- [ ] Manually verify evidence pair unlocks, journal review persistence and lower-deck room discovery in a live browser.
