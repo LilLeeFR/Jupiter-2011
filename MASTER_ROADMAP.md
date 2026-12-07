@@ -1015,3 +1015,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [x] Add unit tests for pause/resume, elapsed-time bounds, invalid deltas and runtime integration.
 - [x] Production verification: 1,226/1,226 tests passed; TypeScript and Vite production builds passed; Render deployment LIVE.
 - [ ] Manually verify actual browser voices, speech-disabled mode, skip during speech, and controller/touch.
+
+## Part 42 — cinematic character identity and presentation
+- [x] Add canonical full-name attribution for all four speakers used in authored cinematic cues: Case D. Baker, Forrest Waldron, Joseph J. Bartolozzi and Nicholas Stewart.
+- [x] Update the speaker attribution in sync with each newly selected cinematic cue.
+- [x] Add a clear source-identification placeholder before the first dialogue cue.
+- [x] Add a dedicated speaker line between the cinematic title and dialogue caption without changing existing story text or cue timing.
+- [x] Mark the speaker and dialogue caption as polite live regions for assistive technology.
+- [x] Style the speaker attribution within the existing restrained analog archive visual language.
+- [x] Add tests for all canonical mappings, every authored cue, runtime updates, accessibility markup and styling.
+- [x] Production verification: 1,230/1,230 tests passed; TypeScript and Vite production build passed; Render deployment LIVE.
+- [ ] Manually verify all seven scenes, speaker-to-voice alignment, subtitle settings, small-screen layout and screen-reader announcements in a browser.
