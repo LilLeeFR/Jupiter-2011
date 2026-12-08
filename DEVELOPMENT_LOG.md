@@ -1577,3 +1577,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added three regressions for stale unlock revocation, malformed proof values and epilogue closure after revocation.
 - Verified on Render: 1,311 tests passed, zero failed; TypeScript and Vite production build passed; deployment dep-dcbhm473l46c738b5ef0 LIVE.
 - Manual browser and full-playthrough acceptance remain outstanding.
+
+
+## 2026-12-07 — Part 60: Final epilogue authorization
+- Audited the full final-review → debrief → post-game archive → epilogue path.
+- The final epilogue retrieval helper now requires explicit literal-true debrief completion in addition to the completed four-fragment archive. Both UI call sites supply the live debrief completion result.
+- Added regression coverage for false, malformed and omitted debrief proof while all archive fragments are present.
+- No ending text, selected-dossier outcome or canon interpretation was altered.
+- Render verification: 1,313 tests passed, zero failed; TypeScript and Vite production build passed; deployment dep-dcbmc5t9lljc73doul5g LIVE.
+- Manual gameplay and accessibility/device acceptance remain outstanding.
