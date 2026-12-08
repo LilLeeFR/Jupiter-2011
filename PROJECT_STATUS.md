@@ -1762,4 +1762,4 @@ This milestone completes the reliability foundation for the existing objective g
 ### Part 80 — engineering hidden-effect ownership
 - Corrected coolant-steam particle coordinates to be local to the engineering valve and explicitly parented the effect to the ENGINEERING room's existing door-aware render chunk.
 - The existing `shouldUpdateChunkEffect` guard now sees the actual room chunk visibility, so hidden-room particle positions stop updating while that room chunk is hidden.
-- Automated verification and Render deployment: pending. Manual visual inspection of steam placement, room transitions, door behavior and device profiling remain outstanding.
+- Verification: 1,368 tests passed, 0 failed; TypeScript passed; Vite 96 modules, 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` is LIVE for revision `ee17f487f3f05600e7ea7d7f6185ff2affe32732`. Manual visual inspection of steam placement, room transitions, door behavior and device profiling remain outstanding.
