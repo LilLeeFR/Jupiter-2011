@@ -2,7 +2,7 @@
 
 A browser-based first-person analog science-fiction horror project.
 
-**Current status:** Expanded playable Vite/TypeScript/Three.js campaign slice with five chapters, ordered mission progression, crew records, incident reconstruction, evidence/debrief review and a single selected adaptation ending. Parts 59–60 harden post-game archive prerequisites and require sealed-debrief proof at the final epilogue gate. Part 61 enforces chronological ordering across the campaign cinematic sequence, including resumed saves. This remains an in-progress game, not a finished campaign; the selected Fanon continuity is not official canon.
+**Current status:** Expanded playable Vite/TypeScript/Three.js campaign slice with five chapters, ordered mission progression, crew records, incident reconstruction, evidence/debrief review and a single selected adaptation ending. Parts 59–60 harden post-game archive prerequisites and require sealed-debrief proof at the final epilogue gate. Part 61 enforces chronological ordering across the campaign cinematic sequence, including resumed saves. Part 62 protects safe player checkpoints during elevator travel and validates deck consistency in current saves. This remains an in-progress game, not a finished campaign; the selected Fanon continuity is not official canon.
 
 ## Development
 Node.js 20.19+ (or 22.12+); run `npm install`, `npm run dev`, `npm run typecheck`, and `npm run build`.
