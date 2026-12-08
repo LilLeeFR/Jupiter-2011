@@ -1988,3 +1988,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added test coverage for exact shared chunk boundaries, final endpoint inclusion, gaps, malformed intervals, non-finite and out-of-range coordinates, and integration of one lookup rule on both decks.
 - Existing bundle advisory: Three.js 506.50 kB minified / 128.30 kB gzip.
 - Manual lower-deck boundary visual inspection, elevator ride, door transitions, desktop/iPad profiling and controller acceptance were not performed.
+
+
+## Part 80 — engineering hidden particle effect
+- Added an integration regression test asserting the coolant-steam Points object is positioned at the engineering valve, parented to the ENGINEERING room chunk, animated with local offsets and gated by its parent chunk visibility.
+- Test/build totals and Render deployment status: pending verification.
