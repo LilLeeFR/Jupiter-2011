@@ -1446,3 +1446,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add integration regression coverage.
 - [x] Production gate passed: 1,370 tests, TypeScript and Vite build; gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b` deployed LIVE as `dep-dcc42a6tlv9c73ev21ag`.
 - [ ] Manually inspect lighting re-entry and profile supported devices.
+
+
+## Part 83 — bounded open-door chunk retention
+- [x] Stop open room/deck pressure doors from pinning distant chunks active after the player leaves.
+- [x] Preserve existing doorway prewarm radii and player-occupancy rendering so chunks still activate before entry.
+- [x] Cover room, command-deck and aft-service entrance behavior with unit/integration regression tests.
+- [x] Production gate passed: 1,371 tests, TypeScript and Vite; gameplay commit `ddc3fd7d78b117a4d6ec3116afce3217637b0692` deployed LIVE as `dep-dcc4968u01pc73asqj70`.
+- [ ] Manually inspect doorway visibility and re-entry transitions; profile first-open hitching, frame times, draw calls and memory on desktop/iPad.
