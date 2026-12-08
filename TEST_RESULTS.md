@@ -1807,3 +1807,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Automated production gate: 1,322/1,322 tests PASS; 0 failures; TypeScript build PASS; Vite production build PASS (96 modules transformed, 1.81s).
 - Render deployment: dep-dcbmh9askpls73foq44g LIVE, commit 1ca4e3a3887651f0225c9b3247d45a9889a95c6f.
 - Manual browser reload mid-cinematic, audio interruption, skip/resume, campaign save/reload, controller/touch and accessibility acceptance: NOT RUN.
+
+
+## Part 64 — Campaign restore and cinematic order
+- Objective/chapter/waypoint UI refresh occurs after save restoration and legacy crew-era migration.
+- Saved cinematic recovery requires an exact match with the earliest currently eligible unseen scene; invalid, stale, out-of-order and prerequisite-ineligible IDs are rejected.
+- Resume begins only after cinematic playback functions are initialized.
+- Automated production gate: 1,326/1,326 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 1.78s).
+- Render: dep-dcbmjc1ksfps73calfh0 LIVE; source/test commit 38b1c77cbbe2b3640e5609ec090a4990c2f5ca4b.
+- Manual chapter reload, objective and waypoint validation, cinematic reload, controller/touch and accessibility acceptance: NOT RUN.
