@@ -1555,3 +1555,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Added two regression tests: all four fragments do not reveal the epilogue without literal `true` debrief proof, and omitted proof remains locked. Existing ending text and canonical selected-dossier outcomes were not changed.
 - Production gate: 1,313/1,313 tests passed; zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.52s). Render deployment `dep-dcbmc5t9lljc73doul5g` is LIVE for commit `2aee1f780620aba9af709cb721f84ad25c7c4c4b`.
 - Manual browser epilogue interaction, full playthrough, save/reload and device/accessibility acceptance remain NOT RUN.
+
+
+## Part 61 — Campaign cinematic chronology and resume integrity
+- Audited the five-chapter mission sequence, authored cutscene catalog, physical objective handlers, pending cinematic resolver, save history restoration and player checkpoint integration.
+- Fixed a real resumed-save chronology defect in `src/game/CinematicHistorySystem.ts`: later maintenance, life-support, relay, archive-reconstruction and final-ending cinematics can no longer overtake the immediately preceding completed story scene. In particular, a save with completed maintenance/electrical facts but unfinished pre-launch checkpoints cannot jump ahead of the 2016 recovery-opening cinematic.
+- The sequence now requires recovery-opening before maintenance-case-review; maintenance-case-review before life-support-stable; life-support-stable before relay-return; relay-return before archive-reconstruction; and archive-reconstruction before final-archive-ending. Existing legacy combined-incident history migration remains intact.
+- Added three resolver regressions and updated the runtime integration assertion for the stricter ending sequence.
+- Production gate: 1,316/1,316 tests passed; zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.52s). Render deployment `dep-dcbmdrbj11ns73dlsctg` is LIVE for commit `bc6cfd2b9070d5543712685aa8fc163921de98c0`.
+- Manual browser playthrough, save/reload across a real campaign, cutscene skip/resume, controller/touch and accessibility acceptance remain NOT RUN.
