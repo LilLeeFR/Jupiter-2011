@@ -197,6 +197,7 @@ function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name
  const doorRoots=new Set(interactables.filter(target=>target.action==='door'&&target.door).map(target=>target.door!));
  const roomGroups=allRooms.map(([side,z,name])=>({side,z,name,group:attachChunk('room-'+name.toLowerCase().replaceAll(' ','-'),'room',{minX:side<0?-15.5:5.2,maxX:side<0?-5.2:15.5,minZ:z-7.2,maxZ:z+7.2},name,undefined,{x:side*5,z,distance:5.5},z<=-110?'lower':'upper')}));
   const engineeringRoomGroup=roomGroups.find(item=>item.name==='ENGINEERING');if(engineeringRoomGroup){scene.remove(coolantSteam);engineeringRoomGroup.group.add(coolantSteam);}
+  for(const apparition of crewApparitions){const room=roomGroups.find(item=>Math.abs(apparition.baseX)>5.2&&Math.abs(apparition.baseX)<15.6&&Math.abs(apparition.baseZ-item.z)<=7.25);if(room){scene.remove(apparition.group);room.group.add(apparition.group);}}
  const deckGroup=attachChunk('command-deck','deck',{minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70},'COMMAND DECK BULKHEAD',undefined,{x:0,z:-71,distance:6});
  const galleryGroup=attachChunk('observation-gallery','gallery',{minX:-5.2,maxX:5.2,minZ:-110,maxZ:-81.5},'FORWARD OBSERVATION BULKHEAD',undefined,{x:0,z:-82,distance:6});
  const crewEraStations=[
