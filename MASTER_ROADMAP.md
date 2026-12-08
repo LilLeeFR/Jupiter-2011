@@ -1301,3 +1301,17 @@ Verified build: 1,331/1,331 tests passed; TypeScript passed; Vite production bui
 - [ ] Complete controller, touch and accessibility acceptance.
 
 Verified build: 1,334/1,334 tests passed; TypeScript passed; Vite production build passed (96 modules). Render deployment `dep-dcc1miu7bikc738uier0` LIVE.
+
+
+## Part 69 — Current save checkpoint integrity (completed)
+
+- [x] Require a complete checkpoint in version-18 saves.
+- [x] Require finite x, z and yaw values.
+- [x] Require explicit valid checkpoint and elevator deck identifiers.
+- [x] Reject checkpoint/elevator deck disagreement.
+- [x] Preserve legacy version-15/16/17 compatibility.
+- [x] Add regression coverage for missing and malformed current-version checkpoint fields.
+- [x] Verify Render automated tests and production deployment.
+- [ ] Manually test corrupted-save handling and checkpoint restoration on both decks.
+
+Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed; Render deployment `dep-dcc1o0lg1s2s73ej7afg` LIVE.
