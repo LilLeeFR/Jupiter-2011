@@ -1296,3 +1296,8 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Both upper and lower corridor geometry now use `worldChunkIndexAt` with half-open intervals. Shared boundaries belong to the next chunk, while the final endpoint is assigned to the final chunk. Invalid/gapped/out-of-range coordinates fail closed.
 - Verification: 1,367 tests passed, TypeScript passed, Vite 96 modules / 1.71 s.
 - Outstanding: visually inspect lower-deck chunk boundaries and doors, ride the elevator both directions, verify no pop-in, and profile frame times/draw calls/GPU memory on desktop and iPad. Three.js warning remains 506.50 kB minified / 128.30 kB gzip. No FPS gain claimed.
+
+
+## Part 80 handoff — engineering hidden effect
+- Coolant steam was a scene-root Points object with world-space vertices; its parent visibility guard could not detect that the engineering room was hidden. It now has a valve-local origin, local animated particle offsets and explicit ENGINEERING room-chunk parenting.
+- Production test/build and deployment verification pending. Manual browser visual inspection and device performance profiling remain outstanding.
