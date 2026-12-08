@@ -23,7 +23,7 @@ test('chronology review is required before advancing the chronology debrief sect
 });
 
 test('restoration rejects a debrief that skips the chronology step',()=>{
- assert.deepEqual(restoreDebrief({step:'closing',visited:['evidence','assessment','closing'],closed:true}),{step:'chronology',visited:['evidence'],closed:false});
+ assert.deepEqual(restoreDebrief({step:'closing',visited:['evidence','assessment','closing'],closed:true}),initialDebrief());
 });
 test('restoration rejects a closing milestone without its prerequisites',()=>{
  assert.deepEqual(restoreDebrief({step:'closing',visited:['closing'],closed:true}),initialDebrief());
