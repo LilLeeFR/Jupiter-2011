@@ -1692,3 +1692,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 **Verification:** 1,336 tests passed, 0 failed. TypeScript project build passed. Vite transformed 96 modules and built in 1.65s. Render deployment `dep-dcc1o0lg1s2s73ej7afg` is LIVE for gameplay/test commit `bd14e5141124f7b6bb8a30d71e5565908ee02899`.
 
 **Not verified manually:** Importing malformed saves in a browser, restoring upper/lower deck checkpoints in an actual session, and full campaign reload acceptance.
+
+## Part 70 — Investigation persistence damage reporting
+
+- Audited separately persisted campaign investigation records: debrief, incident chronology reconstruction, archive station access, incident-beat reviews, First Contact review, pre-launch crew-era progress, gallery-array power, and post-game archive progress.
+- Previously, malformed JSON in these records was caught and silently replaced with initial state. This could make players believe their review progress was retained when it had actually been reset, and could leave dependent archive/post-game state inconsistent.
+- Startup now records damage when any of these persisted records cannot be parsed and displays one clear warning after the toast UI is ready. The affected record still resets safely through its existing fail-closed initializer; unrelated records are retained. Missing keys remain normal for a new game and do not trigger the warning.
+- Regression coverage checks every critical story record catch path and the visible warning.
+- Automated tests: pending Render build verification. Manual corrupted-storage/browser recovery acceptance remains outstanding.
