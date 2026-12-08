@@ -1960,3 +1960,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+## Part 77 — Upper transit spine chunk segmentation
+- Render build command: `npm ci && npm run build` (which runs `npm test && tsc -b && vite build`).
+- Automated tests: **1,360 passed, 0 failed**.
+- TypeScript project build: passed (the chained production command proceeded to Vite).
+- Vite: 96 modules transformed; production build completed in 1.74 s.
+- Existing warning: Three.js vendor chunk 506.50 kB minified / 128.30 kB gzip, above Vite's 500 kB advisory threshold.
+- New coverage: contiguous 12 m maximum spine segmentation, short final section, invalid input handling, and integration guard that the world builder uses the segmented sections for upper spine floor/ceiling/rails/cylinders.
+- Manual browser visual inspection, door-open/close transitions, no-pop acceptance, frame-time/GPU profiling and iPad/controller testing were not performed.
