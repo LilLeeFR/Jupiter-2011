@@ -237,3 +237,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Crew apparitions are now explicitly parented to the matching room chunk using their authored room coordinates. Their update loop skips hidden-parent apparitions, clears their animation-budget accumulator, keeps encounter age advancing, and suppresses hidden visual/audio work until the room becomes visible again.
 - This is a correctness/per-frame-work reduction, not a measured FPS claim. No device profiling or visual acceptance run is represented here.
 - Production verification: 1,369 tests passed, 0 failed; TypeScript project build passed as part of the successful chained production build; Vite transformed 96 modules and built in 1.73 s. Render deployment `dep-dcc40kmc6qcc73a2h1s0` is LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39` before this documentation-only follow-up. The Three.js vendor chunk remains 506.50 kB minified / 128.30 kB gzip and retains the existing size warning.
+
+
+## Part 82 — hidden-room dynamic lighting updates
+- Audit found that the observation-gallery main/emergency light intensities and engineering coolant-alarm light intensity were assigned every frame even while their owning door-aware room chunks were hidden.
+- The frame loop now performs those intensity writes only while each light's owning parent chunk is visible. Their intensity formulas remain unchanged, so the correct power/alarm state and current sinusoidal phase are applied on the first visible update after re-entry.
+- This avoids unnecessary hidden-room property updates; it is not a measured FPS, draw-call or GPU-time claim. Production verification pending. Manual visual and device profiling remain outstanding.
