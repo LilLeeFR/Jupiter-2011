@@ -13,7 +13,7 @@ export function instanceStaticBoxes(root:T.Object3D,candidates:readonly T.Mesh[]
  let preservedMeshes=0;
  for(const mesh of candidates){
   const meshParent=mesh.parent;if(meshParent===null){preservedMeshes++;continue;}let belongsToRoot=false;for(let ancestor:T.Object3D|null=meshParent;ancestor!==null;ancestor=ancestor.parent)if(ancestor===root){belongsToRoot=true;break;}
-  if(!belongsToRoot||protectedMeshes.has(mesh)||!(mesh.geometry instanceof T.BoxGeometry)||Array.isArray(mesh.material)||mesh.material.transparent||mesh.visible===false||mesh.renderOrder!==0||mesh.morphTargetInfluences||mesh.customDepthMaterial!=null||mesh.customDistanceMaterial!=null||mesh.onBeforeRender!==T.Object3D.prototype.onBeforeRender||mesh.onAfterRender!==T.Object3D.prototype.onAfterRender){preservedMeshes++;continue;}
+  if(!belongsToRoot||protectedMeshes.has(mesh)||!(mesh.geometry instanceof T.BoxGeometry)||Array.isArray(mesh.material)||mesh.material.transparent||mesh.visible===false||mesh.renderOrder!==0||mesh.morphTargetInfluences||mesh.customDepthMaterial!=null||mesh.customDistanceMaterial!=null||mesh.onBeforeRender!==T.Object3D.prototype.onBeforeRender||mesh.onAfterRender!==T.Object3D.prototype.onAfterRender||mesh.onBeforeShadow!==T.Object3D.prototype.onBeforeShadow||mesh.onAfterShadow!==T.Object3D.prototype.onAfterShadow){preservedMeshes++;continue;}
   let byGeometry=byParent.get(meshParent);if(!byGeometry){byGeometry=new Map();byParent.set(meshParent,byGeometry);}
   let byMaterial=byGeometry.get(mesh.geometry);if(!byMaterial){byMaterial=new Map();byGeometry.set(mesh.geometry,byMaterial);}
   let byRenderState=byMaterial.get(mesh.material);if(!byRenderState){byRenderState=new Map();byMaterial.set(mesh.material,byRenderState);}
