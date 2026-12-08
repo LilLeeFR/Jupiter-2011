@@ -359,3 +359,13 @@ test('upper and lower corridor geometry share one half-open chunk ownership rule
  assert.ok(!builder.includes('z>=chunk.minZ&&z<=chunk.maxZ'));
  assert.ok(!builder.includes('z===10?corridorGroups'));
 });
+
+
+test('engineering coolant steam uses room-local coordinates and is parented to its door-aware room chunk',async()=>{
+ const [world,main]=await Promise.all([readSource('../src/game/WorldBuilder.ts'),readSource('../src/main.ts')]);
+ assert.ok(world.includes('coolantSteam.position.set(12.1,.05,-37.5)'));
+ assert.ok(world.includes("roomGroups.find(item=>item.name==='ENGINEERING')"));
+ assert.ok(world.includes('engineeringRoomGroup.group.add(coolantSteam)'));
+ assert.ok(main.includes('setXYZ(i,Math.sin(steamTime*.8+i*2.4)*.22,phase*1.45,Math.cos(steamTime*.8+i*2.4)*.22)'));
+ assert.ok(main.includes('shouldUpdateChunkEffect(world.coolantSteam.visible,!!world.coolantSteam.parent?.visible)'));
+});
