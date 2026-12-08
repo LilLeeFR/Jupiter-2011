@@ -1300,4 +1300,4 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 
 ## Part 80 handoff — engineering hidden effect
 - Coolant steam was a scene-root Points object with world-space vertices; its parent visibility guard could not detect that the engineering room was hidden. It now has a valve-local origin, local animated particle offsets and explicit ENGINEERING room-chunk parenting.
-- Production test/build and deployment verification pending. Manual browser visual inspection and device performance profiling remain outstanding.
+- Production verification: 1,368 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` LIVE for `ee17f487f3f05600e7ea7d7f6185ff2affe32732`. Manual browser visual inspection and device performance profiling remain outstanding.
