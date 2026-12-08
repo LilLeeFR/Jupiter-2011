@@ -1,5 +1,11 @@
 # Changelog
 
+## Part 63 — Cinematic playback recovery
+- Persist interrupted cutscene identity, timestamp and camera transform.
+- Resume at the last saved dialogue cue boundary after loading.
+- Validate restored playback state and preserve compatibility with older saves.
+
+
 ## Part 62 — Save checkpoint integrity
 - Keep the last safe checkpoint during elevator travel.
 - Reject contradictory current-save player/elevator deck state.
