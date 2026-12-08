@@ -3,7 +3,7 @@ export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;deck?:'upper'|'l
 export type WorldDoorState={name:string;open:boolean};
 
 /** Split a long straight corridor span into bounded, gap-free sections that fit local render chunks. */
-export function splitWorldSpineSegments(minZ:number,maxZ:number,maxLength=12):Array<{minZ:number;maxZ:number;centerZ:number;length:number}>{{
+export function splitWorldSpineSegments(minZ:number,maxZ:number,maxLength=12):Array<{minZ:number;maxZ:number;centerZ:number;length:number}>{
  if(!Number.isFinite(minZ)||!Number.isFinite(maxZ)||!Number.isFinite(maxLength)||maxZ<=minZ||maxLength<=0)return [];
  const segments:Array<{minZ:number;maxZ:number;centerZ:number;length:number}>=[];
  for(let start=minZ;start<maxZ;){const end=Math.min(maxZ,start+maxLength);segments.push({minZ:start,maxZ:end,centerZ:(start+end)/2,length:end-start});start=end;}
