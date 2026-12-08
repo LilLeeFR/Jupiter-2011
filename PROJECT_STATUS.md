@@ -1649,3 +1649,10 @@ This milestone completes the reliability foundation for the existing objective g
 - Startup now records damage when any of these persisted records cannot be parsed and displays one clear warning after the toast UI is ready. The affected record still resets safely through its existing fail-closed initializer; unrelated records are retained. Missing keys remain normal for a new game and do not trigger the warning.
 - Regression coverage checks every critical story record catch path and the visible warning.
 - Automated tests: pending Render build verification. Manual corrupted-storage/browser recovery acceptance remains outstanding.
+
+## Part 71 — Strict debrief record validation
+
+- Audited valid-JSON but inconsistent debrief records. The previous restore path inferred completion from the `visited` list and silently corrected stale `step` / `closed` fields. A parseable but contradictory record could therefore be promoted to a sealed debrief without a canonical state transition.
+- Debrief restoration now accepts only the exact canonical representation: `visited` must be a duplicate-free contiguous prefix of the four ordered steps; `step` must identify the next step (or remain at closing after all steps); and `closed` must be true if and only if all four steps are visited. Any contradictory, malformed, unknown, duplicated, skipped, or out-of-order record resets to the safe initial debrief.
+- Added regression coverage for stale completion flags, future step claims, duplicate entries, invalid sequence order, and JSON round trips for every legitimate partial and complete checkpoint.
+- Render automated build verification: pending. Browser acceptance and legacy saved-debrief imports remain outstanding.
