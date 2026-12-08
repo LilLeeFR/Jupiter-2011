@@ -285,4 +285,4 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 ## Part 82 deployment
 - Source branch: `part-82-hidden-room-light-animation`.
 - Change: skip dynamic observation-gallery and engineering alarm-light intensity writes while their room chunks are hidden; includes integration regression coverage.
-- Merge/build/Render verification pending.
+- Production build passed with 1,370/1,370 tests, TypeScript and Vite. Gameplay deployment `dep-dcc42a6tlv9c73ev21ag` is LIVE for commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`; this is the gameplay revision before this docs-only update.
