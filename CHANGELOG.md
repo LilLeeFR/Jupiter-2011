@@ -1,5 +1,11 @@
 # Changelog
 
+## Part 64 — Campaign restoration
+- Recompute chapter, objective and navigation immediately after campaign save restoration.
+- Gate cinematic resume against the earliest eligible unseen campaign scene.
+- Discard stale or out-of-order cinematic snapshots.
+
+
 ## Part 63 — Cinematic playback recovery
 - Persist interrupted cutscene identity, timestamp and camera transform.
 - Resume at the last saved dialogue cue boundary after loading.
