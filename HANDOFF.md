@@ -1311,4 +1311,4 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 
 ## Part 82 handoff — hidden-room light updates
 - Observation-gallery main/emergency lighting and engineering coolant alarm lighting no longer rewrite intensity values each frame while their owning room chunks are hidden. Existing power/alarm formulas are preserved and applied when the room becomes visible again.
-- Added integration regression coverage. Production verification pending; manual lighting re-entry inspection and desktop/iPad/controller profiling remain outstanding.
+- Added integration regression coverage. Production verification: 1,370 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Render deployment `dep-dcc42a6tlv9c73ev21ag` LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. Manual lighting re-entry inspection and desktop/iPad/controller profiling remain outstanding.
