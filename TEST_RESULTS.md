@@ -1970,3 +1970,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Existing warning: Three.js vendor chunk 506.50 kB minified / 128.30 kB gzip, above Vite's 500 kB advisory threshold.
 - New coverage: contiguous 12 m maximum spine segmentation, short final section, invalid input handling, and integration guard that the world builder uses the segmented sections for upper spine floor/ceiling/rails/cylinders.
 - Manual browser visual inspection, door-open/close transitions, no-pop acceptance, frame-time/GPU profiling and iPad/controller testing were not performed.
+
+
+## Part 78 — Lower-deck wall segmentation
+- Render production build: **1,363 tests passed, 0 failed**.
+- TypeScript project build: passed.
+- Vite: 96 modules transformed; production build completed in 1.70 s.
+- New coverage: lower wall runs split exactly at corridor grid boundaries, short partial boundary sections, invalid grid origin, and world-builder verification that segmented meshes retain one continuous collider for each original wall run.
+- Existing Three.js bundle advisory: 506.50 kB minified / 128.30 kB gzip.
+- Manual browser visuals, door/elevator transitions, no-pop acceptance, frame-time/GPU profiling and iPad/controller testing were not performed.
