@@ -1107,3 +1107,7 @@ The final epilogue helper now independently requires literal-true debrief comple
 
 ## Latest handoff update — Part 61
 The pending campaign cinematic resolver now enforces predecessor order across the recovery opening, maintenance review, life-support stabilization, relay return, archive reconstruction and final ending. A partially completed save can no longer jump to a later cinematic merely because later system flags were already true. Legacy combined incident reconstruction save history migration remains supported. Latest verified source/test commit: bc6cfd2b9070d5543712685aa8fc163921de98c0. Render deployment dep-dcbmdrbj11ns73dlsctg is LIVE. Verification: 1,316 tests passed, zero failures, TypeScript and Vite build passed. Manual browser playthrough and device/accessibility acceptance remain outstanding.
+
+
+## Latest handoff update — Part 62
+Checkpoint capture is suspended during elevator travel so autosave cannot pair a midpoint player deck classification with the elevator's still-confirmed departure landing. Version-18 saves with contradictory checkpoint and elevator deck fields are rejected; matching upper/lower pairs are accepted and legacy compatibility remains. Manual browser validation remains outstanding. Final automated verification/deployment status is recorded in the Part 62 development and test notes once the Render run completes.
