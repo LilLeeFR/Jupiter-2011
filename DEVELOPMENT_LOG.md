@@ -1640,3 +1640,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 **Verification:** Render deployment `dep-dcbmnajtqb8s73fjcg20` is LIVE for commit `29f740fa81387112d07155bf87b3aced3435c94c`. Build log reports 1,329 tests, 1,329 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and built in 1.53s.
 
 **Not verified manually:** Full browser playthrough, revisiting earlier areas, import/reload of historical saves, controller/touch behavior and accessibility acceptance.
+
+
+## Part 66 — Objective and waypoint synchronization
+
+**Finding:** The crew-recorder interaction saved the recovered ID and refreshed the objective text, but it did not explicitly invoke the story-guidance resolver in that same interaction. Destination and directional guidance could therefore lag behind the newly advanced mission state until a subsequent guidance update.
+
+**Change:** After a new recorder is added and saved, `src/main.ts` now calls `updateStoryGuidanceUI()` immediately after updating the objective instruction. The resolver therefore sees the same recovered-record state for both objective text and navigation target.
+
+**Regression test:** Added an integration assertion against the physical recorder handler to verify that the recorder is added before guidance is recalculated and that both objective and destination refresh paths are present.
+
+**Verification:** Render deployment `dep-dcc1ct95efls73a4otfg` is LIVE for commit `fad8a541344ea80ec9b38a53640a6cc0a54b390d`. Build log reports 1,330 tests, 1,330 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and built in 3.56s.
+
+**Not verified manually:** Physical recorder pickup and room revisit in browser, old-save import/reload, controller/touch behavior and accessibility acceptance.
