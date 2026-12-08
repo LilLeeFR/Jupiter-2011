@@ -207,3 +207,12 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Automated verification: 1,360/1,360 tests passed; TypeScript build passed; Vite transformed 96 modules and built in 1.74 s.
 - This removes full-length upper-spine structures from the always-visible scene root. It is a verified scene/chunk ownership correction, not a measured FPS or GPU-time improvement. Actual browser visual inspection, first-open hitch timing, draw-call/frame-time profiling and iPad testing remain outstanding.
 - The existing Three.js bundle advisory remains: 506.50 kB minified (128.30 kB gzip). This part did not change the bundle size.
+
+
+## 2026-12-08 — Part 78: lower-deck side walls follow local corridor chunks
+- Audit found lower-deck bulkhead wall runs between aft compartments could be 19.1 m long. The generic geometry assignment accepted pieces up to 24 m and placed each wall by its center into one 12 m corridor chunk, so part of a wall could remain visible in an adjacent corridor section while its owning chunk was hidden.
+- Added grid-aligned segmentation anchored at the lower corridor origin Z=-182. Lower side-wall render meshes are now split exactly at the -182, -170, -158, -146, -134, -122 and -110 m chunk boundaries. Each mesh is no longer than 12 m and remains inside one matching corridor chunk.
+- Collision behavior is preserved: each original continuous wall run retains one full-length collider with the same inward 0.035 m shrink used previously. Render mesh pieces do not create collider seams or gaps. Door openings remain between the separate wall runs.
+- Automated verification: 1,363/1,363 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.70 s.
+- This corrects chunk ownership of lower-deck wall visuals. No FPS, GPU or no-pop acceptance claim is made; manual browser visual inspection, door/elevator transition QA, frame-time profiling and iPad testing remain outstanding.
+- Three.js vendor chunk advisory remains 506.50 kB minified / 128.30 kB gzip.
