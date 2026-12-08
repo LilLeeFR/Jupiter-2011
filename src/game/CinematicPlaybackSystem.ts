@@ -7,7 +7,7 @@ export function restoreCinematicResume(value:unknown):CinematicResumeSnapshot|nu
  if(typeof v.id!=='string'||!cutsceneIds.has(v.id)||typeof v.elapsed!=='number'||!Number.isFinite(v.elapsed)||v.elapsed<0||v.elapsed>12||typeof v.yaw!=='number'||!Number.isFinite(v.yaw)||Math.abs(v.yaw)>1_000_000||!origin||typeof origin!=='object')return null;
  const point=origin as Record<string,unknown>;
  if(!Number.isFinite(point.x)||!Number.isFinite(point.y)||!Number.isFinite(point.z)||Math.abs(point.x as number)>300||Math.abs(point.y as number)>100||Math.abs(point.z as number)>300)return null;
- return {id:v.id,elapsed:v.elapsed,origin:{x:point.x as number,y:point.y as number,z:point.z as number},yaw:v.yaw};
+ return {id:v.id as CutsceneId,elapsed:v.elapsed,origin:{x:point.x as number,y:point.y as number,z:point.z as number},yaw:v.yaw};
 }
 export function advanceCinematicElapsed(elapsed:number,dt:number,speechPending:boolean,duration=12):number{
  const safeDuration=Number.isFinite(duration)?Math.max(0,duration):12;
