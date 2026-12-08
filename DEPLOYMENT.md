@@ -316,3 +316,10 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Render deployment: `dep-dcc55597lnhs73flvuq0`
 - Final status: **LIVE**
 - Build verification: 1,384 tests passed, TypeScript passed, Vite build completed in 2.21 s. The existing Three.js bundle-size advisory remains.
+
+## Part 87 verification and deployment status — 2026-12-08
+- Main revision containing the Part 87 code, tests, and CI workflow: `978e8b1c66622ef4b86977c8cab6b61e5fbb651f` (documentation updates follow this revision).
+- GitHub Actions workflow: `.github/workflows/build.yml`; run `48144488362` completed successfully.
+- Build result: 1,386 tests passed, TypeScript passed, Vite production build passed (96 modules; 2.16 s).
+- Render service `srv-dc8qeo3m8hqs73c6hde0` has auto-deploy enabled for `main`, but the Part 87 attempts failed before build execution with `pipeline_minutes_exhausted`. No Part 87 Render deployment is LIVE or claimed.
+- Last verified LIVE deployment remains Part 86: `dep-dcc55k2vf9sc738ldfk0`, for `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
