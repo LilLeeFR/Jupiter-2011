@@ -1275,3 +1275,10 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+## Part 77 handoff — upper spine streaming correction
+- Current main revision: `31a03ca6b4b7faed629a1ac304eb04611555c9c2`; Render deployment `dep-dcc3q09srm7s73e0qlag` is LIVE.
+- Upper spine floor, ceiling, paired side rails and overhead service cylinders now split into seven contiguous sections aligned to the corridor chunks. Floor collision coverage is preserved.
+- Verification: 1,360 tests passed; TypeScript and Vite production build passed (96 modules, 1.74 s).
+- Remaining acceptance: inspect corridor visuals and door transitions in a browser, confirm no visible geometry pop, profile frame times/draw calls/GPU memory on desktop and iPad, and continue lower-deck streaming review. The Three.js chunk warning remains 506.50 kB minified / 128.30 kB gzip. No FPS gain is claimed.
