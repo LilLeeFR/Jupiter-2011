@@ -275,3 +275,8 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Added three regression tests covering custom depth material, custom distance material and per-object callbacks. Existing static instancing tests continue to prove compatible boxes still batch and render-state compatibility from Part 85 remains enforced.
 - Verification: 1,384/1,384 tests passed; TypeScript passed; Vite transformed 96 modules and built in 2.21 s. Render deployment `dep-dcc55597lnhs73flvuq0` is LIVE for commit `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
 - The first attempt exposed that Three.js represents default custom shadow overrides as `undefined` in this runtime, not only `null`; the guard was corrected to treat both nullish values as absent. The corrected final build passed all tests. This is a correctness guard, not a measured performance gain. Browser/device profiling remains outstanding.
+
+## 2026-12-08 — Part 87: preserve per-object shadow callbacks
+- Static box instancing now excludes meshes with custom `onBeforeShadow` or `onAfterShadow` callbacks, preserving their individual shadow-render behavior just as the existing safeguards preserve custom depth/distance materials and normal render callbacks.
+- Added two focused regression tests. GitHub Actions run `48144488362` passed the complete production command: 1,386/1,386 tests, TypeScript, and Vite build (96 modules; 2.16 s).
+- Three.js vendor chunk remains 506.51 kB minified / 128.30 kB gzip and still triggers Vite's advisory. This correctness fix has no measured FPS/GPU benefit. Render deployment is blocked by exhausted pipeline minutes; browser visual inspection and device profiling remain outstanding.
