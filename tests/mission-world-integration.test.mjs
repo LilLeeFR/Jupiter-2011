@@ -369,3 +369,11 @@ test('engineering coolant steam uses room-local coordinates and is parented to i
  assert.ok(main.includes('setXYZ(i,Math.sin(steamTime*.8+i*2.4)*.22,phase*1.45,Math.cos(steamTime*.8+i*2.4)*.22)'));
  assert.ok(main.includes('shouldUpdateChunkEffect(world.coolantSteam.visible,!!world.coolantSteam.parent?.visible)'));
 });
+
+
+test('crew apparitions are owned by their door-aware room chunks and pause hidden-room animation work',async()=>{
+ const [world,main]=await Promise.all([readSource('../src/game/WorldBuilder.ts'),readSource('../src/main.ts')]);
+ assert.ok(world.includes('for(const apparition of crewApparitions){const room=roomGroups.find(item=>Math.abs(apparition.baseX)>5.2&&Math.abs(apparition.baseX)<15.6&&Math.abs(apparition.baseZ-item.z)<=7.25);if(room){scene.remove(apparition.group);room.group.add(apparition.group);}}'));
+ assert.ok(main.includes('if(!apparition.group.parent?.visible){crewAnimationBudgets.delete(apparition.id);if(age!==undefined)crewEchoAges.set(apparition.id,age+dt);apparition.group.visible=false;continue;}'));
+ assert.ok(main.includes('const animationBudget=advanceAnimationBudget(crewAnimationBudgets.get(apparition.id)'));
+});
