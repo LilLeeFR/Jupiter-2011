@@ -1203,3 +1203,14 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Final gameplay/test deployment: `dep-dcc1r2jtqb8s7382pccg` — LIVE.
 - Final automated suite: **1,339 passed, 0 failed**. TypeScript project build passed. Vite transformed 96 modules and the production build completed successfully.
 - Documentation deployment verification follows the final documentation commit.
+
+## Part 72 — Strict archive and gallery-power persistence
+
+- Audited parseable but contradictory post-game and observation-gallery power records.
+- Gallery-power restore now accepts only a finite canonical step from 0 through 3 and a boolean completion flag that is true exactly at step 3. It no longer clamps an impossible step such as 999 into a completed power state.
+- Post-game restore now requires exact boolean/array field types, known unique fragment IDs, a sealed debrief before archive unlock, no fragments while locked, and completed gallery power before accepting the return-pulse fragment. Contradictory records fail closed to the initial state rather than silently retaining a partial subset.
+- Startup now detects these structurally invalid but valid-JSON records and raises the existing campaign investigation data warning. Absent keys remain normal new-game defaults.
+- Added regression tests for impossible and contradictory gallery checkpoints, malformed archive roots/fields, duplicate and unknown fragments, missing prerequisite proofs, legitimate JSON round trips, and the startup warning integration.
+- Final Render deployment: `dep-dcc1t8btqb8s7382tfh0` — LIVE.
+- Automated verification: 1,349 tests passed, 0 failed; TypeScript build passed; Vite transformed 96 modules and completed the production build in 1.64 seconds.
+- Manual browser acceptance for intentionally corrupted localStorage records and restoration of real campaign progress remains outstanding.
