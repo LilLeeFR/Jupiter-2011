@@ -237,6 +237,7 @@ test('final investigation transitions refresh guidance immediately after chronol
  assert.ok(debrief.includes('advanceDebrief('));
  assert.ok(debrief.includes('persistPostgameUnlock()'));
  assert.ok(debrief.includes('renderDebrief();updateStoryGuidanceUI()'),'debrief step changes must refresh the current objective and next destination');
+ assert.ok(debrief.includes('startNextPendingCutscene()'),'entering the assessment step must immediately request the newly eligible archive reconstruction cinematic');
  const chronology=main.slice(main.indexOf("$('timeline-events').addEventListener"),main.indexOf("$('investigation-open-inventory').addEventListener"));
  assert.ok(chronology.includes('saveIncidentReconstruction()'));
  assert.ok(chronology.includes('renderTimeline();updateStoryGuidanceUI()'),'each chronology review, especially the final entry, must refresh guidance');
