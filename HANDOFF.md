@@ -1170,3 +1170,14 @@ Render deployment: `dep-dcc1miu7bikc738uier0` (LIVE).
 Build: 1,334/1,334 tests passed; TypeScript passed; Vite production build passed (96 modules).
 
 Outstanding acceptance work: manually traverse the complete chronology/debrief/array/archive sequence, recover every fragment, verify final cinematic playback and save/reload, and test controller, touch and accessibility behavior. Automated integration assertions are not a substitute for this acceptance pass.
+
+
+## Part 69 handoff — Current save checkpoint integrity
+
+Version-18 save validation now rejects incomplete or malformed player checkpoint data before campaign state is applied. It requires finite x/z/yaw, an explicit upper/lower checkpoint deck, a valid elevator landing, and matching deck values. Legacy version-15/16/17 saves retain their prior migration behavior.
+
+Gameplay/test commit: `bd14e5141124f7b6bb8a30d71e5565908ee02899`.
+Render deployment: `dep-dcc1o0lg1s2s73ej7afg` (LIVE).
+Build: 1,336/1,336 tests passed; TypeScript passed; Vite production build passed (96 modules; 1.65s).
+
+Outstanding acceptance: manually import malformed current saves and test upper/lower deck checkpoint restoration in-browser.
