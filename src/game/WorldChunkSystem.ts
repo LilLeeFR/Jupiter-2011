@@ -6,7 +6,7 @@ export type WorldDoorState={name:string;open:boolean};
 export function splitWorldSpineSegments(minZ:number,maxZ:number,maxLength=12):Array<{minZ:number;maxZ:number;centerZ:number;length:number}>{
  if(!Number.isFinite(minZ)||!Number.isFinite(maxZ)||!Number.isFinite(maxLength)||maxZ<=minZ||maxLength<=0)return [];
  const segments:Array<{minZ:number;maxZ:number;centerZ:number;length:number}>=[];
- for(let start=minZ;start<maxZ;){const end=Math.min(maxZ,start+maxLength);segments.push({minZ:start,maxZ:end,centerZ:(start+end)/2,length:end-start});start=end;}
+ for(let start=minZ;start<maxZ;){const end=Math.min(maxZ,start+maxLength);if(end<=start)return [];segments.push({minZ:start,maxZ:end,centerZ:(start+end)/2,length:end-start});start=end;}
  return segments;
 }
 
