@@ -48,9 +48,9 @@ test('review order does not rewrite the source chronology order',()=>{
 
 
 test('chronology persistence validator accepts valid noncontiguous subsets in dossier order',()=>{
- const valid={reviewed:['first-contact','relay-return','final-observation']};
+ const valid={reviewed:['first-contact','survival','recorder-recovery']};
  assert.equal(isValidIncidentReconstructionRecord(valid),true);
  assert.deepEqual(restoreIncidentReconstruction(valid),valid);
- assert.equal(isValidIncidentReconstructionRecord({reviewed:['relay-return','first-contact']}),false);
- assert.equal(isValidIncidentReconstructionRecord({reviewed:['first-contact','final-observation','relay-return']}),false);
+ assert.equal(isValidIncidentReconstructionRecord({reviewed:['survival','first-contact']}),false);
+ assert.equal(isValidIncidentReconstructionRecord({reviewed:['first-contact','recorder-recovery','survival']}),false);
 });
