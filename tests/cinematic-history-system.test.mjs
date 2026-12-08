@@ -48,13 +48,13 @@ test('pending cinematic resolver selects the earliest eligible unseen story beat
  assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],facts),'maintenance-case-review');
  assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable'],facts),'relay-return');
 });
-test('archive reconstruction waits for both all crew transmissions and the mandatory lower-deck checklist',()=>{const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:false,incidentReviewReady:false};const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return'];assert.equal(resolvePendingCutscene(prior,base),null);assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:true}),'archive-reconstruction');assert.equal(resolvePendingCutscene(prior,{...base,allRecordingsRecovered:false,podRecordRecovered:true}),null);});
+test('archive reconstruction waits for both all crew transmissions and the mandatory lower-deck checklist',()=>{const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:false,incidentReviewReady:false};const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return'];assert.equal(resolvePendingCutscene(prior,base),null);assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:true}),null);assert.equal(resolvePendingCutscene(prior,{...base,podRecordRecovered:true,incidentReviewReady:true}),'archive-reconstruction');assert.equal(resolvePendingCutscene(prior,{...base,allRecordingsRecovered:false,podRecordRecovered:true}),null);});
 test('pending cinematic resolver respects story progression gates',()=>{
  const facts={started:true,maintenanceCaseRecovered:false,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,podRecordRecovered:false,incidentReviewReady:false};
  assert.equal(resolvePendingCutscene([],facts),'mission-planning');
  assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],facts),null);
  assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],{...facts,allRecordingsRecovered:true,podRecordRecovered:false}),null);
- assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return'],{...facts,allRecordingsRecovered:true,podRecordRecovered:true}),'archive-reconstruction');
+ assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return'],{...facts,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true}),'archive-reconstruction');
 });
 test('pending cinematic resolver waits for a started session and validates saved history',()=>{
  const facts={started:false,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
@@ -63,7 +63,7 @@ test('pending cinematic resolver waits for a started session and validates saved
 });
 
 test('pending cutscenes drain in story order after each completed cinematic',()=>{
- const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true};
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:true,debriefComplete:true};
  let history=[];
  const sequence=[];
  for(let i=0;i<12;i++){
@@ -93,6 +93,8 @@ test('main cinematic continuation delegates to the pending resolver instead of r
  const helper=start>=0&&bodyStart>=start&&end>bodyStart?source.slice(bodyStart+1,end):'';
  assert.ok(helper,'pending cinematic continuation helper must exist');
  assert.match(helper,/resolvePendingCutscene\(cutscenesSeen/);
+ assert.match(helper,/incidentReviewReady:debriefState\.step==='assessment'&&incidentReconstructionComplete\(incidentReconstruction\)/);
+ assert.match(helper,/debriefComplete:debriefIsComplete\(debriefState\)/);
  assert.match(helper,/if\(pending\)startCutscene\(pending\)/);
  assert.doesNotMatch(helper,/startNextPendingCutscene\(\)/);
  assert.match(source,/startNextPendingCutscene\(\);/,'fresh and saved-session starts must use the same resolver helper');
@@ -111,11 +113,12 @@ test('cinematic voice playback holds the camera timeline until each cue finishes
  assert.match(source,/cinematic-skip'\)\.addEventListener\('click',\(\)=>finishCutscene\(\)\)/,'skip must still terminate the current sequence and its pending speech');
 });
 test('final ending cinematic stays locked until the complete postgame archive is preserved',()=>{
- const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false};
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,postgameArchiveComplete:false,debriefComplete:false};
  const prior=['recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction'];
  assert.equal(resolvePendingCutscene(prior,facts),null);
- assert.equal(resolvePendingCutscene(prior,{...facts,postgameArchiveComplete:true}),'final-archive-ending');
- assert.equal(resolvePendingCutscene([...prior,'final-archive-ending'],{...facts,postgameArchiveComplete:true}),null);
+ assert.equal(resolvePendingCutscene(prior,{...facts,postgameArchiveComplete:true}),null);
+ assert.equal(resolvePendingCutscene(prior,{...facts,debriefComplete:true,postgameArchiveComplete:true}),'final-archive-ending');
+ assert.equal(resolvePendingCutscene([...prior,'final-archive-ending'],{...facts,debriefComplete:true,postgameArchiveComplete:true}),null);
 });
 
 test('legacy saves that already completed the 2016 opening do not replay the new prelaunch prologue',()=>{
