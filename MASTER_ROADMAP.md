@@ -1409,3 +1409,8 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+### Part 77 — Performance optimization progress
+- Completed one concrete upper-deck streaming correction: long transit-spine floor/ceiling and service runs are segmented into contiguous pieces no longer than 12 m and assigned to the existing local corridor chunks.
+- Automated tests/build/deployment are verified (1,360 tests, TypeScript, Vite, Render LIVE). This does not complete performance optimization. Browser visual QA, first-open hitch measurements, frame-time/draw-call/GPU profiling, lower-deck audit and iPad testing remain open; the Three.js vendor chunk warning remains.
