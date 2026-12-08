@@ -273,4 +273,4 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 
 
 ### Part 80 deployment record
-- Gameplay/test changes: engineering coolant-steam now uses room-local particle coordinates and is parented to the ENGINEERING room's door-aware chunk. Production test/build/deployment verification pending.
+- Gameplay/test changes: engineering coolant-steam now uses room-local particle coordinates and is parented to the ENGINEERING room's door-aware chunk. Production verification: 1,368 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` LIVE for `ee17f487f3f05600e7ea7d7f6185ff2affe32732`.
