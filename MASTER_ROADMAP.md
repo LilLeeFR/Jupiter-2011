@@ -1273,3 +1273,16 @@ Verified build: 1,329/1,329 tests passed; TypeScript passed; Vite production bui
 - [ ] Manually test each recorder pickup, revisit previously explored rooms, import/reload older saves, and validate controller/touch/accessibility behavior.
 
 Verified build: 1,330/1,330 tests passed; TypeScript passed; Vite production build passed (96 modules, 3.56s). Render deployment `dep-dcc1ct95efls73a4otfg` LIVE.
+
+
+## Part 67 — Campaign transition guidance synchronization (completed)
+
+- [x] Refresh story objective and destination immediately after diagnostics terminal activation.
+- [x] Refresh story objective and destination after maintenance-case evidence recovery.
+- [x] Refresh navigation after fuse/coolant repairs and auxiliary/life-support/relay circuit activation.
+- [x] Refresh navigation after incident archive activation.
+- [x] Add world-integration regression coverage for all audited transitions.
+- [x] Verify full Render build and live deployment.
+- [ ] Manually traverse each stage, revisit earlier rooms, import/reload older saves, and validate controller/touch/accessibility behavior.
+
+Verified build: 1,331/1,331 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.63s). Render deployment `dep-dcc1et3tqb8s73822oq0` LIVE.
