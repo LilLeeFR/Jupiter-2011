@@ -227,3 +227,33 @@ test('every major campaign transition refreshes objective and destination guidan
  const archive=main.slice(main.indexOf("if(nearby.action==='incident-archive')"),main.indexOf("if(nearby.action==='postgame-console')"));
  assert.ok(archive.includes('updateStoryGuidanceUI()'),'archive activation must refresh the First Contact objective and destination');
 });
+
+
+test('final investigation transitions refresh guidance immediately after chronology and debrief state changes',async()=>{
+ const main=await readSource('../src/main.ts');
+ const debrief=main.slice(main.indexOf("$('debrief-next').addEventListener"),main.indexOf("$('timeline-events').addEventListener"));
+ assert.ok(debrief.includes('advanceDebrief('));
+ assert.ok(debrief.includes('persistPostgameUnlock()'));
+ assert.ok(debrief.includes('renderDebrief();updateStoryGuidanceUI()'),'debrief step changes must refresh the current objective and next destination');
+ const chronology=main.slice(main.indexOf("$('timeline-events').addEventListener"),main.indexOf("$('investigation-open-inventory').addEventListener"));
+ assert.ok(chronology.includes('saveIncidentReconstruction()'));
+ assert.ok(chronology.includes('renderTimeline();updateStoryGuidanceUI()'),'each chronology review, especially the final entry, must refresh guidance');
+});
+
+test('observation array power completion refreshes the next archive destination',async()=>{
+ const main=await readSource('../src/main.ts');
+ const handler=main.slice(main.indexOf('function applyGalleryCircuit'),main.indexOf('function renderTimeline'));
+ assert.ok(handler.includes('saveGalleryPower()'));
+ assert.ok(handler.includes('renderGalleryConsole();updateStoryGuidanceUI()'),'array completion must move guidance from the power console to the next archive fragment immediately');
+});
+
+test('post-incident fragment recovery refreshes the next destination and epilogue progression',async()=>{
+ const main=await readSource('../src/main.ts');
+ const collect=main.slice(main.indexOf("$('postgame-collect').addEventListener"),main.indexOf('function savePostgame'));
+ assert.ok(collect.includes('recoverPostgameFragment('));
+ assert.ok(collect.includes('savePostgame()'));
+ assert.ok(collect.includes('renderPostgame(id);updateStoryGuidanceUI()'),'fragment recovery must immediately select the next uncollected destination');
+ assert.ok(collect.includes('if(postgameComplete(postgameState))startNextPendingCutscene()'),'the final archive fragment must preserve pending ending progression');
+ const consoleAction=main.slice(main.indexOf("if(nearby.action==='postgame-console')"),main.indexOf("if(nearby.action==='postgame'"));
+ assert.ok(consoleAction.includes('persistPostgameUnlock();updateStoryGuidanceUI()'),'opening the unlocked archive must refresh the objective from the new archive state');
+});
