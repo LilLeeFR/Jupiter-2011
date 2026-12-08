@@ -1609,3 +1609,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Automated suite: 1,319/1,319 passed, zero failures.
 - TypeScript project build passed; Vite production build passed (96 modules transformed; 2.04s).
 - Manual browser elevator-travel save/reload, cinematic interruption/resume, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## 2026-12-07 — Part 63: Interrupted cinematic recovery
+- Save data now persists the active cinematic's ID, elapsed timeline position, camera origin and yaw. A snapshot is saved immediately at scene start and at dialogue cue boundaries.
+- Loading validates the snapshot and resumes the pending cinematic at its last saved cue checkpoint. Voice playback for that cue is restarted, avoiding an apparently frozen timeline after a reload.
+- Skip/normal completion continues to use the existing completion-history path and clears the active snapshot. Older saves without cinematic state remain valid.
+- Invalid IDs, time values, camera coordinates and yaw are rejected by the snapshot restorer.
+- Verification: 1,322 tests passed, zero failures; `tsc -b` passed as part of the production build; Vite build passed (96 modules transformed, 1.81s). Render dep-dcbmh9askpls73foq44g LIVE.
+- Manual browser reload/voice interruption and device/accessibility acceptance remain outstanding.
