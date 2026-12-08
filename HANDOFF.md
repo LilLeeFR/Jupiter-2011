@@ -1148,3 +1148,14 @@ Latest verified Render deployment: `dep-dcc1ct95efls73a4otfg` (LIVE).
 Build: 1,330/1,330 tests passed; TypeScript passed; Vite production build passed (96 modules, 3.56s).
 
 Outstanding acceptance work: manually collect each recorder, revisit earlier rooms, import/reload historical saves, and test controller, touch and accessibility behavior. Automated integration assertions do not replace these checks.
+
+
+## Part 67 handoff — Campaign transition guidance synchronization
+
+The main mission-changing interaction handlers now refresh the story guidance resolver immediately after mutating campaign state. This covers communications diagnostics, maintenance-case evidence, auxiliary fuse and coolant repairs, auxiliary/life-support/relay circuit activation, and the incident archive terminal. The objective and destination/waypoint now recalculate from the same updated mission state at each of these transition points.
+
+Latest verified gameplay commit: `a4b9dc9407a94a005f5ed52348888703e99bbf7e`.
+Latest verified Render deployment: `dep-dcc1et3tqb8s73822oq0` (LIVE).
+Build: 1,331/1,331 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.63s).
+
+Outstanding acceptance work: manually test all progression transitions, revisit earlier areas, import/reload historical saves, and validate controller, touch and accessibility behavior. Automated source-integration tests are not a substitute for this acceptance pass.
