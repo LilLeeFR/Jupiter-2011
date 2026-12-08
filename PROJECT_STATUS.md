@@ -1781,3 +1781,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Added unit and world integration regressions for room, command-deck and aft-service doorway behavior.
 - Production verification: 1,371 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s. Render deployment `dep-dcc4968u01pc73asqj70` is LIVE for gameplay commit `ddc3fd7d78b117a4d6ec3116afce3217637b0692`.
 - Manual visual inspection of open-door return transitions, first-open hitch timing, desktop/iPad profiling and controller testing remain outstanding. No FPS/GPU improvement is claimed.
+
+
+## Part 84 latest work — enforce actual render pixel budgets
+- Fixed the mismatch where performance profiles advertised maximum pixel counts but fixed device-pixel-ratio caps could exceed those limits on large displays.
+- Pixel ratio is now additionally capped by the square root of `maxPixelCount / viewportCssPixels`. The calculation is applied on initial profile selection, adaptive quality-tier changes and window resize. Tier budgets remain low 1.8M, balanced 2.8M and high 4.8M pixels.
+- Added regression tests for large viewports, all runtime tiers and resize behavior.
+- Production verification: 1,377 tests passed, 0 failed; TypeScript passed; Vite built in 1.98 s. Render deployment `dep-dcc4c410rdis73dpeah0` is LIVE for source commit `51bbc41f54c3499b6f617c42a0ef3ddef213581a`.
+- Manual browser resize inspection and desktop/iPad GPU/frame-time profiling remain outstanding; no measured FPS improvement is claimed.
