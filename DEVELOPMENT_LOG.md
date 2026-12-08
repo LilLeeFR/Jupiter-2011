@@ -1666,3 +1666,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 **Verification:** Render deployment `dep-dcc1et3tqb8s73822oq0` is LIVE for commit `a4b9dc9407a94a005f5ed52348888703e99bbf7e`. Build log reports 1,331 tests, 1,331 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and built in 1.63s.
 
 **Not verified manually:** Full browser campaign traversal, physical interaction/waypoint checks, room revisits, historical-save import/reload, controller/touch behavior and accessibility acceptance.
+
+
+## Part 68 — Final investigation guidance synchronization
+
+**Audit finding:** The final investigation stage updates several independent progression stores: chronology review, debrief step, observation-array power and recovered post-incident fragments. Their UI handlers persisted state but did not all explicitly refresh the navigation resolver. The periodic update could eventually catch up, but the objective and next destination were not guaranteed to move together at the state-change boundary.
+
+**Change:** Added immediate `updateStoryGuidanceUI()` calls after chronology review, debrief advancement, postgame unlock/console access, observation-array circuit changes and post-incident fragment recovery. Existing final-fragment pending-cutscene behavior is preserved.
+
+**Regression coverage:** Added world-integration checks for debrief and chronology callbacks, array completion, fragment destination advancement, archive unlock refresh and the final pending-cutscene trigger.
+
+**Verification:** Render deployment `dep-dcc1miu7bikc738uier0` is LIVE for commit `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`. Build logs report 1,334 tests, 1,334 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and completed the production build.
+
+**Not verified manually:** Browser completion of all chronology/debrief steps, observation-array operation, four-fragment recovery, final cinematic playback, save/reload, controller/touch and accessibility acceptance.
