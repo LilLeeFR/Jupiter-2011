@@ -1602,3 +1602,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Version-18 validation rejects contradictory checkpoint deck versus elevator landing fields. Matching upper/lower pairs are accepted and legacy saves continue to use their migration defaults.
 - Added regression tests for contradictory pairs, matching pairs and moving-elevator autosave protection.
 - Manual browser tests for elevator travel save/reload, cinematic interruption/resume, controllers/touch and accessibility remain outstanding.
+
+
+### Part 62 production verification
+- Render deployment `dep-dcbmfbd9lljc73dp0j8g` is LIVE for source/test commit `027b5e62d1d22884f02c40739bfeece11318c316`.
+- Automated suite: 1,319/1,319 passed, zero failures.
+- TypeScript project build passed; Vite production build passed (96 modules transformed; 2.04s).
+- Manual browser elevator-travel save/reload, cinematic interruption/resume, controller/touch and accessibility acceptance remain NOT RUN.
