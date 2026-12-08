@@ -1596,3 +1596,12 @@ This milestone completes the reliability foundation for the existing objective g
 - A valid saved cinematic is resumed after playback functions are initialized; it does not begin before the restored campaign and crew-era state are ready.
 - Automated production gate: 1,326/1,326 tests passed, zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.78s). Render deployment `dep-dcbmjc1ksfps73calfh0` is LIVE for commit `38b1c77cbbe2b3640e5609ec090a4990c2f5ca4b`.
 - Manual browser acceptance remains NOT RUN: reload at every chapter boundary, verify restored objective/waypoint against physical interactions, reload during each cinematic, and validate controller/touch/accessibility behavior.
+
+
+## Part 65 — Mission progression integrity
+
+- Fixed the legacy-save campaign bypass in `src/game/MissionProgressionSystem.ts`: the four crew transmissions remain mandatory when `recordingsRequired` is missing, malformed, or below four.
+- Mission progression now defaults malformed/missing requirement data to four and clamps undersized values up to the campaign minimum. The lower-deck checklist objective and later Chapter 5 gates remain in their existing order.
+- Added regression coverage for absent/null/string/NaN requirements, undersized values from zero through three, and the exact four-recording threshold.
+- Verified Render build: 1,329 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and completed production build in 1.53s. Deployment `dep-dcbmnajtqb8s73fjcg20` is LIVE for commit `29f740fa81387112d07155bf87b3aced3435c94c`.
+- Manual browser campaign traversal, old-save import/reload, and controller/touch/accessibility acceptance remain unperformed.
