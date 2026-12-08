@@ -1796,3 +1796,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Source/test commit sequence: `1ffb53ba306aaa5d690a36a212d3ec67531bd343` (helper), `b2f8fe8caf381f7d81e0ca6b454aeab4d4d3f05a` (world builder), `f6d6ec960363f7c68c368c453b7a36823a8e2180` (unit tests), `3b0a4bcc749ad10864562045ab1818bca1adbf9e` (integration), `8bbd40a06ad0572a5532cfa70ccd862d682b0468` (syntax correction), `31a03ca6b4b7faed629a1ac304eb04611555c9c2` (non-progress guard and final main head).
 - Verification: 1,360/1,360 tests passed; TypeScript build passed; Vite 96 modules, 1.74 s. Render deployment `dep-dcc3q09srm7s73e0qlag` LIVE.
 - No measured FPS/GPU/memory improvement is claimed. Manual visual/door transition testing and device profiling remain open. Three.js chunk warning remains 506.50 kB minified / 128.30 kB gzip.
+
+
+## Part 78 — Lower-deck side walls now respect corridor chunk boundaries
+- Audited the six lower corridor chunks, six aft room chunks, elevator landing, lower-deck root transform and generic geometry-to-chunk assignment.
+- Found long side-wall runs between aft rooms could span 19.1 m. The generic assignment allowed up to 24 m and selected one chunk from the mesh center, so the wall extended beyond the chunk that controlled its visibility.
+- Extended `splitWorldSpineSegments` with optional grid-origin alignment. Lower wall runs are split against the existing 12 m grid anchored at Z=-182, producing render meshes fully contained by one corridor chunk.
+- Added `lowerWallRun`: it emits the aligned visual mesh sections while retaining one full-length collider with the previous 0.035 m inward bounds adjustment. This preserves collision continuity and door openings.
+- Added unit tests for grid-aligned split boundaries, partial edge segments and invalid grid origin; added world-builder integration assertions for chunking and continuous collider preservation.
+- Source/test commits: `718847d78c77a3bae5f5e25d004e6a8f39d4804e` (grid-aware helper), `f77a72be45374100dbf201f0f8e65257c84405d7` (first wall split), `d0131c126024cea1bd73d025e71ef87be4788b8e` (tests), `80365d0ebd4a8117fc356b0a181761dd979de22c` (floating-point tolerance), `fe81336641b7fcb8af5d5074899e4f11e07ca031` (continuous collider), `b276e4f4f30fc02f4b40d140023409976dd56f9a` (integration assertion / main head).
+- Verification: 1,363/1,363 tests passed; TypeScript passed; Vite 96 modules, 1.70 s. Render deployment `dep-dcc3rl9srm7s73e0ucc0` LIVE.
+- No FPS/GPU or manual visual acceptance claim. Browser inspection, elevator/door transitions, iPad/controller and frame-time profiling remain outstanding. Three.js warning remains 506.50 kB minified / 128.30 kB gzip.
