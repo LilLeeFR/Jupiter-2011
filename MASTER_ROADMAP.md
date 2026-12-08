@@ -1462,3 +1462,9 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add tests for low/balanced/high tiers, 4K viewport constraints, resize recalculation and missing viewport telemetry.
 - [x] Production gate passed: 1,377 tests, TypeScript and Vite; commit `51bbc41f54c3499b6f617c42a0ef3ddef213581a` deployed LIVE as `dep-dcc4c410rdis73dpeah0`.
 - [ ] Manually inspect resizing and profile transitions; capture real frame-time/GPU/memory measurements on desktop and iPad.
+
+
+### Part 85 completed — static instance render-state compatibility
+- Prevented static box meshes with different shadow flags, camera layer masks or frustum-culling policies from being merged into one shared-state `InstancedMesh`.
+- Added four focused regression cases; full production suite passed 1,381/1,381 with TypeScript and Vite build. Render LIVE for `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`.
+- Continue remaining visual/device QA separately; do not claim measured FPS/GPU gains from this correctness fix.
