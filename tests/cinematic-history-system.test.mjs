@@ -54,7 +54,7 @@ test('pending cinematic resolver respects story progression gates',()=>{
  assert.equal(resolvePendingCutscene([],facts),'mission-planning');
  assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],facts),null);
  assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],{...facts,allRecordingsRecovered:true,podRecordRecovered:false}),null);
- assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'],{...facts,allRecordingsRecovered:true,podRecordRecovered:true}),'archive-reconstruction');
+ assert.equal(resolvePendingCutscene(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return'],{...facts,allRecordingsRecovered:true,podRecordRecovered:true}),'archive-reconstruction');
 });
 test('pending cinematic resolver waits for a started session and validates saved history',()=>{
  const facts={started:false,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
@@ -150,4 +150,27 @@ test('the recovery-frame opening waits until the playable pre-launch checkpoints
  const facts={started:true,maintenanceCaseRecovered:false,lifeSupportStable:false,relayOnline:false,allRecordingsRecovered:false,podRecordRecovered:false,incidentReviewReady:false,crewEraComplete:false};
  assert.equal(resolvePendingCutscene(history,facts),null);
  assert.equal(resolvePendingCutscene(history,{...facts,crewEraComplete:true}),'recovery-opening');
+});
+
+test('later recovery cinematics cannot overtake an incomplete prelaunch and recovery-opening sequence',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,crewEraComplete:false};
+ const history=['mission-planning','crew-announcement','launch-and-orbit'];
+ assert.equal(resolvePendingCutscene(history,facts),null);
+ assert.equal(resolvePendingCutscene(history,{...facts,crewEraComplete:true}),'recovery-opening');
+ assert.equal(resolvePendingCutscene([...history,'recovery-opening'],facts),'maintenance-case-review');
+});
+test('engineering and archive cinematics wait for their immediately preceding completed story scene',()=>{
+ const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,crewEraComplete:true,postgameArchiveComplete:true};
+ const opening=['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'];
+ assert.equal(resolvePendingCutscene(opening,base),'maintenance-case-review');
+ assert.equal(resolvePendingCutscene([...opening,'maintenance-case-review'],base),'life-support-stable');
+ assert.equal(resolvePendingCutscene([...opening,'maintenance-case-review','life-support-stable'],base),'relay-return');
+ assert.equal(resolvePendingCutscene([...opening,'maintenance-case-review','life-support-stable','relay-return'],base),'archive-reconstruction');
+ assert.equal(resolvePendingCutscene([...opening,'maintenance-case-review','life-support-stable','relay-return','archive-reconstruction'],base),'final-archive-ending');
+});
+test('a restored save with later systems already complete cannot skip the missing recovery-opening scene',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,crewEraComplete:false,postgameArchiveComplete:true};
+ const history=['mission-planning','crew-announcement','launch-and-orbit'];
+ assert.equal(resolvePendingCutscene(history,facts),null);
+ assert.equal(resolvePendingCutscene([...history,'recovery-opening'],facts),'maintenance-case-review');
 });
