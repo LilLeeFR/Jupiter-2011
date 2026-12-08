@@ -1474,3 +1474,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - Preserved ordinary meshes that use custom depth/distance shadow materials or object-specific `onBeforeRender`/`onAfterRender` callbacks, preventing those behaviors from being lost during instancing.
 - Added three regression tests; final production build passed 1,384/1,384 tests, TypeScript and Vite. Render LIVE for `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
 - This is a rendering-correctness safeguard, not a measured FPS/GPU improvement.
+
+### Part 87 — static instancing shadow callback correctness
+- [x] Preserve source meshes with custom `onBeforeShadow` callbacks.
+- [x] Preserve source meshes with custom `onAfterShadow` callbacks.
+- [x] Add independent regression tests for both callbacks.
+- [x] GitHub Actions production gate passed: 1,386 tests, TypeScript and Vite build.
+- [ ] Obtain Render pipeline minutes and deploy/verify the exact final main revision.
+- [ ] Perform manual browser shadow rendering inspection and desktop/iPad/controller acceptance; collect real performance measurements.
