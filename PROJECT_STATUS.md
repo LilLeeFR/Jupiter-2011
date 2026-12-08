@@ -1750,3 +1750,10 @@ This milestone completes the reliability foundation for the existing objective g
 - Preserved each full original wall collision run as one continuous collider, avoiding collision seams at render boundaries.
 - Verified production result: **1,363 tests passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 1.70 s. Render deployment `dep-dcc3rl9srm7s73e0ucc0` is LIVE for source revision `b276e4f4f30fc02f4b40d140023409976dd56f9a`.
 - Manual browser inspection, door/elevator transition testing, device profiling and no-pop acceptance remain outstanding. Three.js bundle advisory remains 506.50 kB minified / 128.30 kB gzip.
+
+
+### Part 79 — deterministic corridor chunk boundary ownership
+- Added shared `worldChunkIndexAt` lookup for upper and lower corridor geometry. Adjacent chunk intervals now use one half-open ownership rule: a shared boundary belongs only to the next chunk; the final endpoint remains inclusive for the last chunk.
+- This removes the lower-deck inclusive-end mismatch and the separate upper-deck endpoint special case. Invalid, gapped, non-finite and out-of-range coordinates fail closed.
+- Verification: 1,367 tests passed, 0 failed; TypeScript passed; Vite 96 modules, 1.71 s. Render deployment `dep-dcc3sts9v7es73e48k5g` is LIVE for gameplay/test revision `5dff3a5bae06aebbb79b1729360cb50bd2856a37`.
+- Manual browser inspection of all lower-deck chunk boundaries, elevator trips, door transitions, desktop/iPad profiling and visual no-pop acceptance remain outstanding. Three.js warning remains 506.50 kB minified / 128.30 kB gzip.
