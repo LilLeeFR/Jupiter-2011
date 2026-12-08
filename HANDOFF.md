@@ -1328,3 +1328,10 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Renderer pixel ratio is now bounded by the active tier's max drawing-buffer pixels at startup, adaptive tier changes and window resize. Existing budgets remain low 1.8M, balanced 2.8M and high 4.8M.
 - Verified production gate: 1,377 tests passed, TypeScript and Vite build passed.
 - Outstanding: manually inspect resize and quality transitions, and measure actual desktop/iPad frame time, GPU usage and memory. No measured FPS improvement is claimed.
+
+
+## Latest handoff — Part 85 (2026-12-08)
+- Latest verified main revision: `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`.
+- Static box instancing now batches only meshes with matching cast/receive shadow settings, camera layer mask and frustum-culling policy. Regression tests cover mismatched settings.
+- Render deployment `dep-dcc4qp17lnhs73flcog0` is LIVE. Production build passed 1,381 tests, TypeScript and Vite.
+- This fix preserves render correctness; no numerical FPS/GPU gain is claimed. Manual browser visual checks and desktop/iPad profiling are still open.
