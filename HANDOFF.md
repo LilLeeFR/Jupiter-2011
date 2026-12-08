@@ -1126,3 +1126,14 @@ Interrupted cinematic playback now survives save/load. Current saves contain a v
 
 ## Latest handoff update — Part 64
 Mission guidance is now explicitly recomputed after loading saved facts and completing the legacy crew-era migration. A saved cinematic resumes only when its ID matches the earliest eligible unseen scene under restored progression; stale or out-of-order snapshots are discarded. Resume starts after playback functions initialize. Automated gate: 1,326 tests passed, zero failures; TypeScript and Vite builds passed. Render dep-dcbmjc1ksfps73calfh0 is LIVE. Manual browser reload and device/accessibility acceptance remain outstanding.
+
+
+## Part 65 handoff — Mission progression integrity
+
+The mission director now fails closed for the fixed four crew transmissions when loading legacy or malformed campaign requirement data. Missing, null, string and NaN `recordingsRequired` values default to four; explicit values 0–3 are raised to four. The mandatory lower-deck checklist remains next after all four recordings when it has not already been recovered.
+
+Latest verified source commit: `29f740fa81387112d07155bf87b3aced3435c94c`.
+Latest verified Render deployment: `dep-dcbmnajtqb8s73fjcg20` (LIVE).
+Build: 1,329/1,329 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.53s).
+
+Outstanding acceptance work: manually traverse campaign objectives and waypoints, revisit completed areas, import/reload older saves, and test controller, touch and accessibility behavior. Do not treat automated tests as a substitute for those checks.
