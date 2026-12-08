@@ -85,3 +85,10 @@ The deploy is confirmed live by Render. Interactive gameplay has not yet been ma
 - Deploy: dep-dcbmc5t9lljc73doul5g — LIVE
 - Build command: npm ci && npm run build
 - Verification: 1,313 tests passed, zero failed; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.52s).
+
+
+## Part 61 verification
+- Commit: bc6cfd2b9070d5543712685aa8fc163921de98c0
+- Deploy: dep-dcbmdrbj11ns73dlsctg — LIVE
+- Build command: npm ci && npm run build
+- Verification: 1,316 tests passed, zero failed; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.52s).
