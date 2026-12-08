@@ -1876,3 +1876,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - First deployment build caught an assumption that Three.js defaulted the custom override fields to `null`; the runtime represents the defaults as nullish, including `undefined`. Corrected the guard to use nullish checks and redeployed.
 - Final verification: 1,384 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 2.21 s. Render deployment `dep-dcc55597lnhs73flvuq0` is LIVE for commit `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
 - No FPS/GPU gain is claimed. Manual browser rendering checks and desktop/iPad profiling remain outstanding.
+
+
+## 2026-12-08 — Part 87: preserve per-object shadow callbacks
+- Audited the Part 86 static-instancing safeguard against Three.js `Object3D` callbacks. Two shadow-map hooks were still unguarded: `onBeforeShadow` and `onAfterShadow`. These are per-renderable-object callbacks; replacing several meshes with one `InstancedMesh` would collapse their invocation to one object and lose the original per-mesh behavior.
+- Static candidates with either custom shadow callback are now retained as ordinary meshes, alongside the existing custom depth/distance material and normal render callback exclusions. Added separate regression tests for each shadow callback.
+- Production test/build and Render deployment verification pending.
