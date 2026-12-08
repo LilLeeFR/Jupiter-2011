@@ -1428,4 +1428,4 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 
 ### Part 80 — hidden-room procedural effects
 - Completed the engineering coolant-steam ownership correction: particle simulation is now attached to its existing room chunk and uses room-local coordinates. Continue auditing other procedural effects for scene-root ownership and hidden-room update leaks.
-- Verify via automated build and later manual room/door transition acceptance; no measured performance gain claimed.
+- Automated build and deployment verified: 1,368 tests passed, TypeScript/Vite passed, Render LIVE. Manual room/door transition acceptance remains outstanding; no measured performance gain claimed.
