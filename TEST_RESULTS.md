@@ -1797,3 +1797,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Automated suite: 1,319/1,319 passed, zero failures.
 - TypeScript project build passed; Vite production build passed (96 modules transformed; 2.04s).
 - Manual browser elevator-travel save/reload, cinematic interruption/resume, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## Part 63 — Cinematic interruption/resume
+- Valid snapshot restores scene ID, elapsed timestamp, camera origin and yaw.
+- Unknown scene IDs, elapsed values outside the scene-wide bound, invalid coordinates and malformed yaw are rejected.
+- Save envelope carries an optional cinematic snapshot; older saves remain compatible.
+- Main integration checkpoints on cinematic start and dialogue cue changes, restores the saved state and resumes the same pending scene.
+- Automated production gate: 1,322/1,322 tests PASS; 0 failures; TypeScript build PASS; Vite production build PASS (96 modules transformed, 1.81s).
+- Render deployment: dep-dcbmh9askpls73foq44g LIVE, commit 1ca4e3a3887651f0225c9b3247d45a9889a95c6f.
+- Manual browser reload mid-cinematic, audio interruption, skip/resume, campaign save/reload, controller/touch and accessibility acceptance: NOT RUN.
