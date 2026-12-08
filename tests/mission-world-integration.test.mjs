@@ -78,7 +78,7 @@ test('final fragment collection triggers the single-ending cinematic only after 
  assert.ok(handler.includes('postgameComplete(postgameState)'),'fourth fragment must be the completion trigger');
  assert.ok(handler.includes('startNextPendingCutscene()'),'final fragment must request pending ending cinematic playback');
  assert.ok(main.includes('postgameArchiveComplete:postgameComplete(postgameState)'),'runtime resolver must receive the complete archive fact');
- assert.ok(history.includes("['final-archive-ending',facts.postgameArchiveComplete===true]"),'ending cinematic must be gated on complete archive state');
+ assert.ok(history.includes("['final-archive-ending',archiveSceneSeen&&facts.postgameArchiveComplete===true]"),'ending cinematic must be gated on complete archive state');
 });
 
 import {missionTimeline} from '../src/game/MissionTimelineSystem.ts';
