@@ -1831,4 +1831,4 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Reviewed the current chunk assignment and the six visual crew apparition models. Although the generic scene-root assignment could infer their room from geometry bounds, the ownership was implicit and the apparition loop did not consult parent-chunk visibility.
 - Explicitly moved each apparition group into its matching room chunk. Added an early hidden-parent guard in the main update loop; it removes stale animation-budget state, advances an existing routine age by frame delta, hides the group, and skips animation, adaptive response, reaction, footsteps and voice cue work while the room is hidden.
 - Added an integration test asserting explicit room parenting and the hidden-parent update guard.
-- Verification pending.
+- Production gate passed: 1,369 tests, 0 failures; TypeScript passed; Vite transformed 96 modules and built in 1.73 s. Render deployment `dep-dcc40kmc6qcc73a2h1s0` LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39`. Manual visual/device acceptance remains outstanding.
