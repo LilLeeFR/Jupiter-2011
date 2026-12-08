@@ -13,7 +13,7 @@ export function markCutsceneSeen(history:unknown,id:CutsceneId):CutsceneId[]{con
 
 export function recordCutsceneCompletion(history:unknown,id:CutsceneId,completed:boolean):CutsceneId[]{return completed?markCutsceneSeen(history,id):restoreCutsceneHistory(history);}
 
-export type PendingCutsceneFacts={started:boolean;maintenanceCaseRecovered:boolean;lifeSupportStable:boolean;relayOnline:boolean;allRecordingsRecovered:boolean;podRecordRecovered?:boolean;incidentReviewReady:boolean;postgameArchiveComplete?:boolean;crewEraComplete?:boolean};
+export type PendingCutsceneFacts={started:boolean;maintenanceCaseRecovered:boolean;lifeSupportStable:boolean;relayOnline:boolean;allRecordingsRecovered:boolean;podRecordRecovered?:boolean;incidentReviewReady:boolean;postgameArchiveComplete?:boolean;debriefComplete?:boolean;crewEraComplete?:boolean};
 export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFacts):CutsceneId|null{
  if(facts?.started!==true)return null;
  const seen=restoreCutsceneHistory(history);
@@ -31,8 +31,8 @@ export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFact
   ['maintenance-case-review',recoveryOpeningSeen&&facts.maintenanceCaseRecovered===true],
   ['life-support-stable',maintenanceReviewSeen&&facts.lifeSupportStable===true],
   ['relay-return',lifeSupportSceneSeen&&facts.relayOnline===true],
-  ['archive-reconstruction',relaySceneSeen&&facts.allRecordingsRecovered===true&&facts.podRecordRecovered===true],
-  ['final-archive-ending',archiveSceneSeen&&facts.postgameArchiveComplete===true]
+  ['archive-reconstruction',relaySceneSeen&&facts.allRecordingsRecovered===true&&facts.podRecordRecovered===true&&facts.incidentReviewReady===true],
+  ['final-archive-ending',archiveSceneSeen&&facts.debriefComplete===true&&facts.postgameArchiveComplete===true]
  ];
  return eligible.find(([id,ready])=>ready&&!seen.includes(id))?.[0]??null;
 }
