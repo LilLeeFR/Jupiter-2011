@@ -2013,3 +2013,14 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite: 96 modules transformed; production bundle built in 1.71 s.
 - Bundle advisory: Three.js vendor file 506.50 kB minified / 128.30 kB gzip; unchanged.
 - Manual browser visual inspection, open-door re-entry acceptance, desktop/iPad/controller testing and performance profiling were not performed.
+
+
+## Part 84 production verification — 2026-12-08
+- Source revision: `51bbc41f54c3499b6f617c42a0ef3ddef213581a`
+- Render deployment: `dep-dcc4c410rdis73dpeah0` — LIVE
+- Automated tests: **1,377 passed, 0 failed**.
+- TypeScript project build: passed.
+- Vite production build: passed in 1.98 s.
+- Test coverage added: six cases for actual drawing-buffer pixel limits, including large viewports, all runtime tiers, resize recalculation and missing viewport telemetry.
+- An earlier build had one test-fixture failure because its test viewport selected the balanced tier. The fixture was corrected; the final deployment build passed with zero failures.
+- Existing Three.js vendor chunk warning remains. Manual browser resize and desktop/iPad profiling were not performed.
