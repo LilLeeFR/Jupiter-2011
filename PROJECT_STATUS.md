@@ -1742,3 +1742,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Preserved floor collision coverage and existing shared materials; added unit and world-builder integration regressions.
 - Verified production result: 1,360 tests passed, 0 failed; TypeScript passed; Vite built 96 modules in 1.74 s. Render deployment `dep-dcc3q09srm7s73e0qlag` is LIVE for `31a03ca6b4b7faed629a1ac304eb04611555c9c2`.
 - No FPS, GPU-time, memory, or visual no-pop claim is made. Manual browser, desktop/iPad profiling and door-transition acceptance remain outstanding. Three.js chunk advisory remains at 506.50 kB minified / 128.30 kB gzip.
+
+
+### Part 78 — Lower-deck corridor wall chunk alignment
+- Fixed long aft-deck side-wall runs that crossed multiple 12 m corridor chunks but were previously assigned as a single mesh to only the chunk containing their center.
+- Added grid-aligned segmentation anchored at Z=-182; each lower-deck side-wall render mesh now lies within one corridor chunk (maximum 12 m). Door openings are retained.
+- Preserved each full original wall collision run as one continuous collider, avoiding collision seams at render boundaries.
+- Verified production result: **1,363 tests passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 1.70 s. Render deployment `dep-dcc3rl9srm7s73e0ucc0` is LIVE for source revision `b276e4f4f30fc02f4b40d140023409976dd56f9a`.
+- Manual browser inspection, door/elevator transition testing, device profiling and no-pop acceptance remain outstanding. Three.js bundle advisory remains 506.50 kB minified / 128.30 kB gzip.
