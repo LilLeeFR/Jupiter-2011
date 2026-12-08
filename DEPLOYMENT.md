@@ -302,3 +302,10 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Build command: `npm ci && npm run build`.
 - Build result: 1,377 tests passed, TypeScript passed, Vite production build passed in 1.98 s.
 - The build emitted the existing Three.js vendor chunk advisory; it was not suppressed or hidden.
+
+
+## Part 85 deployment — 2026-12-08
+- Main revision: `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`
+- Render deployment: `dep-dcc4qp17lnhs73flcog0`
+- Final status: **LIVE**
+- Build verification: 1,381 tests passed, TypeScript passed, Vite build completed in 2.01 s. The pre-existing Three.js bundle-size advisory remains.
