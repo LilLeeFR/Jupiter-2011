@@ -1435,5 +1435,5 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Explicitly associate visual crew apparitions with the room chunks that own their authored positions.
 - [x] Skip per-frame apparition animation/reaction/footstep work while the owning room chunk is hidden; preserve routine-age progression and reset stale animation-budget state.
 - [x] Add integration regression coverage.
-- [ ] Complete production build and Render deployment verification.
+- [x] Production gate passed: 1,369 tests, TypeScript and Vite build; gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39` deployed LIVE as `dep-dcc40kmc6qcc73a2h1s0`.
 - [ ] Manually inspect apparition visibility at room-door transitions and profile supported devices.
