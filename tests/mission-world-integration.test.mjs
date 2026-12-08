@@ -257,3 +257,23 @@ test('post-incident fragment recovery refreshes the next destination and epilogu
  const consoleAction=main.slice(main.indexOf("if(nearby.action==='postgame-console')"),main.indexOf("if(nearby.action==='postgame'"));
  assert.ok(consoleAction.includes('persistPostgameUnlock();updateStoryGuidanceUI()'),'opening the unlocked archive must refresh the objective from the new archive state');
 });
+
+
+test('startup warns when separately persisted chronology or debrief JSON is damaged instead of silently resetting it',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {fileURLToPath}=await import('node:url');
+ const source=await readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8');
+ assert.ok(source.includes('let storyPersistenceDamaged=false;'));
+ for(const marker of [
+  'catch{storyPersistenceDamaged=true;}let incidentReconstruction',
+  'catch{storyPersistenceDamaged=true;incidentReconstruction=initialIncidentReconstruction();}',
+  'catch{storyPersistenceDamaged=true;incidentArchiveState=initialIncidentArchiveStation();}',
+  'catch{storyPersistenceDamaged=true;incidentBeatState=initialIncidentBeatState();}',
+  'catch{storyPersistenceDamaged=true;firstContactReviewState=initialFirstContactReview();}',
+  'catch{storyPersistenceDamaged=true;crewEraState=initialCrewEraMission();}',
+  'catch{storyPersistenceDamaged=true;galleryPower=initialGalleryPower();}',
+  'catch{storyPersistenceDamaged=true;postgameState=initialPostgame();}'
+ ])assert.ok(source.includes(marker),marker);
+ assert.ok(source.includes('CAMPAIGN INVESTIGATION DATA IS DAMAGED.'));
+ assert.ok(source.includes('AFFECTED REVIEW PROGRESS WAS SAFELY RESET'));
+});
