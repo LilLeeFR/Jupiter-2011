@@ -1282,3 +1282,10 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Upper spine floor, ceiling, paired side rails and overhead service cylinders now split into seven contiguous sections aligned to the corridor chunks. Floor collision coverage is preserved.
 - Verification: 1,360 tests passed; TypeScript and Vite production build passed (96 modules, 1.74 s).
 - Remaining acceptance: inspect corridor visuals and door transitions in a browser, confirm no visible geometry pop, profile frame times/draw calls/GPU memory on desktop and iPad, and continue lower-deck streaming review. The Three.js chunk warning remains 506.50 kB minified / 128.30 kB gzip. No FPS gain is claimed.
+
+
+## Part 78 handoff — lower-deck wall chunk alignment
+- Current source revision: `b276e4f4f30fc02f4b40d140023409976dd56f9a`; Render deployment `dep-dcc3rl9srm7s73e0ucc0` is LIVE.
+- Lower-deck side-wall visuals are split on the corridor grid at Z=-182 through -110, with every piece contained in one 12 m chunk. Original door openings remain; each wall run retains one continuous collider.
+- Verification: 1,363 tests passed; TypeScript and Vite production build passed (96 modules, 1.70 s).
+- Outstanding acceptance: visually inspect all six lower corridor chunks and door transitions, ride elevator between both landings, verify no visible pop-in, profile frame times/draw calls/GPU memory on desktop and iPad. Three.js warning remains 506.50 kB minified / 128.30 kB gzip. No FPS gain is claimed.
