@@ -1437,3 +1437,12 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add integration regression coverage.
 - [x] Production gate passed: 1,369 tests, TypeScript and Vite build; gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39` deployed LIVE as `dep-dcc40kmc6qcc73a2h1s0`.
 - [ ] Manually inspect apparition visibility at room-door transitions and profile supported devices.
+
+
+## Part 82 — hidden-room lighting update audit
+- [x] Gate observation-gallery main/emergency light intensity writes on gallery chunk visibility.
+- [x] Gate engineering coolant alarm intensity writes on engineering chunk visibility.
+- [x] Preserve existing power/alarm formulas and refresh on visible re-entry.
+- [x] Add integration regression coverage.
+- [ ] Complete production build and Render verification.
+- [ ] Manually inspect lighting re-entry and profile supported devices.
