@@ -1807,3 +1807,14 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Source/test commits: `718847d78c77a3bae5f5e25d004e6a8f39d4804e` (grid-aware helper), `f77a72be45374100dbf201f0f8e65257c84405d7` (first wall split), `d0131c126024cea1bd73d025e71ef87be4788b8e` (tests), `80365d0ebd4a8117fc356b0a181761dd979de22c` (floating-point tolerance), `fe81336641b7fcb8af5d5074899e4f11e07ca031` (continuous collider), `b276e4f4f30fc02f4b40d140023409976dd56f9a` (integration assertion / main head).
 - Verification: 1,363/1,363 tests passed; TypeScript passed; Vite 96 modules, 1.70 s. Render deployment `dep-dcc3rl9srm7s73e0ucc0` LIVE.
 - No FPS/GPU or manual visual acceptance claim. Browser inspection, elevator/door transitions, iPad/controller and frame-time profiling remain outstanding. Three.js warning remains 506.50 kB minified / 128.30 kB gzip.
+
+
+## Part 79 — deterministic upper/lower corridor chunk ownership
+- Continued from the verified Part 78 lower-deck wall segmentation work. Audited the lower and upper corridor geometry reparenting pass.
+- Found the lower corridor lookup used `z>=minZ && z<=maxZ`, whereas upper corridor lookup used half-open intervals plus a special final endpoint. At a shared boundary, lower-deck geometry could be attached to the preceding group rather than the next group.
+- Added `worldChunkIndexAt(positionZ,chunks)` to `WorldChunkSystem.ts`. Shared boundaries resolve to the next chunk; only the final endpoint is inclusive. Non-finite positions, malformed ranges, gaps and out-of-range values return -1.
+- Updated both lower and upper corridor geometry reparenting to use the shared helper.
+- Added three unit tests for shared boundaries, final endpoint, and invalid/gapped inputs, plus one integration test guarding both world-builder call sites.
+- Commits: helper `fc5d260205f7a24ea1057dafcd1a9f8896e095fd`; world-builder `d866d6b73d65f49f093d3a7dfd0d081b94a0a6de`; unit tests `959f0ecc2b60b61244ba0697daa2ef3c2cfbdcdd`; integration `5dff3a5bae06aebbb79b1729360cb50bd2856a37`.
+- Verification: 1,367/1,367 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s. Render deployment `dep-dcc3sts9v7es73e48k5g` LIVE.
+- Manual browser visual testing, lower-deck elevator/door traversal and device profiling were not performed. Three.js warning remains 506.50 kB minified / 128.30 kB gzip. No FPS improvement claimed.
