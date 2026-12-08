@@ -1243,3 +1243,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Invalid scene IDs, timestamps, camera coordinates and yaw values fail closed and do not create a malformed active scene. Older saves without the optional field remain compatible.
 - Automated production gate: 1,322/1,322 tests passed, zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.81s). Render deployment `dep-dcbmh9askpls73foq44g` is LIVE for commit `1ca4e3a3887651f0225c9b3247d45a9889a95c6f`.
 - Manual browser reload mid-cinematic, voice-over interruption, skip/resume, full campaign save/reload, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## Part 64 — Campaign and mission restoration after load
+- Campaign objective and navigation guidance are now explicitly recomputed after save restoration and after the legacy crew-era migration. The displayed chapter, objective, destination and waypoint therefore derive from the restored mission facts instead of relying on a later gameplay-frame refresh.
+- Interrupted cinematic recovery is now progression-gated: the saved scene ID must exactly match the earliest currently eligible unseen cinematic in the campaign queue. Unknown, stale, out-of-order or prerequisite-ineligible snapshots are discarded rather than jumping the narrative forward.
+- A valid saved cinematic is resumed after playback functions are initialized; it does not begin before the restored campaign and crew-era state are ready.
+- Automated production gate: 1,326/1,326 tests passed, zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.78s). Render deployment `dep-dcbmjc1ksfps73calfh0` is LIVE for commit `38b1c77cbbe2b3640e5609ec090a4990c2f5ca4b`.
+- Manual browser acceptance remains NOT RUN: reload at every chapter boundary, verify restored objective/waypoint against physical interactions, reload during each cinematic, and validate controller/touch/accessibility behavior.
