@@ -1998,3 +1998,8 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 ## Part 81 — crew apparition chunk ownership regression
 - Added an integration regression test verifying that crew apparition groups are explicitly parented to matching room chunks and that hidden-parent apparitions bypass their per-frame animation/reaction/footstep update path while routine age remains continuous.
 - Render production gate: 1,369 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.73 s. Deployment `dep-dcc40kmc6qcc73a2h1s0` is LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39`. The new regression test passed.
+
+
+## Part 82 — hidden-room light update regression
+- Added integration coverage asserting that observation-gallery and engineering coolant alarm intensity writes are guarded by their owning parent-chunk visibility, while retaining the original formulas.
+- Production test count/build and Render result pending.
