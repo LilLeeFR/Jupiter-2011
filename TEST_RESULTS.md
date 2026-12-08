@@ -1826,3 +1826,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed; 96 modules transformed; 1.53s.
 - Render: deployment `dep-dcbmnajtqb8s73fjcg20` LIVE for source commit `29f740fa81387112d07155bf87b3aced3435c94c`.
 - Manual browser traversal, old-save migration/reload, controller/touch and accessibility acceptance: **not run**.
+
+
+## Part 66 — Objective and waypoint synchronization
+
+- Automated tests: **1,330 passed / 1,330 total; 0 failures**.
+- New integration regression verifies physical crew recorder pickup adds the recording before refreshing story guidance, and refreshes both objective text and destination/directional waypoint state.
+- TypeScript project build: passed (Render build pipeline continued to Vite).
+- Vite production build: passed; 96 modules transformed; 3.56s.
+- Render: deployment `dep-dcc1ct95efls73a4otfg` LIVE for source commit `fad8a541344ea80ec9b38a53640a6cc0a54b390d`.
+- Manual browser pickup/revisit, historical-save import/reload, controller/touch and accessibility acceptance: **not run**.
