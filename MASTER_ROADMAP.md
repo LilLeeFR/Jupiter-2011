@@ -1454,3 +1454,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Cover room, command-deck and aft-service entrance behavior with unit/integration regression tests.
 - [x] Production gate passed: 1,371 tests, TypeScript and Vite; gameplay commit `ddc3fd7d78b117a4d6ec3116afce3217637b0692` deployed LIVE as `dep-dcc4968u01pc73asqj70`.
 - [ ] Manually inspect doorway visibility and re-entry transitions; profile first-open hitching, frame times, draw calls and memory on desktop/iPad.
+
+
+## Part 84 — enforce the render pixel budget
+- [x] Apply each tier's existing maximum drawing-buffer pixel count when selecting the initial renderer profile.
+- [x] Recalculate pixel ratio after adaptive tier changes and viewport resize.
+- [x] Add tests for low/balanced/high tiers, 4K viewport constraints, resize recalculation and missing viewport telemetry.
+- [x] Production gate passed: 1,377 tests, TypeScript and Vite; commit `51bbc41f54c3499b6f617c42a0ef3ddef213581a` deployed LIVE as `dep-dcc4c410rdis73dpeah0`.
+- [ ] Manually inspect resizing and profile transitions; capture real frame-time/GPU/memory measurements on desktop and iPad.
