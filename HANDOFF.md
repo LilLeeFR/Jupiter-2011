@@ -1342,3 +1342,10 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Static instancing preserves meshes that use custom depth/distance shadow materials or custom per-object before/after render callbacks. Three focused regression tests were added.
 - Render deployment `dep-dcc55597lnhs73flvuq0` is LIVE. Production build passed 1,384 tests, TypeScript and Vite.
 - No numerical FPS/GPU gain is claimed. Manual browser visual checks and desktop/iPad profiling remain open.
+
+## Latest handoff — Part 87 (2026-12-08)
+- Static box instancing now preserves source meshes with custom `onBeforeShadow` and `onAfterShadow` callbacks. Two regression tests cover the independent hooks.
+- GitHub Actions run `48144488362` passed: 1,386 tests, TypeScript and Vite production build (96 modules; 2.16 s).
+- GitHub main revision at verification: `978e8b1c66622ef4b86977c8cab6b61e5fbb651f`; a GitHub Actions workflow was added for repeatable verification.
+- Render auto-deploy is enabled but blocked by exhausted pipeline minutes. Part 87 is **not confirmed live**; last verified LIVE version is Part 86 (`dep-dcc55k2vf9sc738ldfk0`).
+- Next: restore Render build capacity, deploy and verify the final docs-updated main revision, then perform manual browser shadow inspection and desktop/iPad/controller QA. No measured FPS/GPU gain is claimed.
