@@ -290,3 +290,14 @@ test('parseable but structurally invalid gallery and postgame records trigger th
  assert.ok(source.includes("localStorage.getItem('jupiter2011-gallery-power-v1')"));
  assert.ok(source.includes("localStorage.getItem('jupiter2011-postgame-v1')"));
 });
+
+
+test('parseable but structurally invalid debrief storage triggers the campaign persistence warning',async()=>{
+ const main=await readSource('../src/main.ts');
+ const debrief=await readSource('../src/game/DebriefSystem.ts');
+ assert.ok(main.includes("localStorage.getItem('jupiter2011-debrief-v1')"));
+ assert.ok(main.includes('if(!isValidDebriefRecord(value))storyPersistenceDamaged=true'));
+ assert.ok(main.includes('debriefState=restoreDebrief(value)'));
+ assert.ok(debrief.includes('export function isValidDebriefRecord(value:unknown):value is DebriefState'));
+ assert.ok(main.includes('CAMPAIGN INVESTIGATION DATA IS DAMAGED.'));
+});
