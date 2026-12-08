@@ -1564,3 +1564,11 @@ This milestone completes the reliability foundation for the existing objective g
 - Added three resolver regressions and updated the runtime integration assertion for the stricter ending sequence.
 - Production gate: 1,316/1,316 tests passed; zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.52s). Render deployment `dep-dcbmdrbj11ns73dlsctg` is LIVE for commit `bc6cfd2b9070d5543712685aa8fc163921de98c0`.
 - Manual browser playthrough, save/reload across a real campaign, cutscene skip/resume, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## Part 62 — Safe checkpoint integrity during elevator travel
+- Audited save-envelope validation, player checkpoint capture/restore, elevator landing persistence, cinematic playback timing and campaign objective restoration.
+- Fixed a real mid-ride autosave hazard: the player controller changes its deck classification at the elevator midpoint, but the elevator's confirmed current landing remains the departure deck until arrival. Autosave now retains the last safe checkpoint while the elevator is moving, rather than recording an in-transit player/deck pair.
+- Current version-18 save validation now rejects contradictory checkpoint/elevator deck identifiers. Matching upper- and lower-deck saves remain valid; legacy saves without the newer elevator location field continue through the existing compatibility path.
+- Added regression coverage for both mismatch directions, matching deck pairs and checkpoint retention throughout elevator travel.
+- Production gate pending final Render verification at time of documentation update. Manual browser save/reload during elevator travel, cutscene interruption/resume and controller/touch/accessibility acceptance remain NOT RUN.
