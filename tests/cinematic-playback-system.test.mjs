@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceCinematicElapsed} from '../src/game/CinematicPlaybackSystem.ts';
+import {advanceCinematicElapsed,restoreCinematicResume} from '../src/game/CinematicPlaybackSystem.ts';
 
 test('cinematic clock pauses without advancing while voice playback is pending',()=>{
  assert.equal(advanceCinematicElapsed(2.4,.05,true,9),2.4);
@@ -19,4 +19,12 @@ test('cinematic clock clamps frame delta and scene duration safely',()=>{
 test('cinematic clock never moves backwards or below zero',()=>{
  assert.equal(advanceCinematicElapsed(2,-.05,false,9),2);
  assert.equal(advanceCinematicElapsed(-4,.05,true,9),0);
+});
+
+test('cinematic resume snapshots preserve a valid interrupted scene timestamp and camera origin',()=>{
+ const saved={id:'relay-return',elapsed:4.25,origin:{x:2,y:1.7,z:-8},yaw:1.2};
+ assert.deepEqual(restoreCinematicResume(saved),saved);
+});
+test('cinematic resume snapshots reject unknown scenes and malformed or out-of-range state',()=>{
+ for(const saved of [null,{}, {id:'not-a-scene',elapsed:1,origin:{x:0,y:0,z:0},yaw:0},{id:'relay-return',elapsed:13,origin:{x:0,y:0,z:0},yaw:0},{id:'relay-return',elapsed:1,origin:{x:999,y:0,z:0},yaw:0},{id:'relay-return',elapsed:1,origin:{x:0,y:0,z:0},yaw:Number.NaN}])assert.equal(restoreCinematicResume(saved),null);
 });
