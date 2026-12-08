@@ -339,8 +339,13 @@ test('upper transit spine floor, ceiling and long service runs are split to loca
 
 test('lower-deck long side-wall runs are split at the six local corridor chunk boundaries',async()=>{
  const source=await readSource('../src/game/WorldBuilder.ts');
- assert.ok(source.includes('splitWorldSpineSegments(end,start,12,-182)'));
- assert.ok(source.includes('splitWorldSpineSegments(-180,start,12,-182)'));
- assert.ok(source.includes('segment.length,side*5.12,1.15,segment.centerZ,wall,true'));
+ assert.ok(source.includes('lowerWallRun(side,end,start)'));
+ assert.ok(source.includes('lowerWallRun(side,-180,start)'));
+ assert.ok(source.includes('function lowerWallRun(side:number,minZ:number,maxZ:number)'));
+ assert.ok(source.includes('splitWorldSpineSegments(minZ,maxZ,12,-182)'));
+ assert.ok(source.includes('new T.Box3().setFromCenterAndSize(new T.Vector3(side*5.12,1.15,(minZ+maxZ)/2)'));
+ assert.ok(source.includes('colliders.push({box:bounds,active:true})'));
+ assert.ok(!source.includes('splitWorldSpineSegments(end,start,12,-182))box(.35,5.7'));
+
  assert.ok(!source.includes('const len=start-end;if(len>.1)box(.35,5.7,len,side*5.12'));
 });
