@@ -1301,3 +1301,9 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 ## Part 80 handoff — engineering hidden effect
 - Coolant steam was a scene-root Points object with world-space vertices; its parent visibility guard could not detect that the engineering room was hidden. It now has a valve-local origin, local animated particle offsets and explicit ENGINEERING room-chunk parenting.
 - Production verification: 1,368 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` LIVE for `ee17f487f3f05600e7ea7d7f6185ff2affe32732`. Manual browser visual inspection and device performance profiling remain outstanding.
+
+
+## Part 81 handoff — crew apparition room culling
+- Six visual crew apparition groups are now explicitly parented to their matching door-aware room chunks. Their update loop skips hidden-room animation, adaptive reactions, footsteps and voice cues; an already-started routine's age continues and stale animation-budget accumulation is cleared for a clean re-entry.
+- Added integration regression coverage for ownership and the hidden-parent guard.
+- Production verification pending. Manual door-transition visual inspection and desktop/iPad/controller profiling remain outstanding.
