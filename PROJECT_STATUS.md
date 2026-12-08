@@ -1801,3 +1801,9 @@ This milestone completes the reliability foundation for the existing objective g
 - Static box instancing now leaves meshes with custom depth/distance shadow materials or per-object before/after render callbacks untouched.
 - Added three regression tests. Final production build: 1,384 passed, 0 failed; TypeScript passed; Vite built; Render LIVE at `dep-dcc55597lnhs73flvuq0` for `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
 - First build found a null-vs-undefined default-value assumption in the new guard; the check was corrected to treat both as absent and the final build passed. No measured performance gain is claimed.
+
+### Part 87 — static instancing shadow callback preservation
+- Preserved individual meshes with custom `onBeforeShadow` / `onAfterShadow` callbacks from static instancing; added two regression tests.
+- GitHub Actions run `48144488362`: **1,386 tests passed, 0 failed**; TypeScript and Vite production build passed (96 modules, 2.16 s).
+- Render has not deployed this revision: deployment attempts fail before build execution with `pipeline_minutes_exhausted`. Last verified LIVE version remains Part 86 (`dep-dcc55k2vf9sc738ldfk0`).
+- Manual browser rendering, desktop/iPad/controller acceptance and performance measurements remain outstanding. No FPS/GPU improvement is claimed.
