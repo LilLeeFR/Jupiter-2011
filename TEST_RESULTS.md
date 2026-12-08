@@ -2024,3 +2024,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Test coverage added: six cases for actual drawing-buffer pixel limits, including large viewports, all runtime tiers, resize recalculation and missing viewport telemetry.
 - An earlier build had one test-fixture failure because its test viewport selected the balanced tier. The fixture was corrected; the final deployment build passed with zero failures.
 - Existing Three.js vendor chunk warning remains. Manual browser resize and desktop/iPad profiling were not performed.
+
+
+## Part 85 — static instancing render-state compatibility
+- Added tests that incompatible cast-shadow, receive-shadow, camera layer and frustum-culling states do not share an instance batch.
+- Final Render production build: **1,381 passed, 0 failed**; TypeScript project build passed; Vite transformed 96 modules and built in 2.01 s.
+- Earlier test runs found three test-fixture/expectation failures; these were corrected before the successful final build. No runtime build failure remains on the live revision.
