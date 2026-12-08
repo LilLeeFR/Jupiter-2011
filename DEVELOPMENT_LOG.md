@@ -1586,3 +1586,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - No ending text, selected-dossier outcome or canon interpretation was altered.
 - Render verification: 1,313 tests passed, zero failed; TypeScript and Vite production build passed; deployment dep-dcbmc5t9lljc73doul5g LIVE.
 - Manual gameplay and accessibility/device acceptance remain outstanding.
+
+
+## 2026-12-07 — Part 61: Campaign cinematic chronology
+- Audited campaign chapter mapping, physical objective triggers, cutscene definitions, pending resolver, save-history migration and checkpoint restore integration.
+- Enforced immediate predecessor completion for recovery-opening → maintenance-case-review → life-support-stable → relay-return → archive-reconstruction → final-archive-ending. Later system facts cannot cause a cutscene to overtake an earlier narrative beat when resuming a partially completed save.
+- Preserved the legacy combined incident reconstruction migration and physical player-triggered incident beat scenes.
+- Added three sequence/resume regression tests and aligned the source integration assertion.
+- Render verification: 1,316 tests passed, zero failed; TypeScript and Vite production build passed; deployment dep-dcbmdrbj11ns73dlsctg LIVE.
+- Manual gameplay and device/accessibility acceptance remain outstanding.
