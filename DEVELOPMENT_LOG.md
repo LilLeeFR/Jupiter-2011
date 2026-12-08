@@ -1832,3 +1832,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Explicitly moved each apparition group into its matching room chunk. Added an early hidden-parent guard in the main update loop; it removes stale animation-budget state, advances an existing routine age by frame delta, hides the group, and skips animation, adaptive response, reaction, footsteps and voice cue work while the room is hidden.
 - Added an integration test asserting explicit room parenting and the hidden-parent update guard.
 - Production gate passed: 1,369 tests, 0 failures; TypeScript passed; Vite transformed 96 modules and built in 1.73 s. Render deployment `dep-dcc40kmc6qcc73a2h1s0` LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39`. Manual visual/device acceptance remains outstanding.
+
+
+## Part 82 — hidden-room dynamic light updates
+- Found that three dynamic lighting paths were writing intensity every frame irrespective of room visibility: observation-gallery main/emergency lighting and engineering coolant alarm lighting.
+- Guarded the gallery lights with the main gallery light's parent-chunk visibility and the coolant alarm light with its own parent-chunk visibility. No authored intensity or power/alarm formula was changed; hidden lights receive the current values on the first visible frame after re-entry.
+- Added an integration regression test for both guarded update paths. Production verification pending.
