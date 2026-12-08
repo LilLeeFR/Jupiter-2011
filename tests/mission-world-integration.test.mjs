@@ -386,3 +386,12 @@ test('hidden observation-gallery and engineering chunks skip per-frame dynamic l
  assert.ok(main.includes('world.galleryLight.intensity=galleryPower.complete?12:1.1;'));
  assert.ok(main.includes('world.coolantAlarmLight.intensity=faults.coolantFlow?0:1.1+Math.sin(performance.now()/180)*.8;'));
 });
+
+
+test('open pressure doors do not retain distant room chunks outside the authored prewarm radius',async()=>{
+ const world=await readSource('../src/game/WorldChunkSystem.ts');
+ assert.ok(world.includes('an open door never pins a distant chunk active'));
+ assert.ok(world.includes('export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,_doors:readonly WorldDoorState[]'));
+ assert.ok(!world.includes('const doorOpen=doors.some('));
+ assert.ok(world.includes('dx*dx+dz*dz<=radius*radius'));
+});
