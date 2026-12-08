@@ -1262,3 +1262,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - [ ] Manually traverse the campaign, revisit earlier rooms, import/reload older saves, and validate controller/touch/accessibility behavior.
 
 Verified build: 1,329/1,329 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.53s). Render deployment `dep-dcbmnajtqb8s73fjcg20` LIVE.
+
+
+## Part 66 — Objective and waypoint synchronization (completed)
+
+- [x] Refresh mission objective and navigation guidance immediately after a physical crew recorder is recovered.
+- [x] Keep the objective, destination label, directional cue and waypoint target based on the same updated recovered-record state.
+- [x] Add a world-interaction integration regression test.
+- [x] Verify full Render build and live deployment.
+- [ ] Manually test each recorder pickup, revisit previously explored rooms, import/reload older saves, and validate controller/touch/accessibility behavior.
+
+Verified build: 1,330/1,330 tests passed; TypeScript passed; Vite production build passed (96 modules, 3.56s). Render deployment `dep-dcc1ct95efls73a4otfg` LIVE.
