@@ -163,7 +163,7 @@ test('later recovery cinematics cannot overtake an incomplete prelaunch and reco
  assert.equal(resolvePendingCutscene([...history,'recovery-opening'],facts),'maintenance-case-review');
 });
 test('engineering and archive cinematics wait for their immediately preceding completed story scene',()=>{
- const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,crewEraComplete:true,postgameArchiveComplete:true};
+ const base={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,crewEraComplete:true,postgameArchiveComplete:true,debriefComplete:true};
  const opening=['mission-planning','crew-announcement','launch-and-orbit','recovery-opening'];
  assert.equal(resolvePendingCutscene(opening,base),'maintenance-case-review');
  assert.equal(resolvePendingCutscene([...opening,'maintenance-case-review'],base),'life-support-stable');
