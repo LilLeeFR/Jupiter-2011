@@ -1856,3 +1856,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed; 96 modules transformed.
 - Render: deployment `dep-dcc1miu7bikc738uier0` LIVE for gameplay/test commit `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`.
 - Manual browser debrief/archive sequence, fragment traversal, ending playback, save/reload, controller/touch and accessibility acceptance: **not run**.
+
+
+## Part 69 — Current save checkpoint integrity
+
+- Automated tests: **1,336 passed / 1,336 total; 0 failures**.
+- Added regression cases for missing/null checkpoint, absent elevator deck, missing x/z/yaw, non-finite coordinate values, absent checkpoint deck, and legacy version-17 compatibility.
+- TypeScript project build: passed.
+- Vite production build: passed; 96 modules transformed; built in 1.65s.
+- Render deployment: `dep-dcc1o0lg1s2s73ej7afg` LIVE.
+- Manual corrupted-save import and upper/lower checkpoint restoration: **not run**.
