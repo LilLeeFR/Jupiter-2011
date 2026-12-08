@@ -1786,3 +1786,13 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+## Part 77 — Upper transit spine geometry now follows corridor streaming
+- Audited `WorldChunkSystem.ts`, `WorldBuilder.ts`, the render loop, performance diagnostics, tests and current build output.
+- Found the upper transit spine's 82 m floor/ceiling slabs, 80 m cylindrical service runs and 78 m side rails were not reparented into corridor chunks because the existing assignment pass accepts only geometry up to 18 m deep. They remained visible at the scene root.
+- Added `splitWorldSpineSegments` with fail-closed invalid-range handling and a progress guard. Split the -70 to +10 m spine into seven adjacent segments (6 x 12 m + 1 x 8 m). Rebuilt floor/ceiling, side rails and cylinders from those sections, aligned to existing corridor chunk bounds. Kept floor collision boxes solid and contiguous.
+- Added three helper tests and one world-builder integration assertion.
+- Source/test commit sequence: `1ffb53ba306aaa5d690a36a212d3ec67531bd343` (helper), `b2f8fe8caf381f7d81e0ca6b454aeab4d4d3f05a` (world builder), `f6d6ec960363f7c68c368c453b7a36823a8e2180` (unit tests), `3b0a4bcc749ad10864562045ab1818bca1adbf9e` (integration), `8bbd40a06ad0572a5532cfa70ccd862d682b0468` (syntax correction), `31a03ca6b4b7faed629a1ac304eb04611555c9c2` (non-progress guard and final main head).
+- Verification: 1,360/1,360 tests passed; TypeScript build passed; Vite 96 modules, 1.74 s. Render deployment `dep-dcc3q09srm7s73e0qlag` LIVE.
+- No measured FPS/GPU/memory improvement is claimed. Manual visual/door transition testing and device profiling remain open. Three.js chunk warning remains 506.50 kB minified / 128.30 kB gzip.
