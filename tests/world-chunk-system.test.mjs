@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {shouldRenderWorldChunk,updateWorldChunkVisibility,shouldUpdateChunkEffect,splitWorldSpineSegments} from '../src/game/WorldChunkSystem.ts';
+import {shouldRenderWorldChunk,updateWorldChunkVisibility,shouldUpdateChunkEffect,splitWorldSpineSegments,worldChunkIndexAt} from '../src/game/WorldChunkSystem.ts';
 const room={id:'engineering',kind:'room',minX:5.2,maxX:15.5,minZ:-41,maxZ:-27,doorName:'ENGINEERING'};
 const corridor={id:'corridor-04',kind:'corridor',minX:-5.2,maxX:5.2,minZ:-34,maxZ:-22,renderDistance:12};
 const deck={id:'command-deck',kind:'deck',minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70,doorName:'COMMAND DECK BULKHEAD'};
@@ -43,3 +43,8 @@ test('invalid spine ranges and nonpositive segment lengths fail closed',()=>{ass
 
 test('lower-deck wall segments split exactly on corridor chunk boundaries',()=>{const segments=splitWorldSpineSegments(-144.55,-125.45,12,-182);assert.deepEqual(segments.map(segment=>[segment.minZ,segment.maxZ]),[[-144.55,-134],[-134,-125.45]]);assert.ok(segments.every(segment=>segment.length<=12));assert.ok(Math.abs(segments.reduce((sum,segment)=>sum+segment.length,0)-19.1)<1e-8);});
 test('aligned lower-deck segmentation preserves door openings and clips to requested wall run',()=>{const segments=splitWorldSpineSegments(-122.55,-110,12,-182);assert.deepEqual(segments.map(segment=>[segment.minZ,segment.maxZ]),[[-122.55,-122],[-122,-110]]);assert.equal(splitWorldSpineSegments(-144.55,-125.45,12,NaN).length,0);});
+
+
+test('shared lower and upper corridor boundaries belong to the next chunk only',()=>{const chunks=[{minZ:-182,maxZ:-170},{minZ:-170,maxZ:-158},{minZ:-158,maxZ:-146}];assert.equal(worldChunkIndexAt(-170,chunks),1);assert.equal(worldChunkIndexAt(-158,chunks),2);assert.equal(worldChunkIndexAt(-170.001,chunks),0);});
+test('the final corridor endpoint belongs to the final chunk',()=>{const chunks=[{minZ:-24,maxZ:-12},{minZ:-12,maxZ:0}];assert.equal(worldChunkIndexAt(0,chunks),1);assert.equal(worldChunkIndexAt(-24,chunks),0);});
+test('chunk coordinate lookup rejects gaps, out-of-range coordinates and malformed inputs',()=>{const chunks=[{minZ:-24,maxZ:-12},{minZ:-10,maxZ:0}];assert.equal(worldChunkIndexAt(-11,chunks),-1);assert.equal(worldChunkIndexAt(1,chunks),-1);assert.equal(worldChunkIndexAt(Number.NaN,chunks),-1);assert.equal(worldChunkIndexAt(0,[]),-1);assert.equal(worldChunkIndexAt(-15,[{minZ:0,maxZ:0}]),-1);});
