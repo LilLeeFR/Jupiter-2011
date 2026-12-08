@@ -18,4 +18,4 @@ const archiveEpilogue:ArchiveEpilogue={
  body:'The 2016 recovery closes this archive, not the incident. The selected campaign has one ending: Case D. Baker escapes in the pod. The remaining crew statuses are preserved exactly as the selected dossier records them: Forrest and Darren are presumed dead, Mateo is missing, Joseph remains disputed, and Nicholas remains ground-side. The surviving files cannot establish the origin of the return pulse. This report closes the record without creating alternate outcomes.',
  annotation:'FINAL ARCHIVE ANNOTATION // If the return pulse is heard again, preserve the recording. Do not answer it.'
 };
-export function getArchiveEpilogue(state:PostgameState):ArchiveEpilogue|null{return postgameComplete(state)?{...archiveEpilogue}:null;}
+export function getArchiveEpilogue(state:PostgameState,debriefComplete:boolean):ArchiveEpilogue|null{return debriefComplete===true&&postgameComplete(state)?{...archiveEpilogue}:null;}
