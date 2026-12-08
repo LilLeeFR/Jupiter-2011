@@ -1979,3 +1979,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - New coverage: lower wall runs split exactly at corridor grid boundaries, short partial boundary sections, invalid grid origin, and world-builder verification that segmented meshes retain one continuous collider for each original wall run.
 - Existing Three.js bundle advisory: 506.50 kB minified / 128.30 kB gzip.
 - Manual browser visuals, door/elevator transitions, no-pop acceptance, frame-time/GPU profiling and iPad/controller testing were not performed.
+
+
+## Part 79 — half-open corridor chunk lookup
+- Automated tests: **1,367 passed, 0 failed**.
+- TypeScript project build: passed.
+- Vite production build: 96 modules transformed; completed in 1.71 s.
+- Added test coverage for exact shared chunk boundaries, final endpoint inclusion, gaps, malformed intervals, non-finite and out-of-range coordinates, and integration of one lookup rule on both decks.
+- Existing bundle advisory: Three.js 506.50 kB minified / 128.30 kB gzip.
+- Manual lower-deck boundary visual inspection, elevator ride, door transitions, desktop/iPad profiling and controller acceptance were not performed.
