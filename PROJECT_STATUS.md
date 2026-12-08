@@ -1579,3 +1579,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Automated suite: 1,319/1,319 passed, zero failures.
 - TypeScript project build passed; Vite production build passed (96 modules transformed; 2.04s).
 - Manual browser elevator-travel save/reload, cinematic interruption/resume, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## Part 63 — Interrupted cinematic playback recovery
+- Audited the cinematic timeline, audio-pending pause behavior, skip completion, save envelope, chapter progression and load sequence.
+- Fixed interrupted-playback loss: current saves now carry a validated optional cinematic snapshot containing scene ID, elapsed timestamp, camera origin and yaw. The snapshot is written when playback starts and again at each dialogue cue boundary; a resumed session restarts the saved scene at that checkpoint and replays the current cue cleanly.
+- Completing or skipping a scene clears the in-progress snapshot and records the scene as completed through the existing progression path, preventing duplicate replay after an intentional skip.
+- Invalid scene IDs, timestamps, camera coordinates and yaw values fail closed and do not create a malformed active scene. Older saves without the optional field remain compatible.
+- Automated production gate: 1,322/1,322 tests passed, zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.81s). Render deployment `dep-dcbmh9askpls73foq44g` is LIVE for commit `1ca4e3a3887651f0225c9b3247d45a9889a95c6f`.
+- Manual browser reload mid-cinematic, voice-over interruption, skip/resume, full campaign save/reload, controller/touch and accessibility acceptance remain NOT RUN.
