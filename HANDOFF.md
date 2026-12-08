@@ -1251,3 +1251,11 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Unknown IDs, duplicates, wrong order, non-array data, nulls and other invalid structures now fail closed to an empty review state rather than being silently filtered/reordered. Startup distinguishes an absent key (new session) from a present but invalid JSON record and raises the existing campaign-investigation recovery warning.
 - Added unit tests for canonical partial records and malformed records, plus runtime integration coverage for the startup warning path.
 - Automated build and deployment verification are recorded after the Part 75 branch is merged. Manual browser storage-corruption acceptance remains outstanding.
+
+
+### Part 75 verified build and deployment
+
+- Verified GitHub `main` gameplay/test revision `4be575f5db94e222f00a11579b7fd6f0217edb2c` (chronology test and integration updates included in the subsequent Part 75 branch tip).
+- Render production command `npm ci && npm run build` completed successfully: **1,353 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 3.64 seconds.
+- Render deployment `dep-dcc3ln0jo6nc739oak3g` is LIVE for source revision `5b95120dc5497d4db03c85abc4b4aed4a4fedfa6`.
+- Manual browser validation using intentionally corrupted chronology localStorage, restoration messaging, and persistence through a complete play session remains outstanding.
