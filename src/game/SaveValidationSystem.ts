@@ -26,7 +26,13 @@ export function validateSaveEnvelope(value:unknown):ValidatedSaveEnvelope|null{
  if(isRecord(value.checkpoint)&&value.checkpoint.deck!==undefined&&value.checkpoint.deck!=='upper'&&value.checkpoint.deck!=='lower')return null;
  if(value.openDoors!==undefined&&!stringArray(value.openDoors))return null;
  if(value.elevatorDeck!==undefined&&value.elevatorDeck!=='upper'&&value.elevatorDeck!=='lower')return null;
- if(value.version===18&&isRecord(value.checkpoint)&&value.elevatorDeck!==undefined){const checkpointDeck=value.checkpoint.deck==='lower'?'lower':'upper';if(checkpointDeck!==value.elevatorDeck)return null;}
+ if(value.version===18){
+  if(!isRecord(value.checkpoint)||value.elevatorDeck!=='upper'&&value.elevatorDeck!=='lower')return null;
+  const checkpoint=value.checkpoint;
+  if(!Number.isFinite(checkpoint.x)||!Number.isFinite(checkpoint.z)||!Number.isFinite(checkpoint.yaw))return null;
+  if(checkpoint.deck!=='upper'&&checkpoint.deck!=='lower')return null;
+  if(checkpoint.deck!==value.elevatorDeck)return null;
+ }
  if(value.cinematic!==undefined&&value.cinematic!==null&&!isRecord(value.cinematic))return null;
  return value as ValidatedSaveEnvelope;
 }
