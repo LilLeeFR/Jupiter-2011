@@ -1444,5 +1444,5 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Gate engineering coolant alarm intensity writes on engineering chunk visibility.
 - [x] Preserve existing power/alarm formulas and refresh on visible re-entry.
 - [x] Add integration regression coverage.
-- [ ] Complete production build and Render verification.
+- [x] Production gate passed: 1,370 tests, TypeScript and Vite build; gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b` deployed LIVE as `dep-dcc42a6tlv9c73ev21ag`.
 - [ ] Manually inspect lighting re-entry and profile supported devices.
