@@ -136,3 +136,12 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Build command: `npm ci && npm run build`.
 - Verified: 1,331/1,331 tests passed; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.63s).
 - Manual browser traversal, revisit and historical-save acceptance remain outstanding.
+
+
+## Part 68 deployment verification
+
+- Gameplay/test commit: `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`.
+- Render deployment: `dep-dcc1miu7bikc738uier0` — **LIVE**.
+- Build command: `npm ci && npm run build`.
+- Verified: 1,334/1,334 tests passed; TypeScript project build passed; Vite production build passed (96 modules transformed).
+- Manual browser completion of the final investigation/archive sequence and device acceptance remain outstanding.
