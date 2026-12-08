@@ -210,3 +210,20 @@ test('recovering a crew transmission refreshes the objective and directional des
  assert.ok(handler.includes('updateStoryGuidanceUI()'),'pickup must immediately refresh destination, waypoint and direction from the same recovered evidence state');
  assert.ok(handler.indexOf("foundRecordings.add(id)")<handler.indexOf('updateStoryGuidanceUI()'),'guidance must resolve after the recording is added');
 });
+
+
+test('every major campaign transition refreshes objective and destination guidance immediately',async()=>{
+ const main=await readSource('../src/main.ts');
+ const terminal=main.slice(main.indexOf("if(nearby.action==='terminal')"),main.indexOf("if(nearby.action==='repair'"));
+ assert.ok(terminal.includes("terminalRead=true"));
+ assert.ok(terminal.includes('updateStoryGuidanceUI()'),'reading diagnostics must refresh the next objective destination');
+ const evidence=main.slice(main.indexOf("if(nearby.action==='evidence')"),main.indexOf("if(nearby.action==='crew-era'"));
+ assert.ok(evidence.includes("logFound=true"));
+ assert.ok(evidence.includes('updateStoryGuidanceUI()'),'maintenance case recovery must refresh the engineering destination');
+ const repair=main.slice(main.indexOf("function activateRepair"),main.indexOf("function activateEngineering"));
+ assert.ok(repair.includes('updateStoryGuidanceUI()'),'fuse and coolant repair transitions must refresh destination guidance');
+ const engineering=main.slice(main.indexOf("function activateEngineering"),main.indexOf("function renderCalibration"));
+ assert.ok(engineering.includes('updateStoryGuidanceUI()'),'auxiliary, life-support and relay transitions must refresh destination guidance');
+ const archive=main.slice(main.indexOf("if(nearby.action==='incident-archive')"),main.indexOf("if(nearby.action==='postgame-console')"));
+ assert.ok(archive.includes('updateStoryGuidanceUI()'),'archive activation must refresh the First Contact objective and destination');
+});
