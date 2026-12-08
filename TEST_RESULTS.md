@@ -2003,3 +2003,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 ## Part 82 — hidden-room light update regression
 - Added integration coverage asserting that observation-gallery and engineering coolant alarm intensity writes are guarded by their owning parent-chunk visibility, while retaining the original formulas.
 - Render production gate: 1,370 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Deployment `dep-dcc42a6tlv9c73ev21ag` is LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. The new hidden-room light regression test passed.
+
+
+## Part 83 production verification — 2026-12-08
+- Source revision: `ddc3fd7d78b117a4d6ec3116afce3217637b0692`
+- Render deployment: `dep-dcc4968u01pc73asqj70` — LIVE
+- Automated tests: **1,371 passed, 0 failed**.
+- TypeScript project build: passed (part of the successful chained production build).
+- Vite: 96 modules transformed; production bundle built in 1.71 s.
+- Bundle advisory: Three.js vendor file 506.50 kB minified / 128.30 kB gzip; unchanged.
+- Manual browser visual inspection, open-door re-entry acceptance, desktop/iPad/controller testing and performance profiling were not performed.
