@@ -36,3 +36,10 @@ export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFact
  ];
  return eligible.find(([id,ready])=>ready&&!seen.includes(id))?.[0]??null;
 }
+
+/** Resume only the scene that campaign prerequisites currently identify as next. */
+export function resolveResumableCutscene(history:unknown,facts:PendingCutsceneFacts,resumeId:unknown):CutsceneId|null{
+ if(!isCutsceneId(resumeId))return null;
+ const pending=resolvePendingCutscene(history,facts);
+ return pending===resumeId?resumeId:null;
+}
