@@ -111,6 +111,7 @@ test('legacy saves cannot reduce the mandatory crew transmission count below fou
 
 test('all four transmissions remain the exact completion threshold when the requirement field is absent',()=>{
  const f=completedSystems();delete f.recordingsRequired;
+ f.podRecordRecovered=false;
  f.recordingsRecovered=3;
  assert.equal(missionStage(f).id,'transmissions');
  f.recordingsRecovered=4;
