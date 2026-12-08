@@ -230,3 +230,10 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Audit found the coolant-steam `THREE.Points` object was created at the scene origin with particle vertices expressed in absolute world coordinates. The generic render-chunk assignment only computes geometry bounds for meshes/groups; the Points object's origin therefore did not match the engineering room. Its parent remained the always-visible scene, so the existing hidden-chunk effect guard did not suppress its 24-particle position update while engineering was hidden.
 - Moved the Points object's origin to the engineering valve and changed its animated vertices to local offsets, preserving the same world-space effect positions. Explicitly parented the effect to the existing ENGINEERING room chunk so the current door/distance visibility logic now gates both rendering and particle updates.
 - Automated verification: 1,368/1,368 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` is LIVE for revision `ee17f487f3f05600e7ea7d7f6185ff2affe32732`. This is a corrected hidden-room effect ownership/update path; no FPS or GPU-time improvement is claimed without profiling.
+
+
+## Part 81 — crew apparition hidden-room update culling
+- Audit found six visual crew apparitions initially attached to the scene root. Their room placement was left to the generic top-level chunk assignment, and their per-frame routine/pose/reaction/footstep work ran even when the owning door-aware room chunk was hidden.
+- Crew apparitions are now explicitly parented to the matching room chunk using their authored room coordinates. Their update loop skips hidden-parent apparitions, clears their animation-budget accumulator, keeps encounter age advancing, and suppresses hidden visual/audio work until the room becomes visible again.
+- This is a correctness/per-frame-work reduction, not a measured FPS claim. No device profiling or visual acceptance run is represented here.
+- Production verification pending.
