@@ -1860,3 +1860,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - An initial production test run reported one failure because the test viewport exceeded the automatic high-tier selection threshold and was correctly classified as balanced. The test fixture was corrected to remain within the high-tier threshold; the subsequent complete build passed.
 - Production verification: 1,377 tests passed, 0 failed; TypeScript passed; Vite built in 1.98 s. Render deployment `dep-dcc4c410rdis73dpeah0` is LIVE.
 - The existing Three.js vendor bundle warning remains. No measured FPS/GPU improvement is claimed. Browser resize/profile transition inspection and desktop/iPad profiling remain outstanding.
+
+
+## 2026-12-08 — Part 85: static instancing preserves source render state
+- Audited `StaticInstancing.ts` and found that candidate meshes were grouped only by parent, geometry and material. The resulting `InstancedMesh` used `some()` for shadow flags and default layer/frustum settings, so source meshes with different render semantics could be silently changed when combined.
+- Extended the batch key with `castShadow`, `receiveShadow`, `layers.mask` and `frustumCulled`. New instance batches copy the common values exactly. Groups that do not contain at least two compatible sources remain ordinary meshes; interactive/protected, transparent, detached and otherwise ineligible meshes retain the existing safeguards.
+- Added coverage for mixed cast/receive shadow flags, layer masks and frustum-culling policies. Two initial build attempts failed only in the newly authored tests: the legacy test still expected unlike shadow flags to merge, and the receive-shadow test had not enabled the positive fixtures. Updated the assertions/fixtures and reran the full production build successfully.
+- Final verification: 1,381 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 2.01 s. Render deployment `dep-dcc4qp17lnhs73flcog0` is LIVE for commit `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`.
+- No measured FPS, GPU-time or memory improvement is claimed. Browser visual inspection and desktop/iPad profiling remain outstanding.
