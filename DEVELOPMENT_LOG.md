@@ -1818,3 +1818,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Commits: helper `fc5d260205f7a24ea1057dafcd1a9f8896e095fd`; world-builder `d866d6b73d65f49f093d3a7dfd0d081b94a0a6de`; unit tests `959f0ecc2b60b61244ba0697daa2ef3c2cfbdcdd`; integration `5dff3a5bae06aebbb79b1729360cb50bd2856a37`.
 - Verification: 1,367/1,367 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s. Render deployment `dep-dcc3sts9v7es73e48k5g` LIVE.
 - Manual browser visual testing, lower-deck elevator/door traversal and device profiling were not performed. Three.js warning remains 506.50 kB minified / 128.30 kB gzip. No FPS improvement claimed.
+
+
+## Part 80 — engineering coolant-steam chunk ownership
+- Audit found the coolant-steam `THREE.Points` object was left at scene origin while its particle positions were written as absolute world coordinates. The chunk assignment pass does not derive bounds for Points, so the effect stayed under the always-visible scene root. Consequently, the existing parent-visibility guard did not stop its per-frame 24-particle update while the engineering room was hidden.
+- Set the Points origin to the engineering valve at (12.1, 0.05, -37.5); particle vertices now use local offsets, preserving the authored world-space motion. Explicitly reparented the effect into the existing ENGINEERING room chunk.
+- Added a world-builder/main-loop integration regression test for the local origin, room-chunk parent, local vertex offsets and parent-visibility update guard.
+- Verification and deployment status will be appended after the production build completes. No FPS gain claimed; visual/browser acceptance remains outstanding.
