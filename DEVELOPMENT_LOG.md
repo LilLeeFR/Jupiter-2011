@@ -1595,3 +1595,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added three sequence/resume regression tests and aligned the source integration assertion.
 - Render verification: 1,316 tests passed, zero failed; TypeScript and Vite production build passed; deployment dep-dcbmdrbj11ns73dlsctg LIVE.
 - Manual gameplay and device/accessibility acceptance remain outstanding.
+
+
+## 2026-12-07 — Part 62: Safe checkpoint integrity
+- Autosave now skips player checkpoint replacement while the deck elevator is moving; the last confirmed safe landing checkpoint remains authoritative until the cabin reaches its destination.
+- Version-18 validation rejects contradictory checkpoint deck versus elevator landing fields. Matching upper/lower pairs are accepted and legacy saves continue to use their migration defaults.
+- Added regression tests for contradictory pairs, matching pairs and moving-elevator autosave protection.
+- Manual browser tests for elevator travel save/reload, cinematic interruption/resume, controllers/touch and accessibility remain outstanding.
