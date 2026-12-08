@@ -1429,3 +1429,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 ### Part 80 — hidden-room procedural effects
 - Completed the engineering coolant-steam ownership correction: particle simulation is now attached to its existing room chunk and uses room-local coordinates. Continue auditing other procedural effects for scene-root ownership and hidden-room update leaks.
 - Automated build and deployment verified: 1,368 tests passed, TypeScript/Vite passed, Render LIVE. Manual room/door transition acceptance remains outstanding; no measured performance gain claimed.
+
+
+## Part 81 — streaming and animation audit
+- [x] Explicitly associate visual crew apparitions with the room chunks that own their authored positions.
+- [x] Skip per-frame apparition animation/reaction/footstep work while the owning room chunk is hidden; preserve routine-age progression and reset stale animation-budget state.
+- [x] Add integration regression coverage.
+- [ ] Complete production build and Render deployment verification.
+- [ ] Manually inspect apparition visibility at room-door transitions and profile supported devices.
