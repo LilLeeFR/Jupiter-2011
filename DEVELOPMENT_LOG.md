@@ -1825,3 +1825,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Set the Points origin to the engineering valve at (12.1, 0.05, -37.5); particle vertices now use local offsets, preserving the authored world-space motion. Explicitly reparented the effect into the existing ENGINEERING room chunk.
 - Added a world-builder/main-loop integration regression test for the local origin, room-chunk parent, local vertex offsets and parent-visibility update guard.
 - Verification: 1,368/1,368 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` LIVE for `ee17f487f3f05600e7ea7d7f6185ff2affe32732`. No FPS gain claimed; visual/browser acceptance remains outstanding.
+
+
+## Part 81 — crew apparition hidden-room culling
+- Reviewed the current chunk assignment and the six visual crew apparition models. Although the generic scene-root assignment could infer their room from geometry bounds, the ownership was implicit and the apparition loop did not consult parent-chunk visibility.
+- Explicitly moved each apparition group into its matching room chunk. Added an early hidden-parent guard in the main update loop; it removes stale animation-budget state, advances an existing routine age by frame delta, hides the group, and skips animation, adaptive response, reaction, footsteps and voice cue work while the room is hidden.
+- Added an integration test asserting explicit room parenting and the hidden-parent update guard.
+- Verification pending.
