@@ -1103,3 +1103,7 @@ The post-game archive now requires literal boolean debrief proof to restore or u
 
 ## Latest handoff update — Part 60
 The final epilogue helper now independently requires literal-true debrief completion proof as well as all four post-game fragments. Both in-game retrieval paths pass the live debrief-completion check. The ending text and selected campaign outcome were not changed. Latest verified code/test commit: 2aee1f780620aba9af709cb721f84ad25c7c4c4b. Render deployment dep-dcbmc5t9lljc73doul5g is LIVE. Production verification: 1,313 tests, zero failures, TypeScript and Vite build passed. Manual browser playthrough and accessibility/device acceptance remain outstanding.
+
+
+## Latest handoff update — Part 61
+The pending campaign cinematic resolver now enforces predecessor order across the recovery opening, maintenance review, life-support stabilization, relay return, archive reconstruction and final ending. A partially completed save can no longer jump to a later cinematic merely because later system flags were already true. Legacy combined incident reconstruction save history migration remains supported. Latest verified source/test commit: bc6cfd2b9070d5543712685aa8fc163921de98c0. Render deployment dep-dcbmdrbj11ns73dlsctg is LIVE. Verification: 1,316 tests passed, zero failures, TypeScript and Vite build passed. Manual browser playthrough and device/accessibility acceptance remain outstanding.
