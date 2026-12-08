@@ -1848,3 +1848,15 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Source branch: `part-83-open-door-chunk-retention`; source/unit-test/integration commits: `25969a756d190f25ee28f7e54559744cda4c386c`, `34c459143403f7c40201ebf6382510f3deb06340`, `ddc3fd7d78b117a4d6ec3116afce3217637b0692`. Main was fast-forwarded to `ddc3fd7d78b117a4d6ec3116afce3217637b0692`.
 - Production verification: 1,371 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s. Render deployment `dep-dcc4968u01pc73asqj70` is LIVE.
 - The existing Three.js vendor chunk advisory remains 506.50 kB minified / 128.30 kB gzip. No measured FPS, GPU-time, memory or no-pop visual claim is made. Manual browser doorway inspection, desktop/iPad profiling, controller testing and first-open hitch measurement remain outstanding.
+
+
+## Part 84 — enforce drawing-buffer pixel budgets
+- Continued performance audit after Part 83. Found that `maxPixelCount` existed in each profile but was not used to derive renderer pixel ratio. Fixed ratio caps alone could exceed the stated budget on high-resolution viewports.
+- Updated `profileForTier` to accept viewport CSS-pixel area and clamp pixel ratio using the square-root relation between CSS area and drawing-buffer pixels. `selectPerformanceProfile` now routes through the same calculation so initial and runtime profiles share one implementation.
+- Adaptive governor tier changes now provide current viewport area. The resize handler recalculates the active tier profile before resizing the renderer and updates shadow-map settings, preventing the drawing buffer from exceeding the active tier's configured budget after a display-size change.
+- Tier caps remain unchanged: low 1.8M, balanced 2.8M, high 4.8M. Unknown viewport size keeps the previous fixed ratio cap. No changes to campaign, saves, controls, world geometry or input handling.
+- Added six regression tests covering large low/balanced/high viewport budgets, runtime tier budgets, resize recalculation, and unknown-dimension fallback.
+- Source branch: `part-84-enforce-render-pixel-budget`; commits: `8a5c7b477dd96641ef2b54317610c60cf552c44e`, `f29ac701ab259fda7b2664e74bea8526fddcf595`, `9a94611c650343392b27d898a22ab383b24331ef`, `6b0c04885dd111bbe801e1fe43fc167e681cf86c`, and corrected high-tier test fixture `51bbc41f54c3499b6f617c42a0ef3ddef213581a`. Main is at `51bbc41f54c3499b6f617c42a0ef3ddef213581a`.
+- An initial production test run reported one failure because the test viewport exceeded the automatic high-tier selection threshold and was correctly classified as balanced. The test fixture was corrected to remain within the high-tier threshold; the subsequent complete build passed.
+- Production verification: 1,377 tests passed, 0 failed; TypeScript passed; Vite built in 1.98 s. Render deployment `dep-dcc4c410rdis73dpeah0` is LIVE.
+- The existing Three.js vendor bundle warning remains. No measured FPS/GPU improvement is claimed. Browser resize/profile transition inspection and desktop/iPad profiling remain outstanding.
