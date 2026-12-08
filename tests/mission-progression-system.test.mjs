@@ -86,3 +86,33 @@ test('out-of-order later incident beats cannot skip First Contact or Ambush',()=
 test('First Contact fieldwork accepts only a contiguous ordered prefix',()=>{const f=completedSystems();f.incidentBeats={reviewed:[]};f.firstContactReview={completed:['location-anchor','time-uncertainty']};const stage=missionStage(f);assert.equal(stage.id,'first-contact');assert.equal(stage.progress,1);assert.match(stage.title,/SUBJECT REFERENCE/);});
 test('missing final-review facts cannot silently complete a fully reviewed incident',()=>{const f=completedSystems();delete f.finalReview;const stage=missionStage(f);assert.equal(stage.id,'investigation');assert.equal(stage.complete,false);assert.equal(stage.progress,0);assert.equal(stage.total,8);});
 test('missing fragment requirement defaults to the four required archive fragments',()=>{const f=completedSystems();f.finalReview={evidenceComplete:true,chronologyComplete:true,debriefComplete:true,galleryPowerComplete:true,postgameFragmentsRecovered:4};assert.equal(missionStage(f).id,'complete');f.finalReview.postgameFragmentsRecovered=3;assert.equal(missionStage(f).id,'investigation');});
+
+
+test('missing or malformed legacy recording requirements cannot skip the four mandatory transmissions',()=>{
+ for(const invalid of [undefined,null,'four',NaN]){
+  const f=completedSystems();f.recordingsRecovered=3;
+  if(invalid===undefined)delete f.recordingsRequired;else f.recordingsRequired=invalid;
+  const stage=missionStage(f);
+  assert.equal(stage.id,'transmissions');
+  assert.equal(stage.progress,3);
+  assert.equal(stage.total,4);
+ }
+});
+
+test('legacy saves cannot reduce the mandatory crew transmission count below four',()=>{
+ for(const undersized of [0,1,2,3]){
+  const f=completedSystems();f.recordingsRecovered=undersized;f.recordingsRequired=undersized;
+  const stage=missionStage(f);
+  assert.equal(stage.id,'transmissions');
+  assert.equal(stage.progress,undersized);
+  assert.equal(stage.total,4);
+ }
+});
+
+test('all four transmissions remain the exact completion threshold when the requirement field is absent',()=>{
+ const f=completedSystems();delete f.recordingsRequired;
+ f.recordingsRecovered=3;
+ assert.equal(missionStage(f).id,'transmissions');
+ f.recordingsRecovered=4;
+ assert.equal(missionStage(f).id,'pod-record');
+});
