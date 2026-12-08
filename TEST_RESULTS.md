@@ -1782,3 +1782,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render production gate: 1,316/1,316 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 1.52s).
 - Deployment: dep-dcbmdrbj11ns73dlsctg LIVE, commit bc6cfd2b9070d5543712685aa8fc163921de98c0.
 - Manual browser playthrough, save/reload, cutscene skip/resume, controller/touch and accessibility acceptance: NOT RUN.
+
+
+## Part 62 — Checkpoint/elevator consistency
+- Autosave checkpoint capture is disabled while the elevator is moving.
+- Current saves reject mismatched checkpoint/elevator landing identifiers in either direction.
+- Matching upper and lower deck pairs are accepted; legacy save compatibility remains covered.
+- Automated test/build/deploy result will be recorded after final Render verification.
+- Manual save/reload while moving, cutscene interruption/resume, controller/touch and accessibility acceptance: NOT RUN.
