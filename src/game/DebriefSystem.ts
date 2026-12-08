@@ -3,7 +3,17 @@ export type DebriefStep='evidence'|'chronology'|'assessment'|'closing';
 export type DebriefState={step:DebriefStep;visited:DebriefStep[];closed:boolean;};
 export const debriefSteps:DebriefStep[]=['evidence','chronology','assessment','closing'];
 export function initialDebrief():DebriefState{return {step:'evidence',visited:[],closed:false};}
-export function restoreDebrief(value:unknown):DebriefState{if(!value||typeof value!=='object'||Array.isArray(value))return initialDebrief();const v=value as Partial<DebriefState>;const rawVisited=Array.isArray(v.visited)?new Set(v.visited.filter((step):step is DebriefStep=>debriefSteps.includes(step as DebriefStep))):new Set<DebriefStep>();const visited:DebriefStep[]=[];for(const step of debriefSteps){if(!rawVisited.has(step))break;visited.push(step);}const complete=visited.length===debriefSteps.length;const step:DebriefStep=debriefSteps[Math.min(visited.length,debriefSteps.length-1)]!;return {step,visited,closed:complete};}
+export function restoreDebrief(value:unknown):DebriefState{
+ if(!value||typeof value!=='object'||Array.isArray(value))return initialDebrief();
+ const v=value as Partial<DebriefState>;
+ if(!Array.isArray(v.visited)||v.visited.some(step=>typeof step!=='string'||!debriefSteps.includes(step as DebriefStep)))return initialDebrief();
+ const visited=v.visited as DebriefStep[];
+ if(new Set(visited).size!==visited.length||visited.some((step,index)=>debriefSteps[index]!==step))return initialDebrief();
+ const expectedStep=debriefSteps[Math.min(visited.length,debriefSteps.length-1)]!;
+ const expectedClosed=visited.length===debriefSteps.length;
+ if(v.step!==expectedStep||v.closed!==expectedClosed)return initialDebrief();
+ return {step:expectedStep,visited:[...visited],closed:expectedClosed};
+}
 export function advanceDebrief(state:DebriefState,archiveComplete:boolean,chronologyComplete=false):DebriefState{if(state.closed||!archiveComplete||(state.step==='chronology'&&!chronologyComplete))return state;const visited=state.visited.includes(state.step)?state.visited:[...state.visited,state.step],index=debriefSteps.indexOf(state.step);if(index<0)return initialDebrief();if(index===debriefSteps.length-1)return {...state,visited,closed:true};return {...state,visited,step:debriefSteps[index+1]};}
 export function debriefProgress(state:DebriefState){return (state.visited.length+(state.closed&&!state.visited.includes('closing')?1:0))/debriefSteps.length;}
 export type DebriefReport={title:string;finding:string;counterpoint:string;closing:string;};
