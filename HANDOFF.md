@@ -1122,3 +1122,7 @@ Checkpoint capture is suspended during elevator travel so autosave cannot pair a
 
 ## Latest handoff update — Part 63
 Interrupted cinematic playback now survives save/load. Current saves contain a validated scene ID, elapsed timestamp, camera origin and yaw; the snapshot is written at scene start and dialogue cue boundaries. Reload resumes the same scene at the last checkpoint and restarts the current voice cue. Skip/normal completion clears the in-progress snapshot and records completion. Older saves without this optional field remain compatible. Automated verification: 1,322 tests passed, zero failures; TypeScript and Vite production builds passed. Render dep-dcbmh9askpls73foq44g is LIVE. Manual browser reload/audio interruption and device/accessibility checks remain outstanding.
+
+
+## Latest handoff update — Part 64
+Mission guidance is now explicitly recomputed after loading saved facts and completing the legacy crew-era migration. A saved cinematic resumes only when its ID matches the earliest eligible unseen scene under restored progression; stale or out-of-order snapshots are discarded. Resume starts after playback functions initialize. Automated gate: 1,326 tests passed, zero failures; TypeScript and Vite builds passed. Render dep-dcbmjc1ksfps73calfh0 is LIVE. Manual browser reload and device/accessibility acceptance remain outstanding.
