@@ -1137,3 +1137,14 @@ Latest verified Render deployment: `dep-dcbmnajtqb8s73fjcg20` (LIVE).
 Build: 1,329/1,329 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.53s).
 
 Outstanding acceptance work: manually traverse campaign objectives and waypoints, revisit completed areas, import/reload older saves, and test controller, touch and accessibility behavior. Do not treat automated tests as a substitute for those checks.
+
+
+## Part 66 handoff — Objective and waypoint synchronization
+
+When a new crew transmission is physically recovered, the runtime now saves the updated recording set, refreshes the objective text and immediately recalculates story guidance. This keeps the next recorder destination, direction and waypoint synchronized with the same mission state.
+
+Latest verified gameplay commit: `fad8a541344ea80ec9b38a53640a6cc0a54b390d`.
+Latest verified Render deployment: `dep-dcc1ct95efls73a4otfg` (LIVE).
+Build: 1,330/1,330 tests passed; TypeScript passed; Vite production build passed (96 modules, 3.56s).
+
+Outstanding acceptance work: manually collect each recorder, revisit earlier rooms, import/reload historical saves, and test controller, touch and accessibility behavior. Automated integration assertions do not replace these checks.
