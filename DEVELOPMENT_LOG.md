@@ -1627,3 +1627,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Verification: 1,326 tests passed, zero failed; TypeScript project build and Vite production build passed (96 modules, 1.78s). Render dep-dcbmjc1ksfps73calfh0 LIVE.
 - An initial integration assertion expected the UI refresh before the legacy crew-era migration; the assertion was corrected to verify refresh after migration. Final production gate is fully green.
 - Manual browser chapter-boundary reload, objective/waypoint validation, cinematic reload, controller/touch and accessibility acceptance remain outstanding.
+
+
+## Part 65 — Mission progression integrity
+
+**Finding:** `missionStage` previously normalized `recordingsRequired` with a zero fallback. A legacy save with a missing or malformed requirement could therefore report zero required crew recordings and advance directly to the lower-deck checklist or later campaign stages.
+
+**Change:** `src/game/MissionProgressionSystem.ts` now treats four as the immutable minimum and safe default: `Math.max(4, boundedCount(value, 100, 4))`. This keeps the authored four-recorder campaign sequence mandatory without changing valid saves that already require four or more.
+
+**Regression tests:** Added coverage for missing, null, string and NaN requirement values; undersized values 0–3; and the exact transition from three recovered transmissions to the lower-deck checklist at four.
+
+**Verification:** Render deployment `dep-dcbmnajtqb8s73fjcg20` is LIVE for commit `29f740fa81387112d07155bf87b3aced3435c94c`. Build log reports 1,329 tests, 1,329 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and built in 1.53s.
+
+**Not verified manually:** Full browser playthrough, revisiting earlier areas, import/reload of historical saves, controller/touch behavior and accessibility acceptance.
