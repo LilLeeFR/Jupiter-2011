@@ -1289,3 +1289,10 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Lower-deck side-wall visuals are split on the corridor grid at Z=-182 through -110, with every piece contained in one 12 m chunk. Original door openings remain; each wall run retains one continuous collider.
 - Verification: 1,363 tests passed; TypeScript and Vite production build passed (96 modules, 1.70 s).
 - Outstanding acceptance: visually inspect all six lower corridor chunks and door transitions, ride elevator between both landings, verify no visible pop-in, profile frame times/draw calls/GPU memory on desktop and iPad. Three.js warning remains 506.50 kB minified / 128.30 kB gzip. No FPS gain is claimed.
+
+
+## Part 79 handoff — consistent corridor chunk boundaries
+- Gameplay/test source revision: `5dff3a5bae06aebbb79b1729360cb50bd2856a37`; Render deployment `dep-dcc3sts9v7es73e48k5g` is LIVE.
+- Both upper and lower corridor geometry now use `worldChunkIndexAt` with half-open intervals. Shared boundaries belong to the next chunk, while the final endpoint is assigned to the final chunk. Invalid/gapped/out-of-range coordinates fail closed.
+- Verification: 1,367 tests passed, TypeScript passed, Vite 96 modules / 1.71 s.
+- Outstanding: visually inspect lower-deck chunk boundaries and doors, ride the elevator both directions, verify no pop-in, and profile frame times/draw calls/GPU memory on desktop and iPad. Three.js warning remains 506.50 kB minified / 128.30 kB gzip. No FPS gain claimed.
