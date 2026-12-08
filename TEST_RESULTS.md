@@ -2002,4 +2002,4 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## Part 82 — hidden-room light update regression
 - Added integration coverage asserting that observation-gallery and engineering coolant alarm intensity writes are guarded by their owning parent-chunk visibility, while retaining the original formulas.
-- Production test count/build and Render result pending.
+- Render production gate: 1,370 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Deployment `dep-dcc42a6tlv9c73ev21ag` is LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. The new hidden-room light regression test passed.
