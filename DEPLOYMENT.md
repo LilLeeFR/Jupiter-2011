@@ -247,3 +247,11 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+### Part 77 verified production result
+- GitHub `main` source revision: `31a03ca6b4b7faed629a1ac304eb04611555c9c2`.
+- Render deployment: `dep-dcc3q09srm7s73e0qlag` — **LIVE**.
+- Production build: 1,360 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and completed in 1.74 s.
+- Published bundle still reports Three.js vendor chunk 506.50 kB minified / 128.30 kB gzip; this part did not reduce the bundle.
+- Deployment is live, but manual browser gameplay/visual acceptance and physical-device profiling were not performed.
