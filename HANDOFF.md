@@ -1099,3 +1099,7 @@ The repository now includes `src/game/AnimationBudgetSystem.ts` and `tests/anima
 
 ## Latest handoff update — Part 59
 The post-game archive now requires literal boolean debrief proof to restore or unlock. Return-pulse fragment recovery additionally requires literal boolean gallery-power proof. Invalidating the debrief prerequisite revokes stale archive access and its recovered-fragment state; the final epilogue remains unavailable after revocation. Latest verified main commit: 045569589f65608efea55ce9dacccfd2654708e9. Render deployment dep-dcbhm473l46c738b5ef0 is LIVE. Production verification: 1,311 tests, zero failures, TypeScript and Vite build passed. Manual browser playthrough and accessibility/device acceptance remain outstanding.
+
+
+## Latest handoff update — Part 60
+The final epilogue helper now independently requires literal-true debrief completion proof as well as all four post-game fragments. Both in-game retrieval paths pass the live debrief-completion check. The ending text and selected campaign outcome were not changed. Latest verified code/test commit: 2aee1f780620aba9af709cb721f84ad25c7c4c4b. Render deployment dep-dcbmc5t9lljc73doul5g is LIVE. Production verification: 1,313 tests, zero failures, TypeScript and Vite build passed. Manual browser playthrough and accessibility/device acceptance remain outstanding.
