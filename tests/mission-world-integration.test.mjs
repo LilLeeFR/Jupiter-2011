@@ -322,3 +322,16 @@ test('backup importer requires the validated core campaign envelope before repla
  assert.ok(backup.includes("import {validateSaveEnvelope} from './SaveValidationSystem.ts'"));
  assert.ok(validator.includes('export function validateSaveEnvelope(value:unknown)'));
 });
+
+
+test('upper transit spine floor, ceiling and long service runs are split to local corridor chunk lengths',async()=>{
+ const source=await readSource('../src/game/WorldBuilder.ts');
+ assert.ok(source.includes('const upperSpineSegments=splitWorldSpineSegments(-70,10,12)'));
+ assert.ok(source.includes('segment.length,0,-1.65,segment.centerZ,floor,true'));
+ assert.ok(source.includes('segment.length,0,4.05,segment.centerZ,trim'));
+ assert.ok(source.includes('segment.length,side*4.52,3.58,segment.centerZ,pipe'));
+ assert.ok(source.includes('segment.length,side*4.38,3.4,segment.centerZ,trim'));
+ assert.ok(source.includes('new T.CylinderGeometry(.075,.075,segment.length,10)'));
+ assert.ok(!source.includes('box(10.3,.35,82'));
+ assert.ok(!source.includes('new T.CylinderGeometry(.075,.075,80'));
+});
