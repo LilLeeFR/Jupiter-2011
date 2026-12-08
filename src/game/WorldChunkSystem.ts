@@ -10,8 +10,8 @@ export function splitWorldSpineSegments(minZ:number,maxZ:number,maxLength=12,gri
  return segments;
 }
 
-/** A room is rendered only from inside it or while its own pressure door is open. */
-export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,doors:readonly WorldDoorState[],playerY=.45):boolean{
+/** Rooms and door-gated decks are rendered while occupied or inside their authored prewarm radius; an open door never pins a distant chunk active. */
+export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,_doors:readonly WorldDoorState[],playerY=.45):boolean{
  if(!Number.isFinite(playerX)||!Number.isFinite(playerZ)||!Number.isFinite(playerY))return false;
  const playerDeck=playerY<=-3.55?'lower':'upper';if(chunk.deck&&chunk.deck!==playerDeck)return false;
  if(chunk.kind==='corridor'){
@@ -20,10 +20,7 @@ export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number
  }
  const inside=playerX>=chunk.minX&&playerX<=chunk.maxX&&playerZ>=chunk.minZ&&playerZ<=chunk.maxZ;
  if(inside)return true;
- if(!chunk.doorName)return false;
- const doorOpen=doors.some(door=>door.name===chunk.doorName&&door.open);
- if(doorOpen)return true;
- if(Number.isFinite(chunk.preloadX)&&Number.isFinite(chunk.preloadZ)){const dx=playerX-chunk.preloadX!,dz=playerZ-chunk.preloadZ!,radius=Math.max(0,chunk.preloadDistance??5.5);if(dx*dx+dz*dz<=radius*radius)return true;}
+  if(Number.isFinite(chunk.preloadX)&&Number.isFinite(chunk.preloadZ)){const dx=playerX-chunk.preloadX!,dz=playerZ-chunk.preloadZ!,radius=Math.max(0,chunk.preloadDistance??5.5);if(dx*dx+dz*dz<=radius*radius)return true;}
  return false;
 }
 
