@@ -1067,3 +1067,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+## 2026-12-08 — Part 85
+- Fixed static-box instancing compatibility by separating batches with different shadow, camera-layer or frustum-culling state.
+- Added regression coverage for mismatched render state; full production build passed 1,381 tests and deployed LIVE.
