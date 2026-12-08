@@ -1846,3 +1846,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed; 96 modules transformed; 1.63s.
 - Render: deployment `dep-dcc1et3tqb8s73822oq0` LIVE for gameplay commit `a4b9dc9407a94a005f5ed52348888703e99bbf7e`.
 - Manual browser traversal, room revisit, historical-save import/reload, controller/touch and accessibility acceptance: **not run**.
+
+
+## Part 68 — Final investigation guidance synchronization
+
+- Automated tests: **1,334 passed / 1,334 total; 0 failures**.
+- New integration coverage verifies immediate guidance refresh after chronology review, debrief advancement, observation-array power changes, postgame unlock, and archive-fragment recovery; it also checks preservation of the final pending-cutscene trigger.
+- TypeScript project build: passed (Render build pipeline continued to Vite).
+- Vite production build: passed; 96 modules transformed.
+- Render: deployment `dep-dcc1miu7bikc738uier0` LIVE for gameplay/test commit `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`.
+- Manual browser debrief/archive sequence, fragment traversal, ending playback, save/reload, controller/touch and accessibility acceptance: **not run**.
