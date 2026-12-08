@@ -1,4 +1,4 @@
-import type {CutsceneId} from './CinematicDirectorSystem';
+type CutsceneId='mission-planning'|'crew-announcement'|'launch-and-orbit'|'recovery-opening'|'maintenance-case-review'|'life-support-stable'|'relay-return'|'archive-reconstruction'|'incident-reconstruction'|'first-contact-reconstruction'|'ambush-reconstruction'|'survival-reconstruction'|'final-archive-ending';
 const cutsceneIds=new Set<string>(['mission-planning','crew-announcement','launch-and-orbit','recovery-opening','maintenance-case-review','life-support-stable','relay-return','archive-reconstruction','incident-reconstruction','first-contact-reconstruction','ambush-reconstruction','survival-reconstruction','final-archive-ending']);
 export type CinematicResumeSnapshot={id:CutsceneId;elapsed:number;origin:{x:number;y:number;z:number};yaw:number};
 export function restoreCinematicResume(value:unknown):CinematicResumeSnapshot|null{
