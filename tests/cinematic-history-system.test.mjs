@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {restoreCutsceneHistory,hasSeenCutscene,markCutsceneSeen,recordCutsceneCompletion,resolvePendingCutscene} from '../src/game/CinematicHistorySystem.ts';
+import {restoreCutsceneHistory,hasSeenCutscene,markCutsceneSeen,recordCutsceneCompletion,resolvePendingCutscene,resolveResumableCutscene} from '../src/game/CinematicHistorySystem.ts';
 test('cutscene history restores only known IDs and removes duplicates',()=>{
  assert.deepEqual(restoreCutsceneHistory(['recovery-opening','unknown','relay-return','recovery-opening',null]),['recovery-opening','relay-return']);
  assert.deepEqual(restoreCutsceneHistory(null),[]);
@@ -173,4 +173,20 @@ test('a restored save with later systems already complete cannot skip the missin
  const history=['mission-planning','crew-announcement','launch-and-orbit'];
  assert.equal(resolvePendingCutscene(history,facts),null);
  assert.equal(resolvePendingCutscene([...history,'recovery-opening'],facts),'maintenance-case-review');
+});
+
+test('a saved cinematic resumes only when it is the next eligible scene in campaign order',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true};
+ assert.equal(resolveResumableCutscene([],facts,'mission-planning'),'mission-planning');
+ assert.equal(resolveResumableCutscene([],facts,'relay-return'),null);
+ assert.equal(resolveResumableCutscene(['mission-planning'],facts,'mission-planning'),null);
+ assert.equal(resolveResumableCutscene(['mission-planning'],facts,'crew-announcement'),'crew-announcement');
+ assert.equal(resolveResumableCutscene([],facts,'unknown-scene'),null);
+});
+test('a resumed cinematic cannot bypass an unfinished prelaunch or recovery prerequisite',()=>{
+ const facts={started:true,maintenanceCaseRecovered:true,lifeSupportStable:true,relayOnline:true,allRecordingsRecovered:true,podRecordRecovered:true,incidentReviewReady:true,crewEraComplete:false};
+ const history=['mission-planning','crew-announcement','launch-and-orbit'];
+ assert.equal(resolveResumableCutscene(history,facts,'recovery-opening'),null);
+ assert.equal(resolveResumableCutscene(history,facts,'maintenance-case-review'),null);
+ assert.equal(resolveResumableCutscene([...history,'recovery-opening'],facts,'maintenance-case-review'),'maintenance-case-review');
 });
