@@ -1774,3 +1774,10 @@ This milestone completes the reliability foundation for the existing objective g
 ## Part 82 latest work — hidden-room light update culling
 - Observation-gallery lights and the engineering coolant alarm light now skip per-frame intensity writes while their owning room chunks are hidden. Their existing intensity formulas are unchanged and refresh when the parent chunk becomes visible.
 - Added integration regression coverage for both guards. Production verification: 1,370 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Render deployment `dep-dcc42a6tlv9c73ev21ag` is LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. Manual visual and device acceptance remain outstanding.
+
+
+## Part 83 latest work — bounded door-aware chunk retention
+- Removed the rule that kept room/deck chunks visible merely because their pressure door remained open. Chunks now remain active only while occupied or inside their authored prewarm radius; approaching doors still preloads room geometry.
+- Added unit and world integration regressions for room, command-deck and aft-service doorway behavior.
+- Production verification: 1,371 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s. Render deployment `dep-dcc4968u01pc73asqj70` is LIVE for gameplay commit `ddc3fd7d78b117a4d6ec3116afce3217637b0692`.
+- Manual visual inspection of open-door return transitions, first-open hitch timing, desktop/iPad profiling and controller testing remain outstanding. No FPS/GPU improvement is claimed.
