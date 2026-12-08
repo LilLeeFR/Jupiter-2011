@@ -1653,3 +1653,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 **Verification:** Render deployment `dep-dcc1ct95efls73a4otfg` is LIVE for commit `fad8a541344ea80ec9b38a53640a6cc0a54b390d`. Build log reports 1,330 tests, 1,330 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and built in 3.56s.
 
 **Not verified manually:** Physical recorder pickup and room revisit in browser, old-save import/reload, controller/touch behavior and accessibility acceptance.
+
+
+## Part 67 — Campaign transition guidance synchronization
+
+**Finding:** Several mission-changing interactions updated `currentMissionObjective()` but did not explicitly invoke `updateStoryGuidanceUI()` in the same handler. The normal periodic guidance refresh could eventually catch up, but the objective line and destination/waypoint were not guaranteed to change together at the interaction boundary.
+
+**Change:** Added immediate guidance refreshes after reading the communications terminal, recovering the maintenance case, repairing the fuse or coolant system, activating auxiliary/life-support/relay circuits, and activating the incident archive. The refreshed resolver reads the already-updated canonical state, so the next destination is recalculated from the new mission stage.
+
+**Regression test:** Added a world-integration test that inspects each physical/engineering transition handler and asserts that the guidance resolver is invoked for all these stage changes.
+
+**Verification:** Render deployment `dep-dcc1et3tqb8s73822oq0` is LIVE for commit `a4b9dc9407a94a005f5ed52348888703e99bbf7e`. Build log reports 1,331 tests, 1,331 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and built in 1.63s.
+
+**Not verified manually:** Full browser campaign traversal, physical interaction/waypoint checks, room revisits, historical-save import/reload, controller/touch behavior and accessibility acceptance.
