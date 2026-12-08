@@ -36,3 +36,15 @@ export function updateWorldChunkVisibility(chunks:readonly {descriptor:WorldChun
 
 /** Skip procedural work for an effect whose owning render chunk is hidden. */
 export function shouldUpdateChunkEffect(effectVisible:boolean,chunkVisible:boolean):boolean{return effectVisible===true&&chunkVisible===true;}
+
+
+/** Resolve a world-space Z coordinate to one non-overlapping chunk interval. Shared boundaries belong to the next chunk; only the final endpoint is inclusive. */
+export function worldChunkIndexAt(positionZ:number,chunks:readonly {minZ:number;maxZ:number}[]):number{
+ if(!Number.isFinite(positionZ)||chunks.length===0)return -1;
+ for(let index=0;index<chunks.length;index++){
+  const chunk=chunks[index];
+  if(!Number.isFinite(chunk.minZ)||!Number.isFinite(chunk.maxZ)||chunk.maxZ<=chunk.minZ)return -1;
+  if(positionZ>=chunk.minZ&&positionZ<chunk.maxZ)return index;
+ }
+ const last=chunks[chunks.length-1];return positionZ===last.maxZ?chunks.length-1:-1;
+}
