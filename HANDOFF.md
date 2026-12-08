@@ -1335,3 +1335,10 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Static box instancing now batches only meshes with matching cast/receive shadow settings, camera layer mask and frustum-culling policy. Regression tests cover mismatched settings.
 - Render deployment `dep-dcc4qp17lnhs73flcog0` is LIVE. Production build passed 1,381 tests, TypeScript and Vite.
 - This fix preserves render correctness; no numerical FPS/GPU gain is claimed. Manual browser visual checks and desktop/iPad profiling are still open.
+
+
+## Latest handoff — Part 86 (2026-12-08)
+- Latest verified main revision: `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
+- Static instancing preserves meshes that use custom depth/distance shadow materials or custom per-object before/after render callbacks. Three focused regression tests were added.
+- Render deployment `dep-dcc55597lnhs73flvuq0` is LIVE. Production build passed 1,384 tests, TypeScript and Vite.
+- No numerical FPS/GPU gain is claimed. Manual browser visual checks and desktop/iPad profiling remain open.
