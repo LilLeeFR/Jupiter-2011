@@ -20,3 +20,11 @@ test('ray hit visibility honours numerical tolerance',()=>assert.equal(interacti
 test('invalid hit distances do not hide the target',()=>assert.equal(interactionVisibleFromHits(2,[{distance:NaN,object:'wall'},{distance:-1,object:'wall'}],'target'),true));
 test('invalid target and tolerance fail closed',()=>{assert.equal(interactionVisibleFromHits(Infinity,[],'target'),false);assert.equal(interactionVisibleFromHits(2,[],'target',-1),false);});
 test('tier conversion always keeps bounded settings',()=>{for(const tier of ['low','balanced','high']){const p=profileForTier(tier,3);assert.ok(p.pixelRatio<=1.5);assert.ok(p.maxPixelCount<=4_800_000);}});
+
+
+test('large 4K low-tier viewport is clamped to its actual drawing-buffer pixel budget',()=>{const p=selectPerformanceProfile({cores:4,memoryGb:4,viewportPixels:3840*2160,devicePixelRatio:2});assert.equal(p.tier,'low');assert.ok(3840*2160*p.pixelRatio*p.pixelRatio<=p.maxPixelCount+1);assert.ok(p.pixelRatio<1);});
+test('balanced tier pixel ratio is reduced when a large viewport would exceed its budget',()=>{const pixels=3200*1800;const p=selectPerformanceProfile({cores:8,memoryGb:8,viewportPixels:pixels,devicePixelRatio:2});assert.equal(p.tier,'balanced');assert.ok(pixels*p.pixelRatio*p.pixelRatio<=p.maxPixelCount+1);});
+test('high tier respects its maximum drawing-buffer pixel count',()=>{const pixels=2560*1600;const p=selectPerformanceProfile({cores:16,memoryGb:16,viewportPixels:pixels,devicePixelRatio:2});assert.equal(p.tier,'high');assert.ok(pixels*p.pixelRatio*p.pixelRatio<=p.maxPixelCount+1);});
+test('runtime tier changes enforce the pixel budget on large viewports',()=>{for(const tier of ['low','balanced','high']){const pixels=5120*2880;const p=profileForTier(tier,2,pixels);assert.ok(pixels*p.pixelRatio*p.pixelRatio<=p.maxPixelCount+1);}});
+test('viewport resizing recalculation can lower or restore pixel ratio without changing tier',()=>{const small=profileForTier('balanced',2,1280*720);const large=profileForTier('balanced',2,3840*2160);assert.equal(small.tier,large.tier);assert.ok(large.pixelRatio<small.pixelRatio);assert.ok(3840*2160*large.pixelRatio*large.pixelRatio<=large.maxPixelCount+1);});
+test('unknown viewport dimensions retain the existing tier ratio cap',()=>assert.equal(profileForTier('high',2,0).pixelRatio,1.5));
