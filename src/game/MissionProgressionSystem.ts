@@ -39,7 +39,7 @@ function incidentObjective(facts:MissionFacts):MissionStage|null{
  return {id:next,title,objective,progress:reviewed.length,total:incidentSequence.length,complete:false};
 }
 export function missionStage(facts:MissionFacts):MissionStage{
- const required=boundedCount(facts?.recordingsRequired,100);
+ // Four crew transmissions are a fixed campaign requirement. Missing, malformed or undersized legacy-save values must never erase this objective.\n const required=Math.max(4,boundedCount(facts?.recordingsRequired,100,4));
  const recordings=boundedCount(facts?.recordingsRecovered,required);
  if(facts?.terminalRead!==true)return {id:'diagnostics',title:'RECOVERY // DIAGNOSTICS',objective:'Investigate the communications terminal and read the local diagnostics.',progress:0,total:1,complete:false};
  if(facts?.evidenceRecovered!==true)return {id:'evidence',title:'INVESTIGATION // MAINTENANCE CASE',objective:'Recover the sealed maintenance case and inspect its evidence.',progress:0,total:1,complete:false};
