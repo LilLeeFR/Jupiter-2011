@@ -109,3 +109,12 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Source/test commit: 38b1c77cbbe2b3640e5609ec090a4990c2f5ca4b
 - Deployment: dep-dcbmjc1ksfps73calfh0 — LIVE
 - Automated gate: 1,326 tests passed, zero failed; TypeScript project build passed; Vite production build passed (96 modules, 1.78s).
+
+
+## Part 65 deployment verification
+
+- Source commit: `29f740fa81387112d07155bf87b3aced3435c94c`.
+- Render deployment: `dep-dcbmnajtqb8s73fjcg20` — **LIVE**.
+- Build command: `npm ci && npm run build`.
+- Verified: 1,329/1,329 tests passed; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.53s).
+- Manual browser acceptance and historical-save migration testing remain outstanding.
