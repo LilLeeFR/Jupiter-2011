@@ -1307,3 +1307,8 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Six visual crew apparition groups are now explicitly parented to their matching door-aware room chunks. Their update loop skips hidden-room animation, adaptive reactions, footsteps and voice cues; an already-started routine's age continues and stale animation-budget accumulation is cleared for a clean re-entry.
 - Added integration regression coverage for ownership and the hidden-parent guard.
 - Production verification: 1,369 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.73 s. Render deployment `dep-dcc40kmc6qcc73a2h1s0` LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39`. Manual door-transition visual inspection and desktop/iPad/controller profiling remain outstanding.
+
+
+## Part 82 handoff — hidden-room light updates
+- Observation-gallery main/emergency lighting and engineering coolant alarm lighting no longer rewrite intensity values each frame while their owning room chunks are hidden. Existing power/alarm formulas are preserved and applied when the room becomes visible again.
+- Added integration regression coverage. Production verification pending; manual lighting re-entry inspection and desktop/iPad/controller profiling remain outstanding.
