@@ -1605,3 +1605,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Added regression coverage for absent/null/string/NaN requirements, undersized values from zero through three, and the exact four-recording threshold.
 - Verified Render build: 1,329 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and completed production build in 1.53s. Deployment `dep-dcbmnajtqb8s73fjcg20` is LIVE for commit `29f740fa81387112d07155bf87b3aced3435c94c`.
 - Manual browser campaign traversal, old-save import/reload, and controller/touch/accessibility acceptance remain unperformed.
+
+
+## Part 66 — Objective and waypoint synchronization
+
+- Fixed the physical recorder pickup handler in `src/main.ts`: after a new crew transmission is added to the recovered-record set and saved, the live story guidance is immediately recalculated as well as the objective instruction.
+- This keeps the mission objective, destination label, directional cue and waypoint target in sync at the moment evidence is recovered, rather than waiting for a later guidance refresh.
+- Added an integration regression test that checks the physical interaction handler adds the recorder before refreshing guidance and verifies the objective and destination refresh paths.
+- Verified Render build: 1,330 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and completed production build in 3.56s. Deployment `dep-dcc1ct95efls73a4otfg` is LIVE for commit `fad8a541344ea80ec9b38a53640a6cc0a54b390d`.
+- Manual browser pickup/revisit testing, old-save import/reload, and controller/touch/accessibility acceptance remain unperformed.
