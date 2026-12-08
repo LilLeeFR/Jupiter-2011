@@ -1632,3 +1632,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Added world-integration regression tests for the final-review interaction boundaries, including moving to the next fragment and preserving pending ending progression.
 - Verified Render deployment `dep-dcc1miu7bikc738uier0` LIVE for gameplay/test commit `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`. Build: 1,334 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and built successfully.
 - Manual browser completion of the full debrief/archive sequence, fragment-by-fragment traversal, ending playback, save/reload and controller/touch/accessibility acceptance remain unperformed.
+
+
+## Part 69 — Current save checkpoint integrity
+
+- Audited the actual version-18 save writer and validator. The writer's required schema always includes a checkpoint with finite x/z/yaw, a deck identifier, and a confirmed elevator landing. The validator previously allowed these current-version fields to be absent or incomplete, so malformed version-18 data could be accepted and silently fall back to the default spawn.
+- Version-18 validation now requires a checkpoint record, finite x/z/yaw values, a valid checkpoint deck, a valid elevator landing, and matching checkpoint/elevator deck values.
+- Legacy version-15/16/17 migration behavior remains compatible, including version-17 saves without elevator/checkpoint deck fields.
+- Automated suite: 1,336/1,336 passed, 0 failed. Render TypeScript + Vite production build passed (96 modules transformed; built in 1.65s). Deployment `dep-dcc1o0lg1s2s73ej7afg` LIVE.
+- Manual corrupted-save import, save/reload on both decks, and browser acceptance remain outstanding.
