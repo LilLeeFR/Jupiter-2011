@@ -301,3 +301,14 @@ test('parseable but structurally invalid debrief storage triggers the campaign p
  assert.ok(debrief.includes('export function isValidDebriefRecord(value:unknown):value is DebriefState'));
  assert.ok(main.includes('CAMPAIGN INVESTIGATION DATA IS DAMAGED.'));
 });
+
+
+test('parseable but structurally invalid chronology storage triggers the campaign persistence warning',async()=>{
+ const main=await readSource('../src/main.ts');
+ const reconstruction=await readSource('../src/game/IncidentReconstructionSystem.ts');
+ assert.ok(main.includes("localStorage.getItem('jupiter2011-incident-reconstruction-v1')"));
+ assert.ok(main.includes('if(!isValidIncidentReconstructionRecord(value))storyPersistenceDamaged=true'));
+ assert.ok(main.includes('incidentReconstruction=restoreIncidentReconstruction(value)'));
+ assert.ok(reconstruction.includes('export function isValidIncidentReconstructionRecord(value:unknown):value is IncidentReconstructionState'));
+ assert.ok(main.includes('CAMPAIGN INVESTIGATION DATA IS DAMAGED.'));
+});
