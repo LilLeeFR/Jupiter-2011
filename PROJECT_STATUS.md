@@ -1623,3 +1623,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Added a world-integration regression test covering all five interaction paths (including both engineering handlers) to prevent future objective/navigation divergence.
 - Verified Render build: 1,331 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and completed production build in 1.63s. Deployment `dep-dcc1et3tqb8s73822oq0` is LIVE for commit `a4b9dc9407a94a005f5ed52348888703e99bbf7e`.
 - Manual browser traversal of each transition, room revisits, old-save import/reload, and controller/touch/accessibility acceptance remain unperformed.
+
+
+## Part 68 — Final investigation guidance synchronization
+
+- Audited the final chronology, debrief, observation-array and post-incident archive interactions. Found that these state changes could leave the displayed next objective/destination stale until the periodic guidance refresh.
+- Updated `src/main.ts` to immediately refresh story guidance after each chronology entry review, each debrief step, observation-array control changes, archive unlock/console access, and post-incident fragment recovery.
+- Added world-integration regression tests for the final-review interaction boundaries, including moving to the next fragment and preserving pending ending progression.
+- Verified Render deployment `dep-dcc1miu7bikc738uier0` LIVE for gameplay/test commit `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`. Build: 1,334 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and built successfully.
+- Manual browser completion of the full debrief/archive sequence, fragment-by-fragment traversal, ending playback, save/reload and controller/touch/accessibility acceptance remain unperformed.
