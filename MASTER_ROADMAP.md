@@ -1424,3 +1424,8 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 ### Part 79 — world streaming consistency
 - Completed shared half-open coordinate-to-chunk ownership for upper and lower corridor geometry. Exact shared boundaries can no longer be assigned to the preceding lower-deck chunk by an inclusive-end lookup.
 - Automated tests/build and Render deployment verified. Remaining work includes actual visual transition acceptance, lower-deck elevator/door traversal, device profiling and the outstanding Three.js bundle advisory.
+
+
+### Part 80 — hidden-room procedural effects
+- Completed the engineering coolant-steam ownership correction: particle simulation is now attached to its existing room chunk and uses room-local coordinates. Continue auditing other procedural effects for scene-root ownership and hidden-room update leaks.
+- Verify via automated build and later manual room/door transition acceptance; no measured performance gain claimed.
