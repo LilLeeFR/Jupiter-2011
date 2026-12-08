@@ -1614,3 +1614,12 @@ This milestone completes the reliability foundation for the existing objective g
 - Added an integration regression test that checks the physical interaction handler adds the recorder before refreshing guidance and verifies the objective and destination refresh paths.
 - Verified Render build: 1,330 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and completed production build in 3.56s. Deployment `dep-dcc1ct95efls73a4otfg` is LIVE for commit `fad8a541344ea80ec9b38a53640a6cc0a54b390d`.
 - Manual browser pickup/revisit testing, old-save import/reload, and controller/touch/accessibility acceptance remain unperformed.
+
+
+## Part 67 — Campaign transition guidance synchronization
+
+- Audited mission-changing world interactions and found several state transitions that updated the objective line but did not explicitly refresh the navigation resolver in the same interaction.
+- Updated `src/main.ts` so reading the communications diagnostics terminal, recovering the maintenance case, repairing the auxiliary fuse/coolant, activating auxiliary/life-support/relay circuits, and activating the incident archive all immediately recalculate the story destination and directional waypoint after the state change.
+- Added a world-integration regression test covering all five interaction paths (including both engineering handlers) to prevent future objective/navigation divergence.
+- Verified Render build: 1,331 tests passed, 0 failed; TypeScript project build passed; Vite transformed 96 modules and completed production build in 1.63s. Deployment `dep-dcc1et3tqb8s73822oq0` is LIVE for commit `a4b9dc9407a94a005f5ed52348888703e99bbf7e`.
+- Manual browser traversal of each transition, room revisits, old-save import/reload, and controller/touch/accessibility acceptance remain unperformed.
