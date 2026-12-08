@@ -1816,3 +1816,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Automated production gate: 1,326/1,326 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 1.78s).
 - Render: dep-dcbmjc1ksfps73calfh0 LIVE; source/test commit 38b1c77cbbe2b3640e5609ec090a4990c2f5ca4b.
 - Manual chapter reload, objective and waypoint validation, cinematic reload, controller/touch and accessibility acceptance: NOT RUN.
+
+
+## Part 65 — Mission progression integrity
+
+- Automated tests: **1,329 passed / 1,329 total; 0 failures**.
+- New regression cases verify missing, null, string and NaN `recordingsRequired` values still require four crew transmissions; values 0–3 cannot reduce that requirement; three recovered records remain in the transmission stage; four advance to the lower-deck checklist when its proof is still absent.
+- TypeScript project build: passed (Render build pipeline continued to Vite).
+- Vite production build: passed; 96 modules transformed; 1.53s.
+- Render: deployment `dep-dcbmnajtqb8s73fjcg20` LIVE for source commit `29f740fa81387112d07155bf87b3aced3435c94c`.
+- Manual browser traversal, old-save migration/reload, controller/touch and accessibility acceptance: **not run**.
