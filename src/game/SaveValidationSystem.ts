@@ -27,5 +27,6 @@ export function validateSaveEnvelope(value:unknown):ValidatedSaveEnvelope|null{
  if(value.openDoors!==undefined&&!stringArray(value.openDoors))return null;
  if(value.elevatorDeck!==undefined&&value.elevatorDeck!=='upper'&&value.elevatorDeck!=='lower')return null;
  if(value.version===18&&isRecord(value.checkpoint)&&value.elevatorDeck!==undefined){const checkpointDeck=value.checkpoint.deck==='lower'?'lower':'upper';if(checkpointDeck!==value.elevatorDeck)return null;}
+ if(value.cinematic!==undefined&&value.cinematic!==null&&!isRecord(value.cinematic))return null;
  return value as ValidatedSaveEnvelope;
 }
