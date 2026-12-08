@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {shouldRenderWorldChunk,updateWorldChunkVisibility,shouldUpdateChunkEffect} from '../src/game/WorldChunkSystem.ts';
+import {shouldRenderWorldChunk,updateWorldChunkVisibility,shouldUpdateChunkEffect,splitWorldSpineSegments} from '../src/game/WorldChunkSystem.ts';
 const room={id:'engineering',kind:'room',minX:5.2,maxX:15.5,minZ:-41,maxZ:-27,doorName:'ENGINEERING'};
 const corridor={id:'corridor-04',kind:'corridor',minX:-5.2,maxX:5.2,minZ:-34,maxZ:-22,renderDistance:12};
 const deck={id:'command-deck',kind:'deck',minX:-5.2,maxX:5.2,minZ:-81.5,maxZ:-70,doorName:'COMMAND DECK BULKHEAD'};
@@ -34,3 +34,8 @@ test('aft service wing corridor stays active beside its side rooms',()=>{const c
 test('lower-deck chunks stay hidden from the upper deck even at identical horizontal coordinates',()=>{const lower={...corridor,id:'lower-corridor',deck:'lower'};assert.equal(shouldRenderWorldChunk(lower,0,-34,[],.45),false);assert.equal(shouldRenderWorldChunk(lower,0,-34,[],-7.55),true);});
 test('upper-deck rooms are hidden from the lower deck and restored on return',()=>{const upper={...room,deck:'upper'};assert.equal(shouldRenderWorldChunk(upper,10,-34,[],-7.55),false);assert.equal(shouldRenderWorldChunk(upper,10,-34,[],.45),true);});
 test('deck-aware chunk updater switches visibility only for the occupied vertical level',()=>{const upperGroup={visible:true},lowerGroup={visible:false},chunks=[{descriptor:{...room,deck:'upper'},group:upperGroup},{descriptor:{...room,id:'lower-room',deck:'lower'},group:lowerGroup}];assert.equal(updateWorldChunkVisibility(chunks,10,-34,[],-7.55),true);assert.equal(upperGroup.visible,false);assert.equal(lowerGroup.visible,true);});
+
+
+test('upper transit spine is partitioned into contiguous local chunks no longer than twelve metres',()=>{const segments=splitWorldSpineSegments(-70,10,12);assert.equal(segments.length,7);assert.equal(segments[0].minZ,-70);assert.equal(segments.at(-1).maxZ,10);assert.ok(segments.every(segment=>segment.length>0&&segment.length<=12));for(let index=1;index<segments.length;index++)assert.equal(segments[index-1].maxZ,segments[index].minZ);assert.equal(segments.reduce((total,segment)=>total+segment.length,0),80);});
+test('spine segmentation preserves short final sections without gaps or overlaps',()=>{const segments=splitWorldSpineSegments(-5,7,5);assert.deepEqual(segments.map(segment=>[segment.minZ,segment.maxZ]),[[-5,0],[0,5],[5,7]]);assert.equal(segments[2].centerZ,6);});
+test('invalid spine ranges and nonpositive segment lengths fail closed',()=>{assert.deepEqual(splitWorldSpineSegments(2,2,12),[]);assert.deepEqual(splitWorldSpineSegments(5,-5,12),[]);assert.deepEqual(splitWorldSpineSegments(0,10,0),[]);assert.deepEqual(splitWorldSpineSegments(NaN,10,12),[]);});
