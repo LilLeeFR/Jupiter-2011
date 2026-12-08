@@ -1795,3 +1795,9 @@ This milestone completes the reliability foundation for the existing objective g
 - Static box instance batches now split on cast-shadow, receive-shadow, camera layer mask and frustum-culling state, and copy the compatible settings onto the resulting `InstancedMesh`.
 - Regression coverage added for mixed shadow states, layer masks and frustum-culling policies. Production build: 1,381 tests passed, TypeScript passed, Vite built; Render LIVE at `dep-dcc4qp17lnhs73flcog0` for `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`.
 - This is a rendering-correctness fix, not a measured performance gain. Manual browser/device validation remains outstanding.
+
+
+### Part 86 — preserve custom per-mesh rendering hooks (2026-12-08)
+- Static box instancing now leaves meshes with custom depth/distance shadow materials or per-object before/after render callbacks untouched.
+- Added three regression tests. Final production build: 1,384 passed, 0 failed; TypeScript passed; Vite built; Render LIVE at `dep-dcc55597lnhs73flvuq0` for `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
+- First build found a null-vs-undefined default-value assumption in the new guard; the check was corrected to treat both as absent and the final build passed. No measured performance gain is claimed.
