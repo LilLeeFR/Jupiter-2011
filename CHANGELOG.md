@@ -959,3 +959,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Mission objective and navigation guidance now refresh together after diagnostics, maintenance evidence, engineering repair/circuit and incident archive progression.
 - Added integration coverage for immediate guidance refresh at each audited transition.
 - Verified 1,331 tests passed, TypeScript passed, and Vite production build passed (96 modules; 1.63s). Render deployment `dep-dcc1et3tqb8s73822oq0` LIVE.
+
+
+## Part 68 — Final investigation guidance synchronization
+
+- Final chronology, debrief, observation-array, archive-unlock and fragment-recovery interactions now refresh objective/destination guidance immediately.
+- Added regression tests for final-review navigation transitions and preserved final cinematic progression.
+- Verified 1,334 tests passed, TypeScript passed, and Vite production build passed (96 modules). Render deployment `dep-dcc1miu7bikc738uier0` LIVE.
