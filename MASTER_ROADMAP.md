@@ -1227,3 +1227,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Current version-18 save validation now rejects contradictory checkpoint/elevator deck identifiers. Matching upper- and lower-deck saves remain valid; legacy saves without the newer elevator location field continue through the existing compatibility path.
 - Added regression coverage for both mismatch directions, matching deck pairs and checkpoint retention throughout elevator travel.
 - Production gate pending final Render verification at time of documentation update. Manual browser save/reload during elevator travel, cutscene interruption/resume and controller/touch/accessibility acceptance remain NOT RUN.
+
+
+### Part 62 production verification
+- Render deployment `dep-dcbmfbd9lljc73dp0j8g` is LIVE for source/test commit `027b5e62d1d22884f02c40739bfeece11318c316`.
+- Automated suite: 1,319/1,319 passed, zero failures.
+- TypeScript project build passed; Vite production build passed (96 modules transformed; 2.04s).
+- Manual browser elevator-travel save/reload, cinematic interruption/resume, controller/touch and accessibility acceptance remain NOT RUN.
