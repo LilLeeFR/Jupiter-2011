@@ -13,6 +13,12 @@ export function buildSpacecraft(){
   const o=new T.Mesh(geometry,m);o.position.set(x,y,z);o.castShadow=staticBoxCastsShadow(w,h,d);if(o.castShadow)staticShadowCasters++;else staticShadowExcluded++;o.receiveShadow=true;parent.add(o);boxMeshes.push(o);
   if(solid)colliders.push({box:new T.Box3().setFromObject(o).expandByScalar(-.035),active:true});return o;
  }
+ function lowerWallRun(side:number,minZ:number,maxZ:number){
+  if(!Number.isFinite(minZ)||!Number.isFinite(maxZ)||maxZ<=minZ)return;
+  for(const segment of splitWorldSpineSegments(minZ,maxZ,12,-182))box(.35,5.7,segment.length,side*5.12,1.15,segment.centerZ,wall);
+  const bounds=new T.Box3().setFromCenterAndSize(new T.Vector3(side*5.12,1.15,(minZ+maxZ)/2),new T.Vector3(.35,5.7,maxZ-minZ)).expandByScalar(-.035);
+  colliders.push({box:bounds,active:true});
+ }
  function sign(text:string,x:number,y:number,z:number,rot=0){
   const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');if(!ctx)return;
   ctx.fillStyle='#101b1e';ctx.fillRect(0,0,512,96);ctx.strokeStyle='#718783';ctx.lineWidth=3;ctx.strokeRect(5,5,502,86);
@@ -37,8 +43,8 @@ export function buildSpacecraft(){
  box(10.3,5.7,.35,0,1.15,-180.2,wall,true);
  for(const side of [-1,1]){
   let start=-110;
-  for(const [,z] of aftRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45;for(const segment of splitWorldSpineSegments(end,start,12,-182))box(.35,5.7,segment.length,side*5.12,1.15,segment.centerZ,wall,true);start=z-1.45;}
-  for(const segment of splitWorldSpineSegments(-180,start,12,-182))box(.35,5.7,segment.length,side*5.12,1.15,segment.centerZ,wall,true);
+  for(const [,z] of aftRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45;lowerWallRun(side,end,start);start=z-1.45;}
+  lowerWallRun(side,-180,start);
   for(let z=-116;z>=-176;z-=12){box(.12,.16,12,side*4.52,3.58,z,pipe);box(.09,.1,12,side*4.38,3.4,z,trim);}
   for(let z=-112;z>=-176;z-=8){box(.22,5.35,.22,side*4.72,1.12,z,trim);box(.22,.18,.22,side*4.72,3.82,z,trim);for(let n=0;n<4;n++)box(.04,.035,1.2,side*4.9,1.9+n*.11,z,pipe);}
  }
