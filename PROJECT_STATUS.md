@@ -1789,3 +1789,9 @@ This milestone completes the reliability foundation for the existing objective g
 - Added regression tests for large viewports, all runtime tiers and resize behavior.
 - Production verification: 1,377 tests passed, 0 failed; TypeScript passed; Vite built in 1.98 s. Render deployment `dep-dcc4c410rdis73dpeah0` is LIVE for source commit `51bbc41f54c3499b6f617c42a0ef3ddef213581a`.
 - Manual browser resize inspection and desktop/iPad GPU/frame-time profiling remain outstanding; no measured FPS improvement is claimed.
+
+
+### Part 85 — static instancing render-state correctness (2026-12-08)
+- Static box instance batches now split on cast-shadow, receive-shadow, camera layer mask and frustum-culling state, and copy the compatible settings onto the resulting `InstancedMesh`.
+- Regression coverage added for mixed shadow states, layer masks and frustum-culling policies. Production build: 1,381 tests passed, TypeScript passed, Vite built; Render LIVE at `dep-dcc4qp17lnhs73flcog0` for `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`.
+- This is a rendering-correctness fix, not a measured performance gain. Manual browser/device validation remains outstanding.
