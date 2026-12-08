@@ -1992,4 +1992,4 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 
 ## Part 80 — engineering hidden particle effect
 - Added an integration regression test asserting the coolant-steam Points object is positioned at the engineering valve, parented to the ENGINEERING room chunk, animated with local offsets and gated by its parent chunk visibility.
-- Test/build totals and Render deployment status: pending verification.
+- Production verification: **1,368 tests passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` LIVE.
