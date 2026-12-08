@@ -1763,3 +1763,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render production gate: 1,311/1,311 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 2.25s).
 - Deployment: dep-dcbhm473l46c738b5ef0 LIVE, commit 045569589f65608efea55ce9dacccfd2654708e9.
 - Manual browser progression, save/reload playthrough, final epilogue playback, controller/touch and accessibility acceptance: NOT RUN.
+
+
+## Part 60 — Final epilogue gate regression
+- Epilogue remains unavailable when debrief proof is false, malformed, or omitted, even if all four archive fragments are present.
+- Epilogue becomes available with literal-true debrief proof and all four valid recovered fragments.
+- Existing canonical ending content remains unchanged.
+- Render production gate: 1,313/1,313 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 1.52s).
+- Deployment: dep-dcbmc5t9lljc73doul5g LIVE, commit 2aee1f780620aba9af709cb721f84ad25c7c4c4b.
+- Manual browser epilogue, full playthrough, save/reload, controller/touch and accessibility acceptance: NOT RUN.
