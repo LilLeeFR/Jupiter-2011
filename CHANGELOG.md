@@ -966,3 +966,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Final chronology, debrief, observation-array, archive-unlock and fragment-recovery interactions now refresh objective/destination guidance immediately.
 - Added regression tests for final-review navigation transitions and preserved final cinematic progression.
 - Verified 1,334 tests passed, TypeScript passed, and Vite production build passed (96 modules). Render deployment `dep-dcc1miu7bikc738uier0` LIVE.
+
+
+## Part 69 — Current save checkpoint integrity
+
+- Version-18 save validation now requires complete finite player checkpoint data and matching checkpoint/elevator deck values.
+- Preserved legacy save migration compatibility and added malformed-save regression coverage.
+- Verified 1,336 tests passed, TypeScript passed, Vite build passed, and Render deployment `dep-dcc1o0lg1s2s73ej7afg` is LIVE.
