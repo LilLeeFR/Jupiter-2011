@@ -1772,3 +1772,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Render production gate: 1,313/1,313 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 1.52s).
 - Deployment: dep-dcbmc5t9lljc73doul5g LIVE, commit 2aee1f780620aba9af709cb721f84ad25c7c4c4b.
 - Manual browser epilogue, full playthrough, save/reload, controller/touch and accessibility acceptance: NOT RUN.
+
+
+## Part 61 — Campaign cutscene ordering regressions
+- Recovery-opening must be completed before maintenance-case-review becomes eligible.
+- Maintenance-case-review must precede life-support-stable; life-support-stable must precede relay-return; relay-return must precede archive-reconstruction; archive-reconstruction must precede final-archive-ending.
+- Restored saves with later system facts already true cannot skip the missing story scene.
+- Legacy combined incident reconstruction history still migrates to the three completed incident beats.
+- Render production gate: 1,316/1,316 tests PASS; 0 failures; TypeScript PASS; Vite production build PASS (96 modules transformed, 1.52s).
+- Deployment: dep-dcbmdrbj11ns73dlsctg LIVE, commit bc6cfd2b9070d5543712685aa8fc163921de98c0.
+- Manual browser playthrough, save/reload, cutscene skip/resume, controller/touch and accessibility acceptance: NOT RUN.
