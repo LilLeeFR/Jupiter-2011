@@ -270,3 +270,7 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Render deployment: `dep-dcc3sts9v7es73e48k5g` — **LIVE**.
 - Production verification: 1,367 tests passed, 0 failed; TypeScript passed; Vite 96 modules, 1.71 s.
 - Three.js vendor chunk warning remains at 506.50 kB minified / 128.30 kB gzip. No manual browser/device acceptance is claimed.
+
+
+### Part 80 deployment record
+- Gameplay/test changes: engineering coolant-steam now uses room-local particle coordinates and is parented to the ENGINEERING room's door-aware chunk. Production test/build/deployment verification pending.
