@@ -2030,3 +2030,9 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added tests that incompatible cast-shadow, receive-shadow, camera layer and frustum-culling states do not share an instance batch.
 - Final Render production build: **1,381 passed, 0 failed**; TypeScript project build passed; Vite transformed 96 modules and built in 2.01 s.
 - Earlier test runs found three test-fixture/expectation failures; these were corrected before the successful final build. No runtime build failure remains on the live revision.
+
+
+## Part 86 — custom static-mesh render hooks
+- Added regression coverage ensuring custom depth materials, custom distance materials and per-object render callbacks remain on their original meshes and are not discarded by static instancing.
+- Final Render production build: **1,384 passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 2.21 s.
+- Initial deployment attempt exposed a nullish-default fixture/guard issue; the guard was corrected and the final live revision passes the complete suite.
