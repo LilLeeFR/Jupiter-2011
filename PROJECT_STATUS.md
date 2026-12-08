@@ -1773,4 +1773,4 @@ This milestone completes the reliability foundation for the existing objective g
 
 ## Part 82 latest work — hidden-room light update culling
 - Observation-gallery lights and the engineering coolant alarm light now skip per-frame intensity writes while their owning room chunks are hidden. Their existing intensity formulas are unchanged and refresh when the parent chunk becomes visible.
-- Added integration regression coverage for both guards. Production build and Render verification pending.
+- Added integration regression coverage for both guards. Production verification: 1,370 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Render deployment `dep-dcc42a6tlv9c73ev21ag` is LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. Manual visual and device acceptance remain outstanding.
