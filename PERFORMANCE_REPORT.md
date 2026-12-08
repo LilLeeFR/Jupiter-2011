@@ -199,3 +199,11 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - The gallery-to-aft connector is a small static floor/ceiling/wall segment grouped with the gallery chunk. The player hull now extends to the aft service end wall.
 - Six additional forensic interaction hitboxes are placed inside existing door-hidden room chunks; no new render loops or lights were added for the stations.
 - The aft corridor remains six 12 m local chunks; room contents remain hidden behind doors. Actual first-open hitching and device FPS/memory measurements remain outstanding.
+
+
+## 2026-12-08 — Part 77: upper transit spine follows local corridor chunks
+- Audit found that the upper transit spine's 82 m floor and ceiling slabs, two 80 m cylindrical service runs, and paired 78 m side service rails exceeded the existing 18 m geometry-reparenting depth limit. They remained at the scene root and therefore did not follow corridor chunk visibility.
+- Added a bounded, gap-free segment helper and split the upper spine span from Z=-70 to Z=10 into seven sections (six 12 m sections and one 8 m section). Floor, ceiling, both cylindrical runs and both side-rail runs now use matching segment lengths and centers so the existing chunk reparenting pass assigns them to the appropriate corridor group. Floor collision coverage is retained as seven adjacent solid boxes.
+- Automated verification: 1,360/1,360 tests passed; TypeScript build passed; Vite transformed 96 modules and built in 1.74 s.
+- This removes full-length upper-spine structures from the always-visible scene root. It is a verified scene/chunk ownership correction, not a measured FPS or GPU-time improvement. Actual browser visual inspection, first-open hitch timing, draw-call/frame-time profiling and iPad testing remain outstanding.
+- The existing Three.js bundle advisory remains: 506.50 kB minified (128.30 kB gzip). This part did not change the bundle size.
