@@ -1419,3 +1419,8 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 ### Part 78 — Lower-deck streaming correction
 - Completed a lower-deck chunk-ownership correction for long side bulkhead wall meshes: split each wall run on the exact corridor grid, retaining the full continuous collider and existing door gaps.
 - Automated verification and Render deployment are complete (1,363 tests; TypeScript/Vite; LIVE). Full lower-deck visual QA, elevator transitions, first-open hitch measurements, GPU/frame-time profiling and iPad acceptance remain open. This does not complete overall performance optimization.
+
+
+### Part 79 — world streaming consistency
+- Completed shared half-open coordinate-to-chunk ownership for upper and lower corridor geometry. Exact shared boundaries can no longer be assigned to the preceding lower-deck chunk by an inclusive-end lookup.
+- Automated tests/build and Render deployment verified. Remaining work includes actual visual transition acceptance, lower-deck elevator/door traversal, device profiling and the outstanding Three.js bundle advisory.
