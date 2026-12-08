@@ -945,3 +945,10 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Enforced four as the campaign minimum and safe default for required transmissions.
 - Added regression coverage for missing/malformed and undersized values and the exact lower-deck checklist transition.
 - Verified 1,329 tests passed, TypeScript passed, and Vite production build passed (96 modules; 1.53s). Render deployment `dep-dcbmnajtqb8s73fjcg20` LIVE.
+
+
+## Part 66 — Objective and waypoint synchronization
+
+- Physical crew-recorder recovery now immediately refreshes mission objective and story navigation guidance from the updated evidence state.
+- Added integration coverage for ordering the evidence update before objective/destination refresh.
+- Verified 1,330 tests passed, TypeScript passed, and Vite production build passed (96 modules; 3.56s). Render deployment `dep-dcc1ct95efls73a4otfg` LIVE.
