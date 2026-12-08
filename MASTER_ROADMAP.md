@@ -1414,3 +1414,8 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 ### Part 77 — Performance optimization progress
 - Completed one concrete upper-deck streaming correction: long transit-spine floor/ceiling and service runs are segmented into contiguous pieces no longer than 12 m and assigned to the existing local corridor chunks.
 - Automated tests/build/deployment are verified (1,360 tests, TypeScript, Vite, Render LIVE). This does not complete performance optimization. Browser visual QA, first-open hitch measurements, frame-time/draw-call/GPU profiling, lower-deck audit and iPad testing remain open; the Three.js vendor chunk warning remains.
+
+
+### Part 78 — Lower-deck streaming correction
+- Completed a lower-deck chunk-ownership correction for long side bulkhead wall meshes: split each wall run on the exact corridor grid, retaining the full continuous collider and existing door gaps.
+- Automated verification and Render deployment are complete (1,363 tests; TypeScript/Vite; LIVE). Full lower-deck visual QA, elevator transitions, first-open hitch measurements, GPU/frame-time profiling and iPad acceptance remain open. This does not complete overall performance optimization.
