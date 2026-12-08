@@ -18,7 +18,7 @@ test('main loader validates parsed data before applying campaign state',async()=
 
 test('rejects malformed deck identifiers in a version-17 checkpoint',()=>{const save=valid();save.checkpoint.deck='reactor';assert.equal(validateSaveEnvelope(save),null);});
 
-test('accepts a lower-deck elevator location in the current save schema',()=>{const save=valid();save.elevatorDeck='lower';assert.equal(validateSaveEnvelope(save)?.elevatorDeck,'lower');});
+test('accepts a lower-deck elevator location in the current save schema',()=>{const save=valid();save.elevatorDeck='lower';save.checkpoint={x:0,z:-140,yaw:0,deck:'lower'};assert.equal(validateSaveEnvelope(save)?.elevatorDeck,'lower');});
 test('rejects malformed elevator landing identifiers',()=>{for(const deck of ['reactor',null,4]){const save=valid();save.elevatorDeck=deck;assert.equal(validateSaveEnvelope(save),null);}});
 test('retains compatibility with version-17 saves that predate elevator location persistence',()=>{const save=valid();save.version=17;delete save.elevatorDeck;assert.equal(validateSaveEnvelope(save)?.version,17);});
 
