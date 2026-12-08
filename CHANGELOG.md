@@ -1072,3 +1072,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-08 — Part 85
 - Fixed static-box instancing compatibility by separating batches with different shadow, camera-layer or frustum-culling state.
 - Added regression coverage for mismatched render state; full production build passed 1,381 tests and deployed LIVE.
+
+
+## 2026-12-08 — Part 86
+- Preserved custom per-mesh shadow materials and render callbacks from static-instancing conversion.
+- Added regression coverage; full production build passed 1,384 tests and deployed LIVE.
