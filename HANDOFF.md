@@ -1118,3 +1118,7 @@ Checkpoint capture is suspended during elevator travel so autosave cannot pair a
 - Automated suite: 1,319/1,319 passed, zero failures.
 - TypeScript project build passed; Vite production build passed (96 modules transformed; 2.04s).
 - Manual browser elevator-travel save/reload, cinematic interruption/resume, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## Latest handoff update — Part 63
+Interrupted cinematic playback now survives save/load. Current saves contain a validated scene ID, elapsed timestamp, camera origin and yaw; the snapshot is written at scene start and dialogue cue boundaries. Reload resumes the same scene at the last checkpoint and restarts the current voice cue. Skip/normal completion clears the in-progress snapshot and records completion. Older saves without this optional field remain compatible. Automated verification: 1,322 tests passed, zero failures; TypeScript and Vite production builds passed. Render dep-dcbmh9askpls73foq44g is LIVE. Manual browser reload/audio interruption and device/accessibility checks remain outstanding.
