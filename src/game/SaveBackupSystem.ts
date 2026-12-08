@@ -1,3 +1,4 @@
+import {validateSaveEnvelope} from './SaveValidationSystem.ts';
 export const SAVE_BACKUP_FORMAT='JUPITER2011_SAVE_BACKUP';
 export const SAVE_BACKUP_VERSION=1;
 export const SAVE_BACKUP_MAX_BYTES=2*1024*1024;
@@ -13,6 +14,11 @@ export function createSaveBackup(input:unknown):SaveBackup|null{
   entries[key]=value;
  }
  if(Object.keys(entries).length===0||Object.keys(entries).length>64)return null;
+ const primary=entries['jupiter2011-save-v1'];
+ if(typeof primary!=='string')return null;
+ let parsedSave:unknown;
+ try{parsedSave=JSON.parse(primary);}catch{return null;}
+ if(!validateSaveEnvelope(parsedSave))return null;
  const size=byteLength(JSON.stringify(entries));
  if(size>SAVE_BACKUP_MAX_BYTES)return null;
  return {format:SAVE_BACKUP_FORMAT,version:SAVE_BACKUP_VERSION,entries};
