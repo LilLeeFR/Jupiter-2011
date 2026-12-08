@@ -1882,3 +1882,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Audited the Part 86 static-instancing safeguard against Three.js `Object3D` callbacks. Two shadow-map hooks were still unguarded: `onBeforeShadow` and `onAfterShadow`. These are per-renderable-object callbacks; replacing several meshes with one `InstancedMesh` would collapse their invocation to one object and lose the original per-mesh behavior.
 - Static candidates with either custom shadow callback are now retained as ordinary meshes, alongside the existing custom depth/distance material and normal render callback exclusions. Added separate regression tests for each shadow callback.
 - Production test/build and Render deployment verification pending.
+
+## 2026-12-08 — Part 87: preserve per-object shadow callbacks
+- Audited the Part 86 static-instancing safeguard against Three.js `Object3D` callbacks. Two shadow-map hooks were still unguarded: `onBeforeShadow` and `onAfterShadow`. Static candidates with either custom callback are now retained as ordinary meshes, preserving per-mesh behavior. Added separate regression tests for each callback.
+- Added `.github/workflows/build.yml` to run `npm run build` on pushes to `main` and on manual dispatch, providing a build-verification path independent of Render's exhausted pipeline quota.
+- GitHub Actions run `48144488362` completed successfully: **1,386 tests passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 2.16 s.
+- Render attempts for Part 87 remain blocked before build execution by `pipeline_minutes_exhausted`; no Part 87 Render deployment is claimed. Last verified LIVE deployment remains Part 86, `dep-dcc55k2vf9sc738ldfk0`.
+- Existing Three.js chunk advisory remains (506.51 kB minified / 128.30 kB gzip). Manual browser/device rendering and performance acceptance remain outstanding.
