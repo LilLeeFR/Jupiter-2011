@@ -1320,3 +1320,11 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 - Door-aware streaming no longer treats an open pressure door as a reason to keep its room/deck chunk active at arbitrary distance. Existing prewarm radii and player occupancy continue to reveal the chunk before/while entering.
 - Verified automated gate: 1,371 tests, TypeScript and Vite production build passed.
 - Still required: manually inspect open-door departures/re-entry, ensure no visible doorway pop, profile first-open hitch and frame-time/draw-call/memory on desktop and iPad, and test controller navigation. No manual acceptance or performance improvement is claimed.
+
+
+## Part 84 handoff
+- Latest gameplay revision: `51bbc41f54c3499b6f617c42a0ef3ddef213581a` on `main`.
+- Render deployment: `dep-dcc4c410rdis73dpeah0` — LIVE.
+- Renderer pixel ratio is now bounded by the active tier's max drawing-buffer pixels at startup, adaptive tier changes and window resize. Existing budgets remain low 1.8M, balanced 2.8M and high 4.8M.
+- Verified production gate: 1,377 tests passed, TypeScript and Vite build passed.
+- Outstanding: manually inspect resize and quality transitions, and measure actual desktop/iPad frame time, GPU usage and memory. No measured FPS improvement is claimed.
