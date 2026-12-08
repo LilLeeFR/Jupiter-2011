@@ -1837,4 +1837,4 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 ## Part 82 — hidden-room dynamic light updates
 - Found that three dynamic lighting paths were writing intensity every frame irrespective of room visibility: observation-gallery main/emergency lighting and engineering coolant alarm lighting.
 - Guarded the gallery lights with the main gallery light's parent-chunk visibility and the coolant alarm light with its own parent-chunk visibility. No authored intensity or power/alarm formula was changed; hidden lights receive the current values on the first visible frame after re-entry.
-- Added an integration regression test for both guarded update paths. Production verification pending.
+- Added an integration regression test for both guarded update paths. Production gate passed: 1,370 tests, 0 failures; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Render deployment `dep-dcc42a6tlv9c73ev21ag` LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. Manual visual/device acceptance remains outstanding.
