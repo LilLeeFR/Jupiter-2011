@@ -1618,3 +1618,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Invalid IDs, time values, camera coordinates and yaw are rejected by the snapshot restorer.
 - Verification: 1,322 tests passed, zero failures; `tsc -b` passed as part of the production build; Vite build passed (96 modules transformed, 1.81s). Render dep-dcbmh9askpls73foq44g LIVE.
 - Manual browser reload/voice interruption and device/accessibility acceptance remain outstanding.
+
+
+## 2026-12-07 — Part 64: Mission restoration and cinematic resume gating
+- Added an explicit mission guidance refresh after the save loader and legacy crew-era migration complete. Current chapter, objective, destination and navigation are derived from the restored source-of-truth mission facts.
+- Added a campaign-order guard for saved cinematic recovery. A snapshot resumes only if its scene ID is the earliest eligible unseen scene under restored progression facts; stale or out-of-order snapshots are discarded.
+- Resume is triggered after cinematic playback functions are initialized, preserving the validated scene timestamp and camera origin from Part 63.
+- Verification: 1,326 tests passed, zero failed; TypeScript project build and Vite production build passed (96 modules, 1.78s). Render dep-dcbmjc1ksfps73calfh0 LIVE.
+- An initial integration assertion expected the UI refresh before the legacy crew-era migration; the assertion was corrected to verify refresh after migration. Final production gate is fully green.
+- Manual browser chapter-boundary reload, objective/waypoint validation, cinematic reload, controller/touch and accessibility acceptance remain outstanding.
