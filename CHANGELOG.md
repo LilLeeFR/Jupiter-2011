@@ -1,5 +1,11 @@
 # Changelog
 
+## Part 62 — Save checkpoint integrity
+- Keep the last safe checkpoint during elevator travel.
+- Reject contradictory current-save player/elevator deck state.
+- Add save validation and runtime integration regressions.
+
+
 ## Part 61 — Campaign cinematic chronology
 - Prevent later recovery and ending cinematics from overtaking required earlier story scenes on fresh or resumed saves.
 - Preserve legacy incident cutscene history migration.
