@@ -1286,3 +1286,18 @@ Verified build: 1,330/1,330 tests passed; TypeScript passed; Vite production bui
 - [ ] Manually traverse each stage, revisit earlier rooms, import/reload older saves, and validate controller/touch/accessibility behavior.
 
 Verified build: 1,331/1,331 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.63s). Render deployment `dep-dcc1et3tqb8s73822oq0` LIVE.
+
+
+## Part 68 — Final investigation guidance synchronization (completed)
+
+- [x] Refresh objective and destination after every chronology entry review.
+- [x] Refresh guidance after each final debrief step and archive unlock.
+- [x] Refresh navigation immediately when observation-array power changes.
+- [x] Refresh the next archive destination after each recovered post-incident fragment.
+- [x] Preserve the existing pending-ending cinematic trigger after the final fragment.
+- [x] Add regression coverage for final-review state transitions.
+- [x] Verify Render production build and live deployment.
+- [ ] Manually complete the debrief, chronology, observation array and all archive fragments in-browser; verify ending playback and save/reload.
+- [ ] Complete controller, touch and accessibility acceptance.
+
+Verified build: 1,334/1,334 tests passed; TypeScript passed; Vite production build passed (96 modules). Render deployment `dep-dcc1miu7bikc738uier0` LIVE.
