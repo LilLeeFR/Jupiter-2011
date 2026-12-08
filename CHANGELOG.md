@@ -1,5 +1,11 @@
 # Changelog
 
+## Part 60 — Final epilogue authorization
+- Require explicit debrief-completion proof at final epilogue retrieval.
+- Pass current debrief state from both UI retrieval paths.
+- Add regression tests for false, malformed and omitted proof; preserve existing ending content.
+
+
 ## Part 59 — Post-game progression integrity
 - Require explicit debrief proof for post-game restore/unlock and explicit gallery-power proof for the return-pulse fragment.
 - Revoke stale post-game access if its debrief prerequisite is invalidated.
