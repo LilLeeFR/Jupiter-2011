@@ -277,3 +277,13 @@ test('startup warns when separately persisted chronology or debrief JSON is dama
  assert.ok(source.includes('CAMPAIGN INVESTIGATION DATA IS DAMAGED.'));
  assert.ok(source.includes('AFFECTED REVIEW PROGRESS WAS SAFELY RESET'));
 });
+
+test('parseable but structurally invalid gallery and postgame records trigger the campaign persistence warning',async()=>{
+ const source=await readSource('../src/main.ts');
+ assert.ok(source.includes('isValidGalleryPowerRecord(value)'));
+ assert.ok(source.includes('isValidPostgameRecord(value,debriefIsComplete(debriefState),galleryPower.complete)'));
+ assert.ok(source.includes('if(!isValidGalleryPowerRecord(value))storyPersistenceDamaged=true'));
+ assert.ok(source.includes('if(!isValidPostgameRecord(value,debriefIsComplete(debriefState),galleryPower.complete))storyPersistenceDamaged=true'));
+ assert.ok(source.includes("localStorage.getItem('jupiter2011-gallery-power-v1')"));
+ assert.ok(source.includes("localStorage.getItem('jupiter2011-postgame-v1')"));
+});
