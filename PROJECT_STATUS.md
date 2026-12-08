@@ -1763,3 +1763,9 @@ This milestone completes the reliability foundation for the existing objective g
 - Corrected coolant-steam particle coordinates to be local to the engineering valve and explicitly parented the effect to the ENGINEERING room's existing door-aware render chunk.
 - The existing `shouldUpdateChunkEffect` guard now sees the actual room chunk visibility, so hidden-room particle positions stop updating while that room chunk is hidden.
 - Verification: 1,368 tests passed, 0 failed; TypeScript passed; Vite 96 modules, 1.87 s. Render deployment `dep-dcc3uo0ae00c7387qd90` is LIVE for revision `ee17f487f3f05600e7ea7d7f6185ff2affe32732`. Manual visual inspection of steam placement, room transitions, door behavior and device profiling remain outstanding.
+
+
+## Part 81 latest work — crew apparition room ownership
+- Explicitly parented visual crew apparitions to their matching door-aware room chunks. Their animation, reaction and footstep update loop now skips hidden room parents, clears stale animation-budget accumulation, and advances an already-started apparition's routine age without performing hidden visual/audio work.
+- Added an integration regression test for explicit chunk ownership and the hidden-parent guard.
+- Production test/build and Render verification pending; manual visual and device acceptance remain outstanding.
