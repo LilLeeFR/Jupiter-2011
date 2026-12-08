@@ -349,3 +349,13 @@ test('lower-deck long side-wall runs are split at the six local corridor chunk b
 
  assert.ok(!source.includes('const len=start-end;if(len>.1)box(.35,5.7,len,side*5.12'));
 });
+
+
+test('upper and lower corridor geometry share one half-open chunk ownership rule',async()=>{
+ const [world,builder]=await Promise.all([readSource('../src/game/WorldChunkSystem.ts'),readSource('../src/game/WorldBuilder.ts')]);
+ assert.ok(world.includes('export function worldChunkIndexAt(positionZ:number,chunks:readonly {minZ:number;maxZ:number}[]):number'));
+ assert.ok(builder.includes('worldChunkIndexAt(z,aftServiceCorridorGroups)'));
+ assert.ok(builder.includes('worldChunkIndexAt(z,corridorGroups)'));
+ assert.ok(!builder.includes('z>=chunk.minZ&&z<=chunk.maxZ'));
+ assert.ok(!builder.includes('z===10?corridorGroups'));
+});
