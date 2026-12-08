@@ -1077,3 +1077,8 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 ## 2026-12-08 — Part 86
 - Preserved custom per-mesh shadow materials and render callbacks from static-instancing conversion.
 - Added regression coverage; full production build passed 1,384 tests and deployed LIVE.
+
+## Part 87 — 2026-12-08
+- Static instancing now leaves meshes with custom `onBeforeShadow` or `onAfterShadow` callbacks untouched, preserving per-object shadow behavior.
+- Added two regression tests and a GitHub Actions build workflow.
+- GitHub Actions production gate passed: 1,386 tests, TypeScript and Vite build. Render deployment remains blocked by exhausted pipeline minutes; Part 87 is not yet confirmed live.
