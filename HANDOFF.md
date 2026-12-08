@@ -1312,3 +1312,11 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 ## Part 82 handoff — hidden-room light updates
 - Observation-gallery main/emergency lighting and engineering coolant alarm lighting no longer rewrite intensity values each frame while their owning room chunks are hidden. Existing power/alarm formulas are preserved and applied when the room becomes visible again.
 - Added integration regression coverage. Production verification: 1,370 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.66 s. Render deployment `dep-dcc42a6tlv9c73ev21ag` LIVE for gameplay commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`. Manual lighting re-entry inspection and desktop/iPad/controller profiling remain outstanding.
+
+
+## Part 83 handoff
+- Latest gameplay revision: `ddc3fd7d78b117a4d6ec3116afce3217637b0692` on `main`.
+- Render deployment: `dep-dcc4968u01pc73asqj70` — LIVE.
+- Door-aware streaming no longer treats an open pressure door as a reason to keep its room/deck chunk active at arbitrary distance. Existing prewarm radii and player occupancy continue to reveal the chunk before/while entering.
+- Verified automated gate: 1,371 tests, TypeScript and Vite production build passed.
+- Still required: manually inspect open-door departures/re-entry, ensure no visible doorway pop, profile first-open hitch and frame-time/draw-call/memory on desktop and iPad, and test controller navigation. No manual acceptance or performance improvement is claimed.
