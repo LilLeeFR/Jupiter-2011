@@ -377,3 +377,12 @@ test('crew apparitions are owned by their door-aware room chunks and pause hidde
  assert.ok(main.includes('if(!apparition.group.parent?.visible){crewAnimationBudgets.delete(apparition.id);if(age!==undefined)crewEchoAges.set(apparition.id,age+dt);apparition.group.visible=false;continue;}'));
  assert.ok(main.includes('const animationBudget=advanceAnimationBudget(crewAnimationBudgets.get(apparition.id)'));
 });
+
+
+test('hidden observation-gallery and engineering chunks skip per-frame dynamic light intensity writes',async()=>{
+ const main=await readSource('../src/main.ts');
+ assert.ok(main.includes('if(world.galleryLight.parent?.visible){world.galleryLight.intensity=galleryPower.complete?12:1.1;for(const lamp of world.galleryEmergencyLights)lamp.intensity=galleryPower.complete?.12:1.1;}'));
+ assert.ok(main.includes('if(world.coolantAlarmLight.parent?.visible){world.coolantAlarmLight.intensity=faults.coolantFlow?0:1.1+Math.sin(performance.now()/180)*.8;}'));
+ assert.ok(main.includes('world.galleryLight.intensity=galleryPower.complete?12:1.1;'));
+ assert.ok(main.includes('world.coolantAlarmLight.intensity=faults.coolantFlow?0:1.1+Math.sin(performance.now()/180)*.8;'));
+});
