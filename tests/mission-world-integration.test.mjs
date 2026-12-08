@@ -197,3 +197,16 @@ test('the playable pre-launch route has ordered physical checkpoints in Navigati
  assert.ok(main.includes("crewEraComplete:crewEraMissionComplete(crewEraState)"));
  assert.ok(main.includes("crewEraMissionComplete(crewEraState)"));
 });
+
+
+test('recovering a crew transmission refreshes the objective and directional destination together',async()=>{
+ const main=await readSource('../src/main.ts');
+ const start=main.indexOf("if(nearby.action==='recording'&&nearby.recordingId)");
+ const end=main.indexOf("window.addEventListener('keydown'",start);
+ assert.ok(start>=0&&end>start,'physical recorder interaction handler must exist');
+ const handler=main.slice(start,end);
+ assert.ok(handler.includes("foundRecordings.add(id)"),'pickup must preserve the recovered recorder id');
+ assert.ok(handler.includes("$('objective').textContent=currentMissionObjective()"),'pickup must refresh the objective instruction');
+ assert.ok(handler.includes('updateStoryGuidanceUI()'),'pickup must immediately refresh destination, waypoint and direction from the same recovered evidence state');
+ assert.ok(handler.indexOf("foundRecordings.add(id)")<handler.indexOf('updateStoryGuidanceUI()'),'guidance must resolve after the recording is added');
+});
