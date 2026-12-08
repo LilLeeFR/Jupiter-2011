@@ -224,3 +224,9 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Applied the same lookup to upper and lower corridor geometry ownership, replacing the separate special-case upper endpoint branch.
 - Automated verification: 1,367/1,367 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s.
 - Existing Three.js vendor chunk warning remains 506.50 kB minified / 128.30 kB gzip. No FPS, frame-time, GPU-memory or no-pop visual improvement is claimed without manual profiling and browser acceptance.
+
+
+## 2026-12-08 — Part 80: hidden engineering particle effect
+- Audit found the coolant-steam `THREE.Points` object was created at the scene origin with particle vertices expressed in absolute world coordinates. The generic render-chunk assignment only computes geometry bounds for meshes/groups; the Points object's origin therefore did not match the engineering room. Its parent remained the always-visible scene, so the existing hidden-chunk effect guard did not suppress its 24-particle position update while engineering was hidden.
+- Moved the Points object's origin to the engineering valve and changed its animated vertices to local offsets, preserving the same world-space effect positions. Explicitly parented the effect to the existing ENGINEERING room chunk so the current door/distance visibility logic now gates both rendering and particle updates.
+- Automated verification: pending production build/deployment confirmation. This is a corrected hidden-room effect ownership/update path; no FPS or GPU-time improvement is claimed without profiling.
