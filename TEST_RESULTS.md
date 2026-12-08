@@ -2036,3 +2036,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Added regression coverage ensuring custom depth materials, custom distance materials and per-object render callbacks remain on their original meshes and are not discarded by static instancing.
 - Final Render production build: **1,384 passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 2.21 s.
 - Initial deployment attempt exposed a nullish-default fixture/guard issue; the guard was corrected and the final live revision passes the complete suite.
+
+## Part 87 — static-instancing shadow callback safeguard
+- Regression tests verify that custom `onBeforeShadow` and `onAfterShadow` callbacks remain attached to their original meshes and prevent those meshes from being merged into an `InstancedMesh` batch.
+- GitHub Actions run: `48144488362` — **1,386 passed, 0 failed**, 0 skipped.
+- TypeScript project build: passed.
+- Vite production build: passed; 96 modules transformed; 2.16 s.
+- Existing Three.js chunk advisory: 506.51 kB minified / 128.30 kB gzip.
+- Render deployment: **not verified**; automatic attempts stopped before build execution with `pipeline_minutes_exhausted`. Browser/device visual acceptance not performed.
