@@ -24,10 +24,10 @@ test('domain recovery rejects a return pulse without restored array power',()=>{
 test('no archive fragment is available before the debrief is sealed',()=>{for(const fragment of postgameFragments)assert.equal(isPostgameFragmentAvailable(fragment.id,false,true),false);});
 
 
-test('final archive epilogue remains locked until all fragments are recovered',()=>{const state=unlockPostgame(initialPostgame(),true);assert.equal(getArchiveEpilogue(state),null);let next=state;for(const id of ['window-log','flight-recorder','crew-memorial'])next=recoverPostgameFragment(next,id,true,true);assert.equal(getArchiveEpilogue(next),null);});
-test('final archive epilogue unlocks after all four postgame fragments',()=>{let state=unlockPostgame(initialPostgame(),true);for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);assert.equal(postgameComplete(state),true);assert.ok(getArchiveEpilogue(state));});
-test('epilogue preserves unresolved status instead of asserting a definitive cause',()=>{let state=unlockPostgame(initialPostgame(),true);for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);const epilogue=getArchiveEpilogue(state);assert.ok(epilogue?.body.includes('cannot establish'));assert.ok(epilogue?.body.includes('one ending'));assert.ok(epilogue?.body.includes('Case D. Baker escapes in the pod'));});
-test('epilogue retrieval is immutable and returns a fresh object',()=>{let state=unlockPostgame(initialPostgame(),true);for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);const a=getArchiveEpilogue(state),b=getArchiveEpilogue(state);assert.deepEqual(a,b);assert.notEqual(a,b);});
+test('final archive epilogue remains locked until all fragments are recovered',()=>{const state=unlockPostgame(initialPostgame(),true);assert.equal(getArchiveEpilogue(state,true),null);let next=state;for(const id of ['window-log','flight-recorder','crew-memorial'])next=recoverPostgameFragment(next,id,true,true);assert.equal(getArchiveEpilogue(next,true),null);});
+test('final archive epilogue unlocks after all four postgame fragments',()=>{let state=unlockPostgame(initialPostgame(),true);for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);assert.equal(postgameComplete(state),true);assert.ok(getArchiveEpilogue(state,true));});
+test('epilogue preserves unresolved status instead of asserting a definitive cause',()=>{let state=unlockPostgame(initialPostgame(),true);for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);const epilogue=getArchiveEpilogue(state,true);assert.ok(epilogue?.body.includes('cannot establish'));assert.ok(epilogue?.body.includes('one ending'));assert.ok(epilogue?.body.includes('Case D. Baker escapes in the pod'));});
+test('epilogue retrieval is immutable and returns a fresh object',()=>{let state=unlockPostgame(initialPostgame(),true);for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);const a=getArchiveEpilogue(state,true),b=getArchiveEpilogue(state,true);assert.deepEqual(a,b);assert.notEqual(a,b);});
 
 test('restored return-pulse fragment is discarded when gallery power is incomplete',()=>{assert.deepEqual(restorePostgame({unlocked:true,recovered:['window-log','signal-echo']},true,false),{unlocked:true,recovered:['window-log']});});
 test('restored return-pulse fragment survives only when gallery power is complete',()=>{assert.deepEqual(restorePostgame({unlocked:true,recovered:['signal-echo']},true,true),{unlocked:true,recovered:['signal-echo']});});
@@ -55,5 +55,19 @@ test('invalidating the debrief does not preserve a completed archive through the
  assert.equal(postgameComplete(state),true);
  const revoked=unlockPostgame(state,false);
  assert.equal(postgameComplete(revoked),false);
- assert.equal(getArchiveEpilogue(revoked),null);
+ assert.equal(getArchiveEpilogue(revoked,true),null);
+});
+
+test('final epilogue requires explicit sealed-debrief proof even when every fragment is present',()=>{
+ let state=unlockPostgame(initialPostgame(),true);
+ for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);
+ assert.equal(postgameComplete(state),true);
+ assert.equal(getArchiveEpilogue(state,false),null);
+ assert.equal(getArchiveEpilogue(state,1),null);
+ assert.equal(getArchiveEpilogue(state,true)?.title,'THE RECORD REMAINS OPEN');
+});
+test('final epilogue fails closed when debrief proof is omitted',()=>{
+ let state=unlockPostgame(initialPostgame(),true);
+ for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);
+ assert.equal(getArchiveEpilogue(state),null);
 });
