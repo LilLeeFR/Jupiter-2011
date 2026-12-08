@@ -21,3 +21,6 @@ test('rejects malformed deck identifiers in a version-17 checkpoint',()=>{const 
 test('accepts a lower-deck elevator location in the current save schema',()=>{const save=valid();save.elevatorDeck='lower';assert.equal(validateSaveEnvelope(save)?.elevatorDeck,'lower');});
 test('rejects malformed elevator landing identifiers',()=>{for(const deck of ['reactor',null,4]){const save=valid();save.elevatorDeck=deck;assert.equal(validateSaveEnvelope(save),null);}});
 test('retains compatibility with version-17 saves that predate elevator location persistence',()=>{const save=valid();save.version=17;delete save.elevatorDeck;assert.equal(validateSaveEnvelope(save)?.version,17);});
+
+test('rejects contradictory checkpoint and elevator deck values in current saves',()=>{for(const [checkpointDeck,elevatorDeck] of [['upper','lower'],['lower','upper']]){const save=valid();save.checkpoint={x:0,z:-140,yaw:0,deck:checkpointDeck};save.elevatorDeck=elevatorDeck;assert.equal(validateSaveEnvelope(save),null);}});
+test('accepts matching upper and lower checkpoint/elevator deck values',()=>{for(const deck of ['upper','lower']){const save=valid();save.checkpoint={x:0,z:deck==='lower'?-140:8,yaw:0,deck};save.elevatorDeck=deck;assert.equal(validateSaveEnvelope(save)?.elevatorDeck,deck);}});
