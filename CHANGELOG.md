@@ -1,5 +1,11 @@
 # Changelog
 
+## Part 61 — Campaign cinematic chronology
+- Prevent later recovery and ending cinematics from overtaking required earlier story scenes on fresh or resumed saves.
+- Preserve legacy incident cutscene history migration.
+- Add sequence and save-resume regression coverage.
+
+
 ## Part 60 — Final epilogue authorization
 - Require explicit debrief-completion proof at final epilogue retrieval.
 - Pass current debrief state from both UI retrieval paths.
