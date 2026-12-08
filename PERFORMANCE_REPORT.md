@@ -216,3 +216,11 @@ Added hardware-aware quality selection, frame-time hysteresis, reusable raycast 
 - Automated verification: 1,363/1,363 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.70 s.
 - This corrects chunk ownership of lower-deck wall visuals. No FPS, GPU or no-pop acceptance claim is made; manual browser visual inspection, door/elevator transition QA, frame-time profiling and iPad testing remain outstanding.
 - Three.js vendor chunk advisory remains 506.50 kB minified / 128.30 kB gzip.
+
+
+## 2026-12-08 — Part 79: deterministic half-open corridor chunk ownership
+- Audit found a mismatch in the world-builder geometry reparenting pass: upper corridor ranges were half-open, but lower-deck corridor lookup used inclusive start and end bounds. A mesh centered exactly on a shared Z boundary could be assigned to the preceding lower-deck chunk, while the upper deck assigned the same coordinate to the next chunk. That could cause geometry at a lower-deck chunk boundary to be hidden with the wrong corridor group.
+- Added `worldChunkIndexAt` as a shared coordinate lookup: intervals are half-open [minZ,maxZ), shared boundaries belong to the next chunk, and only the final endpoint belongs to the final chunk. Gaps, malformed intervals, non-finite coordinates and out-of-range positions fail closed.
+- Applied the same lookup to upper and lower corridor geometry ownership, replacing the separate special-case upper endpoint branch.
+- Automated verification: 1,367/1,367 tests passed; TypeScript passed; Vite transformed 96 modules and built in 1.71 s.
+- Existing Three.js vendor chunk warning remains 506.50 kB minified / 128.30 kB gzip. No FPS, frame-time, GPU-memory or no-pop visual improvement is claimed without manual profiling and browser acceptance.
