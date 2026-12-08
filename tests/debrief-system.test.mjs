@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialDebrief,restoreDebrief,advanceDebrief,debriefProgress,debriefReport,debriefIsComplete} from '../src/game/DebriefSystem.ts';
+import {initialDebrief,isValidDebriefRecord,restoreDebrief,advanceDebrief,debriefProgress,debriefReport,debriefIsComplete} from '../src/game/DebriefSystem.ts';
 test('debrief starts at evidence review',()=>assert.equal(initialDebrief().step,'evidence'));
 test('archive gate prevents entering debrief before all files are recovered',()=>assert.deepEqual(advanceDebrief(initialDebrief(),false),initialDebrief()));
 test('evidence review advances to chronology',()=>assert.equal(advanceDebrief(initialDebrief(),true).step,'chronology'));
@@ -55,4 +55,22 @@ test('every legitimate partial debrief checkpoint survives a JSON round trip',()
   state=advanceDebrief(state,true,true);
  }
  assert.deepEqual(restoreDebrief(JSON.parse(JSON.stringify(state))),state);
+});
+
+
+test('debrief validator distinguishes malformed JSON values from legitimate persisted checkpoints',()=>{
+ assert.equal(isValidDebriefRecord(null),false);
+ assert.equal(isValidDebriefRecord([]),false);
+ assert.equal(isValidDebriefRecord({step:'evidence',visited:[],closed:false}),true);
+ assert.equal(isValidDebriefRecord({step:'chronology',visited:['evidence'],closed:false}),true);
+ assert.equal(isValidDebriefRecord({step:'assessment',visited:['evidence','chronology'],closed:false}),true);
+ assert.equal(isValidDebriefRecord({step:'closing',visited:['evidence','chronology','assessment'],closed:false}),true);
+ assert.equal(isValidDebriefRecord({step:'closing',visited:['evidence','chronology','assessment','closing'],closed:true}),true);
+ for(const invalid of [
+  {step:'closing',visited:['evidence'],closed:false},
+  {step:'assessment',visited:['evidence','chronology','chronology'],closed:false},
+  {step:'assessment',visited:['evidence','chronology','assessment'],closed:true},
+  {step:'evidence',visited:[],closed:true},
+  {step:'unknown',visited:[],closed:false}
+ ])assert.equal(isValidDebriefRecord(invalid),false);
 });
