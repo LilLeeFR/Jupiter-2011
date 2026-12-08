@@ -937,3 +937,11 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Final production gate: **1,308/1,308 tests passed, 0 failed**; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.68s).
 - Render deployment: `dep-dcbhk7mc6qcc73c5fv8g` — **LIVE** for code revision `5c793de050f57aec5abef8101fce438617b79d16`.
 - Manual browser interaction, station collision/raycast reachability, cinematic skip/resume, save/reload, controller/touch and screen-reader acceptance remain NOT RUN.
+
+
+## Part 65 — Mission progression integrity
+
+- Fixed a legacy-save bypass that could erase the mandatory crew-transmission objective when `recordingsRequired` was absent or malformed.
+- Enforced four as the campaign minimum and safe default for required transmissions.
+- Added regression coverage for missing/malformed and undersized values and the exact lower-deck checklist transition.
+- Verified 1,329 tests passed, TypeScript passed, and Vite production build passed (96 modules; 1.53s). Render deployment `dep-dcbmnajtqb8s73fjcg20` LIVE.
