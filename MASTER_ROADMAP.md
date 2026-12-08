@@ -1251,3 +1251,14 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - A valid saved cinematic is resumed after playback functions are initialized; it does not begin before the restored campaign and crew-era state are ready.
 - Automated production gate: 1,326/1,326 tests passed, zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.78s). Render deployment `dep-dcbmjc1ksfps73calfh0` is LIVE for commit `38b1c77cbbe2b3640e5609ec090a4990c2f5ca4b`.
 - Manual browser acceptance remains NOT RUN: reload at every chapter boundary, verify restored objective/waypoint against physical interactions, reload during each cinematic, and validate controller/touch/accessibility behavior.
+
+
+## Part 65 — Mission progression integrity (completed)
+
+- [x] Preserve the fixed four-transmission campaign requirement when old or malformed saves omit or corrupt `recordingsRequired`.
+- [x] Prevent legacy values below four from reducing the required transmission count.
+- [x] Add regression tests for missing, null, string, NaN, undersized and exact-threshold cases.
+- [x] Verify full Render build and live deployment.
+- [ ] Manually traverse the campaign, revisit earlier rooms, import/reload older saves, and validate controller/touch/accessibility behavior.
+
+Verified build: 1,329/1,329 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.53s). Render deployment `dep-dcbmnajtqb8s73fjcg20` LIVE.
