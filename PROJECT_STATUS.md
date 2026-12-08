@@ -1757,3 +1757,9 @@ This milestone completes the reliability foundation for the existing objective g
 - This removes the lower-deck inclusive-end mismatch and the separate upper-deck endpoint special case. Invalid, gapped, non-finite and out-of-range coordinates fail closed.
 - Verification: 1,367 tests passed, 0 failed; TypeScript passed; Vite 96 modules, 1.71 s. Render deployment `dep-dcc3sts9v7es73e48k5g` is LIVE for gameplay/test revision `5dff3a5bae06aebbb79b1729360cb50bd2856a37`.
 - Manual browser inspection of all lower-deck chunk boundaries, elevator trips, door transitions, desktop/iPad profiling and visual no-pop acceptance remain outstanding. Three.js warning remains 506.50 kB minified / 128.30 kB gzip.
+
+
+### Part 80 — engineering hidden-effect ownership
+- Corrected coolant-steam particle coordinates to be local to the engineering valve and explicitly parented the effect to the ENGINEERING room's existing door-aware render chunk.
+- The existing `shouldUpdateChunkEffect` guard now sees the actual room chunk visibility, so hidden-room particle positions stop updating while that room chunk is hidden.
+- Automated verification and Render deployment: pending. Manual visual inspection of steam placement, room transitions, door behavior and device profiling remain outstanding.
