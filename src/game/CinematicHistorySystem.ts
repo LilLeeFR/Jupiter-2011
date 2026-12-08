@@ -18,16 +18,21 @@ export function resolvePendingCutscene(history:unknown,facts:PendingCutsceneFact
  if(facts?.started!==true)return null;
  const seen=restoreCutsceneHistory(history);
  const prelaunchEligible=!seen.includes('recovery-opening');
+ const recoveryOpeningSeen=seen.includes('recovery-opening');
+ const maintenanceReviewSeen=seen.includes('maintenance-case-review');
+ const lifeSupportSceneSeen=seen.includes('life-support-stable');
+ const relaySceneSeen=seen.includes('relay-return');
+ const archiveSceneSeen=seen.includes('archive-reconstruction');
  const eligible:readonly [CutsceneId,boolean][]=[
   ['mission-planning',prelaunchEligible],
   ['crew-announcement',prelaunchEligible],
   ['launch-and-orbit',prelaunchEligible],
   ['recovery-opening',facts.crewEraComplete!==false],
-  ['maintenance-case-review',facts.maintenanceCaseRecovered===true],
-  ['life-support-stable',facts.lifeSupportStable===true],
-  ['relay-return',facts.relayOnline===true],
-  ['archive-reconstruction',facts.allRecordingsRecovered===true&&facts.podRecordRecovered===true],
-  ['final-archive-ending',facts.postgameArchiveComplete===true]
+  ['maintenance-case-review',recoveryOpeningSeen&&facts.maintenanceCaseRecovered===true],
+  ['life-support-stable',maintenanceReviewSeen&&facts.lifeSupportStable===true],
+  ['relay-return',lifeSupportSceneSeen&&facts.relayOnline===true],
+  ['archive-reconstruction',relaySceneSeen&&facts.allRecordingsRecovered===true&&facts.podRecordRecovered===true],
+  ['final-archive-ending',archiveSceneSeen&&facts.postgameArchiveComplete===true]
  ];
  return eligible.find(([id,ready])=>ready&&!seen.includes(id))?.[0]??null;
 }
