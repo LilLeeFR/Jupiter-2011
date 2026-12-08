@@ -92,3 +92,7 @@ The deploy is confirmed live by Render. Interactive gameplay has not yet been ma
 - Deploy: dep-dcbmdrbj11ns73dlsctg — LIVE
 - Build command: npm ci && npm run build
 - Verification: 1,316 tests passed, zero failed; TypeScript project build passed; Vite production build passed (96 modules transformed, 1.52s).
+
+
+## Part 62 verification
+Automated verification and the final Render deployment for the safe-checkpoint/elevator consistency changes are pending final CI completion. Do not treat this part as manually playtested.
