@@ -1769,3 +1769,8 @@ This milestone completes the reliability foundation for the existing objective g
 - Explicitly parented visual crew apparitions to their matching door-aware room chunks. Their animation, reaction and footstep update loop now skips hidden room parents, clears stale animation-budget accumulation, and advances an already-started apparition's routine age without performing hidden visual/audio work.
 - Added an integration regression test for explicit chunk ownership and the hidden-parent guard.
 - Production verification: 1,369 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.73 s. Render deployment `dep-dcc40kmc6qcc73a2h1s0` is LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39`. Manual visual and device acceptance remain outstanding.
+
+
+## Part 82 latest work — hidden-room light update culling
+- Observation-gallery lights and the engineering coolant alarm light now skip per-frame intensity writes while their owning room chunks are hidden. Their existing intensity formulas are unchanged and refresh when the parent chunk becomes visible.
+- Added integration regression coverage for both guards. Production build and Render verification pending.
