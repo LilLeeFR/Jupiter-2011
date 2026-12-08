@@ -1201,3 +1201,12 @@ Regression coverage added for waypoint dwell, hull limits, obstacle-contained ta
 - Production gate: 1,311/1,311 tests passed; TypeScript project build passed; Vite production build passed (96 modules transformed; 2.25s). Render deployment `dep-dcbhm473l46c738b5ef0` is LIVE for commit `045569589f65608efea55ce9dacccfd2654708e9`.
 - No save-envelope schema change was needed. Existing valid saves retain their recovered fragment state when their debrief and gallery prerequisites remain valid.
 - Manual browser progression, debrief UI interaction, save/reload across a real playthrough, final epilogue playback, controller/touch and accessibility acceptance remain NOT RUN.
+
+
+## Part 60 — Final epilogue authorization
+- Audited the ending path from final review through post-game fragment recovery and the epilogue UI.
+- Corrected a final authorization gap: `getArchiveEpilogue` previously relied only on the post-game state’s unlocked flag and four recovered fragment IDs. It now requires an explicit debrief-completion proof at the final epilogue retrieval boundary; missing, false, or non-boolean proof fails closed.
+- Updated both in-game epilogue retrieval paths to pass `debriefIsComplete(debriefState)`.
+- Added two regression tests: all four fragments do not reveal the epilogue without literal `true` debrief proof, and omitted proof remains locked. Existing ending text and canonical selected-dossier outcomes were not changed.
+- Production gate: 1,313/1,313 tests passed; zero failures; TypeScript project build passed; Vite production build passed (96 modules transformed; 1.52s). Render deployment `dep-dcbmc5t9lljc73doul5g` is LIVE for commit `2aee1f780620aba9af709cb721f84ad25c7c4c4b`.
+- Manual browser epilogue interaction, full playthrough, save/reload and device/accessibility acceptance remain NOT RUN.
