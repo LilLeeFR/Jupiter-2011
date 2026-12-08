@@ -280,3 +280,9 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Source branch: `part-81-hidden-crew-apparition-culling`.
 - Change: explicit crew apparition room-chunk parenting and hidden-parent update culling, with integration regression coverage.
 - Production build passed with 1,369/1,369 tests, TypeScript and Vite. Gameplay deployment `dep-dcc40kmc6qcc73a2h1s0` is LIVE for commit `70cb125c47073e547cafc8de21a4bac99160ac39`; this is the gameplay revision before this docs-only update.
+
+
+## Part 82 deployment
+- Source branch: `part-82-hidden-room-light-animation`.
+- Change: skip dynamic observation-gallery and engineering alarm-light intensity writes while their room chunks are hidden; includes integration regression coverage.
+- Merge/build/Render verification pending.
