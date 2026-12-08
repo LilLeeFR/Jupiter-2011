@@ -2,6 +2,14 @@ export type WorldChunkKind='room'|'corridor'|'deck'|'gallery';
 export type WorldChunkDescriptor={id:string;kind:WorldChunkKind;deck?:'upper'|'lower';minX:number;maxX:number;minZ:number;maxZ:number;doorName?:string;renderDistance?:number;preloadX?:number;preloadZ?:number;preloadDistance?:number};
 export type WorldDoorState={name:string;open:boolean};
 
+/** Split a long straight corridor span into bounded, gap-free sections that fit local render chunks. */
+export function splitWorldSpineSegments(minZ:number,maxZ:number,maxLength=12):Array<{minZ:number;maxZ:number;centerZ:number;length:number}>{{
+ if(!Number.isFinite(minZ)||!Number.isFinite(maxZ)||!Number.isFinite(maxLength)||maxZ<=minZ||maxLength<=0)return [];
+ const segments:Array<{minZ:number;maxZ:number;centerZ:number;length:number}>=[];
+ for(let start=minZ;start<maxZ;){const end=Math.min(maxZ,start+maxLength);segments.push({minZ:start,maxZ:end,centerZ:(start+end)/2,length:end-start});start=end;}
+ return segments;
+}
+
 /** A room is rendered only from inside it or while its own pressure door is open. */
 export function shouldRenderWorldChunk(chunk:WorldChunkDescriptor,playerX:number,playerZ:number,doors:readonly WorldDoorState[],playerY=.45):boolean{
  if(!Number.isFinite(playerX)||!Number.isFinite(playerZ)||!Number.isFinite(playerY))return false;
