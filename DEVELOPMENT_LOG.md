@@ -1868,3 +1868,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Added coverage for mixed cast/receive shadow flags, layer masks and frustum-culling policies. Two initial build attempts failed only in the newly authored tests: the legacy test still expected unlike shadow flags to merge, and the receive-shadow test had not enabled the positive fixtures. Updated the assertions/fixtures and reran the full production build successfully.
 - Final verification: 1,381 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 2.01 s. Render deployment `dep-dcc4qp17lnhs73flcog0` is LIVE for commit `3aff89c042a6efdb05a9c78316b8bc11dd1ede1a`.
 - No measured FPS, GPU-time or memory improvement is claimed. Browser visual inspection and desktop/iPad profiling remain outstanding.
+
+
+## 2026-12-08 — Part 86: preserve custom per-object render behavior
+- Continued the static-instancing audit. `InstancedMesh` has one shared object-level callback/shadow-override state, so source meshes that provide custom depth/distance materials or custom `onBeforeRender`/`onAfterRender` callbacks cannot safely be merged without losing their individual behavior.
+- Added conservative eligibility checks that preserve such meshes as ordinary objects. Default `null`/`undefined` shadow overrides remain eligible. Added regression coverage for custom depth material, custom distance material and custom callbacks.
+- First deployment build caught an assumption that Three.js defaulted the custom override fields to `null`; the runtime represents the defaults as nullish, including `undefined`. Corrected the guard to use nullish checks and redeployed.
+- Final verification: 1,384 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 2.21 s. Render deployment `dep-dcc55597lnhs73flvuq0` is LIVE for commit `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
+- No FPS/GPU gain is claimed. Manual browser rendering checks and desktop/iPad profiling remain outstanding.
