@@ -1679,3 +1679,16 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 **Verification:** Render deployment `dep-dcc1miu7bikc738uier0` is LIVE for commit `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`. Build logs report 1,334 tests, 1,334 pass, 0 fail; TypeScript project build passed; Vite transformed 96 modules and completed the production build.
 
 **Not verified manually:** Browser completion of all chronology/debrief steps, observation-array operation, four-fragment recovery, final cinematic playback, save/reload, controller/touch and accessibility acceptance.
+
+
+## Part 69 — Current save checkpoint integrity
+
+**Audit finding:** `Save` version 18 declares `checkpoint` and `elevatorDeck` as required fields. The writer always emits them, but `validateSaveEnvelope` previously treated the checkpoint as optional and only compared deck values when both happened to exist. A truncated or hand-edited current-version save could therefore pass validation without a restorable player location.
+
+**Change:** Version-18 saves now require a checkpoint object with finite x/z/yaw values, a valid explicit deck, a valid elevator landing, and matching checkpoint/elevator deck identifiers. Older versions retain their existing migration allowance.
+
+**Regression coverage:** Added tests for missing checkpoint, null checkpoint, missing elevator deck, missing coordinate/yaw fields, invalid coordinate values, missing checkpoint deck, mismatched decks, and legacy version-17 compatibility.
+
+**Verification:** 1,336 tests passed, 0 failed. TypeScript project build passed. Vite transformed 96 modules and built in 1.65s. Render deployment `dep-dcc1o0lg1s2s73ej7afg` is LIVE for gameplay/test commit `bd14e5141124f7b6bb8a30d71e5565908ee02899`.
+
+**Not verified manually:** Importing malformed saves in a browser, restoring upper/lower deck checkpoints in an actual session, and full campaign reload acceptance.
