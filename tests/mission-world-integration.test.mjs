@@ -312,3 +312,13 @@ test('parseable but structurally invalid chronology storage triggers the campaig
  assert.ok(reconstruction.includes('export function isValidIncidentReconstructionRecord(value:unknown):value is IncidentReconstructionState'));
  assert.ok(main.includes('CAMPAIGN INVESTIGATION DATA IS DAMAGED.'));
 });
+
+
+test('backup importer requires the validated core campaign envelope before replacement',async()=>{
+ const backup=await readSource('../src/game/SaveBackupSystem.ts');
+ const validator=await readSource('../src/game/SaveValidationSystem.ts');
+ assert.ok(backup.includes("entries['jupiter2011-save-v1']"));
+ assert.ok(backup.includes('if(!validateSaveEnvelope(parsedSave))return null'));
+ assert.ok(backup.includes("import {validateSaveEnvelope} from './SaveValidationSystem.ts'"));
+ assert.ok(validator.includes('export function validateSaveEnvelope(value:unknown)'));
+});
