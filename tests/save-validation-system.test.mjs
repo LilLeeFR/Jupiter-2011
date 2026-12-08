@@ -24,3 +24,21 @@ test('retains compatibility with version-17 saves that predate elevator location
 
 test('rejects contradictory checkpoint and elevator deck values in current saves',()=>{for(const [checkpointDeck,elevatorDeck] of [['upper','lower'],['lower','upper']]){const save=valid();save.checkpoint={x:0,z:-140,yaw:0,deck:checkpointDeck};save.elevatorDeck=elevatorDeck;assert.equal(validateSaveEnvelope(save),null);}});
 test('accepts matching upper and lower checkpoint/elevator deck values',()=>{for(const deck of ['upper','lower']){const save=valid();save.checkpoint={x:0,z:deck==='lower'?-140:8,yaw:0,deck};save.elevatorDeck=deck;assert.equal(validateSaveEnvelope(save)?.elevatorDeck,deck);}});
+
+
+test('requires a complete player checkpoint and confirmed elevator deck in version-18 saves',()=>{
+ for(const mutate of [
+  save=>{delete save.checkpoint;},
+  save=>{save.checkpoint=null;},
+  save=>{save.checkpoint={x:0,z:8,yaw:0,deck:'upper'};delete save.elevatorDeck;},
+  save=>{save.checkpoint={z:8,yaw:0,deck:'upper'};},
+  save=>{save.checkpoint={x:0,z:8,deck:'upper'};},
+  save=>{save.checkpoint={x:0,z:8,yaw:0};},
+  save=>{save.checkpoint={x:NaN,z:8,yaw:0,deck:'upper'};},
+  save=>{save.checkpoint={x:0,z:8,yaw:0,deck:'lower'};}
+ ]){const save=valid();mutate(save);assert.equal(validateSaveEnvelope(save),null);}
+});
+
+test('preserves legacy version-17 saves without a persisted checkpoint deck or elevator landing',()=>{
+ const save=valid();save.version=17;delete save.elevatorDeck;save.checkpoint={x:0,z:8,yaw:0};assert.equal(validateSaveEnvelope(save)?.version,17);
+});
