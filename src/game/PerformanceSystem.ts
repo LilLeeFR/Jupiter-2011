@@ -10,12 +10,7 @@ export function selectPerformanceProfile(input:DeviceProfileInput):PerformancePr
  let tier:PerformanceTier='high';
  if(cores<=4||memory<=4||pixels>4_800_000)tier='low';
  else if(cores<=8||memory<=8||input.coarsePointer||pixels>2_800_000)tier='balanced';
- const settings:Record<PerformanceTier,Omit<PerformanceProfile,'tier'>>={
-  low:{pixelRatio:Math.min(1,dpr),shadows:false,antialias:false,maxPixelCount:1_800_000},
-  balanced:{pixelRatio:Math.min(1.25,dpr),shadows:false,antialias:false,maxPixelCount:2_800_000},
-  high:{pixelRatio:Math.min(1.5,dpr),shadows:true,antialias:true,maxPixelCount:4_800_000}
- };
- return {tier,...settings[tier]};
+ return profileForTier(tier,dpr,pixels);
 }
 export const initialPerformanceGovernor=(tier:PerformanceTier):PerformanceGovernorState=>({tier,slowFrames:0,fastFrames:0,sampleCount:0});
 export function samplePerformanceGovernor(state:PerformanceGovernorState,frameMs:number):PerformanceGovernorState{
@@ -27,9 +22,12 @@ export function samplePerformanceGovernor(state:PerformanceGovernorState,frameMs
  else if(fast>=600&&tier!=='high')tier=tier==='low'?'balanced':'high';
  return {tier,slowFrames:tier!==state.tier?0:Math.min(60,slow),fastFrames:tier!==state.tier?0:Math.min(900,fast),sampleCount:state.sampleCount+1};
 }
-export function profileForTier(tier:PerformanceTier,devicePixelRatio=1):PerformanceProfile{
+export function profileForTier(tier:PerformanceTier,devicePixelRatio=1,viewportPixels=0):PerformanceProfile{
  const safeDpr=Number.isFinite(devicePixelRatio)?Math.max(1,devicePixelRatio):1;
- return tier==='low'?{tier,pixelRatio:Math.min(1,safeDpr),shadows:false,antialias:false,maxPixelCount:1_800_000}:tier==='balanced'?{tier,pixelRatio:Math.min(1.25,safeDpr),shadows:false,antialias:false,maxPixelCount:2_800_000}:{tier,pixelRatio:Math.min(1.5,safeDpr),shadows:true,antialias:true,maxPixelCount:4_800_000};
+ const pixels=Number.isFinite(viewportPixels)?Math.max(0,viewportPixels):0;
+ const settings=tier==='low'?{basePixelRatio:Math.min(1,safeDpr),shadows:false,antialias:false,maxPixelCount:1_800_000}:tier==='balanced'?{basePixelRatio:Math.min(1.25,safeDpr),shadows:false,antialias:false,maxPixelCount:2_800_000}:{basePixelRatio:Math.min(1.5,safeDpr),shadows:true,antialias:true,maxPixelCount:4_800_000};
+ const pixelRatio=pixels>0?Math.min(settings.basePixelRatio,Math.sqrt(settings.maxPixelCount/pixels)):settings.basePixelRatio;
+ return {tier,pixelRatio,shadows:settings.shadows,antialias:settings.antialias,maxPixelCount:settings.maxPixelCount};
 }
 export function interactionVisibleFromHits(targetDistance:number,hits:readonly {distance:number;object?:unknown}[],targetObject:unknown,epsilon=.08):boolean{
  if(!Number.isFinite(targetDistance)||targetDistance<0||!Number.isFinite(epsilon)||epsilon<0)return false;
