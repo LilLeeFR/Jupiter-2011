@@ -1306,4 +1306,4 @@ Outstanding acceptance: manually import malformed current saves and test upper/l
 ## Part 81 handoff — crew apparition room culling
 - Six visual crew apparition groups are now explicitly parented to their matching door-aware room chunks. Their update loop skips hidden-room animation, adaptive reactions, footsteps and voice cues; an already-started routine's age continues and stale animation-budget accumulation is cleared for a clean re-entry.
 - Added integration regression coverage for ownership and the hidden-parent guard.
-- Production verification pending. Manual door-transition visual inspection and desktop/iPad/controller profiling remain outstanding.
+- Production verification: 1,369 tests passed, 0 failed; TypeScript passed; Vite transformed 96 modules and built in 1.73 s. Render deployment `dep-dcc40kmc6qcc73a2h1s0` LIVE for gameplay commit `70cb125c47073e547cafc8de21a4bac99160ac39`. Manual door-transition visual inspection and desktop/iPad/controller profiling remain outstanding.
