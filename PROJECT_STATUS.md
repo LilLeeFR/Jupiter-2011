@@ -1688,3 +1688,11 @@ This milestone completes the reliability foundation for the existing objective g
 
 - The debrief transition handler now calls the ordered pending-cinematic resolver after each step update. When the chronology is complete and the player enters the assessment step, the newly eligible archive-reconstruction scene is requested immediately rather than waiting for an unrelated panel-close or Escape action.
 - The full Render build after this correction is the authoritative test/build result for Part 73.
+
+
+## Part 74 — Structural validation for debrief persistence
+
+- Added a canonical debrief-record validator that checks the ordered prefix of evidence, chronology, assessment, and closing steps; rejects duplicate/skipped/future milestones and contradictory closed flags; and accepts every legitimate partial checkpoint plus the fully sealed state.
+- Startup now distinguishes an absent debrief key (normal new session) from a present but structurally invalid JSON record. Invalid persisted records still fail closed to the initial debrief, but now also set the existing campaign-persistence warning so players know progress was reset and can recheck the investigation.
+- Added unit coverage for all canonical stages and invalid structural examples, plus a runtime integration assertion for the warning path.
+- Automated verification and Render deployment results are to be confirmed against the merged main revision. Manual browser corruption/recovery acceptance remains outstanding.
