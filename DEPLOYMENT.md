@@ -286,3 +286,11 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Source branch: `part-82-hidden-room-light-animation`.
 - Change: skip dynamic observation-gallery and engineering alarm-light intensity writes while their room chunks are hidden; includes integration regression coverage.
 - Production build passed with 1,370/1,370 tests, TypeScript and Vite. Gameplay deployment `dep-dcc42a6tlv9c73ev21ag` is LIVE for commit `eced6ee31f751be5b8bfc7b8c7dc304911ecad5b`; this is the gameplay revision before this docs-only update.
+
+
+## Part 83 deployment verification
+- GitHub `main` source revision: `ddc3fd7d78b117a4d6ec3116afce3217637b0692`.
+- Render deployment: `dep-dcc4968u01pc73asqj70` — **LIVE** for that exact source revision.
+- Build command: `npm ci && npm run build`.
+- Build result: 1,371 tests passed, TypeScript passed, Vite production build passed (96 modules, 1.71 s).
+- Existing Three.js chunk-size advisory remains 506.50 kB minified / 128.30 kB gzip.
