@@ -1735,3 +1735,10 @@ This milestone completes the reliability foundation for the existing objective g
 - Render production build completed successfully: **1,356 tests passed, 0 failed**; TypeScript build passed; Vite transformed 96 modules and completed the production bundle in 1.83 seconds.
 - Render deployment `dep-dcc3nbgae00c7387ba20` is LIVE for source revision `60a21ebd177fb1f1cf650a42dd7555c1ea518a5f`.
 - Manual browser import/export acceptance, cross-browser restore and storage-quota fault injection remain outstanding.
+
+
+### Part 77 — Upper transit spine chunk ownership
+- Split the upper transit spine's long floor, ceiling, side service rails and overhead cylindrical runs into seven contiguous segments aligned to the existing corridor chunks (maximum segment length 12 m). This fixes long geometry that previously exceeded the chunk-reparenting depth threshold and stayed at the always-visible scene root.
+- Preserved floor collision coverage and existing shared materials; added unit and world-builder integration regressions.
+- Verified production result: 1,360 tests passed, 0 failed; TypeScript passed; Vite built 96 modules in 1.74 s. Render deployment `dep-dcc3q09srm7s73e0qlag` is LIVE for `31a03ca6b4b7faed629a1ac304eb04611555c9c2`.
+- No FPS, GPU-time, memory, or visual no-pop claim is made. Manual browser, desktop/iPad profiling and door-transition acceptance remain outstanding. Three.js chunk advisory remains at 506.50 kB minified / 128.30 kB gzip.
