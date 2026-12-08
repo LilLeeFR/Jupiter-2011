@@ -1159,3 +1159,14 @@ Latest verified Render deployment: `dep-dcc1et3tqb8s73822oq0` (LIVE).
 Build: 1,331/1,331 tests passed; TypeScript passed; Vite production build passed (96 modules, 1.63s).
 
 Outstanding acceptance work: manually test all progression transitions, revisit earlier areas, import/reload historical saves, and validate controller, touch and accessibility behavior. Automated source-integration tests are not a substitute for this acceptance pass.
+
+
+## Part 68 handoff — Final investigation guidance synchronization
+
+The final investigation UI now recalculates objective and navigation guidance immediately after chronology entries are reviewed, debrief steps advance, the post-incident archive unlocks, observation-array controls change state, and archive fragments are preserved. The final fragment still triggers the existing pending-ending cinematic resolver.
+
+Gameplay/test commit: `93c1cd328c32e5f101e8d9a4760a21a523c0a6ad`.
+Render deployment: `dep-dcc1miu7bikc738uier0` (LIVE).
+Build: 1,334/1,334 tests passed; TypeScript passed; Vite production build passed (96 modules).
+
+Outstanding acceptance work: manually traverse the complete chronology/debrief/array/archive sequence, recover every fragment, verify final cinematic playback and save/reload, and test controller, touch and accessibility behavior. Automated integration assertions are not a substitute for this acceptance pass.
