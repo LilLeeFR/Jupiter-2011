@@ -1836,3 +1836,13 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed; 96 modules transformed; 3.56s.
 - Render: deployment `dep-dcc1ct95efls73a4otfg` LIVE for source commit `fad8a541344ea80ec9b38a53640a6cc0a54b390d`.
 - Manual browser pickup/revisit, historical-save import/reload, controller/touch and accessibility acceptance: **not run**.
+
+
+## Part 67 — Campaign transition guidance synchronization
+
+- Automated tests: **1,331 passed / 1,331 total; 0 failures**.
+- New world-integration regression checks immediate navigation refresh after diagnostics terminal read, maintenance-case recovery, fuse/coolant repair, auxiliary/life-support/relay activation, and incident archive activation.
+- TypeScript project build: passed (Render build pipeline continued to Vite).
+- Vite production build: passed; 96 modules transformed; 1.63s.
+- Render: deployment `dep-dcc1et3tqb8s73822oq0` LIVE for gameplay commit `a4b9dc9407a94a005f5ed52348888703e99bbf7e`.
+- Manual browser traversal, room revisit, historical-save import/reload, controller/touch and accessibility acceptance: **not run**.
