@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialPostgame,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId,isPostgameFragmentAvailable,getArchiveEpilogue} from '../src/game/PostgameSystem.ts';
+import {initialPostgame,isValidPostgameRecord,restorePostgame,unlockPostgame,recoverPostgameFragment,postgameProgress,postgameComplete,postgameFragments,getPostgameFragment,isPostgameFragmentId,isPostgameFragmentAvailable,getArchiveEpilogue} from '../src/game/PostgameSystem.ts';
 test('postgame starts locked with no recovered fragments',()=>assert.deepEqual(initialPostgame(),{unlocked:false,recovered:[]}));
 test('cannot unlock the gallery before the debrief is sealed',()=>assert.deepEqual(unlockPostgame(initialPostgame(),false),initialPostgame()));
 test('sealed debrief unlocks the gallery',()=>assert.equal(unlockPostgame(initialPostgame(),true).unlocked,true));
@@ -70,4 +70,38 @@ test('final epilogue fails closed when debrief proof is omitted',()=>{
  let state=unlockPostgame(initialPostgame(),true);
  for(const id of ['window-log','flight-recorder','crew-memorial','signal-echo'])state=recoverPostgameFragment(state,id,true,true);
  assert.equal(getArchiveEpilogue(state),null);
+});
+
+test('parseable postgame records must have exact boolean and array fields',()=>{
+ for(const value of [null,[],{}, {unlocked:1,recovered:[]},{unlocked:true,recovered:null},{unlocked:false,recovered:['window-log']}]) {
+  assert.equal(isValidPostgameRecord(value,true,true),false);
+  assert.deepEqual(restorePostgame(value,true,true),initialPostgame());
+ }
+});
+test('duplicate, unknown, and non-string fragment IDs invalidate the entire archive record',()=>{
+ for(const recovered of [['window-log','window-log'],['window-log','unknown'],['window-log',null],['signal-echo','signal-echo']]) {
+  const value={unlocked:true,recovered};
+  assert.equal(isValidPostgameRecord(value,true,true),false);
+  assert.deepEqual(restorePostgame(value,true,true),initialPostgame());
+ }
+});
+test('postgame restoration rejects archive access without sealed debrief proof',()=>{
+ const value={unlocked:true,recovered:['window-log']};
+ assert.equal(isValidPostgameRecord(value,false,true),false);
+ assert.deepEqual(restorePostgame(value,false,true),initialPostgame());
+});
+test('postgame restoration rejects return-pulse recovery without gallery power proof',()=>{
+ const value={unlocked:true,recovered:['window-log','signal-echo']};
+ assert.equal(isValidPostgameRecord(value,true,false),false);
+ assert.deepEqual(restorePostgame(value,true,false),initialPostgame());
+});
+test('valid unique archive records preserve discovery order and every recovered fragment',()=>{
+ const value={unlocked:true,recovered:['crew-memorial','window-log','signal-echo']};
+ assert.equal(isValidPostgameRecord(value,true,true),true);
+ assert.deepEqual(restorePostgame(value,true,true),value);
+});
+test('locked empty postgame record remains a valid new-game state',()=>{
+ const value=initialPostgame();
+ assert.equal(isValidPostgameRecord(value,false,false),true);
+ assert.deepEqual(restorePostgame(value,false,false),value);
 });
