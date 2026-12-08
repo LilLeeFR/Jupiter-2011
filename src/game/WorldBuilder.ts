@@ -37,8 +37,8 @@ export function buildSpacecraft(){
  box(10.3,5.7,.35,0,1.15,-180.2,wall,true);
  for(const side of [-1,1]){
   let start=-110;
-  for(const [,z] of aftRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45,len=start-end;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start+end)/2,wall,true);start=z-1.45;}
-  const len=start+180;if(len>.1)box(.35,5.7,len,side*5.12,1.15,(start-180)/2,wall,true);
+  for(const [,z] of aftRooms.filter(r=>r[0]===side).sort((a,b)=>b[1]-a[1])){const end=z+1.45;for(const segment of splitWorldSpineSegments(end,start,12,-182))box(.35,5.7,segment.length,side*5.12,1.15,segment.centerZ,wall,true);start=z-1.45;}
+  for(const segment of splitWorldSpineSegments(-180,start,12,-182))box(.35,5.7,segment.length,side*5.12,1.15,segment.centerZ,wall,true);
   for(let z=-116;z>=-176;z-=12){box(.12,.16,12,side*4.52,3.58,z,pipe);box(.09,.1,12,side*4.38,3.4,z,trim);}
   for(let z=-112;z>=-176;z-=8){box(.22,5.35,.22,side*4.72,1.12,z,trim);box(.22,.18,.22,side*4.72,3.82,z,trim);for(let n=0;n<4;n++)box(.04,.035,1.2,side*4.9,1.9+n*.11,z,pipe);}
  }
