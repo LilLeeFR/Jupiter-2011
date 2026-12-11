@@ -1929,3 +1929,9 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Vite production build: passed (96 modules; 2.07 s).
 - A preceding run exposed three test expectation/timing issues; tests were corrected to reflect the 320 ms minimum onboard cadence and one-item minimum caption stack. The final cumulative run passed.
 - Render auto-deploy remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
+
+
+## 2026-12-11 — Parts 105–107: crew motion quality
+- Replaced wall-clock oscillators in the crew apparition update loop with encounter-age-driven phases for work gestures, gait and apparition pulse. This prevents time jumps when animation updates are budgeted or temporarily culled.
+- Added a low-amplitude breathing signal to the crew pose, applied to the torso pivot. Breathing is phase-distinct, neutral outside the apparition lifetime and modestly amplified by fear/alarm response.
+- Added focused tests for the breathing envelope and a source-level integration check that crew oscillations no longer depend on `performance.now()`.
