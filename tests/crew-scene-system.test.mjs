@@ -60,3 +60,15 @@ test('Chapter 2 life-support event can deliver both medical and engineering pers
  assert.deepEqual(r.scenes.map(scene=>scene.id),['life-support-handoff','life-support-engineering-handoff']);
  assert.match(r.scenes[1].lines[0].text,/pressure cycle/);
 });
+
+test('crew exchanges retain distinct natural voices instead of repeating generic evidence wording',()=>{
+ const lines=crewSceneCatalog.flatMap(scene=>scene.lines.map(line=>({scene:scene.id,...line})));
+ const text=lines.map(line=>line.text);
+ assert.equal(new Set(text).size,text.length);
+ assert.ok(lines.some(line=>line.speaker==='case'&&/do not clean it up/i.test(line.text)));
+ assert.ok(lines.some(line=>line.speaker==='nicholas'&&/Mission Control/i.test(line.text)));
+ assert.ok(lines.some(line=>line.speaker==='darren'&&/pressure cycle/i.test(line.text)));
+ assert.ok(lines.some(line=>line.speaker==='mateo'&&/medical samples/i.test(line.text)));
+ assert.ok(lines.some(line=>line.speaker==='forrest'&&/raw heading/i.test(line.text)));
+ assert.ok(lines.some(line=>line.speaker==='joseph'&&/raw return/i.test(line.text)));
+});
