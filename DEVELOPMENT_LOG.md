@@ -1907,7 +1907,7 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 
 ## 2026-12-11 — Parts 99–101: individual crew visual identity
 - Part 99 adds geometric rank bars, nameplates and role patches to distinguish the six established crew identities.
-- Part 100 adds role-linked carried props: Case's command slate, Forrest's navigation pad, Mateo's scanner and sample vial, Darren's wrench, Nicholas's communications headset and Joseph's sensor case.
+- Part 100 adds role-linked carried props: Case's command slate, Forrest's navigation pad, Mateo's scanner and sample vial, Darren's wrench, Joseph's sensor case; Nicholas remains a radio-only presence by design.
 - Part 101 introduces subtle silhouette proportions per character without changing the shared animation pivots, translucent material fade or existing animation behavior.
 - Regression tests cover all three changes. These are stylized low-poly translucent crew echoes, not photorealistic humans; recorded actor voice assets remain outstanding.
 - Render is still blocked by the workspace pipeline-minute quota. No live deployment is claimed until Render confirms a successful deploy.
