@@ -1519,3 +1519,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add regression tests for caption aggregation, duration bounds, crew cadence uniqueness and radio pre-roll timing.
 - [x] Verify full Actions suite, TypeScript and production build: Actions run `48824598561` passed 1,408 tests, TypeScript and Vite production build at `7662ea5a42e3aef894f6b46c4b247260637b4495`.
 - [ ] Render deployment remains quota-blocked; recorded human voice acting and browser/device audio acceptance remain outstanding.
+
+
+### Parts 105–107 — crew motion quality
+- [x] Part 105: drive apparition micro-motion from encounter age instead of wall-clock time, keeping motion deterministic across animation-budget pauses.
+- [x] Part 106: add a subtle, phase-distinct breathing motion to the shared crew torso pivot.
+- [x] Part 107: scale breathing gently with fear and alarm so crew echoes communicate stress without exaggerated movement.
+- [x] Add regression coverage for bounded breathing, inactive neutral pose and main-loop animation integration.
+- [ ] Verify complete automated suite, TypeScript and production build; Render deploy remains subject to pipeline quota.
