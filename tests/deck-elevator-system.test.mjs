@@ -63,3 +63,33 @@ test('cabin floor top aligns with the upper deck and remains aligned on the lowe
  assert.equal(ELEVATOR_CABIN_BASE_Y+floorHalfThickness,0);
  assert.equal(ELEVATOR_CABIN_BASE_Y-8+floorHalfThickness,-8);
 });
+
+import {elevatorEasedProgress,elevatorTravelSpeed} from '../src/game/DeckElevatorSystem.ts';
+test('elevator easing starts and ends at rest with smooth midpoint travel',()=>{
+ assert.equal(elevatorEasedProgress(0),0);
+ assert.equal(elevatorEasedProgress(.5),.5);
+ assert.equal(elevatorEasedProgress(1),1);
+ assert.ok(elevatorEasedProgress(.25)<.25);
+ assert.ok(elevatorEasedProgress(.75)>.75);
+});
+test('elevator easing clamps invalid and out-of-range progress',()=>{
+ assert.equal(elevatorEasedProgress(-2),0);
+ assert.equal(elevatorEasedProgress(2),1);
+ assert.equal(elevatorEasedProgress(Number.NaN),0);
+});
+test('elevator travel speed is zero at rest and at both landings',()=>{
+ const moving=requestDeckElevator(initialDeckElevator(),'lower').state;
+ assert.equal(elevatorTravelSpeed(initialDeckElevator()),0);
+ assert.equal(elevatorTravelSpeed({...moving,progress:0}),0);
+ assert.equal(elevatorTravelSpeed({...moving,progress:1}),0);
+ assert.equal(elevatorTravelSpeed(advanceDeckElevator(moving,4.5)),0);
+});
+test('elevator travel speed peaks near the middle and is symmetric',()=>{
+ const moving=requestDeckElevator(initialDeckElevator(),'lower').state;
+ const quarter=elevatorTravelSpeed({...moving,progress:.25});
+ const middle=elevatorTravelSpeed({...moving,progress:.5});
+ const threeQuarter=elevatorTravelSpeed({...moving,progress:.75});
+ assert.ok(middle>quarter);
+ assert.ok(Math.abs(quarter-threeQuarter)<1e-9);
+ assert.ok(middle<=8/4.5);
+});
