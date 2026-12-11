@@ -200,8 +200,24 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
   const lower=new T.Mesh(new T.CapsuleGeometry(.058,.27,5,8),glow);lower.position.y=-.14;forearm.add(lower);
   const cuff=new T.Mesh(new T.CylinderGeometry(.061,.061,.055,8),glow);cuff.position.y=-.285;forearm.add(cuff);
   const hand=new T.Mesh(new T.SphereGeometry(.068,9,7),glow);hand.scale.set(.8,1.05,.7);hand.position.y=-.34;forearm.add(hand);
+  // Individually shaped fingers and an opposing thumb make the hand silhouette legible.
+  for(let finger=0;finger<4;finger++){
+   const digit=new T.Mesh(new T.CapsuleGeometry(.012,.052,3,5),glow);
+   digit.position.set((finger-1.5)*.026,-.405,-.012);digit.rotation.z=(finger-1.5)*-.08;forearm.add(digit);
+  }
+  const thumb=new T.Mesh(new T.CapsuleGeometry(.014,.045,3,5),glow);
+  thumb.position.set(arm===leftArm?.065:-.065,-.365,-.012);thumb.rotation.z=arm===leftArm?-.7:.7;forearm.add(thumb);
  }
  // Hip and articulated legs with distinct knees and boots.
+ // Compact life-support/radio pack sits behind the suit; antenna and hose
+ // distinguish crew equipment from an unadorned human outline.
+ const radioPack=new T.Mesh(new T.BoxGeometry(.27,.38,.13),glow);radioPack.position.set(0,.02,.19);torso.add(radioPack);
+ const packTop=new T.Mesh(new T.BoxGeometry(.19,.07,.15),glow);packTop.position.set(0,.245,.19);torso.add(packTop);
+ const antenna=new T.Mesh(new T.CylinderGeometry(.009,.009,.22,5),glow);antenna.position.set(.09,.31,.19);antenna.rotation.z=-.12;torso.add(antenna);
+ const commMic=new T.Mesh(new T.SphereGeometry(.025,7,6),glow);commMic.position.set(.18,.28,-.12);torso.add(commMic);
+ for(const side of [-1,1]){
+  const pouch=new T.Mesh(new T.BoxGeometry(.09,.11,.08),glow);pouch.position.set(side*.23,-.37,-.015);torso.add(pouch);
+ }
  const pelvis=new T.Mesh(new T.SphereGeometry(.19,12,9),glow);pelvis.scale.set(1,.72,.82);pelvis.position.set(0,-.48,.01);torso.add(pelvis);
  const leftLeg=new T.Group();leftLeg.position.set(-.115,-.48,0);torso.add(leftLeg);
  const rightLeg=new T.Group();rightLeg.position.set(.115,-.48,0);torso.add(rightLeg);
@@ -209,6 +225,7 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
   const thigh=new T.Mesh(new T.CapsuleGeometry(.082,.32,5,8),glow);thigh.position.y=-.18;leg.add(thigh);
   const knee=new T.Mesh(new T.SphereGeometry(.073,8,7),glow);knee.position.y=-.35;leg.add(knee);
   const shin=new T.Mesh(new T.CapsuleGeometry(.065,.32,5,8),glow);shin.position.y=-.53;leg.add(shin);
+  const sole=new T.Mesh(new T.BoxGeometry(.17,.035,.31),glow);sole.position.set(0,-.75,-.055);leg.add(sole);
  }
  scene.add(group);
  return {id:item.id as CrewPresenceId,crew:item.crew,group,material:glow,baseX:item.x,baseZ:item.z,baseY:-1.4,phase:index*1.73,torso,head,leftArm,rightArm,leftForearm,rightForearm,leftLeg,rightLeg};
