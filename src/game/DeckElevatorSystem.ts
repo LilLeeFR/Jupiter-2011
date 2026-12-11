@@ -25,7 +25,17 @@ export function advanceDeckElevator(state:DeckElevatorState,dt:number,duration=4
  if(progress>=1)return {currentDeck:safe.destinationDeck,destinationDeck:null,progress:1,doorsOpen:true,moving:false};
  return {...safe,progress,doorsOpen:false,moving:true};
 }
-export function elevatorEasedProgress(progress:number):number{\n const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;\n return p*p*(3-2*p);\n}\nexport function elevatorTravelSpeed(state:DeckElevatorState,lowerOffset=-8,duration=4.5):number{\n const safe=restoreDeckElevator(state);if(!safe.moving||!safe.destinationDeck)return 0;\n const seconds=Number.isFinite(duration)?Math.max(1,duration):4.5;\n const p=Math.max(0,Math.min(1,safe.progress));\n return Math.abs(lowerOffset)*(6*p*(1-p))/seconds;\n}\nexport function elevatorVerticalOffset(state:DeckElevatorState,lowerOffset=-8):number{
+export function elevatorEasedProgress(progress:number):number{
+ const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
+ return p*p*(3-2*p);
+}
+export function elevatorTravelSpeed(state:DeckElevatorState,lowerOffset=-8,duration=4.5):number{
+ const safe=restoreDeckElevator(state);if(!safe.moving||!safe.destinationDeck)return 0;
+ const seconds=Number.isFinite(duration)?Math.max(1,duration):4.5;
+ const p=Math.max(0,Math.min(1,safe.progress));
+ return Math.abs(lowerOffset)*(6*p*(1-p))/seconds;
+}
+export function elevatorVerticalOffset(state:DeckElevatorState,lowerOffset=-8):number{
  const safe=restoreDeckElevator(state);
  if(!safe.moving||!safe.destinationDeck)return safe.currentDeck==='lower'?lowerOffset:0;
  const start=safe.currentDeck==='lower'?lowerOffset:0,end=safe.destinationDeck==='lower'?lowerOffset:0;
