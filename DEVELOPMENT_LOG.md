@@ -1911,3 +1911,5 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Part 101 introduces subtle silhouette proportions per character without changing the shared animation pivots, translucent material fade or existing animation behavior.
 - Regression tests cover all three changes. These are stylized low-poly translucent crew echoes, not photorealistic humans; recorded actor voice assets remain outstanding.
 - Render is still blocked by the workspace pipeline-minute quota. No live deployment is claimed until Render confirms a successful deploy.
+
+- Verification follow-up: corrected the regression test's escaped string delimiters and removed an unreachable Nicholas/3D branch because his catalog entry intentionally remains radio-only. GitHub Actions run `48824131086` passed the full test, TypeScript and Vite production-build gate at `37f60ed75732b45922a7ecde8e7e62da647b5d3a`. A subsequent comment-only cleanup was committed as `5458a5f42b6a1ee9ef472dabdda906c34fa82123`; no runtime behavior changed. Render auto-deploy remains quota-blocked.
