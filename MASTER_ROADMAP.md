@@ -1527,3 +1527,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Part 107: scale breathing gently with fear and alarm so crew echoes communicate stress without exaggerated movement.
 - [x] Add regression coverage for bounded breathing, inactive neutral pose and main-loop animation integration.
 - [x] Verified revision `6191368cee7aaee50211deba7e9658e84be5545f`: GitHub Actions run `48825700528` passed 1,413 tests, TypeScript and Vite production build.\n- [ ] Render deploy remains subject to pipeline quota.
+
+
+### Parts 108–110 — elevator ride refinement
+- [x] Part 108: ease cabin vertical travel with a smooth acceleration/deceleration curve while retaining the existing travel-progress and landing state contract.
+- [x] Part 109: expose a bounded cabin speed profile that starts/stops at rest and peaks through the middle of the shaft.
+- [x] Part 110: modulate the elevator motor's pitch and gain from cabin speed, synchronized from the main update loop.
+- [x] Add regression coverage for easing boundaries, speed symmetry, rest states and main-loop/audio integration.
+- [ ] Verify complete automated suite, TypeScript and production build; Render deployment remains subject to pipeline quota.
