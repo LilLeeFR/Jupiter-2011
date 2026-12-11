@@ -1889,3 +1889,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - GitHub Actions run `48144488362` completed successfully: **1,386 tests passed, 0 failed**; TypeScript passed; Vite transformed 96 modules and built in 2.16 s.
 - Render attempts for Part 87 remain blocked before build execution by `pipeline_minutes_exhausted`; no Part 87 Render deployment is claimed. Last verified LIVE deployment remains Part 86, `dep-dcc55k2vf9sc738ldfk0`.
 - Existing Three.js chunk advisory remains (506.51 kB minified / 128.30 kB gzip). Manual browser/device rendering and performance acceptance remain outstanding.
+
+
+## 2026-12-11 — Parts 93–95: crew voice and relationship polish
+- Part 93 rewrote the early crew exchanges to give each speaker more conversationally distinct phrasing while preserving the same mission triggers, cast, evidence boundaries and scene delivery state.
+- Part 94 deepened the existing crew relationship milestones with more personal, responsive dialogue. Relationship thresholds, IDs, signals and persistence schema are unchanged.
+- Part 95 added regression coverage for dialogue uniqueness and recognizable character voice traits. Part 92's clearer crew-recording guidance remains in the verified campaign progression.
+- Verification is being run through GitHub Actions for the exact `main` revisions. Earlier intermediate runs failed on unescaped apostrophes introduced in authored dialogue; those punctuation issues were corrected in follow-up commits. No manual browser/device playthrough or Render deployment is claimed here.
