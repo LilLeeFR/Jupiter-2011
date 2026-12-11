@@ -136,3 +136,15 @@ test('sentence-aware speech splitting retains punctuation and all original words
  assert.equal(chunks.join(' '),source);
  assert.ok(chunks.every(chunk=>chunk.length<=90));
 });
+
+test('each crew voice has its own measured conversational pause',()=>{
+ const pauses=Object.keys(voiceProfiles).map(id=>voiceDelivery(id).interlinePauseMs);
+ assert.equal(new Set(pauses).size,pauses.length);
+ assert.ok(voiceDelivery('darren').interlinePauseMs<voiceDelivery('forrest').interlinePauseMs);
+ assert.ok(voiceDelivery('joseph').interlinePauseMs>voiceDelivery('mateo').interlinePauseMs);
+});
+test('radio pre-roll lets the static burst lead the spoken transmission',()=>{
+ assert.ok(voiceDelivery('nicholas').preRollMs>=320);
+ assert.ok(voiceDelivery('joseph').preRollMs>=320);
+ assert.equal(voiceDelivery('case').preRollMs,0);
+});
