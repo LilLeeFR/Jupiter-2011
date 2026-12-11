@@ -1545,3 +1545,9 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - Vite production build: passed (built in 1.61 s).
 - Earlier intermediate runs caught an easing-helper formatting issue and an incorrect velocity test bound; both were corrected before the passing cumulative run.
 - Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; this source revision is not claimed live.
+
+
+## Part 111 — Incident reconstruction objective clarity
+- [x] Keep First Contact progress continuous across its three ordered analysis passes and the physical archive-station review: the objective now advances through 0/4, 1/4, 2/4 and 3/4 instead of incorrectly resetting to 0/3 after the analysis bench work.
+- [x] Preserve the existing ordered Ambush and Survival review progression (1/3 and 2/3 respectively).
+- [ ] Verify the cumulative automated test, TypeScript and production-build gate.
