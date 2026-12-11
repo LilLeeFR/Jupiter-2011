@@ -162,7 +162,7 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  for(const side of [-1,1]){
   const ear=new T.Mesh(new T.SphereGeometry(.035,8,7),glow);ear.position.set(side*.153,-.005,-.005);head.add(ear);
   const eye=new T.Mesh(new T.SphereGeometry(.018,8,6),glow);eye.position.set(side*.067,.018,-.148);head.add(eye);
-  const boot=new T.Mesh(new T.BoxGeometry(.16,.12,.29),glow);boot.position.set(side*.12,-1.12,-.055);torso.add(boot);
+  const boot=new T.Mesh(new T.BoxGeometry(.16,.12,.29),glow);boot.position.set(side*.12,-.82,-.055);torso.add(boot);
  }
  const neck=new T.Mesh(new T.CylinderGeometry(.065,.085,.16,9),glow);neck.position.y=.36;torso.add(neck);
  const collar=new T.Mesh(new T.TorusGeometry(.09,.018,5,16),glow);collar.position.set(0,.31,-.005);collar.rotation.x=Math.PI/2;torso.add(collar);
