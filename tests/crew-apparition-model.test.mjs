@@ -16,10 +16,11 @@ test('crew apparitions retain synchronized translucent material and animation pi
 });
 
 test('crew apparitions include recognizable human facial structure', () => {
-  for (const feature of ['jaw','nose','brow','hair','ear','eye','neck']) {
+  for (const feature of ['jaw','nose','brow','hair','ear','eye','neck','cheek','eyelid','iris','nostril','mouth','chin']) {
     assert.ok(model.includes('const ' + feature + '='));
   }
   assert.ok(model.includes('SphereGeometry(.17,16,12)'));
+  assert.ok(model.includes('Subtle facial planes'));
 });
 
 test('crew apparitions include layered flight-suit details and articulated limbs', () => {
