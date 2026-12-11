@@ -19,3 +19,14 @@ test('opacity is bounded and fades at the end',()=>{const p=crewBehavior({...bas
 test('gesture releases during the disappearance phase',()=>{const p=crewBehavior({...base,crew:'case',age:10.6});assert.ok(Math.abs(p.leftArm)<.82);assert.equal(p.gesture,'fade');});
 test('pose remains deterministic for identical inputs',()=>{assert.deepEqual(crewBehavior(base),crewBehavior(base));});
 test('crew not in roster receives a safe neutral gesture',()=>{assert.equal(crewBehavior({...base,crew:'unknown'}).gesture,'acknowledge');});
+
+test('crew breathing is subtle, finite and phase-specific',()=>{
+ const a=crewBehavior({...base,age:3,phase:0}),b=crewBehavior({...base,age:3,phase:Math.PI/2});
+ assert.ok(Math.abs(a.breath)<=.0035);
+ assert.ok(Math.abs(b.breath)<=.0035);
+ assert.notEqual(a.breath,b.breath);
+});
+test('breathing settles to zero when the apparition is inactive',()=>{
+ const p=crewBehavior({...base,age:crewBehaviorDuration+1});
+ assert.equal(p.breath,0);
+});
