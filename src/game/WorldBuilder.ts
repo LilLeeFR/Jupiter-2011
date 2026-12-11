@@ -170,6 +170,16 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  const jaw=new T.Mesh(new T.SphereGeometry(.125,12,9),glow);jaw.scale.set(.82,.65,.88);jaw.position.set(0,-.105,-.035);head.add(jaw);
  const nose=new T.Mesh(new T.ConeGeometry(.035,.105,7),glow);nose.rotation.x=-Math.PI/2;nose.position.set(0,-.005,-.17);head.add(nose);
  const brow=new T.Mesh(new T.BoxGeometry(.205,.035,.045),glow);brow.position.set(0,.055,-.145);head.add(brow);
+ // Subtle facial planes keep the crew readable as people without turning
+ // the apparition into a blank, spherical mannequin.
+ for(const side of [-1,1]){
+  const cheek=new T.Mesh(new T.SphereGeometry(.073,10,8),glow);cheek.scale.set(1,.62,.48);cheek.position.set(side*.09,-.055,-.118);head.add(cheek);
+  const eyelid=new T.Mesh(new T.BoxGeometry(.075,.018,.035),glow);eyelid.position.set(side*.067,.025,-.154);head.add(eyelid);
+  const iris=new T.Mesh(new T.SphereGeometry(.012,7,6),glow);iris.position.set(side*.067,.018,-.166);head.add(iris);
+  const nostril=new T.Mesh(new T.SphereGeometry(.012,6,5),glow);nostril.position.set(side*.018,-.035,-.19);head.add(nostril);
+ }
+ const mouth=new T.Mesh(new T.BoxGeometry(.075,.012,.025),glow);mouth.position.set(0,-.105,-.15);head.add(mouth);
+ const chin=new T.Mesh(new T.SphereGeometry(.068,9,7),glow);chin.scale.set(1,.48,.55);chin.position.set(0,-.145,-.085);head.add(chin);
  const hair=new T.Mesh(new T.SphereGeometry(.174,14,9,0,Math.PI*2,0,Math.PI*.43),glow);hair.scale.set(1,.8,1);hair.position.y=.075;head.add(hair);
  for(const side of [-1,1]){
   const ear=new T.Mesh(new T.SphereGeometry(.035,8,7),glow);ear.position.set(side*.153,-.005,-.005);head.add(ear);
