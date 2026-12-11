@@ -91,5 +91,8 @@ export function speechWatchdogMs(text:string,rate:number):number{
 export type VoiceDelivery={radio:boolean;preRollMs:number;interlinePauseMs:number;volume:number;};
 export function voiceDelivery(id:CrewVoiceId):VoiceDelivery{
  const profile=voiceProfile(id);
- return profile.radio?{radio:true,preRollMs:135,interlinePauseMs:430,volume:.78}:{radio:false,preRollMs:0,interlinePauseMs:260,volume:.92};
+ const cadence:Record<CrewVoiceId,number>={case:320,forrest:390,mateo:285,joseph:455,darren:225,nicholas:485};
+ return profile.radio
+  ?{radio:true,preRollMs:380,interlinePauseMs:cadence[id],volume:.78}
+  :{radio:false,preRollMs:0,interlinePauseMs:cadence[id],volume:.92};
 }
