@@ -2053,3 +2053,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed (96 modules; 2.07 s).
 - A preceding run exposed three test expectation/timing issues; tests were corrected to reflect the 320 ms minimum onboard cadence and one-item minimum caption stack. The final cumulative run passed.
 - Render auto-deploy remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
+
+
+## Parts 105–107 verification — 2026-12-11
+- Verified code revision `6191368cee7aaee50211deba7e9658e84be5545f`; GitHub Actions run `48825700528` completed successfully.
+- Automated suite: **1,413 passed, 0 failed**.
+- TypeScript check: passed.
+- Vite production build: passed.
+- The first breathing test run caught an inactive-pose reset issue; the pose now returns zero breathing outside the apparition lifetime, and the cumulative verification run passes.
+- Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
