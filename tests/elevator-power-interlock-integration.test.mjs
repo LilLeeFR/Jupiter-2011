@@ -29,3 +29,17 @@ test('elevator travel drives a mechanical audio loop and cabin indicator light',
  assert.ok(main.includes('audio.setElevatorTravel(false)'));
  assert.ok(world.includes('new T.PointLight(0x91b9c1,2.1,8,2)'));
 });
+
+test('elevator cabin uses eased vertical travel and speed-responsive mechanical audio',async()=>{
+ const [main,audio,elevator]=await Promise.all([
+  readFile(fileURLToPath(new URL('../src/main.ts',import.meta.url)),'utf8'),
+  readFile(fileURLToPath(new URL('../src/game/AudioManager.ts',import.meta.url)),'utf8'),
+  readFile(fileURLToPath(new URL('../src/game/DeckElevatorSystem.ts',import.meta.url)),'utf8')
+ ]);
+ assert.ok(elevator.includes('elevatorEasedProgress(safe.progress)'));
+ assert.ok(elevator.includes('export function elevatorTravelSpeed'));
+ assert.ok(main.includes('audio.setElevatorTravelSpeed(elevatorTravelSpeed(deckElevator))'));
+ assert.ok(audio.includes('setElevatorTravelSpeed(speed:number)'));
+ assert.ok(audio.includes('this.elevatorMotor.frequency.setTargetAtTime(43+velocity*5.2'));
+ assert.ok(audio.includes('this.elevatorMotorGain.gain.setTargetAtTime(.0035+velocity*.0034'));
+});
