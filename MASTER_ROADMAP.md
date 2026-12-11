@@ -1517,5 +1517,5 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Part 103: scale caption display time with reading length and clamp the duration to a bounded range.
 - [x] Part 104: give each crew voice a distinct conversational interline cadence and allow radio static to lead radio dialogue instead of overlapping it.
 - [x] Add regression tests for caption aggregation, duration bounds, crew cadence uniqueness and radio pre-roll timing.
-- [ ] Verify full Actions suite, TypeScript and production build; Render remains separately quota-blocked.
-- [ ] Recorded human voice acting and browser/device audio acceptance remain outstanding.
+- [x] Verify full Actions suite, TypeScript and production build: Actions run `48824598561` passed 1,408 tests, TypeScript and Vite production build at `7662ea5a42e3aef894f6b46c4b247260637b4495`.
+- [ ] Render deployment remains quota-blocked; recorded human voice acting and browser/device audio acceptance remain outstanding.
