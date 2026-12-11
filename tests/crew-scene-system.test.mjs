@@ -52,7 +52,7 @@ test('Chapter 1 diagnostics event queues a CAPCOM scene until Case and Nicholas 
  assert.equal(r.scenes.length,0);assert.deepEqual(r.state.events,['diagnostics-read']);
  r=resolveCrewScenes(['case-echo','nicholas-echo'],r.state);
  assert.equal(r.scenes[0]?.id,'diagnostics-channel-check');
- assert.match(r.scenes[0].lines[1].text,/CAPCOM-side receipt/);
+ assert.match(r.scenes[0].lines[1].text,/Mission Control’s receipt/);
  assert.deepEqual(resolveCrewScenes(['case-echo','nicholas-echo'],r.state).scenes,[]);
 });
 test('Chapter 2 life-support event can deliver both medical and engineering perspectives',()=>{
