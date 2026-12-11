@@ -152,6 +152,18 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  add(new T.BoxGeometry(.16,.12,.035),-.105,.12,-.185);
  add(new T.BoxGeometry(.16,.12,.035),.105,.12,-.185);
  add(new T.BoxGeometry(.105,.09,.045),0,-.1,-.19);
+ // Tailored flight-suit construction: a front closure, reinforced seams,
+ // harness webbing and readable utility-pocket geometry.
+ add(new T.BoxGeometry(.026,.43,.025),0,.005,-.214);
+ const harnessLeft=add(new T.BoxGeometry(.045,.49,.035),-.105,.015,-.205);harnessLeft.rotation.z=-.2;
+ const harnessRight=add(new T.BoxGeometry(.045,.49,.035),.105,.015,-.205);harnessRight.rotation.z=.2;
+ add(new T.BoxGeometry(.18,.035,.035),0,.245,-.205);
+ for(const side of [-1,1]){
+  add(new T.BoxGeometry(.19,.035,.035),side*.115,-.01,-.208);
+  add(new T.BoxGeometry(.18,.055,.045),side*.105,.19,-.218);
+  add(new T.BoxGeometry(.11,.045,.045),side*.105,.115,-.22);
+  add(new T.BoxGeometry(.055,.22,.035),side*.23,.02,-.005);
+ }
  // Neck and head with jaw, ears, nose, brow and hairline to avoid a featureless orb.
  const head=new T.Group();head.position.set(0,.55,-.015);torso.add(head);
  const skull=new T.Mesh(new T.SphereGeometry(.17,16,12),glow);skull.scale.set(.86,1.08,.92);head.add(skull);
