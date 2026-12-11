@@ -4,8 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../src/game/WorldBuilder.ts', import.meta.url), 'utf8');
 const start = source.indexOf('const crewApparitions=');
-const end = source.indexOf('
-function recorder(', start);
+const end = source.indexOf('\nfunction recorder(', start);
 const model = source.slice(start, end);
 
 test('crew apparitions retain synchronized translucent material and animation pivots', () => {
