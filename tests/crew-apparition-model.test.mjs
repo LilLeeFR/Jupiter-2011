@@ -24,7 +24,7 @@ test('crew apparitions include recognizable human facial structure', () => {
 });
 
 test('crew apparitions include layered flight-suit details and articulated limbs', () => {
-  for (const feature of ['collar','pelvis','shoulder','elbow','cuff','hand','thigh','knee','shin','boot']) {
+  for (const feature of ['collar','pelvis','shoulder','elbow','cuff','hand','thigh','knee','shin','boot','radioPack','antenna','commMic','pouch','digit','thumb','sole']) {
     assert.ok(model.includes('const ' + feature + '='));
   }
   assert.ok(model.includes('CapsuleGeometry(.205,.66,6,10)'));
@@ -32,4 +32,6 @@ test('crew apparitions include layered flight-suit details and articulated limbs
   assert.ok(model.includes('reinforced seams'));
   assert.ok(model.includes('new T.BoxGeometry(.026,.43,.025)'));
   assert.ok(model.includes('boot.position.set(side*.12,-.82,-.055)'));
+  assert.ok(model.includes('Individually shaped fingers'));
+  assert.ok(model.includes('Compact life-support/radio pack'));
 });
