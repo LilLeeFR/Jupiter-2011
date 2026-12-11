@@ -1,5 +1,5 @@
 export type CrewBehaviorInput={age:number;delta:number;playerX:number;playerZ:number;originX:number;originZ:number;phase:number;crew:string};
-export type CrewBehaviorPose={active:boolean;offsetX:number;offsetZ:number;yaw:number;bob:number;torsoLean:number;torsoTwist:number;headYaw:number;headPitch:number;leftArm:number;rightArm:number;leftArmRoll:number;rightArmRoll:number;leftLeg:number;rightLeg:number;opacity:number;gesture:'approach'|'acknowledge'|'point'|'inspect'|'brace'|'radio'|'signal'|'fade'};
+export type CrewBehaviorPose={active:boolean;offsetX:number;offsetZ:number;yaw:number;bob:number;breath:number;torsoLean:number;torsoTwist:number;headYaw:number;headPitch:number;leftArm:number;rightArm:number;leftArmRoll:number;rightArmRoll:number;leftLeg:number;rightLeg:number;opacity:number;gesture:'approach'|'acknowledge'|'point'|'inspect'|'brace'|'radio'|'signal'|'fade'};
 const DURATION=10.8;
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
 const smooth=(v:number)=>{const t=clamp(v,0,1);return t*t*(3-2*t);};
@@ -19,6 +19,7 @@ export function crewBehavior(input:CrewBehaviorInput):CrewBehaviorPose{
   active,offsetX:clamp(dx/(distance||1),-.75,.75)*.34*approach,
   offsetZ:clamp(dz/(distance||1),-.75,.75)*.34*approach,
   yaw,bob:Math.sin(age*2.15+input.phase)*.035+Math.abs(stride)*.018,
+  breath:Math.sin(age*2.05+input.phase)*.0035,
   torsoLean:age<1.05?-.09*(1-approach):.025*Math.sin(age*1.7+input.phase),
   torsoTwist:Math.sin(age*1.1+input.phase)*.035,
   headYaw:clamp(yaw,-.72,.72)*.62+Math.sin(age*1.4+input.phase)*.045,
