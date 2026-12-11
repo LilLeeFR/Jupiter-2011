@@ -1534,4 +1534,14 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Part 109: expose a bounded cabin speed profile that starts/stops at rest and peaks through the middle of the shaft.
 - [x] Part 110: modulate the elevator motor's pitch and gain from cabin speed, synchronized from the main update loop.
 - [x] Add regression coverage for easing boundaries, speed symmetry, rest states and main-loop/audio integration.
-- [ ] Verify complete automated suite, TypeScript and production build; Render deployment remains subject to pipeline quota.
+- [x] Verify complete automated suite, TypeScript and production build: run `48827654970` passed 1,418 tests, TypeScript and Vite production build at `152db4219f784003eb2bd0c24d6c4eb5591d3424`.
+- [ ] Render deployment remains subject to pipeline-minute quota.
+
+
+## Parts 108–110 verification — 2026-12-11
+- Verified cumulative revision `152db4219f784003eb2bd0c24d6c4eb5591d3424`; GitHub Actions run `48827654970` completed the test, TypeScript and production-build workflow successfully.
+- Automated suite: **1,418 passed, 0 failed**.
+- TypeScript check: passed.
+- Vite production build: passed (built in 1.61 s).
+- Earlier intermediate runs caught an easing-helper formatting issue and an incorrect velocity test bound; both were corrected before the passing cumulative run.
+- Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; this source revision is not claimed live.
