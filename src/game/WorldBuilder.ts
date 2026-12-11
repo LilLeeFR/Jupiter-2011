@@ -147,7 +147,6 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
   :item.crew==='forrest'?{width:.94,height:1.035,depth:.96}
   :item.crew==='mateo'?{width:.98,height:.99,depth:1.01}
   :item.crew==='darren'?{width:1.07,height:1,depth:1.04}
-  :item.crew==='nicholas'?{width:.96,height:1.025,depth:.98}
   :{width:1,height:.985,depth:1.03};
  torso.scale.set(buildProfile.width,buildProfile.height,buildProfile.depth);
  const add=(geometry:T.BufferGeometry,x:number,y:number,z:number,scale?:[number,number,number])=>{
@@ -169,8 +168,8 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  add(new T.BoxGeometry(.18,.035,.035),0,.245,-.205);
  // Crew-specific uniform markings: rank bars and role patches remain geometric
  // so they are readable at apparition scale without extra textures.
- const nameplate=add(new T.BoxGeometry(.12,.045,.018),0,.19,-.241);
- const rankBars=item.crew==='case'?3:item.crew==='nicholas'?2:1;
+ add(new T.BoxGeometry(.12,.045,.018),0,.19,-.241);
+ const rankBars=item.crew==='case'?3:1;
  for(let bar=0;bar<rankBars;bar++)add(new T.BoxGeometry(.045,.012,.012),-.16+bar*.052,.255,-.225);
  const rolePatch=add(new T.BoxGeometry(.105,.105,.018),.19,.17,-.222);
  rolePatch.rotation.z=.12;
@@ -185,9 +184,6 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  }else if(item.crew==='darren'){
   const crossedTool=add(new T.BoxGeometry(.025,.13,.02),.19,.17,-.24);crossedTool.rotation.z=.55;
   const secondTool=add(new T.BoxGeometry(.025,.13,.02),.19,.17,-.24);secondTool.rotation.z=-.55;
- }else if(item.crew==='nicholas'){
-  add(new T.BoxGeometry(.07,.08,.025),.19,.17,-.24);
-  add(new T.BoxGeometry(.045,.012,.02),.19,.17,-.26);
  }else{
   const orbit=add(new T.TorusGeometry(.045,.009,4,12),.19,.17,-.24);
   orbit.rotation.x=Math.PI/2;
@@ -263,9 +259,6 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  }else if(item.crew==='darren'){
   const wrenchGrip=new T.Mesh(new T.CylinderGeometry(.018,.018,.2,6),glow);wrenchGrip.position.set(.27,-.15,-.08);wrenchGrip.rotation.z=.45;torso.add(wrenchGrip);
   const wrenchJaw=new T.Mesh(new T.TorusGeometry(.035,.012,4,8,Math.PI),glow);wrenchJaw.position.set(.22,-.04,-.08);torso.add(wrenchJaw);
- }else if(item.crew==='nicholas'){
-  const headset=new T.Mesh(new T.TorusGeometry(.18,.018,5,16,Math.PI),glow);headset.position.set(0,.56,.005);headset.rotation.z=Math.PI;torso.add(headset);
-  const micBoom=new T.Mesh(new T.CylinderGeometry(.008,.008,.18,5),glow);micBoom.position.set(.15,.48,-.13);micBoom.rotation.z=-.55;torso.add(micBoom);
  }else{
   const sensorCase=new T.Mesh(new T.BoxGeometry(.2,.15,.12),glow);sensorCase.position.set(.27,-.18,.08);torso.add(sensorCase);
   const sensorLoop=new T.Mesh(new T.TorusGeometry(.045,.01,4,10),glow);sensorLoop.position.set(.27,-.18,-.01);torso.add(sensorLoop);
