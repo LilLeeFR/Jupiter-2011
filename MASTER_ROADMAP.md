@@ -1508,3 +1508,5 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add regression coverage for role markings, equipment and silhouette profiles.
 - [ ] Verify the final revision with GitHub Actions and check the Render deployment quota before reporting a live release.
 - [ ] Photorealistic human models and recorded human voice performances remain future asset work.
+
+- [x] Parts 99–101 automated verification: GitHub Actions run `48824131086` passed tests, TypeScript and production build at `37f60ed75732b45922a7ecde8e7e62da647b5d3a`.
