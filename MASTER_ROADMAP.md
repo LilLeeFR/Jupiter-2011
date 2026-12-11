@@ -1503,7 +1503,7 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 
 ### Parts 99–101 — individual crew visual identity
 - [x] Part 99: add rank bars, nameplates and role-specific uniform patches for the six established crew identities.
-- [x] Part 100: add carried role equipment: commander slate, pilot navigation pad, medical scanner/sample vial, engineer wrench, CAPCOM headset and science sensor case.
+- [x] Part 100: add carried role equipment: commander slate, pilot navigation pad, medical scanner/sample vial, engineer wrench, science sensor case; Nicholas remains a radio-only presence by design.
 - [x] Part 101: add subtle per-character silhouette/build profiles while retaining the shared rig, fade material and animation pivots.
 - [x] Add regression coverage for role markings, equipment and silhouette profiles.
 - [ ] Verify the final revision with GitHub Actions and check the Render deployment quota before reporting a live release.
