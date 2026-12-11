@@ -1499,3 +1499,12 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add source-level regression coverage for each authored model detail.
 - [ ] Verify the exact final revision with the complete test, TypeScript and production build gate.
 - [ ] Visual acceptance remains open: these remain translucent stylized apparitions, not photorealistic human character assets; recorded human voice acting is also still outstanding.
+
+
+### Parts 99–101 — individual crew visual identity
+- [x] Part 99: add rank bars, nameplates and role-specific uniform patches for the six established crew identities.
+- [x] Part 100: add carried role equipment: commander slate, pilot navigation pad, medical scanner/sample vial, engineer wrench, CAPCOM headset and science sensor case.
+- [x] Part 101: add subtle per-character silhouette/build profiles while retaining the shared rig, fade material and animation pivots.
+- [x] Add regression coverage for role markings, equipment and silhouette profiles.
+- [ ] Verify the final revision with GitHub Actions and check the Render deployment quota before reporting a live release.
+- [ ] Photorealistic human models and recorded human voice performances remain future asset work.
