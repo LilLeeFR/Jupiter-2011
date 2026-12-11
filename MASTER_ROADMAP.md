@@ -1490,3 +1490,12 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Add regression coverage for dialogue uniqueness and role-specific voice cues.
 - [ ] Complete exact-revision CI verification and continue remaining narrative/audio acceptance work.
 - [ ] Manual browser/device performance and spoken-voice acceptance remains outstanding; no user testing requested.
+
+
+### Parts 96–98 — crew apparition model refinement
+- [x] Part 96: add flight-suit construction details including closure, seams, harness webbing and pockets.
+- [x] Part 97: add subtle facial planes and features to reduce the featureless mannequin appearance.
+- [x] Part 98: add compact radio/life-support equipment, articulated fingers and boot soles.
+- [x] Add source-level regression coverage for each authored model detail.
+- [ ] Verify the exact final revision with the complete test, TypeScript and production build gate.
+- [ ] Visual acceptance remains open: these remain translucent stylized apparitions, not photorealistic human character assets; recorded human voice acting is also still outstanding.
