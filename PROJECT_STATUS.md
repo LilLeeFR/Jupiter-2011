@@ -1807,3 +1807,10 @@ This milestone completes the reliability foundation for the existing objective g
 - GitHub Actions run `48144488362`: **1,386 tests passed, 0 failed**; TypeScript and Vite production build passed (96 modules, 2.16 s).
 - Render has not deployed this revision: deployment attempts fail before build execution with `pipeline_minutes_exhausted`. Last verified LIVE version remains Part 86 (`dep-dcc55k2vf9sc738ldfk0`).
 - Manual browser rendering, desktop/iPad/controller acceptance and performance measurements remain outstanding. No FPS/GPU improvement is claimed.
+
+
+### Latest development verification — 2026-12-11
+- Main revision: `ca71bf2605146c4198f0a9aa35173935651d3701` (Parts 96–98 plus documentation).
+- GitHub Actions run `48823350623`: successful; the exact revision completed the automated test, TypeScript and Vite production-build gate. The preceding Part 98 gameplay/test revision `4007e622ab1c561ce285ff41a867f91e50fb56f7` also passed Actions run `48823316231`.
+- Render auto-deploy is configured for main, but each attempted deployment for these commits was rejected before build execution with `pipeline_minutes_exhausted`. The latest source is therefore **not deployed**. Last known LIVE revision remains the previously recorded Part 86 deployment; confirm the dashboard before treating that as current runtime state.
+- No browser visual QA or iPad/controller acceptance is claimed. Crew apparition refinements remain stylized translucent figures, not photorealistic assets.
