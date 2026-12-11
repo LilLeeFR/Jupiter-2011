@@ -10,23 +10,17 @@ const model = source.slice(start, end);
 test('crew apparitions retain synchronized translucent material and animation pivots', () => {
   assert.ok(start >= 0 && end > start);
   assert.ok(model.includes('transparent:true,opacity:0,depthWrite:false'));
-  for (const pivot of ['torso','head','leftArm','rightArm','leftForearm','rightForearm','leftLeg','rightLeg']) {
-    assert.ok(model.includes(pivot));
-  }
+  for (const pivot of ['torso','head','leftArm','rightArm','leftForearm','rightForearm','leftLeg','rightLeg']) assert.ok(model.includes(pivot));
 });
 
 test('crew apparitions include recognizable human facial structure', () => {
-  for (const feature of ['jaw','nose','brow','hair','ear','eye','neck','cheek','eyelid','iris','nostril','mouth','chin']) {
-    assert.ok(model.includes('const ' + feature + '='));
-  }
+  for (const feature of ['jaw','nose','brow','hair','ear','eye','neck','cheek','eyelid','iris','nostril','mouth','chin']) assert.ok(model.includes('const ' + feature + '='));
   assert.ok(model.includes('SphereGeometry(.17,16,12)'));
   assert.ok(model.includes('Subtle facial planes'));
 });
 
 test('crew apparitions include crew-specific rank and role markings', () => {
-  for (const role of [\`item.crew==='case'\`,\`item.crew==='forrest'\`,\`item.crew==='mateo'\`,\`item.crew==='darren'\`,'rolePatch','rankBars','new T.BoxGeometry(.12,.045,.018)']) {
-    assert.ok(model.includes(role));
-  }
+  for (const role of ["item.crew==='case'","item.crew==='forrest'","item.crew==='mateo'","item.crew==='darren'",'rolePatch','rankBars','new T.BoxGeometry(.12,.045,.018)']) assert.ok(model.includes(role));
 });
 
 test('crew apparitions include role-specific carried equipment', () => {
@@ -35,14 +29,12 @@ test('crew apparitions include role-specific carried equipment', () => {
 
 test('crew apparitions use subtle individual build profiles without changing the shared rig', () => {
   assert.ok(model.includes('const buildProfile=item.crew'));
-  for (const crew of ['case','forrest','mateo','darren']) assert.ok(model.includes(\`item.crew==='\${crew}'\`));
+  for (const crew of ['case','forrest','mateo','darren']) assert.ok(model.includes("item.crew==='" + crew + "'"));
   assert.ok(model.includes('torso.scale.set(buildProfile.width,buildProfile.height,buildProfile.depth)'));
 });
 
 test('crew apparitions include layered flight-suit details and articulated limbs', () => {
-  for (const feature of ['collar','pelvis','shoulder','elbow','cuff','hand','thigh','knee','shin','boot','radioPack','antenna','commMic','pouch','digit','thumb','sole']) {
-    assert.ok(model.includes('const ' + feature + '='));
-  }
+  for (const feature of ['collar','pelvis','shoulder','elbow','cuff','hand','thigh','knee','shin','boot','radioPack','antenna','commMic','pouch','digit','thumb','sole']) assert.ok(model.includes('const ' + feature + '='));
   assert.ok(model.includes('CapsuleGeometry(.205,.66,6,10)'));
   assert.ok(model.includes('harnessLeft'));
   assert.ok(model.includes('reinforced seams'));
