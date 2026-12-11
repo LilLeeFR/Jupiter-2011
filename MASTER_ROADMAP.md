@@ -1551,3 +1551,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] Keep First Contact progress continuous across its three ordered analysis passes and the physical archive-station review: the objective now advances through 0/4, 1/4, 2/4 and 3/4 instead of incorrectly resetting to 0/3 after the analysis bench work.
 - [x] Preserve the existing ordered Ambush and Survival review progression (1/3 and 2/3 respectively).
 - [ ] Verify the cumulative automated test, TypeScript and production-build gate.
+
+
+## Part 111 — Incident reconstruction objective clarity (verified)
+- [x] Keep First Contact progress continuous across its three ordered analysis passes and the physical archive-station review: 0/4, 1/4, 2/4 and 3/4 before the final station review.
+- [x] Preserve the existing ordered Ambush and Survival review progression.
+- [x] Regression coverage verifies each First Contact pass and subsequent incident-beat progression.
+- [x] Production gate: **1,420/1,420 tests passed**, TypeScript passed, Vite production build passed (2.00 s), GitHub Actions run `48828522148`, source revision `085662947eb196d792ef37ac6ea8729e9724d3b5`.
+- [ ] Render deployment and manual in-browser campaign acceptance remain open.
