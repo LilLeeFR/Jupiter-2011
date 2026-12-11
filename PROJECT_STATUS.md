@@ -1839,3 +1839,8 @@ This milestone completes the reliability foundation for the existing objective g
 ### Crew animation improvements in progress — 2026-12-11
 - Parts 105–107 add encounter-time deterministic motion, subtle crew breathing and restrained fear/alarm-responsive breathing intensity.
 - Regression tests added; the cumulative revision is awaiting GitHub Actions. Render automatic deployment is still blocked by pipeline-minute quota.
+
+
+### Elevator ride refinement in progress — 2026-12-11
+- Parts 108–110 add eased cabin movement, a bounded velocity profile and speed-responsive motor pitch/volume.
+- Regression tests added; final cumulative GitHub Actions verification pending. Render automatic deployment remains blocked by pipeline-minute quota.
