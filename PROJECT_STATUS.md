@@ -1820,3 +1820,8 @@ This milestone completes the reliability foundation for the existing objective g
 - Verified revision `37f60ed75732b45922a7ecde8e7e62da647b5d3a`: GitHub Actions run `48824131086` completed successfully, including the full automated test suite, TypeScript check and Vite production build.
 - Subsequent source-only comment cleanup: `5458a5f42b6a1ee9ef472dabdda906c34fa82123`; no runtime behavior changed.
 - Render remains blocked by `pipeline_minutes_exhausted`; no deployment of these changes is claimed.
+
+
+### Audio improvements in progress — 2026-12-11
+- Parts 102–104 implement stacked sound captions, reading-time-aware caption dwell and crew-specific synthetic dialogue cadence with non-overlapping radio static lead-in.
+- Regression tests added; exact main revision awaits GitHub Actions verification. Render pipeline quota still blocks automatic deploys.
