@@ -10,3 +10,18 @@ test('hostile search, pursuit, windup, impact and breathing are captioned',()=>{
 test('unknown cues fail closed',()=>{for(const cue of [null,undefined,'unknown',4,{}])assert.equal(resolveSoundCaption(cue),null);});
 test('malformed pan values do not create false left/right direction',()=>{for(const pan of [NaN,Infinity,-Infinity,'left'])assert.equal(resolveSoundCaption('enemy-step',pan),'HOSTILE FOOTSTEPS');});
 test('caption mapping is deterministic',()=>{assert.equal(resolveSoundCaption('enemy-windup'),resolveSoundCaption('enemy-windup'));});
+
+import {mergeSoundCaptions,soundCaptionDuration} from '../src/game/SoundCaptionSystem.ts';
+test('rapid sound captions retain distinct nearby cues instead of hiding the previous event',()=>{
+ assert.equal(mergeSoundCaptions('PRESSURE DOOR OPENING','WARNING ALARM'),'PRESSURE DOOR OPENING · WARNING ALARM');
+});
+test('sound caption aggregation deduplicates and bounds the visible cue stack',()=>{
+ assert.equal(mergeSoundCaptions('WARNING ALARM','WARNING ALARM'),'WARNING ALARM');
+ assert.equal(mergeSoundCaptions('A · B · C','D',3),'B · C · D');
+ assert.equal(mergeSoundCaptions('A','B',0),'A · B');
+});
+test('sound caption reading time grows with text but remains bounded',()=>{
+ assert.equal(soundCaptionDuration('SHORT CUE'),1800);
+ assert.ok(soundCaptionDuration('A longer caption that needs more reading time')>1800);
+ assert.equal(soundCaptionDuration('x'.repeat(1000)),4200);
+});
