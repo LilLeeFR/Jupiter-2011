@@ -135,7 +135,62 @@ crewMemoryStation('mateo-memory-02','Mission specialist personal note',-10.9,-34
 crewMemoryStation('darren-memory-02','Engineer shift journal',6.3,-39.1);
 crewMemoryStation('nicholas-memory-02','CAPCOM personal message',-10.9,-56);
 crewMemoryStation('joseph-memory-02','Science private lab journal',10.9,-56);
-const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual').map((item,index)=>{const group=new T.Group();group.position.set(item.x,-1.4,item.z);group.visible=false;const glow=new T.MeshBasicMaterial({color:0x9bd7c7,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide});const torso=new T.Group();torso.position.y=.86;group.add(torso);const body=new T.Mesh(new T.CapsuleGeometry(.22,.72,5,8),glow);torso.add(body);const head=new T.Group();head.position.set(0,.58,-.015);torso.add(head);const skull=new T.Mesh(new T.SphereGeometry(.19,12,10),glow);head.add(skull);const neck=new T.Mesh(new T.CylinderGeometry(.07,.09,.18,8),glow);neck.position.y=-.2;torso.add(neck);const leftArm=new T.Group();leftArm.position.set(-.3,.27,0);torso.add(leftArm);const rightArm=new T.Group();rightArm.position.set(.3,.27,0);torso.add(rightArm);const leftForearm=new T.Group();leftForearm.position.y=-.36;leftArm.add(leftForearm);const rightForearm=new T.Group();rightForearm.position.y=-.36;rightArm.add(rightForearm);for(const [arm,forearm] of [[leftArm,leftForearm],[rightArm,rightForearm]] as const){const upper=new T.Mesh(new T.CapsuleGeometry(.075,.34,4,7),glow);upper.position.y=-.19;arm.add(upper);const lower=new T.Mesh(new T.CapsuleGeometry(.062,.25,4,7),glow);lower.position.y=-.12;forearm.add(lower);const hand=new T.Mesh(new T.SphereGeometry(.075,8,7),glow);hand.position.y=-.27;forearm.add(hand);}const leftLeg=new T.Group();leftLeg.position.set(-.12,-.42,0);torso.add(leftLeg);const rightLeg=new T.Group();rightLeg.position.set(.12,-.42,0);torso.add(rightLeg);for(const leg of [leftLeg,rightLeg]){const limb=new T.Mesh(new T.CapsuleGeometry(.085,.42,4,7),glow);limb.position.y=-.24;leg.add(limb);}const halo=new T.Mesh(new T.TorusGeometry(.42,.018,5,24),glow);halo.position.y=-.8;halo.rotation.x=Math.PI/2;group.add(halo);scene.add(group);return {id:item.id as CrewPresenceId,crew:item.crew,group,material:glow,baseX:item.x,baseZ:item.z,baseY:-1.4,phase:index*1.73,torso,head,leftArm,rightArm,leftForearm,rightForearm,leftLeg,rightLeg};});
+const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual').map((item,index)=>{
+ const group=new T.Group();group.position.set(item.x,-1.4,item.z);group.visible=false;
+ // A low-cost, anatomically layered crew silhouette. All pieces share one
+ // translucent material so the existing apparition fade remains synchronized.
+ const glow=new T.MeshStandardMaterial({color:0x9bd7c7,emissive:0x244b43,emissiveIntensity:.38,roughness:.82,metalness:.04,transparent:true,opacity:0,depthWrite:false});
+ const torso=new T.Group();torso.position.y=.86;group.add(torso);
+ const add=(geometry:T.BufferGeometry,x:number,y:number,z:number,scale?:[number,number,number])=>{
+  const mesh=new T.Mesh(geometry,glow);mesh.position.set(x,y,z);if(scale)mesh.scale.set(...scale);mesh.castShadow=false;mesh.receiveShadow=false;torso.add(mesh);return mesh;
+ };
+ // Flight suit: shaped chest, shoulders, waist, collar, utility belt and pockets.
+ add(new T.CapsuleGeometry(.205,.66,6,10),0,0,0,[1.05,1,.82]);
+ add(new T.SphereGeometry(.235,12,10),0,.27,0,[1.32,.62,.88]);
+ add(new T.CylinderGeometry(.155,.19,.22,10),0,-.38,.005);
+ add(new T.TorusGeometry(.205,.018,5,16),0,-.39,0,[1,.65,.8]).rotation.x=Math.PI/2;
+ add(new T.BoxGeometry(.16,.12,.035),-.105,.12,-.185);
+ add(new T.BoxGeometry(.16,.12,.035),.105,.12,-.185);
+ add(new T.BoxGeometry(.105,.09,.045),0,-.1,-.19);
+ // Neck and head with jaw, ears, nose, brow and hairline to avoid a featureless orb.
+ const head=new T.Group();head.position.set(0,.55,-.015);torso.add(head);
+ const skull=new T.Mesh(new T.SphereGeometry(.17,16,12),glow);skull.scale.set(.86,1.08,.92);head.add(skull);
+ const jaw=new T.Mesh(new T.SphereGeometry(.125,12,9),glow);jaw.scale.set(.82,.65,.88);jaw.position.set(0,-.105,-.035);head.add(jaw);
+ const nose=new T.Mesh(new T.ConeGeometry(.035,.105,7),glow);nose.rotation.x=-Math.PI/2;nose.position.set(0,-.005,-.17);head.add(nose);
+ const brow=new T.Mesh(new T.BoxGeometry(.205,.035,.045),glow);brow.position.set(0,.055,-.145);head.add(brow);
+ const hair=new T.Mesh(new T.SphereGeometry(.174,14,9,0,Math.PI*2,0,Math.PI*.43),glow);hair.scale.set(1,.8,1);hair.position.y=.075;head.add(hair);
+ for(const side of [-1,1]){
+  const ear=new T.Mesh(new T.SphereGeometry(.035,8,7),glow);ear.position.set(side*.153,-.005,-.005);head.add(ear);
+  const eye=new T.Mesh(new T.SphereGeometry(.018,8,6),glow);eye.position.set(side*.067,.018,-.148);head.add(eye);
+  const boot=new T.Mesh(new T.BoxGeometry(.16,.12,.29),glow);boot.position.set(side*.12,-1.12,-.055);torso.add(boot);
+ }
+ const neck=new T.Mesh(new T.CylinderGeometry(.065,.085,.16,9),glow);neck.position.y=.36;torso.add(neck);
+ const collar=new T.Mesh(new T.TorusGeometry(.09,.018,5,16),glow);collar.position.set(0,.31,-.005);collar.rotation.x=Math.PI/2;torso.add(collar);
+ // Articulated arms retain the existing animation pivots and add forearms, cuffs and hands.
+ const leftArm=new T.Group();leftArm.position.set(-.285,.25,0);torso.add(leftArm);
+ const rightArm=new T.Group();rightArm.position.set(.285,.25,0);torso.add(rightArm);
+ const leftForearm=new T.Group();leftForearm.position.y=-.34;leftArm.add(leftForearm);
+ const rightForearm=new T.Group();rightForearm.position.y=-.34;rightArm.add(rightForearm);
+ for(const [arm,forearm] of [[leftArm,leftForearm],[rightArm,rightForearm]] as const){
+  const shoulder=new T.Mesh(new T.SphereGeometry(.12,10,8),glow);shoulder.scale.set(1,.9,.9);arm.add(shoulder);
+  const upper=new T.Mesh(new T.CapsuleGeometry(.072,.31,5,8),glow);upper.position.y=-.18;arm.add(upper);
+  const elbow=new T.Mesh(new T.SphereGeometry(.068,8,7),glow);elbow.position.y=-.34;arm.add(elbow);
+  const lower=new T.Mesh(new T.CapsuleGeometry(.058,.27,5,8),glow);lower.position.y=-.14;forearm.add(lower);
+  const cuff=new T.Mesh(new T.CylinderGeometry(.061,.061,.055,8),glow);cuff.position.y=-.285;forearm.add(cuff);
+  const hand=new T.Mesh(new T.SphereGeometry(.068,9,7),glow);hand.scale.set(.8,1.05,.7);hand.position.y=-.34;forearm.add(hand);
+ }
+ // Hip and articulated legs with distinct knees and boots.
+ const pelvis=new T.Mesh(new T.SphereGeometry(.19,12,9),glow);pelvis.scale.set(1,.72,.82);pelvis.position.set(0,-.48,.01);torso.add(pelvis);
+ const leftLeg=new T.Group();leftLeg.position.set(-.115,-.48,0);torso.add(leftLeg);
+ const rightLeg=new T.Group();rightLeg.position.set(.115,-.48,0);torso.add(rightLeg);
+ for(const leg of [leftLeg,rightLeg]){
+  const thigh=new T.Mesh(new T.CapsuleGeometry(.082,.32,5,8),glow);thigh.position.y=-.18;leg.add(thigh);
+  const knee=new T.Mesh(new T.SphereGeometry(.073,8,7),glow);knee.position.y=-.35;leg.add(knee);
+  const shin=new T.Mesh(new T.CapsuleGeometry(.065,.32,5,8),glow);shin.position.y=-.53;leg.add(shin);
+ }
+ scene.add(group);
+ return {id:item.id as CrewPresenceId,crew:item.crew,group,material:glow,baseX:item.x,baseZ:item.z,baseY:-1.4,phase:index*1.73,torso,head,leftArm,rightArm,leftForearm,rightForearm,leftLeg,rightLeg};
+});
 function recorder(id:'quarters-01'|'navigation-01'|'medical-01'|'signal-01',name:string,x:number,z:number){box(.62,.28,.42,x,-.52,z,trim);box(.32,.035,.2,x,-.36,z-.02,cachedMaterial('recorder-display',()=>new T.MeshStandardMaterial({color:0x85b7a8,emissive:0x427d6d,emissiveIntensity:1.1})));const led=new T.PointLight(0x68bba1,.55,1.4);led.position.set(x,-.2,z);scene.add(led);interactables.push({mesh:createInteractionHitbox(scene,x,-.2,z,.9,1.6,.9),action:'recording',name,detail:'Recover and review a crew transmission.',recordingId:id});}
  box(.42,.26,.62,-12.2,-1.05,-33.5,warn);box(.28,.06,.34,-12.2,-.89,-33.5,panel);interactables.push({mesh:createInteractionHitbox(scene,-12.2,-.05,-33.5,1.2,1.7,1.1),action:'pickup',name:'Emergency medical kit',detail:'Recover a single-use field medical kit.',pickupId:'medkit'});box(.5,.22,.72,-12.4,-1.08,-56.2,panel);box(.34,.045,.48,-12.4,-.93,-56.2,cachedMaterial('battery-cell-glow',()=>new T.MeshStandardMaterial({color:0x6f9b82,emissive:0x285b42,emissiveIntensity:.7})));const batteryLed=new T.PointLight(0x69aa80,.35,1.8);batteryLed.position.set(-12.4,-.48,-56.2);scene.add(batteryLed);interactables.push({mesh:createInteractionHitbox(scene,-12.4,-.1,-56.2,1.15,1.6,1.1),action:'pickup',name:'Emergency flashlight battery cell',detail:'Install a replacement cell and restore flashlight charge.',pickupId:'battery-cell'});
  recorder('quarters-01','Crew quarters voice note',-8,-9);recorder('navigation-01','Navigation maintenance note',8,-9);recorder('medical-01','Medical bay incident report',-8,-31);recorder('signal-01','Unsent engineering transmission',8,-53);
