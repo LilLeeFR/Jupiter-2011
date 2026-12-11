@@ -1834,3 +1834,8 @@ This milestone completes the reliability foundation for the existing objective g
 - Vite production build: passed (96 modules; 2.07 s).
 - A preceding run exposed three test expectation/timing issues; tests were corrected to reflect the 320 ms minimum onboard cadence and one-item minimum caption stack. The final cumulative run passed.
 - Render auto-deploy remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
+
+
+### Crew animation improvements in progress — 2026-12-11
+- Parts 105–107 add encounter-time deterministic motion, subtle crew breathing and restrained fear/alarm-responsive breathing intensity.
+- Regression tests added; the cumulative revision is awaiting GitHub Actions. Render automatic deployment is still blocked by pipeline-minute quota.
