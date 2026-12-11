@@ -32,6 +32,8 @@ export function elevatorEasedProgress(progress:number):number{
 export function elevatorTravelSpeed(state:DeckElevatorState,lowerOffset=-8,duration=4.5):number{
  const safe=restoreDeckElevator(state);if(!safe.moving||!safe.destinationDeck)return 0;
  const seconds=Number.isFinite(duration)?Math.max(1,duration):4.5;
+ const rawProgress=Number.isFinite(state.progress)?Math.max(0,Math.min(1,state.progress)):0;
+ if(rawProgress>=1)return 0;
  const p=Math.max(0,Math.min(1,safe.progress));
  return Math.abs(lowerOffset)*(6*p*(1-p))/seconds;
 }
