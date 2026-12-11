@@ -1913,3 +1913,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Render is still blocked by the workspace pipeline-minute quota. No live deployment is claimed until Render confirms a successful deploy.
 
 - Verification follow-up: corrected the regression test's escaped string delimiters and removed an unreachable Nicholas/3D branch because his catalog entry intentionally remains radio-only. GitHub Actions run `48824131086` passed the full test, TypeScript and Vite production-build gate at `37f60ed75732b45922a7ecde8e7e62da647b5d3a`. A subsequent comment-only cleanup was committed as `5458a5f42b6a1ee9ef472dabdda906c34fa82123`; no runtime behavior changed. Render auto-deploy remains quota-blocked.
+
+
+## 2026-12-11 — Parts 102–104: audio readability and dialogue delivery
+- Part 102 updates sound-caption handling so up to three distinct nearby cues remain visible together; duplicates are suppressed and older items roll off the stack.
+- Part 103 makes caption dwell time responsive to text length, bounded between 1.8 and 4.2 seconds, improving readability for longer descriptions.
+- Part 104 differentiates the six crew members' interline cadence. Radio-linked speakers now receive a 380 ms static lead-in, allowing the authored static burst to finish before the spoken line begins.
+- Added tests for caption aggregation, deduplication, timing bounds, individual crew cadence and radio lead-in. These changes improve synthetic browser voice pacing but do not replace recorded human performances.
