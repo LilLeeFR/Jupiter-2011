@@ -36,7 +36,9 @@ function incidentObjective(facts:MissionFacts):MissionStage|null{
   survival:['SURVIVAL // ARMORY AND ESCAPE POD RECORD','Proceed to the Armory and review the Survival reconstruction. The selected dossier places Case near the armory and records an escape-pod departure.']
  } as const;
  const [title,objective]=labels[next];
- return {id:next,title,objective,progress:reviewed.length,total:incidentSequence.length,complete:false};
+ const progress=next==='first-contact'?firstContactPasses.length:reviewed.length;
+ const total=next==='first-contact'?firstContactPasses.length+1:incidentSequence.length;
+ return {id:next,title,objective,progress,total,complete:false};
 }
 export function missionStage(facts:MissionFacts):MissionStage{
  // Four crew transmissions are a fixed campaign requirement. Missing, malformed or undersized legacy-save values must never erase this objective.
