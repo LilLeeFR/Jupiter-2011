@@ -27,5 +27,8 @@ test('crew apparitions include layered flight-suit details and articulated limbs
     assert.ok(model.includes('const ' + feature + '='));
   }
   assert.ok(model.includes('CapsuleGeometry(.205,.66,6,10)'));
+  assert.ok(model.includes('harnessLeft'));
+  assert.ok(model.includes('reinforced seams'));
+  assert.ok(model.includes('new T.BoxGeometry(.026,.43,.025)'));
   assert.ok(model.includes('boot.position.set(side*.12,-.82,-.055)'));
 });
