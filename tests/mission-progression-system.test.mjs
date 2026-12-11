@@ -117,3 +117,33 @@ test('all four transmissions remain the exact completion threshold when the requ
  f.recordingsRecovered=4;
  assert.equal(missionStage(f).id,'pod-record');
 });
+
+
+test('First Contact progress includes all three analysis passes and the physical archive review',()=>{
+ const f=base();
+ f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;
+ f.recordingsRecovered=4;f.podRecordRecovered=true;f.incidentArchiveAccessed=true;
+ f.incidentBeats={reviewed:[]};
+ const passes=['location-anchor','subject-reference','time-uncertainty'];
+ for(let count=0;count<=passes.length;count++){
+  f.firstContactReview={completed:passes.slice(0,count)};
+  const stage=missionStage(f);
+  assert.equal(stage.id,'first-contact');
+  assert.equal(stage.progress,count);
+  assert.equal(stage.total,4);
+  assert.equal(stage.complete,false);
+ }
+});
+
+test('incident reconstruction progress advances from First Contact to Ambush to Survival without resetting',()=>{
+ const f=base();
+ f.terminalRead=true;f.faults.fuseInstalled=true;f.engineering.auxiliary=true;f.faults.coolantFlow=true;f.engineering.lifeSupport=true;f.engineering.relay=true;
+ f.recordingsRecovered=4;f.podRecordRecovered=true;f.incidentArchiveAccessed=true;
+ f.firstContactReview={completed:['location-anchor','subject-reference','time-uncertainty']};
+ f.incidentBeats={reviewed:['first-contact']};
+ let stage=missionStage(f);
+ assert.equal(stage.id,'ambush');assert.equal(stage.progress,1);assert.equal(stage.total,3);
+ f.incidentBeats={reviewed:['first-contact','ambush']};
+ stage=missionStage(f);
+ assert.equal(stage.id,'survival');assert.equal(stage.progress,2);assert.equal(stage.total,3);
+});
