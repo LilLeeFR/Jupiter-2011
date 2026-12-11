@@ -1935,3 +1935,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Replaced wall-clock oscillators in the crew apparition update loop with encounter-age-driven phases for work gestures, gait and apparition pulse. This prevents time jumps when animation updates are budgeted or temporarily culled.
 - Added a low-amplitude breathing signal to the crew pose, applied to the torso pivot. Breathing is phase-distinct, neutral outside the apparition lifetime and modestly amplified by fear/alarm response.
 - Added focused tests for the breathing envelope and a source-level integration check that crew oscillations no longer depend on `performance.now()`.
+
+
+## 2026-12-11 — Parts 108–110: elevator ride refinement
+- Added a smoothstep vertical travel curve to the elevator cabin so it accelerates away from a landing and decelerates into the opposite landing without changing the underlying progress or deck-state model.
+- Added a finite, bounded travel-speed profile. It is zero at both endpoints and symmetric around the shaft midpoint.
+- Connected the speed profile to the mechanical elevator loop: motor pitch and gain now respond to actual cabin velocity rather than remaining at a fixed sound throughout the ride.
+- Added tests for easing, speed bounds/symmetry and main-loop/audio integration. The mechanical audio remains synthesized; final recorded sound design and device listening checks remain separate acceptance work.
