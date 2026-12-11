@@ -23,7 +23,7 @@ test('crew apparitions include recognizable human facial structure', () => {
   assert.ok(model.includes('Subtle facial planes'));
 });
 
-test('crew apparitions include crew-specific rank and role markings', () => {\n  for (const role of [\"item.crew==='case'\",\"item.crew==='forrest'\",\"item.crew==='mateo'\",\"item.crew==='darren'\",\"item.crew==='nicholas'\",\"rolePatch\",\"nameplate\",\"rankBars\"]) assert.ok(model.includes(role));\n});\n\ntest('crew apparitions include layered flight-suit details and articulated limbs', () => {
+test('crew apparitions include crew-specific rank and role markings', () => {\n  for (const role of [\"item.crew==='case'\",\"item.crew==='forrest'\",\"item.crew==='mateo'\",\"item.crew==='darren'\",\"item.crew==='nicholas'\",\"rolePatch\",\"nameplate\",\"rankBars\"]) assert.ok(model.includes(role));\n});\n\ntest('crew apparitions include role-specific carried equipment', () => {\n  for (const feature of ['commandSlate','navPad','medScanner','sampleVial','wrenchGrip','wrenchJaw','headset','micBoom','sensorCase','sensorLoop']) assert.ok(model.includes(feature));\n});\n\ntest('crew apparitions include layered flight-suit details and articulated limbs', () => {
   for (const feature of ['collar','pelvis','shoulder','elbow','cuff','hand','thigh','knee','shin','boot','radioPack','antenna','commMic','pouch','digit','thumb','sole']) {
     assert.ok(model.includes('const ' + feature + '='));
   }
