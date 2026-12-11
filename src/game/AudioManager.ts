@@ -3,13 +3,14 @@ import type {VoiceLine,VoiceProfile} from './VoiceSystem.ts';
 import {voiceDelivery,cleanSpokenText,expandVoiceLines,selectSpeechVoice,speechWatchdogMs} from './VoiceSystem.ts';
 import {ambientProfile,type AmbientRoom} from './RoomAudioSystem.ts';
 import {resolveAudioMix} from './AudioMixSystem.ts';
-import {resolveSoundCaption} from './SoundCaptionSystem.ts';
+import {resolveSoundCaption,mergeSoundCaptions,soundCaptionDuration} from './SoundCaptionSystem.ts';
 export class AudioManager{
  onSpeechLine:((line:VoiceLine|null)=>void)|null=null;
  onSoundCaption:((text:string|null)=>void)|null=null;
+ private activeSoundCaption:string|null=null;
  private captionTimer:ReturnType<typeof setTimeout>|null=null;
- private emitSoundCaption(cue:unknown,pan=0){const caption=resolveSoundCaption(cue,pan);if(!caption)return;this.onSoundCaption?.(caption);if(this.captionTimer!==null)clearTimeout(this.captionTimer);this.captionTimer=setTimeout(()=>{this.captionTimer=null;this.onSoundCaption?.(null);},1800);}
- private clearSoundCaption(){if(this.captionTimer!==null){clearTimeout(this.captionTimer);this.captionTimer=null;}this.onSoundCaption?.(null);}
+ private emitSoundCaption(cue:unknown,pan=0){const caption=resolveSoundCaption(cue,pan);if(!caption)return;this.activeSoundCaption=mergeSoundCaptions(this.activeSoundCaption,caption);this.onSoundCaption?.(this.activeSoundCaption);if(this.captionTimer!==null)clearTimeout(this.captionTimer);this.captionTimer=setTimeout(()=>{this.captionTimer=null;this.activeSoundCaption=null;this.onSoundCaption?.(null);},soundCaptionDuration(this.activeSoundCaption));}
+ private clearSoundCaption(){if(this.captionTimer!==null){clearTimeout(this.captionTimer);this.captionTimer=null;}this.activeSoundCaption=null;this.onSoundCaption?.(null);}
  private context:AudioContext|null=null;
  private master:GainNode|null=null;
  private noise:AudioBuffer|null=null;
