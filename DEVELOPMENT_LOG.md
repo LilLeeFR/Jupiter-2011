@@ -1920,3 +1920,12 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Part 103 makes caption dwell time responsive to text length, bounded between 1.8 and 4.2 seconds, improving readability for longer descriptions.
 - Part 104 differentiates the six crew members' interline cadence. Radio-linked speakers now receive a 380 ms static lead-in, allowing the authored static burst to finish before the spoken line begins.
 - Added tests for caption aggregation, deduplication, timing bounds, individual crew cadence and radio lead-in. These changes improve synthetic browser voice pacing but do not replace recorded human performances.
+
+
+## Parts 102–104 verification — 2026-12-11
+- Verified cumulative revision `7662ea5a42e3aef894f6b46c4b247260637b4495`; GitHub Actions run `48824598561` completed successfully.
+- Automated suite: **1,408 passed, 0 failed**.
+- TypeScript check: passed.
+- Vite production build: passed (96 modules; 2.07 s).
+- A preceding run exposed three test expectation/timing issues; tests were corrected to reflect the 320 ms minimum onboard cadence and one-item minimum caption stack. The final cumulative run passed.
+- Render auto-deploy remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
