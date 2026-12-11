@@ -27,7 +27,7 @@ function incidentObjective(facts:MissionFacts):MissionStage|null{
     'time-uncertainty':'Mark the incident time and complete sequence as unresolved; the selected dossier does not supply either.'
    } as const;
    const pass=firstContactPasses[completed.length];
-   return {id:'first-contact',title:'FIRST CONTACT // '+names[pass],objective:instructions[pass],progress:completed.length,total:firstContactPasses.length,complete:false};
+   return {id:'first-contact',title:'FIRST CONTACT // '+names[pass],objective:instructions[pass],progress:completed.length,total:firstContactPasses.length+1,complete:false};
   }
  }
  const labels={
