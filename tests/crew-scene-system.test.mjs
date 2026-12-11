@@ -37,14 +37,14 @@ test('maintenance packet scene waits for both Case and Darren echoes and then pl
  let r=resolveCrewScenes(['case-echo'],initialCrewSceneState(),'maintenance-case-recovered');
  assert.equal(r.scenes.length,0);assert.deepEqual(r.state.events,['maintenance-case-recovered']);
  r=resolveCrewScenes(['case-echo','darren-echo'],r.state);
- assert.equal(r.scenes[0]?.id,'maintenance-packet-chain');assert.match(r.scenes[0].lines[1].text,/raw fault record separate/);
+ assert.equal(r.scenes[0]?.id,'maintenance-packet-chain');assert.match(r.scenes[0].lines[1].text,/Raw fault record stays untouched/);
  assert.deepEqual(resolveCrewScenes(['case-echo','darren-echo'],r.state).scenes,[]);
 });
 test('first transmission scene requires Forrest and Mateo and preserves the original event order',()=>{
  let r=resolveCrewScenes(['forrest-echo'],initialCrewSceneState(),'first-transmission-recovered');
  assert.equal(r.scenes.length,0);
  r=resolveCrewScenes(['forrest-echo','mateo-echo'],r.state);
- assert.equal(r.scenes[0]?.id,'first-transmission-review');assert.match(r.scenes[0].lines[0].text,/no complete reply/);
+ assert.equal(r.scenes[0]?.id,'first-transmission-review');assert.match(r.scenes[0].lines[0].text,/No full reply/);
 });
 
 test('Chapter 1 diagnostics event queues a CAPCOM scene until Case and Nicholas echoes are known',()=>{
