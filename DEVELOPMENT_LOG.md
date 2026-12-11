@@ -1903,3 +1903,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Part 97 adds cheek, eyelid, iris, nostril, mouth and chin geometry to make the face less mannequin-like while retaining the synchronized apparition material and animation pivots.
 - Part 98 adds a compact radio/life-support pack, antenna, microphone, belt pouches, individually modeled fingers/thumbs and boot soles.
 - Added regression assertions for the new geometry. Exact-revision GitHub Actions verification is running; no Render deployment or manual visual acceptance is claimed. The crew figures are still translucent stylized silhouettes, not photorealistic human models. Naturalized browser speech remains synthetic; recorded human voice acting is not yet supplied.
+
+
+## 2026-12-11 — Parts 99–101: individual crew visual identity
+- Part 99 adds geometric rank bars, nameplates and role patches to distinguish the six established crew identities.
+- Part 100 adds role-linked carried props: Case's command slate, Forrest's navigation pad, Mateo's scanner and sample vial, Darren's wrench, Nicholas's communications headset and Joseph's sensor case.
+- Part 101 introduces subtle silhouette proportions per character without changing the shared animation pivots, translucent material fade or existing animation behavior.
+- Regression tests cover all three changes. These are stylized low-poly translucent crew echoes, not photorealistic humans; recorded actor voice assets remain outstanding.
+- Render is still blocked by the workspace pipeline-minute quota. No live deployment is claimed until Render confirms a successful deploy.
