@@ -1957,3 +1957,11 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Corrected a mission-HUD progress defect in `MissionProgressionSystem`: once all three First Contact analysis passes were completed, the stage advanced to the archive station but displayed `0/3`, which looked like progress had reset. First Contact now uses a four-step objective total (three analysis passes plus physical archive review), showing `3/4` while the station review remains outstanding.
 - The subsequent Ambush and Survival stages retain their ordered incident-sequence progress values.
 - Added regression coverage for each First Contact pass count and the subsequent Ambush/Survival progression. Automated CI verification is pending.
+
+
+## Part 111 — First Contact progress continuity (verified)
+- Corrected a mission-HUD progress defect in `MissionProgressionSystem`: after all three First Contact analysis passes, the stage advances to the archive station but now displays `3/4` rather than resetting to `0/3`. The four-step total includes the physical archive review as the final required step.
+- The subsequent Ambush and Survival stages retain their ordered incident-sequence progress values.
+- Added regression coverage for each First Contact pass count and the subsequent Ambush/Survival progression.
+- Final cumulative verification: GitHub Actions run `48828522148`, revision `085662947eb196d792ef37ac6ea8729e9724d3b5`; **1,420 tests passed, 0 failed**, TypeScript passed and Vite production build passed (2.00 s).
+- Render auto-deploy remains blocked before build by `pipeline_minutes_exhausted`; do not treat this revision as live.
