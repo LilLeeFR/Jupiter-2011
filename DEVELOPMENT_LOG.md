@@ -1896,3 +1896,10 @@ Created `src/game/LightingBudgetSystem.ts` to gate 33 corridor point lights by p
 - Part 94 deepened the existing crew relationship milestones with more personal, responsive dialogue. Relationship thresholds, IDs, signals and persistence schema are unchanged.
 - Part 95 added regression coverage for dialogue uniqueness and recognizable character voice traits. Part 92's clearer crew-recording guidance remains in the verified campaign progression.
 - Verification is being run through GitHub Actions for the exact `main` revisions. Earlier intermediate runs failed on unescaped apostrophes introduced in authored dialogue; those punctuation issues were corrected in follow-up commits. No manual browser/device playthrough or Render deployment is claimed here.
+
+
+## 2026-12-11 — Parts 96–98: crew apparition visual refinement
+- Part 96 adds layered flight-suit construction details: a front closure, harness webbing, reinforced seams and utility pockets.
+- Part 97 adds cheek, eyelid, iris, nostril, mouth and chin geometry to make the face less mannequin-like while retaining the synchronized apparition material and animation pivots.
+- Part 98 adds a compact radio/life-support pack, antenna, microphone, belt pouches, individually modeled fingers/thumbs and boot soles.
+- Added regression assertions for the new geometry. Exact-revision GitHub Actions verification is running; no Render deployment or manual visual acceptance is claimed. The crew figures are still translucent stylized silhouettes, not photorealistic human models. Naturalized browser speech remains synthetic; recorded human voice acting is not yet supplied.
