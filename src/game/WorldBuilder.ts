@@ -141,7 +141,7 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  // translucent material so the existing apparition fade remains synchronized.
  const glow=new T.MeshStandardMaterial({color:0x9bd7c7,emissive:0x244b43,emissiveIntensity:.38,roughness:.82,metalness:.04,transparent:true,opacity:0,depthWrite:false});
  const torso=new T.Group();torso.position.y=.86;group.add(torso);
- // Small silhouette differences keep the six crew members visually distinct
+ // Small silhouette differences distinguish the five visual crew echoes
  // while preserving the shared animation rig and low polygon budget.
  const buildProfile=item.crew==='case'?{width:1.04,height:1.01,depth:1.02}
   :item.crew==='forrest'?{width:.94,height:1.035,depth:.96}
