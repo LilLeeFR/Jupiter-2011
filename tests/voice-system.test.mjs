@@ -116,3 +116,23 @@ test('voice speaker labels are sourced from the canonical crew roster',()=>{
  assert.equal(crewRoster.length,Object.keys(voiceProfiles).length);
  for(const member of crewRoster)assert.equal(voiceSpeakerLabel(member.id),member.name.toUpperCase());
 });
+
+test('speech chunks preserve complete sentence endings whenever the length limit allows',()=>{
+ const source='The relay is quiet. Keep the channel open. We need the raw return.';
+ const chunks=splitSpeechText(source,100);
+ assert.deepEqual(chunks,[source]);
+});
+test('long dialogue prefers sentence boundaries instead of cutting between short sentences',()=>{
+ const source='The relay is quiet. '.repeat(9)+'Keep the channel open.';
+ const chunks=splitSpeechText(source,100);
+ assert.ok(chunks.length>1);
+ assert.ok(chunks.every(chunk=>chunk.length<=100));
+ assert.ok(chunks.slice(0,-1).every(chunk=>/[.!?]$/.test(chunk)));
+ assert.equal(chunks.join(' '),source.trim());
+});
+test('sentence-aware speech splitting retains punctuation and all original words',()=>{
+ const source='Wait—listen. Something answered before the test pulse finished. Check the return channel!';
+ const chunks=splitSpeechText(source,90);
+ assert.equal(chunks.join(' '),source);
+ assert.ok(chunks.every(chunk=>chunk.length<=90));
+});
