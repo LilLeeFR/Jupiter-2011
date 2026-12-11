@@ -1510,3 +1510,12 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [ ] Photorealistic human models and recorded human voice performances remain future asset work.
 
 - [x] Parts 99–101 automated verification: GitHub Actions run `48824131086` passed tests, TypeScript and production build at `37f60ed75732b45922a7ecde8e7e62da647b5d3a`.
+
+
+### Parts 102–104 — audio readability and dialogue delivery
+- [x] Part 102: stack up to three distinct nearby sound captions so rapid events do not overwrite one another; deduplicate repeated cues.
+- [x] Part 103: scale caption display time with reading length and clamp the duration to a bounded range.
+- [x] Part 104: give each crew voice a distinct conversational interline cadence and allow radio static to lead radio dialogue instead of overlapping it.
+- [x] Add regression tests for caption aggregation, duration bounds, crew cadence uniqueness and radio pre-roll timing.
+- [ ] Verify full Actions suite, TypeScript and production build; Render remains separately quota-blocked.
+- [ ] Recorded human voice acting and browser/device audio acceptance remain outstanding.
