@@ -2062,3 +2062,12 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed.
 - The first breathing test run caught an inactive-pose reset issue; the pose now returns zero breathing outside the apparition lifetime, and the cumulative verification run passes.
 - Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
+
+
+## Parts 108–110 verification — 2026-12-11
+- Verified cumulative revision `152db4219f784003eb2bd0c24d6c4eb5591d3424`; GitHub Actions run `48827654970` completed the test, TypeScript and production-build workflow successfully.
+- Automated suite: **1,418 passed, 0 failed**.
+- TypeScript check: passed.
+- Vite production build: passed (built in 1.61 s).
+- Earlier intermediate runs caught an easing-helper formatting issue and an incorrect velocity test bound; both were corrected before the passing cumulative run.
+- Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; this source revision is not claimed live.
