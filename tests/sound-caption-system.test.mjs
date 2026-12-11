@@ -18,7 +18,7 @@ test('rapid sound captions retain distinct nearby cues instead of hiding the pre
 test('sound caption aggregation deduplicates and bounds the visible cue stack',()=>{
  assert.equal(mergeSoundCaptions('WARNING ALARM','WARNING ALARM'),'WARNING ALARM');
  assert.equal(mergeSoundCaptions('A · B · C','D',3),'B · C · D');
- assert.equal(mergeSoundCaptions('A','B',0),'A · B');
+ assert.equal(mergeSoundCaptions('A','B',0),'B');
 });
 test('sound caption reading time grows with text but remains bounded',()=>{
  assert.equal(soundCaptionDuration('SHORT CUE'),1800);
