@@ -70,5 +70,5 @@ test('crew exchanges retain distinct natural voices instead of repeating generic
  assert.ok(lines.some(line=>line.speaker==='darren'&&/pressure cycle/i.test(line.text)));
  assert.ok(lines.some(line=>line.speaker==='mateo'&&/medical samples/i.test(line.text)));
  assert.ok(lines.some(line=>line.speaker==='forrest'&&/raw heading/i.test(line.text)));
- assert.ok(lines.some(line=>line.speaker==='joseph'&&/raw return/i.test(line.text)));
+ assert.ok(lines.some(line=>line.speaker==='joseph'&&/return is isolated/i.test(line.text)));
 });
