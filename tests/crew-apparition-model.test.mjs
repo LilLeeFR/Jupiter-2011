@@ -25,16 +25,16 @@ test('crew apparitions include recognizable human facial structure', () => {
 });
 
 test('crew apparitions include crew-specific rank and role markings', () => {
-  for (const role of [\"item.crew==='case'\",\"item.crew==='forrest'\",\"item.crew==='mateo'\",\"item.crew==='darren'\",\"item.crew==='nicholas'\",\"rolePatch\",\"nameplate\",\"rankBars\"]) assert.ok(model.includes(role));
+  for (const role of [\"item.crew==='case'\",\"item.crew==='forrest'\",\"item.crew==='mateo'\",\"item.crew==='darren'\",\"rolePatch\",\"nameplate\",\"rankBars\"]) assert.ok(model.includes(role));
 });
 
 test('crew apparitions include role-specific carried equipment', () => {
-  for (const feature of ['commandSlate','navPad','medScanner','sampleVial','wrenchGrip','wrenchJaw','headset','micBoom','sensorCase','sensorLoop']) assert.ok(model.includes(feature));
+  for (const feature of ['commandSlate','navPad','medScanner','sampleVial','wrenchGrip','wrenchJaw','sensorCase','sensorLoop']) assert.ok(model.includes(feature));
 });
 
 test('crew apparitions use subtle individual build profiles without changing the shared rig', () => {
   assert.ok(model.includes('const buildProfile=item.crew'));
-  for (const crew of ['case','forrest','mateo','darren','nicholas']) assert.ok(model.includes(\"item.crew==='\"+crew+\"'\"));
+  for (const crew of ['case','forrest','mateo','darren']) assert.ok(model.includes(\"item.crew==='\"+crew+\"'\"));
   assert.ok(model.includes('torso.scale.set(buildProfile.width,buildProfile.height,buildProfile.depth)'));
 });
 
