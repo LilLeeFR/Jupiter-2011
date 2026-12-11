@@ -158,6 +158,31 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  const harnessLeft=add(new T.BoxGeometry(.045,.49,.035),-.105,.015,-.205);harnessLeft.rotation.z=-.2;
  const harnessRight=add(new T.BoxGeometry(.045,.49,.035),.105,.015,-.205);harnessRight.rotation.z=.2;
  add(new T.BoxGeometry(.18,.035,.035),0,.245,-.205);
+ // Crew-specific uniform markings: rank bars and role patches remain geometric
+ // so they are readable at apparition scale without extra textures.
+ const nameplate=add(new T.BoxGeometry(.12,.045,.018),0,.19,-.241);
+ const rankBars=item.crew==='case'?3:item.crew==='nicholas'?2:1;
+ for(let bar=0;bar<rankBars;bar++)add(new T.BoxGeometry(.045,.012,.012),-.16+bar*.052,.255,-.225);
+ const rolePatch=add(new T.BoxGeometry(.105,.105,.018),.19,.17,-.222);
+ rolePatch.rotation.z=.12;
+ if(item.crew==='case'){
+  add(new T.BoxGeometry(.14,.025,.02),-.23,.29,-.205);
+  add(new T.BoxGeometry(.14,.025,.02),.23,.29,-.205);
+ }else if(item.crew==='forrest'){
+  const wing=add(new T.ConeGeometry(.065,.14,4),.19,.17,-.235);wing.rotation.z=Math.PI/2;
+ }else if(item.crew==='mateo'){
+  add(new T.BoxGeometry(.045,.075,.02),.19,.17,-.24);
+  add(new T.BoxGeometry(.105,.035,.02),.19,.17,-.24);
+ }else if(item.crew==='darren'){
+  const crossedTool=add(new T.BoxGeometry(.025,.13,.02),.19,.17,-.24);crossedTool.rotation.z=.55;
+  const secondTool=add(new T.BoxGeometry(.025,.13,.02),.19,.17,-.24);secondTool.rotation.z=-.55;
+ }else if(item.crew==='nicholas'){
+  add(new T.BoxGeometry(.07,.08,.025),.19,.17,-.24);
+  add(new T.BoxGeometry(.045,.012,.02),.19,.17,-.26);
+ }else{
+  const orbit=add(new T.TorusGeometry(.045,.009,4,12),.19,.17,-.24);
+  orbit.rotation.x=Math.PI/2;
+ }
  for(const side of [-1,1]){
   add(new T.BoxGeometry(.19,.035,.035),side*.115,-.01,-.208);
   add(new T.BoxGeometry(.18,.055,.045),side*.105,.19,-.218);
