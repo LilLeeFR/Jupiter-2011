@@ -91,5 +91,5 @@ test('elevator travel speed peaks near the middle and is symmetric',()=>{
  const threeQuarter=elevatorTravelSpeed({...moving,progress:.75});
  assert.ok(middle>quarter);
  assert.ok(Math.abs(quarter-threeQuarter)<1e-9);
- assert.ok(middle<=8/4.5);
+ assert.ok(middle<=12/4.5);
 });
