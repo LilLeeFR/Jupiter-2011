@@ -47,17 +47,34 @@ export function selectSpeechVoice(profile:VoiceProfile,voices:readonly SpeechVoi
 export function splitSpeechText(value:string,maxChars=220):string[]{
  const text=cleanSpokenText(value);if(!text)return [];
  const limit=Number.isFinite(maxChars)?Math.max(80,Math.min(400,Math.floor(maxChars))):220;
- const words=text.split(' '),chunks:string[]=[];let current='';
- for(const word of words){
-  if(word.length>limit){
-   if(current){chunks.push(current);current='';}
-   for(let i=0;i<word.length;i+=limit)chunks.push(word.slice(i,i+limit));
+ // Keep sentence endings together whenever possible; this gives speech synthesis
+ // natural breathing points instead of cutting a thought at an arbitrary word count.
+ const sentences=text.match(/[^.!?]+(?:[.!?]+[\\"'”’)]*)?|[.!?]+/g)?.map(part=>part.trim()).filter(Boolean)??[text];
+ const chunks:string[]=[];let current='';
+ const flush=()=>{if(current){chunks.push(current);current='';}};
+ const addWords=(sentence:string)=>{
+  for(const word of sentence.split(' ')){
+   if(word.length>limit){
+    flush();
+    for(let i=0;i<word.length;i+=limit)chunks.push(word.slice(i,i+limit));
+    continue;
+   }
+   const next=current?current+' '+word:word;
+   if(next.length>limit){flush();current=word;}else current=next;
+  }
+ };
+ for(const sentence of sentences){
+  if(sentence.length>limit){
+   flush();
+   addWords(sentence);
+   flush();
    continue;
   }
-  const next=current?current+' '+word:word;
-  if(next.length>limit){chunks.push(current);current=word;}else current=next;
+  const next=current?current+' '+sentence:sentence;
+  if(next.length>limit)flush();
+  current=current?current+' '+sentence:sentence;
  }
- if(current)chunks.push(current);
+ flush();
  return chunks;
 }
 export function expandVoiceLines(lines:readonly VoiceLine[],maxChars=220):VoiceLine[]{
