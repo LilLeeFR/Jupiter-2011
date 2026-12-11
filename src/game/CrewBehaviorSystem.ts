@@ -40,6 +40,6 @@ export function crewBehavior(input:CrewBehaviorInput):CrewBehaviorPose{
   }
  }
  if(age>9.65){const release=1-fade;pose.leftArm*=fade;pose.rightArm*=fade;pose.leftLeg*=fade;pose.rightLeg*=fade;pose.torsoLean+=release*.12;}
- return {...pose,bob:active?pose.bob:0,opacity:clamp(pose.opacity,0,.32),offsetX:active?pose.offsetX:0,offsetZ:active?pose.offsetZ:0,yaw:active?yaw:0};
+ return {...pose,bob:active?pose.bob:0,breath:active?pose.breath:0,opacity:clamp(pose.opacity,0,.32),offsetX:active?pose.offsetX:0,offsetZ:active?pose.offsetZ:0,yaw:active?yaw:0};
 }
 export const crewBehaviorDuration= DURATION;
