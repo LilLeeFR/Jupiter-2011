@@ -240,6 +240,27 @@ const crewApparitions=crewPresenceCatalog.filter(item=>item.appearance==='visual
  const packTop=new T.Mesh(new T.BoxGeometry(.19,.07,.15),glow);packTop.position.set(0,.245,.19);torso.add(packTop);
  const antenna=new T.Mesh(new T.CylinderGeometry(.009,.009,.22,5),glow);antenna.position.set(.09,.31,.19);antenna.rotation.z=-.12;torso.add(antenna);
  const commMic=new T.Mesh(new T.SphereGeometry(.025,7,6),glow);commMic.position.set(.18,.28,-.12);torso.add(commMic);
+ // Role-specific carried equipment helps identify the crew before a subtitle
+ // or name prompt appears.
+ if(item.crew==='case'){
+  const commandSlate=new T.Mesh(new T.BoxGeometry(.17,.23,.035),glow);commandSlate.position.set(-.29,-.12,-.13);commandSlate.rotation.z=-.18;torso.add(commandSlate);
+  const slateClip=new T.Mesh(new T.BoxGeometry(.09,.025,.025),glow);slateClip.position.set(-.29,.015,-.15);torso.add(slateClip);
+ }else if(item.crew==='forrest'){
+  const navPad=new T.Mesh(new T.BoxGeometry(.13,.2,.035),glow);navPad.position.set(.29,-.14,-.1);navPad.rotation.z=.22;torso.add(navPad);
+  const wristBand=new T.Mesh(new T.TorusGeometry(.075,.014,5,12),glow);wristBand.position.set(.29,-.26,-.1);torso.add(wristBand);
+ }else if(item.crew==='mateo'){
+  const medScanner=new T.Mesh(new T.BoxGeometry(.12,.2,.06),glow);medScanner.position.set(-.28,-.15,-.12);torso.add(medScanner);
+  const sampleVial=new T.Mesh(new T.CylinderGeometry(.025,.025,.13,7),glow);sampleVial.position.set(.27,-.16,-.08);torso.add(sampleVial);
+ }else if(item.crew==='darren'){
+  const wrenchGrip=new T.Mesh(new T.CylinderGeometry(.018,.018,.2,6),glow);wrenchGrip.position.set(.27,-.15,-.08);wrenchGrip.rotation.z=.45;torso.add(wrenchGrip);
+  const wrenchJaw=new T.Mesh(new T.TorusGeometry(.035,.012,4,8,Math.PI),glow);wrenchJaw.position.set(.22,-.04,-.08);torso.add(wrenchJaw);
+ }else if(item.crew==='nicholas'){
+  const headset=new T.Mesh(new T.TorusGeometry(.18,.018,5,16,Math.PI),glow);headset.position.set(0,.56,.005);headset.rotation.z=Math.PI;torso.add(headset);
+  const micBoom=new T.Mesh(new T.CylinderGeometry(.008,.008,.18,5),glow);micBoom.position.set(.15,.48,-.13);micBoom.rotation.z=-.55;torso.add(micBoom);
+ }else{
+  const sensorCase=new T.Mesh(new T.BoxGeometry(.2,.15,.12),glow);sensorCase.position.set(.27,-.18,.08);torso.add(sensorCase);
+  const sensorLoop=new T.Mesh(new T.TorusGeometry(.045,.01,4,10),glow);sensorLoop.position.set(.27,-.18,-.01);torso.add(sensorLoop);
+ }
  for(const side of [-1,1]){
   const pouch=new T.Mesh(new T.BoxGeometry(.09,.11,.08),glow);pouch.position.set(side*.23,-.37,-.015);torso.add(pouch);
  }
