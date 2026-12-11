@@ -1853,3 +1853,8 @@ This milestone completes the reliability foundation for the existing objective g
 - Vite production build: passed (built in 1.61 s).
 - Earlier intermediate runs caught an easing-helper formatting issue and an incorrect velocity test bound; both were corrected before the passing cumulative run.
 - Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; this source revision is not claimed live.
+
+
+## Latest continuation — Part 111
+- First Contact objective progress now remains continuous from the three analysis passes to the required physical archive-station review (0/4 through 3/4); it no longer appears to reset when the player reaches the final review step.
+- Added automated regression tests for the complete First Contact progress sequence and ordered Ambush/Survival progression. CI verification is pending; this source revision is not yet declared verified or deployed.
