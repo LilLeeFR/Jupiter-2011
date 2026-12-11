@@ -323,3 +323,9 @@ Automated verification: 1,319/1,319 tests passed, zero failures; TypeScript pass
 - Build result: 1,386 tests passed, TypeScript passed, Vite production build passed (96 modules; 2.16 s).
 - Render service `srv-dc8qeo3m8hqs73c6hde0` has auto-deploy enabled for `main`, but the Part 87 attempts failed before build execution with `pipeline_minutes_exhausted`. No Part 87 Render deployment is LIVE or claimed.
 - Last verified LIVE deployment remains Part 86: `dep-dcc55k2vf9sc738ldfk0`, for `eae26ba991597fc3401bfa9f7155ba5a3f2a7526`.
+
+
+## 2026-12-11 deployment status
+- The Jupiter static site is configured for automatic deploys from `main`.
+- GitHub Actions verified main revision `ca71bf2605146c4198f0a9aa35173935651d3701` with the automated test, TypeScript and Vite build gate.
+- Render event history confirms automatic deploy attempts for the recent commits were blocked before build execution by `pipeline_minutes_exhausted`; these are quota failures, not evidence of a source build failure. Do not report these commits as live. Restore pipeline-minute availability in the Render billing/workspace settings, then allow the queued/current main revision to deploy and verify its deploy status and live URL.
