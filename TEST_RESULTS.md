@@ -2071,3 +2071,11 @@ Render deployment `dep-dc8v42d69vvs73c6lck0` is LIVE for test commit `8974a797a7
 - Vite production build: passed (built in 1.61 s).
 - Earlier intermediate runs caught an easing-helper formatting issue and an incorrect velocity test bound; both were corrected before the passing cumulative run.
 - Render automatic deployment remains blocked by `pipeline_minutes_exhausted`; this source revision is not claimed live.
+
+
+## Part 111 verification — 2026-12-11
+- Source revision `085662947eb196d792ef37ac6ea8729e9724d3b5` passed GitHub Actions run `48828522148`.
+- Node regression suite: **1,420 passed, 0 failed**. TypeScript project check passed. Vite production build passed (2.00 s).
+- Coverage added for First Contact progress at each of the three analysis passes, the remaining physical archive review step, and ordered Ambush/Survival progression.
+- An earlier test run exposed an inconsistent progress total on the partial-analysis branch; the total was corrected to four steps and the final cumulative run above passed.
+- Render deployment remains blocked before build by the workspace pipeline-minute quota (`pipeline_minutes_exhausted`); this revision is not confirmed live.
