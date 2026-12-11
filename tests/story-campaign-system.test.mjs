@@ -135,3 +135,14 @@ test('incident archive guidance points to the physical forward observation termi
 test('incident beat guidance points to the physical reconstruction stations in ordered campaign spaces',()=>{const first=resolveStoryGuidance('first-contact',{x:0,z:-104});assert.equal(first.destination,'FIRST CONTACT ANALYSIS BENCH');assert.deepEqual(first.target,{x:0,z:-96.1});const ambush=resolveStoryGuidance('ambush',{x:0,z:-54});assert.equal(ambush.destination,'AMBUSH / SIGNAL INTERRUPTION STATION');assert.deepEqual(ambush.target,{x:11.2,z:-54});const survival=resolveStoryGuidance('survival',{x:0,z:-123});assert.equal(survival.destination,'SURVIVAL / ARMORY ARCHIVE STATION');assert.deepEqual(survival.target,{x:-11.2,z:-123});});
 
 test('First Contact waypoint advances from analysis bench to archive station after all review passes',()=>{const bench=resolveStoryGuidance('first-contact',{x:0,z:-96});assert.equal(bench.destination,'FIRST CONTACT ANALYSIS BENCH');assert.deepEqual(bench.target,{x:0,z:-96.1});const station=resolveStoryGuidance('first-contact',{x:0,z:-96},[],0,undefined,true);assert.equal(station.destination,'FIRST CONTACT ARCHIVE STATION');assert.deepEqual(station.target,{x:3.15,z:-101.2});assert.match(station.instruction,/exact time and complete sequence remain unknown/i);});
+
+test('crew recorder guidance explains the evidence purpose and reports preserved progress',()=>{
+ const first=resolveStoryGuidance('transmissions',{x:0,z:-10},[]);
+ assert.equal(first.destination,'CREW QUARTERS VOICE NOTE');
+ assert.match(first.instruction,/Preserve it as a separate crew account/i);
+ assert.match(first.instruction,/partial files as one confirmed sequence/i);
+ assert.match(first.instruction,/0 of 4 listed transmissions are already preserved/i);
+ const next=resolveStoryGuidance('transmissions',{x:0,z:-10},['quarters-01','navigation-01']);
+ assert.equal(next.destination,'MEDICAL BAY INCIDENT REPORT');
+ assert.match(next.instruction,/2 of 4 listed transmissions are already preserved/i);
+});
