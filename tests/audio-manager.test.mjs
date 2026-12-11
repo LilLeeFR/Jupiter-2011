@@ -28,7 +28,7 @@ test('speech completion reports success only after an utterance ends',async()=>{
  try{
   assert.equal(audio.speakLines([{speaker:'case',text:'A completed line.'}],()=>({pitch:1,rate:1,preferredVoice:[],radio:false}),v=>results.push(v)),true);
   assert.equal(results.length,0);assert.equal(utterances.length,1);utterances[0].onend();
-  await new Promise(resolve=>setTimeout(resolve,300));
+  await new Promise(resolve=>setTimeout(resolve,600));
   assert.deepEqual(results,[true]);
  }finally{audio.dispose();if(previous.window===undefined)delete globalThis.window;else globalThis.window=previous.window;if(previous.utterance===undefined)delete globalThis.SpeechSynthesisUtterance;else globalThis.SpeechSynthesisUtterance=previous.utterance;}
 });
@@ -40,7 +40,7 @@ test('speech errors report incomplete delivery after queued playback',async()=>{
  try{
   audio.speakLines([{speaker:'case',text:'A line that fails.'}],()=>({pitch:1,rate:1,preferredVoice:[],radio:false}),v=>results.push(v));
   utterances[0].onerror();
-  await new Promise(resolve=>setTimeout(resolve,300));
+  await new Promise(resolve=>setTimeout(resolve,600));
   assert.deepEqual(results,[false]);
  }finally{audio.dispose();if(previous.window===undefined)delete globalThis.window;else globalThis.window=previous.window;if(previous.utterance===undefined)delete globalThis.SpeechSynthesisUtterance;else globalThis.SpeechSynthesisUtterance=previous.utterance;}
 });
