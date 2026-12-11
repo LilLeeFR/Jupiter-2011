@@ -86,3 +86,83 @@
 .forensic-memory-context{margin-top:10px;padding:9px 10px;border-left:2px solid #657f72;background:rgba(5,13,12,.42)}.forensic-memory-context h4{margin:0;color:#b8c9c3;font:600 8px/1.5 monospace;letter-spacing:.08em}.forensic-memory-context p{margin:6px 0;color:#9aada6;font-size:8px;line-height:1.6}.forensic-memory-context ul{margin:6px 0;padding-left:17px;color:#c0cec7;font:8px/1.7 monospace}.forensic-memory-context small{display:block;margin-top:6px;color:#758a83;font-size:7px;line-height:1.6}
 
 .archive-link-button{margin:5px 0 2px;padding:6px 8px;border:1px solid #506b60;background:rgba(12,27,22,.72);color:#b9c9c1;font:600 7px/1.4 monospace;letter-spacing:.08em;cursor:pointer}.archive-link-button:hover,.archive-link-button:focus-visible{border-color:#a0b7a8;color:#e0e9e2;background:rgba(35,62,48,.8);outline:2px solid #a0b7a8;outline-offset:2px}.forensic-memory-context li{margin:5px 0}.forensic-memory-context .archive-link-button{display:inline-block}
+
+
+/* Part 88 — narrative text and subtitle legibility pass.
+   Keep the analog-horror palette while ensuring dialogue remains readable on small screens. */
+.dialogue-subtitle{
+  width:min(820px,calc(100vw - 2rem));
+  max-height:min(30dvh,220px);
+  overflow-y:auto;
+  padding:clamp(.7rem,1.5vw,1rem) clamp(.85rem,2vw,1.35rem);
+  background:rgba(3,8,10,.97);
+  border:1px solid rgba(184,211,200,.72);
+  box-shadow:0 10px 36px rgba(0,0,0,.72),0 0 0 1px rgba(0,0,0,.5);
+  text-align:left;
+}
+.dialogue-subtitle b{
+  color:#b8ddcf;
+  font:700 clamp(.7rem,1.2vw,.82rem)/1.5 'IBM Plex Mono',monospace;
+  letter-spacing:.09em;
+  text-shadow:0 1px 3px #000;
+}
+.dialogue-subtitle p{
+  margin:.35rem 0 0;
+  color:#f1f5f1;
+  font:500 clamp(.92rem,1.45vw,1.08rem)/1.62 system-ui,sans-serif;
+  letter-spacing:.005em;
+  white-space:pre-wrap;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-wrap:pretty;
+  text-shadow:0 1px 3px #000;
+}
+.cinematic{
+  padding:clamp(20px,5vw,72px);
+  background:linear-gradient(180deg,rgba(2,5,7,.32) 0%,rgba(2,5,7,.24) 28%,rgba(2,5,7,.96) 100%);
+}
+.cinematic>small{
+  color:#e1ae8e;
+  font-size:clamp(9px,1vw,11px);
+  text-shadow:0 1px 4px #000;
+}
+.cinematic h2{
+  max-width:min(900px,92vw);
+  color:#f1f4ef;
+  font-size:clamp(19px,3.2vw,32px);
+  line-height:1.35;
+  letter-spacing:.055em;
+  text-shadow:0 2px 10px #000,0 1px 2px #000;
+}
+.cinematic .cinematic-speaker{
+  color:#efb18d;
+  font-size:clamp(10px,1.15vw,12px);
+  letter-spacing:.12em;
+  text-shadow:0 1px 5px #000;
+}
+.cinematic p{
+  max-width:min(780px,92vw);
+  min-height:3.2em;
+  color:#e3ebe5;
+  font:500 clamp(13px,1.55vw,16px)/1.75 system-ui,sans-serif;
+  letter-spacing:.005em;
+  text-shadow:0 1px 5px #000;
+  text-wrap:pretty;
+}
+@media(max-width:700px){
+  .dialogue-subtitle{
+    bottom:calc(9.8rem + env(safe-area-inset-bottom,0px));
+    width:calc(100vw - 1.25rem);
+    max-height:24dvh;
+    padding:.62rem .75rem;
+  }
+  .dialogue-subtitle b{font-size:.68rem;letter-spacing:.055em}
+  .dialogue-subtitle p{font-size:clamp(.9rem,3.6vw,1rem);line-height:1.55}
+  .cinematic{padding:calc(18px + env(safe-area-inset-bottom,0px)) 16px}
+  .cinematic h2{font-size:clamp(18px,5vw,25px);letter-spacing:.035em}
+  .cinematic p{font-size:clamp(13px,3.5vw,15px);line-height:1.65}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic-progress i{transition:none}
+  #vhs{opacity:.08}
+}
