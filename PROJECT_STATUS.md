@@ -1825,3 +1825,12 @@ This milestone completes the reliability foundation for the existing objective g
 ### Audio improvements in progress — 2026-12-11
 - Parts 102–104 implement stacked sound captions, reading-time-aware caption dwell and crew-specific synthetic dialogue cadence with non-overlapping radio static lead-in.
 - Regression tests added; exact main revision awaits GitHub Actions verification. Render pipeline quota still blocks automatic deploys.
+
+
+## Parts 102–104 verification — 2026-12-11
+- Verified cumulative revision `7662ea5a42e3aef894f6b46c4b247260637b4495`; GitHub Actions run `48824598561` completed successfully.
+- Automated suite: **1,408 passed, 0 failed**.
+- TypeScript check: passed.
+- Vite production build: passed (96 modules; 2.07 s).
+- A preceding run exposed three test expectation/timing issues; tests were corrected to reflect the 320 ms minimum onboard cadence and one-item minimum caption stack. The final cumulative run passed.
+- Render auto-deploy remains blocked by `pipeline_minutes_exhausted`; no live deployment is claimed.
