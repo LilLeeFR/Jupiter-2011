@@ -1482,3 +1482,11 @@ Verified: 1,336/1,336 tests passed; TypeScript and Vite production build passed;
 - [x] GitHub Actions production gate passed: 1,386 tests, TypeScript and Vite build.
 - [ ] Obtain Render pipeline minutes and deploy/verify the exact final main revision.
 - [ ] Perform manual browser shadow rendering inspection and desktop/iPad/controller acceptance; collect real performance measurements.
+
+
+### Parts 93–95 — crew dialogue and relationship polish
+- [x] Rewrite selected crew exchanges with more distinct, natural character phrasing without changing scene triggers or event order.
+- [x] Deepen existing relationship milestone dialogue while preserving signal thresholds, IDs and save compatibility.
+- [x] Add regression coverage for dialogue uniqueness and role-specific voice cues.
+- [ ] Complete exact-revision CI verification and continue remaining narrative/audio acceptance work.
+- [ ] Manual browser/device performance and spoken-voice acceptance remains outstanding; no user testing requested.
